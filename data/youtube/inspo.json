@@ -145,7 +145,37 @@
    "file": null,
    "note": null,
    "addedAt": "2026-11-25T23:01:59Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-11-28T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "shell_game_shuffle",
+    "summary": "A high-speed 9-cup shell game where viewers track a golden ball across rapid grid swaps before a timed guess and reveal.",
+    "physics": "Coordinated pairwise and cyclical position swapping of 9 cups arranged in a 3x3 grid using smooth ease-in-out positional interpolation, maintaining strict collision avoidance along grid tracks.",
+    "hook": "Glowing gold ball placed beneath the center cup, prominent headline 'INSANE MODE - FOLLOW THE GOLD BALL' followed by a 3-2-1 countdown.",
+    "pacing": "Starts clear and calm for 3s, intensifies into rapid non-stop cup shuffling for ~18s, freezes with numbered cups for a 4s decision window, and ends with a 2s reveal animation.",
+    "colours": "Dark blue-teal radial gradient background (#03131c to #08212e), glossy metallic teal cups (#00a89d to #004d47), radiant warm golden orb (#ffb300).",
+    "length_s": 28,
+    "sound": "Digital countdown beeps, frequent airy whoosh/slide sound effects per cup swap, tension-building clock ticking during the numbered pause, triumphant chime/ding on reveal.",
+    "graphics": [
+     "Metallic shaded teal cups with circular white top rims",
+     "Glowing golden sphere with soft contact shadow",
+     "Clean sans-serif text overlays for title, countdown, and prompt",
+     "White circular number labels centered on cup faces"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "Canvas 1080x1920. 3x3 cup grid centered at (540, 1050), spacing dx=240px, dy=280px. Cup dimensions: width 150px, height 170px. Ball diameter: 70px at center (540, 1050). 0-3s: Center cup lifts 100px up, shows ball, drops down; countdown 3-2-1 in bold white font at y=1650. 3-21s: Perform 30 rapid swaps (each 0.5-0.6s) between adjacent or diagonal slots, tracking ball position index throughout. 21-25s: Display numbers 1-9 on cups; display bottom text 'WHICH CUP? Comment the number' with 4-tick countdown audio. 25-28s: Winning cup translates upwards by 120px to reveal the golden ball; display text 'IT WAS CUP [X] Did you get it?'."
+   },
+   "graphics": [
+    "Metallic shaded teal cups with circular white top rims",
+    "Glowing golden sphere with soft contact shadow",
+    "Clean sans-serif text overlays for title, countdown, and prompt",
+    "White circular number labels centered on cup faces"
+   ],
+   "kind": "physics",
+   "explain": "A high-speed 9-cup shell game where viewers track a golden ball across rapid grid swaps before a timed guess and reveal.",
+   "updatedAt": "2026-11-28T14:47:02-05:00"
   },
   {
    "id": "in-20261125-j4w1",
@@ -154,7 +184,45 @@
    "file": null,
    "note": null,
    "addedAt": "2026-11-25T23:02:09Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-11-28T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "split_brain_tracking",
+    "summary": "Two sets of cups shuffle simultaneously, challenging the viewer to track two balls at once.",
+    "physics": "Dual simultaneous cup shuffling animation where two identical sets of three cups move around independently in 2D space, ending with numbered selection choices.",
+    "hook": "Top and bottom split screen showing two sets of three cups with 'SPLIT BRAIN TRACK BOTH BALLS AT ONCE' title.",
+    "pacing": "Countdown 3-2-1, continuous shuffling for about 20 seconds, pause for answer selection, reveal balls under cup 3.",
+    "colours": "Dark teal and dark purple background, blue-turquoise striped cups with yellow zig-zag accents, glowing yellow and pink balls.",
+    "length_s": 28,
+    "sound": "Tick-tock countdown chime, rhythmic wooden clacking sound during cup shuffling, celebratory success chime at the end.",
+    "graphics": [
+     "split screen container",
+     "three 3D cups top",
+     "three 3D cups bottom",
+     "yellow ball",
+     "pink ball",
+     "countdown timer text",
+     "numbered cup labels 1-3",
+     "success reveal animation"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "1080x1920 canvas split horizontally into two distinct play areas. Top half: dark teal background, 3 cups (width 180px, height 200px), yellow ball hidden under cup 1 at start, moves to cup 3 by end. Bottom half: dark purple background, 3 cups, pink ball hidden under cup 1, moves to cup 3 by end. 3s countdown at start with numbers '3', '2', '1'. Shuffling phase lasts 20 seconds with bezier curve cup trajectories. Final 5s displays numbers 1, 2, 3 on cups and reveals balls under cup 3 with success banner 'TOP 3 • BOTTOM 3'."
+   },
+   "graphics": [
+    "split screen container",
+    "three 3D cups top",
+    "three 3D cups bottom",
+    "yellow ball",
+    "pink ball",
+    "countdown timer text",
+    "numbered cup labels 1-3",
+    "success reveal animation"
+   ],
+   "kind": "physics",
+   "explain": "Two sets of cups shuffle simultaneously, challenging the viewer to track two balls at once.",
+   "updatedAt": "2026-11-28T14:47:02-05:00"
   },
   {
    "id": "in-20261125-psvg",
@@ -163,7 +231,41 @@
    "file": null,
    "note": null,
    "addedAt": "2026-11-25T23:02:44Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-11-28T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "atm_card_reader",
+    "summary": "Inside look at an ATM machine mechanism pulling in a debit card, scanning the chip, and verifying it successfully.",
+    "physics": "Mechanical gear-driven rollers grip and feed a plastic card along a metal track until it aligns precisely with a pin contact block. Electric contact pins press down on the golden chip, triggering light effects on circuit board traces and a digital screen message.",
+    "hook": "First 2 seconds: a hand inserts a blue debit card into the slot of a grey metal ATM housing.",
+    "pacing": "Starts with card insertion, speeds up through the gear roller transport mechanism, pauses as pins connect and data streams across the circuit board, and finishes with a success message screen.",
+    "colours": "Dark grey metal housing, blue card, gold pins and gears, green LED status lights and display screen.",
+    "length_s": 19,
+    "sound": "Mechanical beeps on insertion, whirring gear sounds as the card is pulled in, electrical sparking/buzzing sounds when pins touch the chip, and a final success chime.",
+    "graphics": [
+     "grey metallic ATM slot housing",
+     "blue debit card with gold chip",
+     "internal brass gears and rubber roller wheels",
+     "circuit boards with green LED displays",
+     "gold spring-loaded contact pins",
+     "glowing electrical trace lines on PCB"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "1080x1920 canvas, 19 seconds. Objects: ATM slot (x:50, y:200, width:400, height:600), gear mechanisms (x:500, y:100, radius:150), card reader track (x:200, y:800, width:680). Rules: card moves from left to right at constant speed 150px/s until halted by contact block at t=7s. Pin block descends at t=7.5s. LED screen updates text at t=8s and t=18s. Win condition: complete card insertion and verification cycle."
+   },
+   "graphics": [
+    "grey metallic ATM slot housing",
+    "blue debit card with gold chip",
+    "internal brass gears and rubber roller wheels",
+    "circuit boards with green LED displays",
+    "gold spring-loaded contact pins",
+    "glowing electrical trace lines on PCB"
+   ],
+   "kind": "physics",
+   "explain": "Inside look at an ATM machine mechanism pulling in a debit card, scanning the chip, and verifying it successfully.",
+   "updatedAt": "2026-11-28T14:47:02-05:00"
   },
   {
    "id": "in-20261125-3c9d",
@@ -172,7 +274,37 @@
    "file": null,
    "note": null,
    "addedAt": "2026-11-25T23:03:02Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-11-28T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "harmonic_string_orbit",
+    "summary": "Spheres connected by radiating strings inside a circular boundary orbit and sweep rhythmic harmonic patterns.",
+    "physics": "Multiple spheres placed along the perimeter of a circular boundary emit lines connected to a central focal point (or moving anchor). As the spheres move along trajectories inside the circle, the chord fans shift angles and lengths, creating geometric moiré patterns and percussive melodic tones on each intersection or angle shift.",
+    "hook": "First 2 seconds: Six colored spheres inside a circular ring with radiating string fans extending to the perimeter.",
+    "pacing": "Builds smoothly as spheres reduce in number, transitioning from complex overlapping fans to clean dual-sphere sweeping geometries, ending in a minimal looping oscillation.",
+    "colours": "Dark blue background, gold circular border, pastel colored spheres (purple, gold, teal, blue, pink, white) with matching radiating string fans.",
+    "length_s": 107,
+    "sound": "Percussive marimba / xylophone tones triggered continuously by string angles or bounces, changing pitch and rhythm dynamically.",
+    "graphics": [
+     "circular boundary ring in gold",
+     "spheres of varied colors and sizes",
+     "radiating thin string lines connecting spheres to perimeter points",
+     "dark blue gradient background"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "1080x1920 canvas; circle radius 450px centered at (540, 960); 6 spheres moving along smooth interior paths; radiating lines recalculating endpoints dynamically at 60fps; audio note frequencies mapped to angular velocity and collision/sweep events."
+   },
+   "graphics": [
+    "circular boundary ring in gold",
+    "spheres of varied colors and sizes",
+    "radiating thin string lines connecting spheres to perimeter points",
+    "dark blue gradient background"
+   ],
+   "kind": "physics",
+   "explain": "Spheres connected by radiating strings inside a circular boundary orbit and sweep rhythmic harmonic patterns.",
+   "updatedAt": "2026-11-28T14:47:02-05:00"
   },
   {
    "id": "in-20261125-6dp8",
