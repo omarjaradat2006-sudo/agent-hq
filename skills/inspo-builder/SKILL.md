@@ -57,7 +57,7 @@ A template is only useful if the server can make a different video from it every
   team actually schedules it, and say which `format` word triggers it.
 
 ## 4. Write the template (Bounce)
-File `agent-hq/data/youtube/auto_templates/auto_inspo_<name>.py` (the server's catalog loads every `auto_*.py` there):
+File `agent-hq/data/youtube/inspo_builds/auto_inspo_<name>.py` (STAGING: nothing posts until Omar approves the sample; then the server copies it into auto_templates/ and adds it to the rotation). Test it with `sys.path` = [inspo_builds, auto_templates]:
 - First line `from auto_bounce2 import *` (gives np, math, skia, pymunk, Delaunay, sparse, E=engine2, Frame, Writer, Audio,
   sphere, glow_dot, draw_sprite, draw_balls, stroke_paint, fill_paint, polyline, draw_text, title, hsv, mix, rgb, W, H, FPS, TAU).
 - ONE public function `<name>(path, seed=1, text=True, dry=False, **knobs)` returning the length in seconds (`return V.close(A)`).
@@ -84,15 +84,13 @@ File `agent-hq/data/youtube/auto_templates/auto_inspo_<name>.py` (the server's c
 
 ## 6. Ship it
 - Sample for Omar: `ffmpeg -i t.mp4 -vf scale=540:-2 -c:v libx264 -crf 30 -c:a aac -b:a 96k -movflags +faststart data/youtube/inspo_samples/<id>.mp4`
-- Make sure it's in rotation: add an approved board idea to `data/youtube/state.json` `ideas`
-  (`{"id": "youtube-inspo-<id>", "title": "Bounce Theory: <hook>", "status": "approved", "channel": "Bounce Theory",
-  "format": "Bounce Theory · <name>", "createdAt": <now ISO>, "madeBy": "inspo-builder", "script": "Use template <name>: <what to vary>"}`)
-  so the daily lineup uses it first (ideas-first rule). Ambient: same with `"channel": "Ambient Escape"`.
+- Do NOT add board ideas or copy anything into auto_templates/: the server does both when Omar presses Approve.
+  (Ambient/fact items: same, the server turns the approved card into a board idea.)
 - `git pull --rebase` then commit "Inspo: built <names>" and push to `main` (agent-hq; bounce-engine too if changed).
-  The server smoke-tests new `auto_*.py` files and adds them to the template menu on its next 7:05 AM Bounce run.
+  Omar watches the sample on the Inspo tab (with sound) and approves or sends it back; approved templates are smoke-tested and join the menu on the next 7:05 AM Bounce run.
 
 ## 7. Update the cards (data/youtube/inspo.json, same commit)
-Per item: `"status": "built"`, `"template": "<name>"`, `"sample": "data/youtube/inspo_samples/<id>.mp4"`,
+Per item: `"status": "built"`, `"kind": "physics"|"fact"|"ambient"`, `"template": "<name>"`, `"sample": "data/youtube/inspo_samples/<id>.mp4"`,
 `"explain": "<one line: what it is + what the YouTube team can vary>"`, `"builtAt": <now ISO>`, `"builtBy": "Claude Code"`.
 Couldn't build: `"status": "failed"`, `"error": "<plain reason>"`.
 

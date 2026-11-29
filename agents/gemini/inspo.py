@@ -305,10 +305,18 @@ def promote():
     box = load(INBOX, {"items": []}); st_p = os.path.join(YT, "state.json"); st = load(st_p, None); n = 0
     for it in box["items"]:
         if it.get("status") != "approved": continue
-        if it.get("kind") == "physics":
+        if it.get("kind") == "physics" or str(it.get("template", "")) and os.path.exists(os.path.join(BUILDS, f"auto_inspo_{it.get('template')}.py")):
             src = os.path.join(BUILDS, f"auto_inspo_{it['template']}.py")
             if not os.path.exists(src): continue
-            shutil.copy(src, os.path.join(AUTO, os.path.basename(src)))
+            mods = {os.path.basename(src)} | {m + ".py" for m in re.findall(r"from (auto_inspo_\w+) import", open(src, encoding="utf-8").read())}
+            for m in mods:                       # the template + any staged module it imports helpers from
+                if os.path.exists(os.path.join(BUILDS, m)): shutil.copy(os.path.join(BUILDS, m), os.path.join(AUTO, m))
+            if st is not None:
+                a = it.get("analysis") or {}
+                idea = {"id": f"youtube-inspo-{it['id']}", "title": "Bounce Theory: " + str(a.get("summary") or it.get("explain") or it["template"])[:90],
+                        "status": "approved", "format": f"Bounce Theory · {it['template']}", "channel": "Bounce Theory", "createdAt": NOW,
+                        "madeBy": "inspo", "script": f"Use template {it['template']}: " + str(it.get("explain") or "")[:400]}
+                if not any(i.get("id") == idea["id"] for i in st.get("ideas", [])): st.setdefault("ideas", []).append(idea)
         elif st is not None:   # fact + ambient: a board idea the lineup uses first (ideas-first rule)
             a = it.get("analysis") or {}
             idea = {"id": f"youtube-inspo-{it['id']}", "title": ("Ambient Escape: " if it.get("kind") == "ambient" else "Bounce Theory: ") + str(a.get("summary") or "Inspo idea")[:90],
@@ -316,7 +324,7 @@ def promote():
                     "channel": "Ambient Escape" if it.get("kind") == "ambient" else "Bounce Theory", "hook": a.get("hook"), "createdAt": NOW, "madeBy": "inspo",
                     "script": (a.get("spec") if it.get("kind") == "ambient" else "Use template fact_what_if with spec_json in this style (new topic each time): " + json.dumps(it.get("spec"), ensure_ascii=False))[:6000]}
             if not any(i.get("id") == idea["id"] for i in st.get("ideas", [])): st.setdefault("ideas", []).append(idea)
-        it.update(status="live", liveAt=NOW); n += 1
+        it.update(status="done", liveAt=NOW); n += 1
     if n:
         save(box)
         if st is not None: json.dump(st, open(st_p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)

@@ -804,7 +804,7 @@
     const head = `Inspo build for Bounce Theory / Ambient Escape (from Agent HQ, ${new Date().toLocaleDateString("en-CA")}).
 Use the inspo-builder skill. If it isn't installed, first read it from the repo: https://github.com/omarjaradat2006-sudo/agent-hq/blob/main/skills/inspo-builder/SKILL.md and follow it exactly.
 
-Build EVERY video below into a real template on the server's Engine 2 (Python: Skia drawing + pymunk physics + numpy + synth audio, Kokoro voice for narration) that looks and sounds like its inspiration: same idea, energy, pacing, colours and sound, not a copy. Study each video frame by frame (contact sheets), write the module in agent-hq/data/youtube/auto_templates/, render and compare side by side until it matches, then push to main so it joins the daily rotation, add a sample + set the card to "built" in data/youtube/inspo.json, and add an approved board idea so the lineup uses it first. Don't stop to ask me; finish with a short table of what you built.
+Build EVERY video below into a real template on the server's Engine 2 (Python: Skia drawing + pymunk physics + numpy + synth audio, Kokoro voice for narration) that looks and sounds like its inspiration: same idea, energy, pacing, colours and sound, not a copy. Study each video frame by frame (contact sheets), write the module in agent-hq/data/youtube/inspo_builds/ (staging), render and compare side by side until it matches, add a sample + set the card to "built" in data/youtube/inspo.json, then push to main. Nothing posts until I approve the sample on Agent HQ. Don't stop to ask me; finish with a short table of what you built.
 `;
     const body = items.map((it, k) => { const a = it.analysis || {};
       return `
@@ -832,7 +832,7 @@ Server breakdown (Gemini watched it with sound):
     const WAIT = ["new", "analyzed", "needs_upload", "failed", "rejected", "ready", "building"];
     const waiting = all.filter(i => WAIT.includes(i.status) && (i.link || i.file));
     const add = el("div", "card brief"); add.append(el("div", "label", "Inspo inbox"));
-    add.append(el("div", "why", "Drop a TikTok/Instagram link or the video. The server watches it and writes a breakdown (every 3 days, 2:47 PM). Then copy the build prompt into Claude Code on your laptop: it builds each video into a template, pushes it into the daily rotation and puts a sample here. You approve it and it leaves the inbox."));
+    add.append(el("div", "why", "Drop a TikTok/Instagram link or the video. The server watches it and writes a breakdown (every 3 days, 2:47 PM). Then copy the build prompt into Claude Code on your laptop: it builds each video and puts a sample here. Nothing posts until you approve it: Approve = it joins the next morning's batch; Needs fixes = it goes back into the build prompt with your note."));
     const link = el("input"); link.placeholder = "Paste a TikTok / Instagram / YouTube link"; link.style.width = "100%";
     const file = el("input"); file.type = "file"; file.accept = "video/*";
     const ch = el("select"); ["Bounce Theory", "Ambient Escape"].forEach(c => { const o = el("option", null, c); o.value = c; ch.append(o); });
@@ -857,8 +857,8 @@ Server breakdown (Gemini watched it with sound):
       if (un) add.append(el("div", "small", `${un} of them have no server breakdown yet: Claude studies those from scratch (fine), or wait for the server's next run.`));
     }
     body.append(add);
-    const LBL = { new: "Waiting: copy the build prompt", analyzed: "Breakdown ready: copy the build prompt", building: "Server is reading it…", needs_upload: "Link blocked on the server: Claude can still download it, or upload the file", ready: "Waiting: copy the build prompt", failed: "Waiting: copy the build prompt", rejected: "Needs fixes: copy the build prompt", built: "Built and in rotation: approve it", done: "Approved", live: "Approved", approved: "Approved" };
-    const shown = all.filter(i => !["done", "live", "approved"].includes(i.status));
+    const LBL = { new: "Waiting: copy the build prompt", analyzed: "Breakdown ready: copy the build prompt", building: "Server is reading it…", needs_upload: "Link blocked on the server: Claude can still download it, or upload the file", ready: "Waiting: copy the build prompt", failed: "Waiting: copy the build prompt", rejected: "Needs fixes: copy the build prompt", built: "Built: watch the sample (sound on), then approve or send back", done: "Live", live: "Live", approved: "Approved: goes live in the next morning's batch" };
+    const shown = all.filter(i => !["done", "live"].includes(i.status));
     if (!shown.length) { body.append(empty("Inbox clear", all.length ? "Everything you added is built and approved." : "Add your first inspo video above.")); return; }
     shown.forEach(it => {
       const c = el("article", "card"); const a = it.analysis || {};
@@ -873,7 +873,7 @@ Server breakdown (Gemini watched it with sound):
       const act = el("div", "row");
       if (it.status === "built") {
         const why = el("input"); why.placeholder = "If it needs fixes: what's wrong"; why.style.width = "100%"; c.append(why);
-        const ok = el("button", "btn primary", "Approve"); ok.onclick = inspoSave(t, b => { const x = b.items.find(i => i.id === it.id); if (x) { x.status = "done"; x.decidedAt = new Date().toISOString(); } }, "approve inspo " + it.id, "Approved: it stays in the rotation.");
+        const ok = el("button", "btn primary", "Approve"); ok.onclick = inspoSave(t, b => { const x = b.items.find(i => i.id === it.id); if (x) { x.status = "approved"; x.decidedAt = new Date().toISOString(); } }, "approve inspo " + it.id, "Approved: it goes live in the next morning's batch.");
         const no = el("button", "btn", "Needs fixes"); no.onclick = inspoSave(t, b => { const x = b.items.find(i => i.id === it.id); if (x) { x.status = "rejected"; x.rejectNote = why.value.trim() || "doesn't look enough like the inspiration"; x.decidedAt = new Date().toISOString(); } }, "fix inspo " + it.id, "Saved: it's back in the build prompt with your note.");
         act.append(ok, no);
       } else if (WAIT.includes(it.status) && (it.link || it.file)) {
