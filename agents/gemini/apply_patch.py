@@ -31,6 +31,8 @@ if isinstance(patch.get("viralRefs"), dict):   # TikTok Viral references tab: to
     if old and old.get("date") != patch["viralRefs"].get("date") and old.get("items"):
         s["pastViralRefs"] = ([old] + s.get("pastViralRefs", []))[:6]
     s["viralRefs"] = patch["viralRefs"]
+if isinstance(patch.get("refCreatorsLearned"), dict) and patch["refCreatorsLearned"]:
+    s["refCreatorsLearned"] = patch["refCreatorsLearned"]   # creators the scout confirmed film like Omar (good) or not (bad)
 for r in s.get("refInbox", []):                # links Omar pasted on the Viral references tab
     res = (patch.get("refInboxDone") or {}).get(r.get("url"))
     if res and res != "not reached today" and r.get("status") != "done":

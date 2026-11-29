@@ -184,7 +184,8 @@ def main():
     patch = {"team": "tiktok", "at": ISO, "log": [], "agents": {}}
     nxt = (NOW + datetime.timedelta(days=1)).strftime("%Y-%m-%dT14:41:00Z")
     # Viral references: researched in small hourly chunks since 3:52 AM (viral_refs.py), joined here with no Gemini call.
-    refs, inbox, note = VR.assemble(state)
+    refs, inbox, note, learned = VR.assemble(state)
+    patch["refCreatorsLearned"] = learned
     patch["viralRefs"] = {"date": str(TODAY), "createdAt": ISO, "items": refs, "note": note}
     patch["refInboxDone"] = inbox
     patch["log"].append({"t": ISO, "agent": "Reference Scout", "msg": note})

@@ -12,7 +12,7 @@ Secrets (GitHub repo -> Settings -> Secrets and variables -> Actions):
   TT_CLIENT_KEY, TT_CLIENT_SECRET  TikTok developer app
   TT_REFRESH_TOKEN                 from scripts/tiktok_connect.py
 """
-import json, os, sys, time, datetime, urllib.request, urllib.parse, urllib.error
+import json, os, re, sys, time, datetime, urllib.request, urllib.parse, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -280,54 +280,100 @@ def run_promo():
     print(f"promo: {len(out)} AI-tool marketing Shorts found today, {len(allv)} kept")
 
 
-# ---------------- TikTok Viral references: candidate Shorts for the server's Reference Scout (real numbers, no Gemini) ----------------
+# ---------------- TikTok Viral references: lookalike candidates for the server's Reference Scout (real numbers, no Gemini) ----------------
+# Omar's format: ONE young guy talking straight to the camera in his own voice, ~20-90s, English, Western, Muslim
+# self-improvement / discipline. So we filter hard on metadata before Gemini ever sees a video:
+# English audio, Western channel country, no clips of famous people / podcasts / speeches / edits / AI-voice slideshows.
+REFS_BAD_TITLE = re.compile(r"podcast|speech|motivational video|\bsigma\b|\bedit\b|edits|goggins|tate|kanye|jimmy carr|peterson|raj shamani|"
+                            r"david goggins|mufti menk|nouman|joe rogan|interview|reaction|\bft\.|feat\.|compilation|story time animation|"
+                            r"\banimation\b|\bai\b|chatgpt|#football|#gym ?edit|\bclip\b|\bclips\b|status|whatsapp|lyrics|nasheed|recitation|"
+                            r"\bquran recitation|\btilawat|\bbayan|\bnaat|ex[- ]?muslim|science explained|dark psychology|female gaze|male gaze", re.I)
+REFS_BAD_COUNTRY = {"IN", "PK", "BD", "NP", "LK", "ID", "MY", "NG", "PH", "EG", "TR", "SA", "AE", "IR", "AF", "KE", "GH", "RU", "UA", "BR"}
+REFS_GOOD_COUNTRY = {"US", "CA", "GB", "AU", "IE", "NZ"}
+
+
 def run_refs():
-    """Once a day: niche Shorts with real view counts -> data/tiktok/refs_candidates.json. The Oracle server can't read YouTube
-    numbers itself (YouTube blocks it), so agents/gemini/viral_refs.py reads this file. ~1,000 API units a day."""
+    """Once a day -> data/tiktok/refs_candidates.json: (1) niche searches built from Omar's own hooks, and (2) the latest uploads of
+    creators already confirmed to film like Omar (state.json refCreators.good), so their breakout videos (outliers) surface."""
     p = os.path.join(ROOT, "data", "tiktok", "refs_candidates.json")
     try:
         old = json.load(open(p))
     except Exception:
         old = {}
     rc = CFG.get("refs", {})
-    if not env("YT_API_KEY") or hours_since(old.get("updatedAt")) < 20:
+    if not env("YT_API_KEY") or (hours_since(old.get("updatedAt")) < 20 and old.get("filterVersion") == 2):
         print("refs: not due"); return
     key = env("YT_API_KEY")
-    after = (NOW - datetime.timedelta(days=rc.get("max_age_days", 45))).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        creators = (json.load(open(os.path.join(ROOT, "data", "tiktok", "state.json"))).get("refCreators") or {})
+        learned = (json.load(open(os.path.join(ROOT, "data", "tiktok", "state.json"))).get("refCreatorsLearned") or {})
+    except Exception:
+        creators, learned = {}, {}
+    bad_ch = {c.get("channelId") for c in creators.get("bad", []) + learned.get("bad", []) if c.get("channelId")}
+    good_ch = [c["channelId"] for c in creators.get("good", []) + learned.get("good", [])
+               if c.get("channelId") and c["channelId"] not in bad_ch] + rc.get("watch_channel_ids", [])
+    after = (NOW - datetime.timedelta(days=rc.get("max_age_days", 60))).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = {}
     for q in rc.get("youtube_queries", []):
         try:
             res = http(YT + "search?" + urllib.parse.urlencode({"part": "snippet", "q": q, "type": "video", "order": "viewCount", "publishedAfter": after,
-                                                                "videoDuration": "short", "maxResults": 12, "relevanceLanguage": "en", "key": key}))
+                                                                "videoDuration": "short", "maxResults": 15, "relevanceLanguage": "en",
+                                                                "regionCode": "US", "key": key}))
             for i in res.get("items", []):
                 if i.get("id", {}).get("videoId"):
                     found.setdefault(i["id"]["videoId"], q)
         except Exception as e:
             print("refs search failed:", q, str(e)[:120])
-    ids = list(found)[:100]
+    for cid in list(dict.fromkeys(good_ch))[:25]:      # watched creators: their last 15 uploads (1 unit each)
+        try:
+            res = http(YT + "playlistItems?" + urllib.parse.urlencode({"part": "contentDetails", "playlistId": "UU" + cid[2:], "maxResults": 15, "key": key}))
+            for i in res.get("items", []):
+                found.setdefault(i["contentDetails"]["videoId"], "watch:" + cid)
+        except Exception as e:
+            print("refs watch failed:", cid, str(e)[:120])
+    ids = list(found)[:300]
     vids = []
     for n in range(0, len(ids), 50):
         vids += http(YT + "videos?" + urllib.parse.urlencode({"part": "snippet,statistics,contentDetails", "id": ",".join(ids[n:n + 50]), "key": key})).get("items", [])
     chan_ids = list({v["snippet"]["channelId"] for v in vids})
     chans = {}
     for n in range(0, len(chan_ids), 50):
-        chans.update({c["id"]: c for c in http(YT + "channels?" + urllib.parse.urlencode({"part": "statistics", "id": ",".join(chan_ids[n:n + 50]), "key": key})).get("items", [])})
-    out = []
+        chans.update({c["id"]: c for c in http(YT + "channels?" + urllib.parse.urlencode({"part": "snippet,statistics", "id": ",".join(chan_ids[n:n + 50]), "key": key})).get("items", [])})
+    by_chan = {}
+    for v in vids:
+        by_chan.setdefault(v["snippet"]["channelId"], []).append(int(v.get("statistics", {}).get("viewCount", 0) or 0))
+    out, dropped = [], {}
+    def drop(why):
+        dropped[why] = dropped.get(why, 0) + 1
     for v in vids:
         st, sn = v.get("statistics", {}), v["snippet"]
-        if "viewCount" not in st:
-            continue
+        ch = chans.get(sn["channelId"], {})
+        country = (ch.get("snippet") or {}).get("country", "")
+        lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "").lower()
+        secs = iso_secs(v.get("contentDetails", {}).get("duration"))
+        watched = found.get(v["id"], "").startswith("watch:")
+        if "viewCount" not in st: drop("no views"); continue
+        if sn["channelId"] in bad_ch: drop("creator marked not your style"); continue
+        if lang and not lang.startswith("en"): drop("not English audio"); continue
+        if country in REFS_BAD_COUNTRY: drop("non-Western channel"); continue
+        if REFS_BAD_TITLE.search(sn["title"] + " " + sn["channelTitle"]): drop("clip / podcast / edit / speech"); continue
+        letters = [c for c in sn["title"] if c.isalpha()]
+        if letters and sum(c.isascii() for c in letters) / len(letters) < 0.85: drop("non-English title"); continue
+        if not 12 <= secs <= 100: drop("wrong length"); continue
         views = int(st["viewCount"])
-        cs = chans.get(sn["channelId"], {}).get("statistics", {})
+        cs = ch.get("statistics", {})
         vc, tv = int(cs.get("videoCount", 0) or 0), int(cs.get("viewCount", 0) or 0)
-        out.append({"id": v["id"], "title": sn["title"], "channel": sn["channelTitle"], "channelId": sn["channelId"], "views": views,
-                    "likes": int(st["likeCount"]) if "likeCount" in st else None, "comments": int(st["commentCount"]) if "commentCount" in st else None,
-                    "subscribers": int(cs["subscriberCount"]) if cs.get("subscriberCount") else None,
-                    "duration": iso_secs(v.get("contentDetails", {}).get("duration")), "published": sn["publishedAt"],
-                    "outlier": round(views / (tv / vc), 1) if vc and tv else None, "query": found.get(v["id"])})
-    json.dump({"updatedAt": ISO, "source": "YouTube Data API (real view counts)", "videos": sorted(out, key=lambda x: -x["views"])},
+        mine = sorted(by_chan.get(sn["channelId"], []))
+        median = mine[len(mine) // 2] if watched and len(mine) >= 5 else ((tv / vc) if vc and tv else 0)
+        out.append({"id": v["id"], "title": sn["title"], "channel": sn["channelTitle"], "channelId": sn["channelId"], "country": country,
+                    "audioLang": lang, "views": views, "likes": int(st["likeCount"]) if "likeCount" in st else None,
+                    "comments": int(st["commentCount"]) if "commentCount" in st else None,
+                    "subscribers": int(cs["subscriberCount"]) if cs.get("subscriberCount") else None, "duration": secs,
+                    "published": sn["publishedAt"], "outlier": round(views / median, 1) if median else None,
+                    "query": found.get(v["id"]), "watched": watched})
+    json.dump({"updatedAt": ISO, "filterVersion": 2, "source": "YouTube Data API (real view counts)", "dropped": dropped, "videos": sorted(out, key=lambda x: -x["views"])},
               open(p, "w"), indent=1, ensure_ascii=False)
-    print(f"refs: {len(out)} niche Shorts saved for the Reference Scout")
+    print(f"refs: {len(out)} lookalike Shorts saved; dropped {dropped}")
 
 
 def run_youtube():

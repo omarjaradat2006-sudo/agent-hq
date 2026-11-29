@@ -1040,6 +1040,7 @@ Server breakdown (Gemini watched it with sound):
       cr.append(el("span", "small", [r.views != null ? fmt(r.views) + " views" : null, r.likes != null ? fmt(r.likes) + " likes" : null, r.comments != null ? fmt(r.comments) + " comments" : null,
         r.shares != null ? fmt(r.shares) + " shares" : null, r.outlier ? r.outlier + "x their normal" : null, r.posted ? "posted " + r.posted : null, r.seconds ? r.seconds + "s" : null].filter(Boolean).join(" · ")));
       c.append(cr);
+      if (r.formatWhy) c.append(el("div", "small", "What it is: " + r.formatWhy));
       c.append(el("div", "small muted", "Views checked " + ago(r.viewsCheckedAt) + (r.linkCheckedAt ? " · link re-checked " + ago(r.linkCheckedAt) : "")));
       const bd = r.breakdown || {}; const d1 = el("details"); d1.open = n === 0; d1.append(el("summary", null, "Why it worked"));
       const w = el("div"); w.style.display = "grid"; w.style.gap = "10px"; w.style.marginTop = "8px";
@@ -1051,7 +1052,31 @@ Server breakdown (Gemini watched it with sound):
       const act = el("div", "row"); if (v.script) { const cp = el("button", "btn", "Copy script"); cp.onclick = copyText(v.script, c, "Copied the script."); act.append(cp); }
       if (v.caption) { const cc = el("button", "btn", "Copy caption"); cc.onclick = copyText(v.caption, c, "Copied the caption."); act.append(cc); }
       act.append(el("span", "small", "Approve or skip it in the Scripts tab")); c.append(act);
+      const fb = el("div", "row");
+      const mine = (t.state.refCreators || {}); const ck = r.channelId || (r.creator || "").toLowerCase();
+      const isGood = (mine.good || []).some(x => (x.channelId || (x.creator || "").toLowerCase()) === ck);
+      const isBad = (mine.bad || []).some(x => (x.channelId || (x.creator || "").toLowerCase()) === ck);
+      [["good", isGood ? "Following this creator" : "More like this (follow creator)"], ["bad", isBad ? "Creator blocked" : "Not my style (never show this creator)"]].forEach(([kind, label]) => {
+        const b = el("button", "btn", label); b.disabled = (kind === "good" && isGood) || (kind === "bad" && isBad);
+        b.onclick = async () => {
+          if (!LS.get("hq.ghToken")) { openSettings("Connect GitHub once so this saves by itself."); return; }
+          b.disabled = true; toast("Saving…");
+          try { const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+            const entry = { creator: r.creator, channelId: r.channelId || null, platform: r.platform, url: r.creatorUrl || r.url, at: now };
+            const st = await commitState("tiktok", s2 => { const rc = s2.refCreators || { good: [], bad: [] }; rc.good = rc.good || []; rc.bad = rc.bad || [];
+              const same = x => (x.channelId || (x.creator || "").toLowerCase()) === ck;
+              rc.good = rc.good.filter(x => !same(x)); rc.bad = rc.bad.filter(x => !same(x)); rc[kind] = [entry, ...rc[kind]].slice(0, 200); s2.refCreators = rc;
+              s2.log = [{ t: now, agent: "Omar", msg: (kind === "good" ? "Follow creator: " : "Not my style: ") + r.creator }, ...(s2.log || [])].slice(0, 100); }, "Omar: reference creator " + kind);
+            t.state.refCreators = st.refCreators; toast(kind === "good" ? "Following · their breakout videos get checked daily" : "Blocked · this creator won't come back"); renderPanel();
+          } catch (e) { b.disabled = false; toast("Couldn't save. Try again."); } };
+        fb.append(b); });
+      c.append(fb);
       body.append(c); });
+    const follow = [...((t.state.refCreators || {}).good || []), ...((t.state.refCreatorsLearned || {}).good || [])];
+    if (follow.length) { const f = el("div", "card"); f.append(el("div", "label", "Creators who film like you (followed daily for breakout videos)"));
+      const seen = new Set(); follow.forEach(x => { const k = x.channelId || x.creator; if (!k || seen.has(k)) return; seen.add(k);
+        const u = safeUrl(x.url); const a = el(u ? "a" : "span", "pill s-idle", x.creator || k); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; } f.append(a, document.createTextNode(" ")); });
+      body.append(f); }
   }
   function vTrending(t, body) {
     const tr = (t.metrics || {}).trending || []; if (t.metrics && t.metrics.trendingAt) body.append(el("div", "small", "Scanned " + ago(t.metrics.trendingAt) + " · ranked by how far each video beats its channel's normal views"));

@@ -33,6 +33,7 @@ DAYDIR = os.path.join(RDIR, str(TODAY))
 CAND = os.path.join(DAYDIR, "candidates.json")
 CACHE = os.path.join(RDIR, "breakdowns")
 SEEN = os.path.join(RDIR, "seen.json")
+CREATORS = os.path.join(RDIR, "creators.json")     # {"good": {creatorKey: {...}}, "bad": {creatorKey: {...}}} learned from Gemini's style check
 MAX_CALLS = int(os.environ.get("REFS_CALLS_PER_CHUNK", "2"))
 PER_DAY = int(CFG.get("per_day", 5))
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
@@ -227,7 +228,8 @@ def yt_api_videos(ids, source, hint=None):
 def collector_candidates():
     """Niche Shorts the hourly GitHub collector saved with real YouTube API numbers (data/tiktok/refs_candidates.json)."""
     d = rjson(os.path.join(ROOT, "data", "tiktok", "refs_candidates.json"), {})
-    if not d.get("videos"):
+    if not d.get("videos") or d.get("filterVersion") != 2:     # old unfiltered lists (Indian channels, clips) are never used
+        say("collector list missing or from the old unfiltered search, not using it")
         return []
     try:
         age = (NOW - datetime.datetime.strptime(d["updatedAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)).total_seconds() / 3600
@@ -242,7 +244,9 @@ def collector_candidates():
                     "creatorUrl": f"https://www.youtube.com/channel/{v['channelId']}" if v.get("channelId") else "",
                     "title": (v.get("title") or "")[:160], "views": int(v["views"]), "likes": v.get("likes"), "comments": v.get("comments"),
                     "shares": None, "followers": v.get("subscribers"), "seconds": v.get("duration"), "posted": (v.get("published") or "")[:10],
-                    "outlier": v.get("outlier"), "source": "YouTube Shorts search", "topic": topic_of(v.get("title", ""), query_topic(v.get("query") or "")),
+                    "outlier": v.get("outlier"), "source": "Creator who films like you" if v.get("watched") else "YouTube Shorts search",
+                    "channelId": v.get("channelId"), "country": v.get("country"),
+                    "topic": topic_of(v.get("title", ""), query_topic(v.get("query") or "")),
                     "viewsCheckedAt": d["updatedAt"], "status": "todo", "tries": 0})
     say(f"using {len(out)} Shorts from the GitHub collector (checked {age:.0f}h ago)")
     return out
@@ -263,36 +267,9 @@ def query_topic(q):
 
 
 def youtube_candidates():
-    """YouTube Shorts in the niche (same short-form audience; lots of TikTokers cross-post). 0 Gemini calls."""
-    out = []
-    after = (NOW - datetime.timedelta(days=int(CFG.get("max_age_days", 45)))).strftime("%Y-%m-%dT%H:%M:%SZ")
-    if os.environ.get("YT_API_KEY"):
-        for q in CFG["youtube_queries"]:
-            try:
-                p = urllib.parse.urlencode({"part": "snippet", "q": q, "type": "video", "order": "viewCount", "publishedAfter": after,
-                                            "videoDuration": "short", "maxResults": 10, "relevanceLanguage": "en", "key": os.environ["YT_API_KEY"]})
-                ids = [i["id"]["videoId"] for i in http_json(YT + "search?" + p).get("items", []) if i.get("id", {}).get("videoId")]
-                out += yt_api_videos(ids, "YouTube Shorts search", query_topic(q)) if ids else []
-            except Exception as e:
-                say(f"YouTube API search '{q}' failed: {e}")
-        if out:
-            return out
-        say("Server YouTube key gave nothing, using the GitHub collector's list instead")
-    out = collector_candidates()
-    if out:
-        return out
-    say("No collector list either, trying yt-dlp search (YouTube often blocks this from the server)")
-    # No key (or API failed): YouTube's own search page, sorted by view count, uploaded this month, under 4 minutes
-    # (sp=CAMSBAgEGAE). The search list has no view counts, so the top few get opened one by one for the real numbers.
-    for q in CFG["youtube_queries"]:
-        url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote_plus(q) + "&sp=CAMSBAgEGAE%3D"
-        info = ytdlp_json(url, ["--flat-playlist", "--playlist-end", "10"], timeout=90) or {}
-        ents = [e for e in info.get("entries") or [] if e.get("id") and 0 < (e.get("duration") or 999) <= CFG.get("max_seconds", 180)]
-        for e in ents[:4]:
-            c = verify(f"https://www.youtube.com/watch?v={e['id']}", "YouTube Shorts search", query_topic(q))
-            if c:
-                out.append(c)
-    return out
+    """Lookalike Shorts from the hourly GitHub collector (real YouTube API numbers, already filtered to English, Western,
+    one-person talking videos, no clips/podcasts/edits). 0 Gemini calls. The server itself can't read YouTube (blocked)."""
+    return collector_candidates()
 
 
 def tiktok_candidates():
@@ -337,16 +314,39 @@ def inbox_candidates(state, have):
 
 
 # ---------------- picking ----------------
+def creator_key(c):
+    return c.get("channelId") or (c.get("creator") or "").lower()
+
+
+def creators_mem(state=None):
+    m = rjson(CREATORS, {"good": {}, "bad": {}})
+    for kind in ("good", "bad"):                       # Omar's own buttons on the site win
+        for c in ((state or {}).get("refCreators") or {}).get(kind, []):
+            k = c.get("channelId") or (c.get("creator") or "").lower()
+            if k:
+                m[kind][k] = c
+                m["bad" if kind == "good" else "good"].pop(k, None)
+    return m
+
+
 def key_of(c):
     return f"{c.get('platform')}_{c.get('id')}"
 
 
-def score(c):
-    s = math.log10(max(c.get("views") or 1, 1)) + 0.6 * math.log10(max(min(c.get("outlier") or 1, 60), 1))
+OMAR_THEMES = re.compile(r"fajr|salah|salat|pray|allah|deen|muslim|discipline|motivation|habit|excuse|tomorrow|hunger|comfort|"
+                         r"lazy|consisten|direction|starting point|wake up|young men|brother|bro\b|hard truth|dopamine|phone|time", re.I)
+
+
+def score(c, mem=None):
+    s = 0.6 * math.log10(max(c.get("views") or 1, 1)) + 1.2 * math.log10(max(min(c.get("outlier") or 1, 60), 1))
+    s += 0.35 * min(len(OMAR_THEMES.findall(c.get("title", ""))), 3)          # sounds like one of Omar's videos
+    if mem and creator_key(c) in mem["good"]:
+        s += 1.5                                                               # confirmed: films like Omar
     return s + (10 if c.get("source") == "your inbox" else 0) + (0.4 if c.get("platform") == "tiktok" else 0)
 
 
-def pick(cands):
+def pick(cands, mem=None):
+    mem = mem or creators_mem()
     seen = rjson(SEEN, {})
     cutoff = (TODAY - datetime.timedelta(days=int(CFG.get("repeat_after_days", 30)))).isoformat()
     oldest = (TODAY - datetime.timedelta(days=int(CFG.get("max_age_days", 45)) * 2)).isoformat()
@@ -363,13 +363,15 @@ def pick(cands):
                 continue
             if seen.get(k, "") >= cutoff:                     # shown in the last 30 days: skip
                 continue
+            if creator_key(c) in mem["bad"]:                  # creator already judged "not filmed like Omar"
+                continue
             if (c.get("seconds") or 0) > CFG.get("max_seconds", 180):
                 continue
             if c.get("posted") and c["posted"] < oldest:
                 continue
         by_key[k] = c
         ok.append(c)
-    live = sorted([c for c in ok if c.get("status") != "failed"], key=score, reverse=True)
+    live = sorted([c for c in ok if c.get("status") != "failed"], key=lambda c: score(c, mem), reverse=True)
     for floor in (CFG["min_views"], CFG["fallback_min_views"]):
         pool = [c for c in live if c.get("source") == "your inbox" or c["views"] >= floor]
         if len(pool) >= PER_DAY:
@@ -379,12 +381,12 @@ def pick(cands):
         if c.get("source") != "your inbox":
             if c["creator"].lower() in creators:
                 continue
-            if c["topic"] == "faith" and n["faith"] >= 2 or c["topic"] == "ai" and n["ai"] >= 1:
+            if c["topic"] == "faith" and n["faith"] >= 3 or c["topic"] == "ai" and n["ai"] >= 1:
                 continue
         creators.add(c["creator"].lower())
         n[c["topic"]] = n.get(c["topic"], 0) + 1
         queue.append(c)
-        if len(queue) >= PER_DAY * 2:                         # spares in case some can't be watched
+        if len(queue) >= PER_DAY * 3:                         # spares: some get rejected by the style check
             break
     return queue + [c for c in ok if c.get("status") == "failed"]
 
@@ -399,7 +401,7 @@ def discover(state):
         say(f"YouTube discovery failed: {e}")
     tt, calls = tiktok_candidates()
     cands += tt
-    queue = pick(cands)
+    queue = pick(cands, creators_mem(state))
     C = {"date": str(TODAY), "createdAt": ISO, "stage": "picked", "geminiCalls": calls,
          "found": {"youtube": sum(c.get("platform") == "youtube" for c in cands), "tiktok": len(tt),
                    "inbox": sum(c.get("source") == "your inbox" for c in cands)},
@@ -409,7 +411,8 @@ def discover(state):
 
 
 # ---------------- the breakdown (one Gemini call per video, Gemini watches it) ----------------
-SYSTEM = """You are the Reference Scout on Omar Jaradat's TikTok team. Omar is a university student in Mississauga who makes sit-down talking-to-camera TikToks: self-improvement and discipline for young guys, living life the Islamic way, sometimes AI/business. He talks as a regular guy still figuring it out, never a guru, never rich.
+SYSTEM = """You are the Reference Scout on Omar Jaradat's TikTok team. Omar is a young Muslim university student in Mississauga, Canada. His videos: he sits and talks straight to the camera in his own voice, one take, 40-55 seconds, English, opening on one punchy line ("Motivation is just a mood, and moods don't build discipline", "Your first decision every day is whether you wake up for Fajr"), about discipline, self-improvement and living life the Islamic way. He talks as a regular guy still figuring it out, never a guru, never rich.
+A reference is only useful if it is the SAME KIND of video, so Omar can copy what made it work.
 You are given a REAL video that went viral. Describe only what is actually in it (picture and sound). If something isn't there, say so. Never invent numbers, quotes, studies, stories, hadith or names. If Omar's version needs his own story, write [fill in: ...]. Any hadith/ayah needs a real reference plus [verify source].
 Never write job-search, LinkedIn, resume, cover-letter, interview or LinkedAI content."""
 
@@ -418,6 +421,11 @@ def prompt_for(c, fmt):
     stats = f"{c['views']:,} views" + (f", {c['outlier']}x the creator's normal views" if c.get("outlier") else "")
     return f"""This is a real {c['platform']} video that went viral: "{c['title']}" by {c['creator']} ({stats}).
 Watch the WHOLE video, picture and sound.
+
+STEP 0, the style check (be strict):
+- formatMatch: true ONLY if, for most of the video, ONE real person talks directly to the camera in their own voice, in fluent natural English, like Omar does (sitting, standing, walking or in a car is fine). FALSE if it is a podcast or interview clip, a famous speaker or celebrity, a lecture or khutbah clip, a voiceover over footage / stock clips / AI images / slideshow, an AI voice, text-only, a skit with several people, a sports or gym edit, or not in English.
+- formatWhy: one short line saying what the video actually is (e.g. "guy talking to camera in his car", "podcast clip of a famous speaker").
+If formatMatch is false, still fill everything else briefly, it won't be shown.
 
 PART 1, the breakdown (plain words, talking to Omar, 1-3 sentences each):
 - fitsNiche: true only if it's about self-improvement / discipline / mindset for young guys, living life the Islamic way, or AI/business. false for jobs, resumes, LinkedIn, interviews, anything mocking or arguing against Islam or any religion, or anything else.
@@ -436,7 +444,7 @@ PART 2, yourVersion: a NEW script for Omar with the SAME structure and beat timi
 {fmt}
 
 Return JSON only:
-{{"fitsNiche":true,"topic":"self|faith|ai","language":"en",
+{{"formatMatch":true,"formatWhy":"","fitsNiche":true,"topic":"self|faith|ai","language":"en",
  "breakdown":{{"hook":"","pacing":"","onScreenText":"","structure":"","framing":"","emotion":"","payoff":"","watchedToEnd":"","shared":"","stealThis":["",""]}},
  "yourVersion":{{"title":"","hookFamily":"","length":30,"onScreen":"","scenes":[{{"label":"Hook","time":"0-2s","line":"","delivery":""}}],
    "hooksToTest":["line (family)","line (family)","line (family)"],"captionLine":"one line, no hashtags","tags":["#tag1","#tag2"],"whyThisOne":"one sentence"}}}}
@@ -471,13 +479,15 @@ def breakdown(c, fmt):
     b = G.parse_json(text)
     v = b.get("yourVersion") or {}
     v["scenes"] = [s for s in v.get("scenes") or [] if isinstance(s, dict) and s.get("line")]
+    if b.get("formatMatch") is not True:
+        return {"fit": False, "style": False, "why": "not filmed like Omar: " + str(b.get("formatWhy") or "")[:150], "at": ISO}
     if b.get("fitsNiche") is False or BLOCK.search(json.dumps(v)) or (b.get("language") or "en")[:2] != "en":
         return {"fit": False, "why": "not in Omar's niche (or job/resume content, or not English)", "at": ISO}
     if not 4 <= len(v["scenes"]) <= 7:
         raise ValueError(f"your version had {len(v['scenes'])} scenes")
     if not (b.get("breakdown") or {}).get("hook"):
         raise ValueError("breakdown missing the hook")
-    return {"fit": True, "at": ISO, "topic": b.get("topic"), "breakdown": b["breakdown"], "yourVersion": v}
+    return {"fit": True, "style": True, "formatWhy": b.get("formatWhy"), "at": ISO, "topic": b.get("topic"), "breakdown": b["breakdown"], "yourVersion": v}
 
 
 def cache_path(c):
@@ -486,7 +496,7 @@ def cache_path(c):
 
 def cached(c):
     b = rjson(cache_path(c))
-    if b and b.get("at", "") >= (NOW - datetime.timedelta(days=int(CFG.get("repeat_after_days", 30)))).strftime("%Y-%m-%d"):
+    if b and "style" in b and b.get("at", "") >= (NOW - datetime.timedelta(days=int(CFG.get("repeat_after_days", 30)))).strftime("%Y-%m-%d"):
         return b
     return None
 
@@ -532,8 +542,15 @@ def chunk():
                 wjson(CAND, C)
                 continue
         c["status"] = "done" if b.get("fit") else "skipped"
+        if "style" in b and creator_key(c):                     # remember the creator: follow good ones, never pick bad ones again
+            mem = rjson(CREATORS, {"good": {}, "bad": {}})
+            kind = "good" if b["style"] else "bad"
+            mem[kind][creator_key(c)] = {"creator": c.get("creator"), "channelId": c.get("channelId"), "platform": c.get("platform"),
+                                         "url": c.get("creatorUrl"), "why": b.get("formatWhy") or b.get("why"), "at": ISO}
+            mem["good" if kind == "bad" else "bad"].pop(creator_key(c), None)
+            wjson(CREATORS, mem)
         done += c["status"] == "done"
-        did.append(("broke down " if b.get("fit") else "skipped (off-niche) ") + c["url"])
+        did.append(("broke down " if b.get("fit") else "skipped (" + str(b.get("why", ""))[:60] + ") ") + c["url"])
         wjson(CAND, C)
     disc = C["geminiCalls"] if did and did[0].startswith("discovery") else 0
     C["geminiCalls"] = (disc or C.get("geminiCalls", 0)) + calls - disc
@@ -573,7 +590,7 @@ def assemble(state=None):
     """Returns (refs, inbox_results, note). refs = up to 5 verified, broken-down videos for today's Viral references tab."""
     C = rjson(CAND)
     if not C:
-        return [], {}, f"No research saved for {TODAY} (the 3:52-8:52 AM chunks didn't run)."
+        return [], {}, f"No research saved for {TODAY} (the 3:52-8:52 AM chunks didn't run).", {}
     refs, inbox = [], {}
     for c in C["queue"]:
         if c.get("inbox"):
@@ -597,16 +614,19 @@ def assemble(state=None):
         refs.append({k: c.get(k) for k in ("platform", "id", "url", "creator", "creatorUrl", "title", "views", "likes", "comments",
                                            "shares", "followers", "seconds", "posted", "outlier", "source", "viewsCheckedAt")}
                     | {"key": key_of(c), "linkCheckedAt": ISO if ok else c.get("viewsCheckedAt"), "topic": b.get("topic") or c.get("topic"),
-                       "breakdown": b["breakdown"], "yourVersion": v})
+                       "channelId": c.get("channelId"), "formatWhy": b.get("formatWhy"), "breakdown": b["breakdown"], "yourVersion": v})
     seen = rjson(SEEN, {})
     for r in refs:
         seen[r["key"]] = str(TODAY)
     cutoff = (TODAY - datetime.timedelta(days=90)).isoformat()
     wjson(SEEN, {k: d for k, d in seen.items() if d >= cutoff})
-    note = f"{len(refs)} verified videos · {C.get('geminiCalls', 0)} Gemini calls over {len(C.get('chunks', []))} small runs"
+    skipped = sum(c.get("status") == "skipped" for c in C["queue"])
+    note = (f"{skipped} rejected for not being filmed like you · " if skipped else "") + f"{len(refs)} verified videos · {C.get('geminiCalls', 0)} Gemini calls over {len(C.get('chunks', []))} small runs"
     if len(refs) < 3:
         note += " · fewer than 3 today: not enough videos could be checked and watched (see the server log)"
-    return refs, inbox, note
+    mem = rjson(CREATORS, {"good": {}, "bad": {}})
+    learned = {k: [dict(v, key=key) for key, v in list(mem.get(k, {}).items())[-100:]] for k in ("good", "bad")}
+    return refs, inbox, note, learned
 
 
 def status():

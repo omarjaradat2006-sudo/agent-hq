@@ -42,26 +42,29 @@
     ]
   },
   "refs": {
-    "label": "Viral reference videos for Omar's TikTok (agents/gemini/viral_refs.py, small hourly chunks after 3 AM)",
+    "label": "Viral references for Omar's TikTok: lookalike videos only (one guy talking to camera, English, Western, Muslim self-improvement). Collector: collectors/collect.py run_refs; server: agents/gemini/viral_refs.py",
     "youtube_queries": [
-      "discipline motivation young men",
-      "self improvement for men",
-      "stoicism life lessons",
-      "hard truths about life",
-      "dopamine discipline habits",
-      "muslim motivation young men",
-      "islamic reminder for young men",
-      "ai business ideas"
+      "fajr discipline",
+      "don't skip salah",
+      "muslim self improvement",
+      "muslim guy motivation",
+      "deen and discipline",
+      "young muslim men advice",
+      "muslim discipline habits",
+      "motivation vs discipline",
+      "stop saying tomorrow",
+      "hard truths young men",
+      "self improvement advice for guys",
+      "discipline talk"
     ],
-    "ai_queries": [
-      "ai business ideas"
-    ],
-    "tiktok_search_topics": "self-improvement and discipline for young men, hard truths, stoicism, living life the Islamic way (Muslim reminders for young men), sometimes AI/business",
-    "min_views": 100000,
-    "fallback_min_views": 30000,
-    "max_age_days": 45,
-    "max_seconds": 180,
+    "ai_queries": [],
+    "tiktok_search_topics": "a young Muslim guy (or regular young guy) sitting and talking straight to the camera in his own voice about discipline, self-improvement, Fajr/Salah, deen, hard truths for young men. NOT podcast clips, NOT celebrity/speech edits, NOT AI voiceovers",
+    "min_views": 50000,
+    "fallback_min_views": 15000,
+    "max_age_days": 60,
+    "max_seconds": 100,
     "per_day": 5,
-    "repeat_after_days": 30
+    "repeat_after_days": 30,
+    "watch_channel_ids": []
   }
 }
