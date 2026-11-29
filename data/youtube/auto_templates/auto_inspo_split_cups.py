@@ -21,7 +21,7 @@ SPLIT_STYLES = {   # (top bg, bottom bg, cup palette, bands)
 
 
 def split_cups(path, seed=1, text=True, dry=False, swaps=22, shuffle_secs=20.0, d0=1.1, d1=0.6, style="classic",
-               balls=((255, 214, 40), (255, 70, 170)), start=0, decide=3.0, l1="SPLIT BRAIN", l2="TRACK BOTH BALLS AT ONCE"):
+               balls=((255, 214, 40), (255, 70, 170)), start=0, decide=3.0, l1="SPLIT BRAIN", l2="TRACK BOTH BALLS AT ONCE", sfx=False):
     rng = np.random.default_rng(seed)
     top_bg, bot_bg, pal, bands = SPLIT_STYLES.get(style, SPLIT_STYLES["classic"])
     cw, ch = 180.0, 200.0; xs = (250.0, 540.0, 830.0); base = (760.0, 1390.0)
@@ -33,14 +33,15 @@ def split_cups(path, seed=1, text=True, dry=False, swaps=22, shuffle_secs=20.0, 
         rows.append((_Shuffle(3, st), st, win, [(x, base[k]) for x in xs]))
     A = Audio(); V = Writer(path, dry); fr = Frame()
     A.tone(0, E.midi(48), 0.10, total, "pad"); A.tone(0, E.midi(55), 0.06, total, "pad")
-    for tc in (0.7, 1.6, 2.5): A.tone(tc, 1500, 0.4, 0.12, "tick"); A.tone(tc + 0.5, 1100, 0.2, 0.08, "tick")
-    A.tone(3.4, 1320, 0.3, 0.3, "chime"); A.tone(1.35, 110, 0.4, 0.35, "thud")
+    X = A if sfx else Audio()   # sfx=False (default): no sound effects, only the soft music bed
+    for tc in (0.7, 1.6, 2.5): X.tone(tc, 1500, 0.4, 0.12, "tick"); X.tone(tc + 0.5, 1100, 0.2, 0.08, "tick")
+    X.tone(3.4, 1320, 0.3, 0.3, "chime"); X.tone(1.35, 110, 0.4, 0.35, "thud")
     for k, (_, st, _, _) in enumerate(rows):
         for t0, d, _ in st:
-            A.tone(t0 + d * 0.15, 640 if k == 0 else 360, 0.24, 0.1, "clack")    # wooden clacks, top higher than bottom
-            A.tone(t0 + d, 540 if k == 0 else 300, 0.2, 0.1, "clack")
-    for j in range(int(decide)): A.tone(T_DEC + j, 1700, 0.35, 0.1, "tick")
-    A.chord(T_REV + 0.2, 64, 0.22); A.tone(T_REV + 0.2, 0, 0.2, 1.3, "crash")
+            X.tone(t0 + d * 0.15, 640 if k == 0 else 360, 0.24, 0.1, "clack")    # wooden clacks, top higher than bottom
+            X.tone(t0 + d, 540 if k == 0 else 300, 0.2, 0.1, "clack")
+    for j in range(int(decide)): X.tone(T_DEC + j, 1700, 0.35, 0.1, "tick")
+    X.chord(T_REV + 0.2, 64, 0.22); X.tone(T_REV + 0.2, 0, 0.2, 1.3, "crash")
     names = ["TOP", "BOTTOM"]; ans = [r[2] + 1 for r in rows]
     nf = int(total * FPS)
     for f in range(nf):
@@ -85,5 +86,5 @@ def fit_split_cups(start=1, lo=24, hi=34, **kw):
 
 TEMPLATES = {"split_cups": {"fn": split_cups, "fit": fit_split_cups, "inspo": "in-20261125-j4w1", "engine": "engine2",
                             "desc": "Split-screen double shell game: two rows of striped cups shuffle on different schedules; track both balls; numbers, reveal banner.",
-                            "knobs": ["swaps", "shuffle_secs", "d0", "d1", "style (classic/candy/forest)", "balls", "start", "decide", "l1", "l2"],
+                            "knobs": ["swaps", "shuffle_secs", "d0", "d1", "style (classic/candy/forest)", "balls", "start", "decide", "l1", "l2", "sfx (default off)"],
                             "title": "SPLIT BRAIN: can you track BOTH balls? 🧠 #shorts #challenge"}}

@@ -108,7 +108,7 @@ def _steps(rng, n_swaps, t0, t1, neighbours, ball_slot, double_from=0.6, d0=0.72
 
 
 def cup_grid(path, seed=1, text=True, dry=False, swaps=30, shuffle_secs=18.0, d0=0.72, d1=0.44, cups="teal", ball="gold",
-             start=4, decide=4.0, dx=240.0, dy=280.0, l1="INSANE MODE", l2="FOLLOW THE GOLD BALL", noun="CUP"):
+             start=4, decide=4.0, dx=240.0, dy=280.0, l1="INSANE MODE", l2="FOLLOW THE GOLD BALL", noun="CUP", sfx=False):
     rng = np.random.default_rng(seed)
     pal = CUP_PALS.get(cups, CUP_PALS["teal"]) if isinstance(cups, str) else cups
     bcol = BALL_COLS.get(ball, BALL_COLS["gold"]) if isinstance(ball, str) else tuple(ball)
@@ -120,14 +120,15 @@ def cup_grid(path, seed=1, text=True, dry=False, swaps=30, shuffle_secs=18.0, d0
     S = _Shuffle(9, steps); ball_cup = start   # cup index == its start slot
     A = Audio(); V = Writer(path, dry); fr = Frame()
     A.tone(0, E.midi(45), 0.10, total, "pad"); A.tone(0, E.midi(52), 0.07, total, "pad")
-    A.tone(1.35, 90, 0.5, 0.4, "thud")
-    for k, tc in enumerate((0.6, 1.4, 2.2)): A.tone(tc, 880, 0.35, 0.18, "pluck")
-    A.tone(3.0, 1320, 0.35, 0.3, "pluck")
+    X = A if sfx else Audio()   # sfx=False (default): no sound effects, only the soft music bed
+    X.tone(1.35, 90, 0.5, 0.4, "thud")
+    for k, tc in enumerate((0.6, 1.4, 2.2)): X.tone(tc, 880, 0.35, 0.18, "pluck")
+    X.tone(3.0, 1320, 0.35, 0.3, "pluck")
     for t0, d, pairs in steps:
         for j, _ in enumerate(pairs):
-            A.tone(t0, 700 + 200 * j, 0.13, d, "whoosh"); A.tone(t0 + d, rng.uniform(380, 520), 0.22, 0.12, "clack")
-    for k in range(int(decide)): A.tone(T_DEC + k + 0.05, 1700, 0.35, 0.1, "tick"); A.tone(T_DEC + k + 0.55, 1300, 0.2, 0.08, "tick")
-    A.tone(T_REV, 500, 0.2, 0.5, "whoosh"); A.chord(T_REV + 0.25, 67, 0.22); A.tone(T_REV + 0.25, 0, 0.25, 1.4, "crash")
+            X.tone(t0, 700 + 200 * j, 0.13, d, "whoosh"); X.tone(t0 + d, rng.uniform(380, 520), 0.22, 0.12, "clack")
+    for k in range(int(decide)): X.tone(T_DEC + k + 0.05, 1700, 0.35, 0.1, "tick"); X.tone(T_DEC + k + 0.55, 1300, 0.2, 0.08, "tick")
+    X.tone(T_REV, 500, 0.2, 0.5, "whoosh"); X.chord(T_REV + 0.25, 67, 0.22); X.tone(T_REV + 0.25, 0, 0.25, 1.4, "crash")
     win_num = win_slot + 1
     bg_in, bg_out = (8, 33, 46), (3, 19, 28)
     bgsh = skia.GradientShader.MakeRadial((cx, cy), 1150, [rgb(bg_in), rgb(bg_out)])
@@ -183,5 +184,5 @@ def fit_cup_grid(start=1, lo=24, hi=34, **kw):
 
 TEMPLATES = {"cup_grid": {"fn": cup_grid, "fit": fit_cup_grid, "inspo": "in-20261125-ff20", "engine": "engine2",
                           "desc": "9-cup 3x3 shell game: gold ball shown, 3-2-1, ~30 fast curved swaps (double swaps at the end), numbers 1-9, 4-tick guess window, reveal.",
-                          "knobs": ["swaps", "shuffle_secs", "d0", "d1", "cups (teal/ruby/violet/silver/emerald)", "ball (gold/pink/cyan/lime)", "start", "decide", "l1", "l2"],
+                          "knobs": ["swaps", "shuffle_secs", "d0", "d1", "cups (teal/ruby/violet/silver/emerald)", "ball (gold/pink/cyan/lime)", "start", "decide", "l1", "l2", "sfx (default off)"],
                           "title": "INSANE MODE: follow the gold ball… which cup? 👀 #shorts #challenge"}}
