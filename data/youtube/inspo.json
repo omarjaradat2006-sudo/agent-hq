@@ -408,6 +408,38 @@
     "why_not": null,
     "spec": "1080x1920 canvas, 19 seconds. Objects: ATM slot (x:50, y:200, width:400, height:600), gear mechanisms (x:500, y:100, radius:150), card reader track (x:200, y:800, width:680). Rules: card moves from left to right at constant speed 150px/s until halted by contact block at t=7s. Pin block descends at t=7.5s. LED screen updates text at t=8s and t=18s. Win condition: complete card insertion and verification cycle."
    }
+  },
+  {
+   "id": "in-20261129-lego",
+   "channel": "Ambient Escape",
+   "link": "https://www.instagram.com/reel/DgC-I5GyQUq/?dmpr=MXN2anJsZnFteDdmYQ%3D%3D",
+   "file": null,
+   "note": "FIX THE LEGO (blocky) FORMAT so Ambient Escape gets 2-3 Lego videos EVERY day. It has never posted one: blocky.py only has one fixed script (halal_rules) with scenes made for that topic, and the lineup never schedules it. Do it in bounce-engine (ambient/blocky.py, ambient/plan.py build_blocky/kind_of): 1) a reusable library of blocky village/farm scenes for everyday Islamic topics (praying, wudu, charity, helping parents, sharing food, smiling, reading Quran, planting a tree, visiting the sick, honesty at a market stall, patience in a queue, saying salam), same look and voice as the halal video; 2) when no fixed script fits, Gemini writes the script in the same schema using only library scene names, with check_ref + the meaning check on every claim; 3) test 3 Gemini-written topics end to end; 4) in agent-hq agents/formats/youtube-lineup.md: every Ambient lineup gets 2-3 'explainer_blocky' slots (topic in title/note), inside the 12 explainers. Put a sample of each test topic on this card (status built); Omar approves, then push.",
+   "addedAt": "2026-11-29T20:35:50Z",
+   "status": "analyzed",
+   "kind": "ambient",
+   "analysis": {
+    "kind": "fact",
+    "name": "halal_rules_explainer",
+    "summary": "Lego (blocky) explainers: make them a daily Ambient format (2-3 a day)",
+    "physics": "3D blocky/toy character animations illustrating sequential instructional steps in a farm environment.",
+    "hook": "Character shows a Halal logo: 'That halal sign on your chicken is a promise...'",
+    "pacing": "Starts with hook, sequentially presents 4 rules with matching visuals, finishes with summary and CTA.",
+    "colours": "Bright green grass, brown wood, yellow/red/blue blocky characters, white chickens, pastel blue sky.",
+    "length_s": 37,
+    "sound": "Clear narration voiceover, light background music, subtle farm sound effects (chicken clucks, knife sharpening).",
+    "graphics": [
+     "3D blocky characters",
+     "3D chicken models",
+     "Farm buildings and foliage",
+     "Halal symbol icon",
+     "Subtitles",
+     "Narration voiceover"
+    ],
+    "buildable": true,
+    "why_not": "",
+    "spec": "Format: 1080x1920 vertical 3D render. Topic: Explaining Halal slaughter rules visually using Roblox/Lego aesthetic. Scene 1 (0-3s): Character presents Halal icon. Scene 2 (4-11s): Rule 1 - Sharpen knife hidden from animals. Scene 3 (12-17s): Rule 2 - Keep animals out of sight during processing. Scene 4 (18-21s): Rule 3 - Provide water beforehand. Scene 5 (22-27s): Rule 4 - Recite blessing and make a swift, pain-free cut. Scene 6 (28-37s): Wrap up showing final package and 4 rule icons, closing with CTA."
+   }
   }
  ]
 }
