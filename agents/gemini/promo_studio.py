@@ -39,9 +39,10 @@ ANGLES = [
     ("reaction", "green-screen or reaction videos where a creator reacts to an AI tool's output, or 'testing AI tools so you don't have to'"),
     ("founder-story", "indie app founders and small AI startups growing on TikTok/Instagram (e.g. faceless demo accounts, 'day in the life', slideshows) and what format their best videos use"),
 ]
-FORMATS = ["I found a tool", "Problem then solution", "Screen demo", "Skit / POV", "Reaction", "Listicle / top tools", "Talking head story", "Before vs after"]
+FORMATS = ["I found a tool", "Problem then solution", "Screen demo", "Skit / POV", "Reaction", "Listicle / top tools", "Talking head story", "Before vs after",
+           "Faceless screen recording + text", "AI voiceover demo", "Slideshow / carousel", "Green screen"]
 
-SYSTEM = """You are the Promo Studio for Omar Jaradat's LinkedAI Chrome extension. Omar is a university student in Mississauga who films sit-down talking-head TikToks (self-improvement for young guys) in one take. LinkedAI promos must feel like a regular creator recommending a tool he found, NEVER the builder. Never invent stats, view counts, links, accounts, quotes or user results. If you didn't see a number, leave it empty. Plain English, short sentences."""
+SYSTEM = """You are the Promo Studio for Omar Jaradat's LinkedAI Chrome extension. Omar is a university student in Mississauga who usually films sit-down talking-head TikToks, but LinkedAI promos can be ANY format that actually wins for AI tools: him on camera, faceless screen recordings with text, AI voiceover demos, slideshows, green screen, skits. Pick what the research shows works. Promos must feel like someone recommending a tool they found, NEVER the builder. Never invent stats, view counts, links, accounts, quotes or user results. If you didn't see a number, leave it empty. Plain English, short sentences."""
 
 
 def load(p, d=None):
@@ -311,7 +312,7 @@ Recent promo videos already written (don't repeat their angle, hook or model): {
 Models already used recently (prefer others): {used_models}
 
 Rules:
-- Each video is modeled on ONE library item: give its id in "modeledOnId" (must be an id from the library). The 2 videos use 2 DIFFERENT formats and 2 different models. At least one is modeled on a "theirs" video; borrow its format, then make it feel like Omar's own sit-down style.
+- Each video is modeled on ONE library item: give its id in "modeledOnId" (must be an id from the library). The 2 videos use 2 DIFFERENT formats and 2 different models. At least one is modeled on a "theirs" video; borrow its format. Formats are open: AT LEAST ONE of the 2 must NOT need Omar's face (faceless screen recording + text, AI voiceover demo, slideshow), unless no research supports one. Talking-head versions use his style; faceless ones follow the model video's style. For faceless videos, "line" is the voiceover or on-screen text for that scene and "delivery" says how it's shown (text pop, zoom, cursor click, AI voice tone).
 - Speaker = a regular creator / student who found LinkedAI. NEVER "I built", "my app", "my extension", "we made". Problem first, tool second; "LinkedAI" lands after the hook. One CTA: "it's on the Chrome Web Store, search LinkedAI" or "link in bio".
 - Never invent a result ("got 5 interviews"): write [fill in: your real result]. No job-search stats unless they're in the library.
 - "shots": 3-5 screen recordings of the extension to capture, tied to scenes ("Scene 3"), each a concrete step on LinkedIn (which page, which button, what appears).

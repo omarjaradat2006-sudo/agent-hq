@@ -3,7 +3,11 @@
 Written by `agents/gemini/promo_studio.py build` Mon/Wed/Fri from the research the hourly chunks saved on the server.
 Same script format as tiktok-scripts.md + promo-scripts.md. On top of that:
 
-## Feel
+## Any format that wins
+- Promos are NOT limited to Omar talking. Use whatever format the research shows works for AI tools: faceless screen recording + text, AI voiceover demo, slideshow / carousel, green screen, skit, or him on camera. At least 1 of every 2 promo videos needs no face.
+- Faceless videos: each scene's line is the voiceover or on-screen text, and delivery says how it's shown (text pop, zoom on the button, cursor click, AI voice tone).
+
+## Feel (when he's on camera)
 - It's Omar's normal sit-down video where he happens to pass along a tool he found. Same voice as his best organic videos: regular guy, calm, direct, a little dry. Never an ad read, never hype words.
 - Borrow the FORMAT of the model video (the structure, the tension, the reveal), not its words.
 - The tool shows up as proof, not as the topic: the problem (LinkedIn feels pointless, cold messages get ignored, every resume gets rejected, profile looks dead) is the topic.
