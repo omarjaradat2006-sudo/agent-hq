@@ -11,7 +11,7 @@ Usage:
 
 Nothing here posts, messages, buys or spends anything. It only writes suggestions for Omar.
 """
-import json, os, re, sys, time, datetime, urllib.request
+import json, os, re, sys, time, datetime, html as H, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 import gemini as G
@@ -52,6 +52,20 @@ TOPICS = [
     ("partners", "Affiliates, partners and free listings", "Affiliate and partner deals for a small SaaS/Chrome extension in 2026: free affiliate platforms (e.g. Rewardful/FirstPromoter/Lemon Squeezy/Stripe-based options, revenue-share deals), career coaches and resume writers who might recommend tools, job boards and bootcamps that list free tools, alternativeto.net/SaaSHub/G2/Capterra free listings, 'best LinkedIn tools' listicle bloggers who accept submissions, and student-startup programs with free perks."),
 ]
 
+# Free web searches per topic (DuckDuckGo, no quota). Gemini then reads the results without its paid/limited Search tool.
+Y = str(TODAY.year)
+QUERIES = {
+    "cws": [f"Chrome Web Store extension SEO ranking tips {Y}", "how to get first reviews Chrome extension", "Chrome Web Store listing best practices"],
+    "reddit": ["subreddits for job seekers LinkedIn resume help", "promote chrome extension on reddit without getting banned", "r/resumes self promotion rules"],
+    "launch": [f"free AI tool directories submit {Y}", f"Product Hunt launch tips {Y} solo founder", "where to launch a chrome extension free"],
+    "newsletters": ["job search newsletter sponsorship price", "AI tools newsletter submit tool free feature", "career newsletter for students sponsor"],
+    "students": ["Ontario Tech career centre students tools", "how student founders got first users campus clubs", "Canadian university student discount listing startup"],
+    "linkedin": [f"LinkedIn algorithm {Y} what posts get reach", "build in public LinkedIn founder post examples", "LinkedIn carousel document post reach"],
+    "creators": ["hire micro influencer TikTok $50 app promotion", "Whop Content Rewards pay per view campaign how it works", "Collabstr cheapest creators price"],
+    "ads": [f"Reddit ads minimum budget {Y}", "cheapest way advertise chrome extension installs", "TikTok Promote minimum budget Canada"],
+    "partners": ["free affiliate program software for small SaaS", "submit tool to AlternativeTo SaaSHub free listing", "best LinkedIn tools listicle submit your tool"],
+}
+
 STYLE = """Writing rules for every post/message you write for Omar: plain, human, like a real student founder talking.
 No emojis. No em dashes. No hype words (revolutionary, game-changer, unlock, supercharge, elevate, seamless).
 Short sentences. For Reddit and communities: say honestly he made it, give real value first, follow that
@@ -88,6 +102,55 @@ def due_topic():
     return None
 
 
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36", "Accept-Language": "en"}
+
+
+def web_search(q, n=6):
+    """Free web search (DuckDuckGo HTML, no key, no Gemini quota). Returns [{title,url,snippet}]."""
+    try:
+        data = urllib.parse.urlencode({"q": q, "kl": "ca-en"}).encode()
+        page = urllib.request.urlopen(urllib.request.Request("https://html.duckduckgo.com/html/", data=data, headers=UA), timeout=25).read().decode("utf-8", "ignore")
+    except Exception as e:
+        print("  web search failed:", str(e)[:120]); return []
+    out = []
+    for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>.*?class="result__snippet"[^>]*>(.*?)</a>', page, re.S):
+        url = H.unescape(m.group(1))
+        if "uddg=" in url:
+            url = urllib.parse.unquote(url.split("uddg=")[1].split("&")[0])
+        if "duckduckgo.com" in url or not url.startswith("http"):
+            continue
+        clean = lambda x: re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", "", x))).strip()
+        out.append({"title": clean(m.group(2))[:150], "url": url, "snippet": clean(m.group(3))[:400]})
+        if len(out) >= n:
+            break
+    return out
+
+
+def page_text(url, limit=2500):
+    """Free: plain text of one page (for the top results), so facts come from real pages."""
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read(400000).decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    raw = re.sub(r"(?is)<(script|style|noscript|svg|header|footer|nav)[^>]*>.*?</\1>", " ", raw)
+    return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()[:limit]
+
+
+def gather(key, name, q):
+    """Collect current web results for one topic WITHOUT Gemini: 3 searches + the text of the top 3 pages."""
+    queries = QUERIES.get(key, [name + " " + str(TODAY.year)])
+    results, seen = [], set()
+    for qq in queries:
+        for r in web_search(qq):
+            if r["url"] not in seen:
+                seen.add(r["url"]); results.append(r)
+        time.sleep(2)
+    for r in results[:3]:
+        r["page"] = page_text(r["url"])
+    print(f"  free web search: {len(results)} results from {len(queries)} searches")
+    return results
+
+
 def chunk():
     os.makedirs(RES, exist_ok=True)
     t = due_topic()
@@ -95,9 +158,9 @@ def chunk():
         print(f"{ISO} cheap-growth: all {len(TOPICS)} research chunks are fresh, nothing to do (0 Gemini calls)")
         return
     key, name, q, old = t
-    print(f"{ISO} cheap-growth: researching '{name}' (1 Gemini search call)", flush=True)
+    print(f"{ISO} cheap-growth: researching '{name}' (free web search + 1 Gemini call)", flush=True)
     system = "You research cheap, real, current marketing channels for a tiny one-person software product. Only report things you actually found in search results. Never invent prices, member counts, rules or links."
-    prompt = f"""Today is {TODAY}. Product:\n{PRODUCT}\n\nSearch the web for: {q}
+    prompt = f"""Today is {TODAY}. Product:\n{PRODUCT}\n\nResearch question: {q}
 
 Return ONLY a JSON object (no prose around it):
 {{"methods":[{{"name":"short name of the method/place","channel":"{name}","cost":"$0 or real price","costUSD":0,
@@ -105,19 +168,34 @@ Return ONLY a JSON object (no prose around it):
 "steps":["exact step 1","step 2","..."],"rules":"current rules/limits that matter (self-promo, fees, approval)",
 "links":[{{"title":"","url":"real URL you saw"}}],"evidence":"what you found that supports this, with numbers"}}],
 "notes":"anything important that changed recently"}}
-Give 4 to 7 methods, cheapest and most likely to work first. If a price or number isn't in the results, write "[verify]"."""
-    try:
-        text, sources = G.generate(prompt, system, search=True, temperature=0.3, retries=1)
-        data = G.parse_json(text)
-        methods = data.get("methods") if isinstance(data, dict) else data
-        if not isinstance(methods, list) or not methods:
-            raise RuntimeError("no methods in reply")
-    except Exception as e:
+Give 4 to 7 methods, cheapest and most likely to work first. Use only facts from the web results. If a price or number isn't in them, write "[verify]"."""
+    web = gather(key, name, q)
+    if web:
+        prompt += "\n\nCurrent web results (searched today, free). Base everything on these; cite their URLs in links:\n" + json.dumps(web, ensure_ascii=False)[:24000]
+    else:
+        prompt += "\n\nWeb search was unavailable today, so use what you know and mark every price, number and rule \"[verify]\"."
+    keys = [k for k in os.environ.get("CHEAP_KEYS", "").split() if k] or [G.KEY]
+    data, methods, err = None, None, ""
+    for i, k in enumerate(keys):          # same topic on each key in turn (1 Gemini call, no Google Search tool)
+        G.KEY = k
+        try:
+            text, _ = G.generate(prompt, system, json_out=True, temperature=0.3, retries=1)
+            data = G.parse_json(text)
+            methods = data.get("methods") if isinstance(data, dict) else data
+            if isinstance(methods, list) and methods:
+                break
+            err = "no methods in reply"
+        except Exception as e:
+            err = str(e)
+        print(f"  key {i + 1} of {len(keys)} failed: {err[:160]}")
+        methods = None
+    if not methods:
         old["failedAt"] = ISO
-        old["lastError"] = str(e)[:300]
+        old["lastError"] = err[:300]
         json.dump(old, open(topic_file(key), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print(f"!! cheap-growth chunk '{key}' failed: {str(e)[:200]} (next hourly run retries it)")
+        print(f"!! cheap-growth chunk '{key}' failed: {err[:200]} (next hourly run retries it)")
         sys.exit(1)
+    sources = [(r["title"], r["url"]) for r in web]
     out = {"topic": key, "name": name, "at": ISO, "methods": methods[:8],
            "notes": (data.get("notes") if isinstance(data, dict) else "") or "",
            "sources": [{"title": a, "url": b} for a, b in sources[:15]]}

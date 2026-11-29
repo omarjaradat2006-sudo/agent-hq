@@ -15,8 +15,9 @@ echo "=== $(date '+%F %T') cheap growth ${1:-chunk} ==="
 
 if [ "${1:-chunk}" = chunk ]; then
   # Chunks never touch git (another job may be mid-run in the repo), so they don't wait for the team lock.
-  for K in $KEYS; do GEMINI_API_KEY="$K" python3 agents/gemini/cheap_growth.py chunk && exit 0; done
-  exit 1
+  # one topic per run; the python tries the SAME topic on each key in turn
+  CHEAP_KEYS="$KEYS" GEMINI_API_KEY="${GEMINI_API_KEY_GROWTH:-$GEMINI_API_KEY}" python3 agents/gemini/cheap_growth.py chunk
+  exit $?
 fi
 
 exec 9>/tmp/agenthq.lock; flock -w 3600 9        # one git writer at a time
