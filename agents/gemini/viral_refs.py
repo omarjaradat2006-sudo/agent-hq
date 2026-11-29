@@ -41,7 +41,8 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 # No job / resume / LinkedIn / LinkedAI content in this, ever (Omar's rule).
 BLOCK = re.compile(r"linkedai|linked ?in\b|\bresume|r[eé]sum[eé]|cover letter|job (search|hunt|interview|application|offer)|"
                    r"interview (tips|questions)|recruiter|\bhiring\b|get hired|\bcv\b|#ad\b|sponsored|"
-                   r"ex[- ]?muslim|apostate|left islam|leaving islam|why i left|debunk(ing|ed)? islam", re.I)   # never anti-Islam content
+                   r"ex[- ]?muslim|apostate|left islam|leaving islam|why i left|debunk(ing|ed)? islam|"
+                   r"sisters|\bapp\b|iphone|aesthetic|momlife|wallpaper|\badhan\b|asmr|obsession never stops", re.I)   # never anti-Islam content
 FAITH = re.compile(r"\b(allah|quran|qur'an|salah|salat|prayer|pray|islam|islamic|muslim|hadith|deen|dua|prophet|sunnah|ayah|jannah|iman|ramadan)\b", re.I)
 AIBIZ = re.compile(r"\b(ai|chatgpt|gpt|claude|gemini|automation|startup|side hustle|business)\b", re.I)
 
