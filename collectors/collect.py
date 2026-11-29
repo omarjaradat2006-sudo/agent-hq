@@ -291,7 +291,8 @@ REFS_BAD_TITLE = re.compile(r"podcast|speech|motivational video|\bsigma\b|\bedit
                             r"\bvs\.?\b|versus|skit|who did you guess|apologetic|regrets|debate|debunk|confront|\bnews\b|\bkids\b|cartoon|"
                             r"facts about|\bego\b|cr7|ronaldo|messi|\bnba\b|\bufc\b|prank|wait for (the )?end|wait for (the )?bro|don.t skip !|"
                             r"\bgirl saw\b|\beye\b|\bmedia\b|\btv\b|official|quests?|gaming|mesos|bodybuild|workout|"
-                            r"\b(hai|hain|nahi|mein|kya|aur|ke|ki|ka|ko|se|bhi|chhorne|nuqsanat|desi|bolte|zindagi)\b", re.I)
+                            r"\b(hai|hain|nahi|mein|kya|aur|ke|ki|ka|ko|se|bhi|chhorne|nuqsanat|desi|bolte|zindagi)\b|jesus|bible|christ|matthew|church|"
+                            r"\bgod says\b|scripture|psalm", re.I)
 REFS_BAD_COUNTRY = {"IN", "PK", "BD", "NP", "LK", "ID", "MY", "NG", "PH", "EG", "TR", "SA", "AE", "IR", "AF", "KE", "GH", "RU", "UA", "BR"}
 REFS_GOOD_COUNTRY = {"US", "CA", "GB", "AU", "IE", "NZ"}
 
@@ -305,7 +306,7 @@ def run_refs():
     except Exception:
         old = {}
     rc = CFG.get("refs", {})
-    if not env("YT_API_KEY") or (hours_since(old.get("updatedAt")) < 20 and old.get("filterVersion") == 3):
+    if not env("YT_API_KEY") or (hours_since(old.get("updatedAt")) < 20 and old.get("filterVersion") == 4):
         print("refs: not due"); return
     key = env("YT_API_KEY")
     try:
@@ -316,6 +317,12 @@ def run_refs():
     bad_ch = {c.get("channelId") for c in creators.get("bad", []) + learned.get("bad", []) if c.get("channelId")}
     good_ch = [c["channelId"] for c in creators.get("good", []) + learned.get("good", [])
                if c.get("channelId") and c["channelId"] not in bad_ch] + rc.get("watch_channel_ids", [])
+    for h in rc.get("watch_handles", []):              # creators Omar named, e.g. "@somecreator" (1 unit each)
+        try:
+            got = http(YT + "channels?" + urllib.parse.urlencode({"part": "id", "forHandle": h.lstrip("@"), "key": key})).get("items", [])
+            good_ch += [got[0]["id"]] if got else []
+        except Exception as e:
+            print("refs handle failed:", h, str(e)[:100])
     after = (NOW - datetime.timedelta(days=rc.get("max_age_days", 60))).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = {}
     for q in rc.get("youtube_queries", []):
@@ -376,7 +383,7 @@ def run_refs():
                     "subscribers": int(cs["subscriberCount"]) if cs.get("subscriberCount") else None, "duration": secs,
                     "published": sn["publishedAt"], "outlier": round(views / median, 1) if median else None,
                     "query": found.get(v["id"]), "watched": watched})
-    json.dump({"updatedAt": ISO, "filterVersion": 3, "source": "YouTube Data API (real view counts)", "dropped": dropped, "videos": sorted(out, key=lambda x: -x["views"])},
+    json.dump({"updatedAt": ISO, "filterVersion": 4, "source": "YouTube Data API (real view counts)", "dropped": dropped, "videos": sorted(out, key=lambda x: -x["views"])},
               open(p, "w"), indent=1, ensure_ascii=False)
     print(f"refs: {len(out)} lookalike Shorts saved; dropped {dropped}")
 
