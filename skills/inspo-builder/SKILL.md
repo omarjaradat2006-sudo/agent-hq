@@ -23,6 +23,9 @@ Work through every item in the prompt. Don't stop to ask Omar anything: if an it
   READ `auto_bounce2.py` fully before writing anything: it is the quality bar and the code style to copy.
 
 ## 1. Get each inspiration
+- Prefer the saved file: the server stores every linked video at `data/youtube/inspo_files/<id>.mp4` (in the repo you cloned,
+  or `https://raw.githubusercontent.com/omarjaradat2006-sudo/agent-hq/main/<file>`). Cloud workspaces can't reach Instagram, so
+  NEVER build a template without looking at the real frames: no file and no download = mark it "needs the video file".
 - Link: `python -m yt_dlp -f "mp4/best" -o "%TEMP%\inspo\<id>.mp4" <link>` (works from a home connection).
 - Uploaded file: `https://raw.githubusercontent.com/omarjaradat2006-sudo/agent-hq/main/<file>`.
 - If neither works, mark the card (step 7) "needs the video file" and skip it.

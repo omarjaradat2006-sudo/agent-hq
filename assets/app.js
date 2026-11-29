@@ -809,7 +809,8 @@ Build EVERY video below into a real template on the server's Engine 2 (Python: S
     const body = items.map((it, k) => { const a = it.analysis || {};
       return `
 === VIDEO ${k + 1}  (id ${it.id}, channel: ${it.channel || "Bounce Theory"}) ===
-Inspiration: ${it.link || (it.file ? RAW + it.file : "(no link)")}
+Inspiration video (download THIS file, it's in the repo): ${it.file ? RAW + it.file : "(not saved yet: try the link)"}
+Original link: ${it.link || "-"}
 What I like about it: ${it.note || "-"}${it.rejectNote ? `\nLast build was wrong, fix this: ${it.rejectNote}` : ""}
 Make sure it looks like: ${a.summary || "(study the video)"}
 Server breakdown (Gemini watched it with sound):

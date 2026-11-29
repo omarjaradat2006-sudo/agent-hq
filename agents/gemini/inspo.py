@@ -233,7 +233,23 @@ def build_fact(a, it):
 
 # ------------------------------------------------------------------ run / promote
 def run():
-    box = load(INBOX, {"items": []}); todo = [i for i in box["items"] if i.get("status") in ("new", None)][:MAX_ITEMS]
+    box = load(INBOX, {"items": []})
+    # Save every linked video into the repo once, so Claude (cloud or laptop) can watch it even where Instagram is blocked.
+    for it in box["items"]:
+        if it.get("link") and not it.get("file") and it.get("status") not in ("done",):
+            v = fetch(it)
+            if v:
+                os.makedirs(os.path.join(YT, "inspo_files"), exist_ok=True)
+                rel = f"data/youtube/inspo_files/{it['id']}.mp4"
+                sh(["ffmpeg", "-v", "error", "-y", "-i", v, "-vf", "scale=-2:'min(1280,ih)'", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", os.path.join(HQ, rel)], 600)
+                if os.path.exists(os.path.join(HQ, rel)):
+                    it["file"] = rel
+                    if it.get("status") == "failed" and "video file" in str(it.get("error", "")).lower():
+                        it["status"] = "new"; it.pop("error", None)     # Claude couldn't reach it: now it can
+                    say(f"saved video for {it['id']}")
+    save(box)
+    todo = [i for i in box["items"] if i.get("status") in ("new", None)][:MAX_ITEMS]
     say(f"inspo: {len(todo)} new item(s)")
     for it in todo:
         it["status"] = "building"; it["startedAt"] = NOW
