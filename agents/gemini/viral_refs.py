@@ -228,7 +228,7 @@ def yt_api_videos(ids, source, hint=None):
 def collector_candidates():
     """Niche Shorts the hourly GitHub collector saved with real YouTube API numbers (data/tiktok/refs_candidates.json)."""
     d = rjson(os.path.join(ROOT, "data", "tiktok", "refs_candidates.json"), {})
-    if not d.get("videos") or d.get("filterVersion") != 2:     # old unfiltered lists (Indian channels, clips) are never used
+    if not d.get("videos") or d.get("filterVersion", 0) < 3:     # old unfiltered lists (Indian channels, clips) are never used
         say("collector list missing or from the old unfiltered search, not using it")
         return []
     try:
@@ -524,6 +524,9 @@ def chunk():
             break
         if c.get("status") != "todo":
             continue
+        if sum(x.get("status") == "skipped" for x in C["queue"]) >= 6:
+            did.append("stopped: 6 videos rejected today, saving the rest of the quota")
+            break
         b = cached(c)
         if not b:
             if calls:

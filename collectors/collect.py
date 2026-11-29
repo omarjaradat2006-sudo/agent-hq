@@ -287,7 +287,11 @@ def run_promo():
 REFS_BAD_TITLE = re.compile(r"podcast|speech|motivational video|\bsigma\b|\bedit\b|edits|goggins|tate|kanye|jimmy carr|peterson|raj shamani|"
                             r"david goggins|mufti menk|nouman|joe rogan|interview|reaction|\bft\.|feat\.|compilation|story time animation|"
                             r"\banimation\b|\bai\b|chatgpt|#football|#gym ?edit|\bclip\b|\bclips\b|status|whatsapp|lyrics|nasheed|recitation|"
-                            r"\bquran recitation|\btilawat|\bbayan|\bnaat|ex[- ]?muslim|science explained|dark psychology|female gaze|male gaze", re.I)
+                            r"\bquran recitation|\btilawat|\bbayan|\bnaat|ex[- ]?muslim|science explained|dark psychology|female gaze|male gaze|"
+                            r"\bvs\.?\b|versus|skit|who did you guess|apologetic|regrets|debate|debunk|confront|\bnews\b|\bkids\b|cartoon|"
+                            r"facts about|\bego\b|cr7|ronaldo|messi|\bnba\b|\bufc\b|prank|wait for (the )?end|wait for (the )?bro|don.t skip !|"
+                            r"\bgirl saw\b|\beye\b|\bmedia\b|\btv\b|official|quests?|gaming|mesos|bodybuild|workout|"
+                            r"\b(hai|hain|nahi|mein|kya|aur|ke|ki|ka|ko|se|bhi|chhorne|nuqsanat|desi|bolte|zindagi)\b", re.I)
 REFS_BAD_COUNTRY = {"IN", "PK", "BD", "NP", "LK", "ID", "MY", "NG", "PH", "EG", "TR", "SA", "AE", "IR", "AF", "KE", "GH", "RU", "UA", "BR"}
 REFS_GOOD_COUNTRY = {"US", "CA", "GB", "AU", "IE", "NZ"}
 
@@ -301,7 +305,7 @@ def run_refs():
     except Exception:
         old = {}
     rc = CFG.get("refs", {})
-    if not env("YT_API_KEY") or (hours_since(old.get("updatedAt")) < 20 and old.get("filterVersion") == 2):
+    if not env("YT_API_KEY") or (hours_since(old.get("updatedAt")) < 20 and old.get("filterVersion") == 3):
         print("refs: not due"); return
     key = env("YT_API_KEY")
     try:
@@ -355,12 +359,13 @@ def run_refs():
         if "viewCount" not in st: drop("no views"); continue
         if sn["channelId"] in bad_ch: drop("creator marked not your style"); continue
         if lang and not lang.startswith("en"): drop("not English audio"); continue
-        if country in REFS_BAD_COUNTRY: drop("non-Western channel"); continue
+        if country and country not in REFS_GOOD_COUNTRY: drop("non-Western channel"); continue
         if REFS_BAD_TITLE.search(sn["title"] + " " + sn["channelTitle"]): drop("clip / podcast / edit / speech"); continue
         letters = [c for c in sn["title"] if c.isalpha()]
         if letters and sum(c.isascii() for c in letters) / len(letters) < 0.85: drop("non-English title"); continue
-        if not 12 <= secs <= 100: drop("wrong length"); continue
+        if not 15 <= secs <= 100: drop("wrong length"); continue
         views = int(st["viewCount"])
+        if not watched and views < 20000: drop("not viral"); continue
         cs = ch.get("statistics", {})
         vc, tv = int(cs.get("videoCount", 0) or 0), int(cs.get("viewCount", 0) or 0)
         mine = sorted(by_chan.get(sn["channelId"], []))
@@ -371,7 +376,7 @@ def run_refs():
                     "subscribers": int(cs["subscriberCount"]) if cs.get("subscriberCount") else None, "duration": secs,
                     "published": sn["publishedAt"], "outlier": round(views / median, 1) if median else None,
                     "query": found.get(v["id"]), "watched": watched})
-    json.dump({"updatedAt": ISO, "filterVersion": 2, "source": "YouTube Data API (real view counts)", "dropped": dropped, "videos": sorted(out, key=lambda x: -x["views"])},
+    json.dump({"updatedAt": ISO, "filterVersion": 3, "source": "YouTube Data API (real view counts)", "dropped": dropped, "videos": sorted(out, key=lambda x: -x["views"])},
               open(p, "w"), indent=1, ensure_ascii=False)
     print(f"refs: {len(out)} lookalike Shorts saved; dropped {dropped}")
 
