@@ -376,6 +376,38 @@
    "status": "failed",
    "updatedAt": "2026-11-29T14:10:23-05:00",
    "error": "Needs the video file: Instagram can't be downloaded from the build machine and the server has no breakdown for this one yet. Upload the mp4 on the Inspo tab (or let Gemini analyse it) and re-run the build."
+  },
+  {
+   "id": "in-20261129-hiw6",
+   "channel": "Bounce Theory",
+   "link": "https://www.instagram.com/reels/DfsGZi0zu3U/",
+   "file": null,
+   "note": "SERIES, not one video: Omar loves the ATM card-reader cutaway (template card_reader). Build 6 NEW 'how it works' mechanism cutaways in exactly that style (same camera, cutaway look, gears/parts animation, labels, payoff screen, sound feel), each its own template, subjects YOU choose so they're all different and satisfying to watch: e.g. a pin-tumbler lock opening with a key, a flush toilet cistern, a zipper, a click pen, a vending machine spiral, a 4-stroke car engine, a camera shutter, a mechanical watch escapement. Use card_reader (data/youtube/auto_templates/auto_inspo_card_reader.py) as the base style and reuse its helpers. One sample per template.",
+   "addedAt": "2026-11-29T20:34:38Z",
+   "status": "analyzed",
+   "kind": "physics",
+   "analysis": {
+    "kind": "physics",
+    "name": "atm_card_reader",
+    "summary": "How-it-works series: 6 new mechanism cutaways in the ATM card-reader style",
+    "physics": "Mechanical gear-driven rollers grip and feed a plastic card along a metal track until it aligns precisely with a pin contact block. Electric contact pins press down on the golden chip, triggering light effects on circuit board traces and a digital screen message.",
+    "hook": "First 2 seconds: a hand inserts a blue debit card into the slot of a grey metal ATM housing.",
+    "pacing": "Starts with card insertion, speeds up through the gear roller transport mechanism, pauses as pins connect and data streams across the circuit board, and finishes with a success message screen.",
+    "colours": "Dark grey metal housing, blue card, gold pins and gears, green LED status lights and display screen.",
+    "length_s": 19,
+    "sound": "Mechanical beeps on insertion, whirring gear sounds as the card is pulled in, electrical sparking/buzzing sounds when pins touch the chip, and a final success chime.",
+    "graphics": [
+     "grey metallic ATM slot housing",
+     "blue debit card with gold chip",
+     "internal brass gears and rubber roller wheels",
+     "circuit boards with green LED displays",
+     "gold spring-loaded contact pins",
+     "glowing electrical trace lines on PCB"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "1080x1920 canvas, 19 seconds. Objects: ATM slot (x:50, y:200, width:400, height:600), gear mechanisms (x:500, y:100, radius:150), card reader track (x:200, y:800, width:680). Rules: card moves from left to right at constant speed 150px/s until halted by contact block at t=7s. Pin block descends at t=7.5s. LED screen updates text at t=8s and t=18s. Win condition: complete card insertion and verification cycle."
+   }
   }
  ]
 }
