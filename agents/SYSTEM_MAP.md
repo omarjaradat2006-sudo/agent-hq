@@ -41,6 +41,7 @@ Last updated: 2026-11-30 (by Claude, from the real setup). Omar or Claude update
 - **GitHub Scout** Mon/Wed 3:37 PM answers ONE repo request (no new ideas); Thu 3:37 PM request + 1-3 repo ideas from the week's research.
 - **Chief of Staff** weekly: one brief across all teams.
 - **Growth Architect team + Upgrade Lab:** PAUSED (do not run).
+- **Growth Architect research study** (temporary, Nov 30 - Dec 2 2026 8 PM, `agents/study/`, `run_study.sh` every 20 min, own lock, nice/ionice): free Gemini research on store design and Higgsfield ads, saved in `~/growth-research/` on the server; it removes its own cron lines when done. Not a team: don't pitch it.
 
 ## TIKTOK (Omar's main page, filmed by him)
 - Sit-down talking videos, self-improvement for young guys + living life the Islamic way (most NOT about Islam).
