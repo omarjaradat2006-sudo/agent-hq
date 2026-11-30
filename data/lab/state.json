@@ -42,6 +42,11 @@
   ],
   "log": [
     {
+      "t": "2026-11-30T02:34:37Z",
+      "agent": "Omar",
+      "msg": "Omar approved ‘System: Failover User-Agent & Retry Logic for Trading News Scout’"
+    },
+    {
       "t": "2026-11-30T02:34:33Z",
       "agent": "Omar",
       "msg": "Omar did ‘System: Automated Stale Render Cleanup & Disk Space Guard on openclaw’"
@@ -976,9 +981,10 @@
       "buildWhere": "Claude chat",
       "buildPrompt": "Paste into Omar's Main Chat in the Claude app:\n\nIn `agents/trading/news_scout.py` (in repo `omarjaradat2006-sudo/agent-hq`), update the request headers to include a custom User-Agent string so Reddit does not return HTTP 403 errors. Add backoff retry handling.\n\nThen run on server over SSH:\ncd ~/agent-hq && git pull --rebase",
       "sources": [],
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-11-22T11:23:02Z",
-      "madeBy": "gemini"
+      "madeBy": "gemini",
+      "decidedAt": "2026-11-30T02:34:37Z"
     },
     {
       "title": "System: Immediate Phone Alerts via ntfy on openclaw Server Failures",
