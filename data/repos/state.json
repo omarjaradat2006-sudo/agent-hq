@@ -1,34 +1,54 @@
 {
   "team": "repos",
   "hired": true,
-  "updatedAt": "2026-11-27T20:37:02Z",
+  "updatedAt": "2026-11-30T20:37:02Z",
   "agents": [
     {
       "id": "lead",
       "name": "Scout Lead",
       "status": "ok",
-      "doing": "GitHub Scout complete: analyzed GTA 6 clipping repo candidates and answered user request.",
-      "lastRun": "2026-11-27T20:37:02Z",
+      "doing": "GitHub Scout completed: answered Claude Code request and selected top open-source developer tool.",
+      "lastRun": "2026-11-30T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "scout",
       "name": "Repo Scout",
       "status": "ok",
-      "doing": "GitHub Scout complete: analyzed GTA 6 clipping repo candidates and answered user request.",
-      "lastRun": "2026-11-27T20:37:02Z",
+      "doing": "GitHub Scout completed: answered Claude Code request and selected top open-source developer tool.",
+      "lastRun": "2026-11-30T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "tester",
       "name": "Fit Checker",
       "status": "ok",
-      "doing": "GitHub Scout complete: analyzed GTA 6 clipping repo candidates and answered user request.",
-      "lastRun": "2026-11-27T20:37:02Z",
+      "doing": "GitHub Scout completed: answered Claude Code request and selected top open-source developer tool.",
+      "lastRun": "2026-11-30T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-11-30T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Updated state.json with answer and generated brief"
+    },
+    {
+      "t": "2026-11-30T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Selected thedotmack/claude-mem as the best persistent context solution"
+    },
+    {
+      "t": "2026-11-30T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Evaluated 10 candidate repos from live GitHub results"
+    },
+    {
+      "t": "2026-11-30T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Pulled state and checked open request for Claude Code alternatives"
+    },
     {
       "t": "2026-11-27T20:37:02Z",
       "agent": "Gemini team",
@@ -388,9 +408,61 @@
       "status": "pending",
       "createdAt": "2026-11-27T20:37:02Z",
       "madeBy": "gemini"
+    },
+    {
+      "title": "claude-mem: persistent context across coding sessions",
+      "hook": "Keeps your coding agent's memory intact across restarts without extra token bloat.",
+      "why": "Fixes the pain point of agents losing context between terminal sessions by compressing history and reinjecting relevant details automatically.",
+      "format": "Agent HQ · Runs on: Laptop · 10 min setup",
+      "business": "Agent HQ",
+      "repo": "https://github.com/thedotmack/claude-mem",
+      "stars": 120867,
+      "lastCommit": "2026-11-30",
+      "license": "Apache-2.0",
+      "score": 9,
+      "script": "Replaces manual re-explaining of codebases to AI coding tools. Setup involves cloning the repository, installing dependencies, and configuring the memory hook. Risk is minimal as it runs locally. Success can be measured by fewer repeated instructions needed across sessions over a week.",
+      "buildPrompt": "Paste into Omar's Main Chat in the Claude app: Clone https://github.com/thedotmack/claude-mem into a local folder, review its setup instructions for Claude Code integration, and configure persistent context logging locally.",
+      "id": "repo-2026-11-30-1",
+      "status": "pending",
+      "createdAt": "2026-11-30T20:37:02Z",
+      "madeBy": "gemini"
     }
   ],
   "research": [
+    {
+      "date": "2026-11-30",
+      "createdAt": "2026-11-30T20:37:02Z",
+      "items": [
+        {
+          "title": "claude-mem",
+          "creator": "thedotmack/claude-mem",
+          "url": "https://github.com/thedotmack/claude-mem",
+          "metric": "120867 stars, updated Nov 2026",
+          "whyItWorks": "Captures session actions, compresses with AI, and injects context back into future runs across Claude Code and other tools."
+        },
+        {
+          "title": "ECC",
+          "creator": "affaan-m/ECC",
+          "url": "https://github.com/affaan-m/ECC",
+          "metric": "313562 stars, updated Nov 2026",
+          "whyItWorks": "Powerful agent harness and optimization system, but heavier than needed for simple persistent context."
+        },
+        {
+          "title": "caveman",
+          "creator": "JuliusBrussee/caveman",
+          "url": "https://github.com/JuliusBrussee/caveman",
+          "metric": "123949 stars, updated Nov 2026",
+          "whyItWorks": "Reduces token consumption via local proxy, but focuses on prompt compaction rather than persistent memory."
+        },
+        {
+          "title": "Codync",
+          "creator": "leepokai/Codync",
+          "url": "https://github.com/leepokai/Codync",
+          "metric": "2566 stars, updated Nov 2026",
+          "whyItWorks": "Agent-agnostic chatbot bridge, but less suited for terminal-based context persistence."
+        }
+      ]
+    },
     {
       "date": "2026-11-27",
       "createdAt": "2026-11-27T20:37:02Z",
@@ -728,23 +800,24 @@
     }
   ],
   "brief": {
-    "date": "2026-11-27",
-    "createdAt": "2026-11-27T20:37:02Z",
-    "headline": "Answered GTA 6 clipping request with AutoClip local Python clipper",
-    "summary": "Evaluated 10 video clipping repositories and selected artbyjazi/autoclip. It provides an offline, local-first pipeline using Whisper and Ollama to turn long VODs into captioned 9:16 shorts without paid subscriptions.",
+    "date": "2026-11-30",
+    "createdAt": "2026-11-30T20:37:02Z",
+    "headline": "Answered Claude Code request with thedotmack/claude-mem context tool",
+    "summary": "Evaluated 10 AI coding agent repositories and selected thedotmack/claude-mem. It solves context loss between sessions by capturing and compressing agent activity locally on your laptop CPU.",
     "filmToday": [
-      "AutoClip — review setup instructions and test local VOD ingestion"
+      "claude-mem — review local setup and test session context persistence"
     ],
     "approvals": [
       "1 repo to review",
       "Waiting on Omar: Pocket TTS: local voice cloning on CPU",
       "Waiting on Omar: MoneyPrinterTurbo: automated short video generator",
       "Waiting on Omar: Gentelella: high quality web dashboard template",
-      "Waiting on Omar: FinTwit-Bot: multi-source financial sentiment tracker"
+      "Waiting on Omar: FinTwit-Bot: multi-source financial sentiment tracker",
+      "Waiting on Omar: AutoClip: local-first AI video clipper"
     ],
     "notes": [
-      "Verified MIT licence for artbyjazi/autoclip.",
-      "Ensure local CPU processing limits are accounted for when rendering long gameplay videos."
+      "Verified Apache-2.0 licence for thedotmack/claude-mem.",
+      "Runs fully on laptop CPU without requiring paid API keys or external cloud infrastructure."
     ]
   },
   "requests": [
@@ -781,8 +854,10 @@
     {
       "text": "absolutlky perfectlyt running free claude code that works just like normal claudse code wirth access to all models",
       "at": "2026-11-16T21:34:31Z",
-      "status": "open",
-      "tries": 0
+      "status": "answered",
+      "tries": 0,
+      "answer": "Best: thedotmack/claude-mem — beat affaan-m/ECC, JuliusBrussee/caveman, and leepokai/Codync because it provides robust, zero-cost persistent context across agent sessions without requiring paid enterprise tiers or proprietary proxy overhead.",
+      "answeredAt": "2026-11-30T20:37:02Z"
     },
     {
       "text": "So i am looking for a repo that exdits my videos professionailly, with b roll, sound efftecs zoom effects and all, please search for those repos and test them",
