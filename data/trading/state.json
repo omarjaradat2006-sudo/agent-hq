@@ -1,19 +1,23 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $6,377.80 since start · 48 trades · holding: AVGO, PLTR, AMZN, SHOP, HLAL, SPUS",
+  "line": "Down $6,393.67 since start · 50 trades · holding: TSLA, MU, AVGO, PLTR, AMZN, SHOP, HLAL, SPUS",
   "rulesMode": "ultra",
-  "top": "Down $6,377.80 since start (-6.38%) · just holding SPY would be -2.48%",
+  "top": "Down $6,393.67 since start (-6.39%) · just holding SPY would be -2.53%",
   "up": false,
   "holding": [
-   "AVGO: buy order sent, waiting to fill",
-   "PLTR: 57 shares worth $9,773.19, down $1.17 (trailing stop: sells if it falls 3% from its high)",
-   "AMZN: 35 shares worth $8,997.27, down $20.12 (trailing stop: sells if it falls 3% from its high)",
-   "SHOP: 45 shares worth $6,172.65, up $84.15 (trailing stop: sells if it falls 3% from its high)",
-   "HLAL: 274 shares worth $18,544.32, up $82.20 (sells at $95.69 or stops at $57.41)",
-   "SPUS: 318 shares worth $17,552.01, up $74.73 (sells at $82.48 or stops at $49.49)"
+   "TSLA: buy order sent, waiting to fill",
+   "MU: 1 shares worth $697.81, down $0.89 (trailing stop: sells if it falls 3% from its high)",
+   "AVGO: 24 shares worth $7,877.52, up $4.58 (trailing stop: sells if it falls 3% from its high)",
+   "PLTR: 57 shares worth $9,798.30, up $23.94 (trailing stop: sells if it falls 3% from its high)",
+   "AMZN: 35 shares worth $9,018.45, up $1.05 (trailing stop: sells if it falls 3% from its high)",
+   "SHOP: 45 shares worth $6,174.45, up $85.95 (trailing stop: sells if it falls 3% from its high)",
+   "HLAL: 274 shares worth $18,511.44, up $49.32 (sells at $95.69 or stops at $57.41)",
+   "SPUS: 318 shares worth $17,524.98, up $47.70 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
+   "Bought TSLA after the news: Reports indicate that a potential merger between Tesla and SpaceX is moving closer, creating a massive combined entity.",
+   "Bought MU after the news: Micron stock gains following a surge in South Korea that boosted memory chipmakers.",
    "Bought AVGO after the news: Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA.",
    "Bought NVDA after the news: CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs deployed under Meta's contract, providing a hardware and infrastructure tailwind.",
    "Bought PLTR after the news: Ongoing geopolitical tensions and regional conflicts involving energy infrastructure maintain upward pressure on oil supply and defense stocks.",
@@ -24,18 +28,18 @@
    "Bought SPUS after the news: Core holding: rides the whole (halal) market.",
    "Sold NVDA (bad news: Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA.): made $60.39.",
    "Sold CVX (bad news: Oil stocks face ongoing pressure as crude prices experience a significant monthl): made $3.44.",
-   "Scanned the news 81 times today: read 4576 headlines, found 136 that could move a stock or coin it's allowed to trade.",
+   "Scanned the news 90 times today: read 4710 headlines, found 142 that could move a stock or coin it's allowed to trade.",
    "Passed on AAPL, AMZN, AVGO, CVX, META: order failed: not enough cash for one share.",
+   "Passed on AMZN: already holding it.",
    "Passed on AVGO, NVDA: already $69,865 invested (max 75% of $93,224).",
    "Passed on AVGO, NVDA: already $69,970 invested (max 75% of $93,328).",
-   "Passed on AMZN: already holding it.",
-   "Safety rules that stepped in: stock entry window (x72), cash only no margin (x37), max invested (x9), bad news exit (x2), one position per asset (x3)."
+   "Safety rules that stepped in: stock entry window (x72), cash only no margin (x37), max invested (x9), bad news exit (x2), one position per asset (x12)."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-11-30T18:14:08Z"
+  "lastScan": "2026-11-30T19:00:11Z"
  },
  "hired": true,
- "updatedAt": "2026-11-30T18:14:15Z",
+ "updatedAt": "2026-11-30T19:00:17Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -43,14 +47,14 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 19 new headlines/posts, 1 market-moving stories",
-   "lastRun": "2026-11-30T18:14:10Z"
+   "doing": "Read 6 new headlines/posts, 2 market-moving stories",
+   "lastRun": "2026-11-30T19:00:14Z"
   },
   {
    "id": "analyst",
    "name": "News Analyst",
    "role": "Gemini: is it real, what moves, which way",
-   "status": "working",
+   "status": "ok",
    "doing": "Bad news for NVDA: Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA.",
    "lastRun": "2026-11-30T18:14:10Z"
   },
@@ -75,16 +79,16 @@
    "name": "Risk Officer",
    "role": "Hard limits, stop-losses, kill switch",
    "status": "ok",
-   "doing": "Trailing stop for NVDA placed on Alpaca: sells if it falls 3% from its high",
-   "lastRun": "2026-11-30T16:57:30Z"
+   "doing": "Trailing stop for MU placed on Alpaca: sells if it falls 3% from its high",
+   "lastRun": "2026-11-30T18:29:31Z"
   },
   {
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
    "status": "working",
-   "doing": "BUY AVGO: Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA. | volume 0.3x normal, price +0.01% since the news | TradingAgents not used (ultra mode)",
-   "lastRun": "2026-11-30T18:14:13Z"
+   "doing": "BUY TSLA: Reports indicate that a potential merger between Tesla and SpaceX is moving closer, creati | volume 1.7x normal, price -0.37% since the news | TradingAgents not used (ultra mode)",
+   "lastRun": "2026-11-30T19:00:14Z"
   },
   {
    "id": "coins",
@@ -104,6 +108,81 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-11-30T19:00:14Z",
+   "agent": "Trader",
+   "msg": "BUY TSLA: Reports indicate that a potential merger between Tesla and SpaceX is moving closer, creati | volume 1.7x normal, price -0.37% since the news | TradingAgents not used (ultra mode)"
+  },
+  {
+   "t": "2026-11-30T19:00:14Z",
+   "agent": "News Scout",
+   "msg": "Read 6 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T18:55:07Z",
+   "agent": "News Scout",
+   "msg": "Read 45 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T18:49:58Z",
+   "agent": "News Scout",
+   "msg": "Read 2 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T18:44:52Z",
+   "agent": "News Scout",
+   "msg": "Read 4 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T18:39:48Z",
+   "agent": "News Scout",
+   "msg": "Read 39 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T18:29:34Z",
+   "agent": "News Scout",
+   "msg": "Read 2 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T18:29:31Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for MU placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-11-30T18:29:31Z",
+   "agent": "Trader",
+   "msg": "Bought 1 MU at $698.70 (stop $677.82, target $740.71)"
+  },
+  {
+   "t": "2026-11-30T18:24:29Z",
+   "agent": "Trader",
+   "msg": "BUY MU: Micron stock gains following a surge in South Korea that boosted memory chipmakers. | volume 1.6x normal, price +0.04% since the news | TradingAgents not used (ultra mode)"
+  },
+  {
+   "t": "2026-11-30T18:24:28Z",
+   "agent": "News Scout",
+   "msg": "Read 35 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T18:19:20Z",
+   "agent": "News Scout",
+   "msg": "Read 1 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T18:19:17Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for AVGO placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-11-30T18:19:17Z",
+   "agent": "Trader",
+   "msg": "Bought 24 AVGO at $328.04 (stop $318.18, target $347.70)"
+  },
+  {
+   "t": "2026-11-30T18:14:17Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-11-30T18:14:13Z",
    "agent": "Trader",
@@ -778,103 +857,28 @@
    "t": "2026-11-30T07:41:30Z",
    "agent": "News Scout",
    "msg": "Read 58 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T07:26:23Z",
-   "agent": "News Scout",
-   "msg": "Read 86 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T07:11:13Z",
-   "agent": "News Scout",
-   "msg": "Read 74 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T06:55:58Z",
-   "agent": "News Scout",
-   "msg": "Read 64 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T06:40:50Z",
-   "agent": "News Scout",
-   "msg": "Read 62 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T06:25:44Z",
-   "agent": "News Scout",
-   "msg": "Read 67 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T06:10:36Z",
-   "agent": "News Scout",
-   "msg": "Read 53 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T05:55:28Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T05:40:21Z",
-   "agent": "News Scout",
-   "msg": "Read 46 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T05:25:14Z",
-   "agent": "News Scout",
-   "msg": "Read 41 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T05:10:05Z",
-   "agent": "News Scout",
-   "msg": "Read 52 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T04:54:57Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T04:39:50Z",
-   "agent": "News Scout",
-   "msg": "Read 42 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T04:24:42Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T04:09:36Z",
-   "agent": "News Scout",
-   "msg": "Read 44 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T03:54:28Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 1 market-moving stories"
   }
  ],
  "brief": {
   "date": "Mon Nov 30",
-  "createdAt": "2026-11-30T18:14:15Z",
-  "headline": "Paper account +$1,026 today (+1.11%), -6.38% total vs SPY -2.48% · 6 open",
+  "createdAt": "2026-11-30T19:00:17Z",
+  "headline": "Paper account +$1,011 today (+1.09%), -6.39% total vs SPY -2.53% · 8 open",
   "summary": "2 trade(s) closed today, 14/42 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 93622.2,
-  "cash": 31371.36,
+  "equity": 93606.33,
+  "cash": 24010.14,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": 1026.47,
-  "dayPct": 1.11,
-  "totalPnl": -6377.8,
-  "totalPct": -6.38,
-  "spyPct": -2.48,
-  "vsSpyPct": -3.89
+  "dayPnl": 1010.6,
+  "dayPct": 1.09,
+  "totalPnl": -6393.67,
+  "totalPct": -6.39,
+  "spyPct": -2.53,
+  "vsSpyPct": -3.86
  },
  "status": {
   "killed": false,
@@ -882,7 +886,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-11-30T18:09:01Z",
+   "at": "2026-11-30T18:55:04Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -890,13 +894,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-11-30T18:09:01Z",
+    "at": "2026-11-30T18:55:04Z",
     "tickers": 46,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-11-30T18:09:02Z",
+    "at": "2026-11-30T18:55:05Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -910,17 +914,96 @@
  },
  "positions": [
   {
+   "id": "ahq-TSLA-20261130190014",
+   "symbol": "TSLA",
+   "asset": "stock",
+   "status": "pending",
+   "entryOrderId": "535a2278-ab1c-418a-838d-ff8e69f95423",
+   "qty": 1,
+   "cost": 412.63,
+   "estPrice": 412.63,
+   "entryPrice": 412.63,
+   "stop": 400.25,
+   "target": 437.39,
+   "openedAt": "2026-11-30T19:00:14Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Reports indicate that a potential merger between Tesla and SpaceX is moving closer, creating a massive combined entity.",
+    "category": "contract",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "SpaceX-Tesla Merger Is Getting Closer—And With It, a $1.8 Billion Bitcoin Pile",
+      "url": "https://decrypt.co/384262/spacex-tesla-merger-getting-closer-1-8-billion-bitcoin-pile?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Potential merger deal with SpaceX moving closer provides strong positive sentiment for Tesla shares.",
+    "confidence": 0.75,
+    "confirmation": "volume 1.7x normal, price -0.37% since the news",
+    "rvol": 1.69,
+    "movePct": -0.37,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   }
+  },
+  {
+   "id": "ahq-MU-20261130182429",
+   "symbol": "MU",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "dd79e628-e4be-4fc3-b5ca-b45b50f5a474",
+   "qty": 1,
+   "cost": 698.78,
+   "estPrice": 698.78,
+   "entryPrice": 698.7,
+   "stop": 677.82,
+   "target": null,
+   "openedAt": "2026-11-30T18:24:29Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Micron stock gains following a surge in South Korea that boosted memory chipmakers.",
+    "category": "contract",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Why Micron Stock Is Gaining Today",
+      "url": "https://www.fool.com/investing/2026/11/30/why-micron-stock-is-gaining-today/?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Positive momentum and surge in memory chip demand",
+    "confidence": 0.75,
+    "confirmation": "volume 1.6x normal, price +0.04% since the news",
+    "rvol": 1.62,
+    "movePct": 0.04,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "687af534-a05d-4f57-88a6-67c6ddb23a4a",
+   "lastPrice": 697.66,
+   "unrealizedPct": -0.15
+  },
+  {
    "id": "ahq-AVGO-20261130181413",
    "symbol": "AVGO",
    "asset": "stock",
-   "status": "pending",
+   "status": "open",
    "entryOrderId": "69be297b-9569-4ff2-b512-7686255fc65b",
    "qty": 24,
    "cost": 7872.48,
    "estPrice": 328.02,
-   "entryPrice": 328.02,
+   "entryPrice": 328.039167,
    "stop": 318.18,
-   "target": 347.7,
+   "target": null,
    "openedAt": "2026-11-30T18:14:13Z",
    "trail": 3.0,
    "news": {
@@ -945,7 +1028,10 @@
     ],
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
-   }
+   },
+   "stopOrderId": "baf17e33-7dba-4ba7-9bb4-d08c2ef157fb",
+   "lastPrice": 327.955,
+   "unrealizedPct": -0.03
   },
   {
    "id": "ahq-PLTR-20261130160614",
@@ -1003,8 +1089,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 171.46,
-   "unrealizedPct": -0.01
+   "lastPrice": 171.78,
+   "unrealizedPct": 0.18
   },
   {
    "id": "ahq-AMZN-20261130154540",
@@ -1044,8 +1130,8 @@
     "taSummary": ""
    },
    "stopOrderId": "fe12459e-8672-4a6b-9b97-0a81d4639621",
-   "lastPrice": 257.09,
-   "unrealizedPct": -0.21
+   "lastPrice": 257.6,
+   "unrealizedPct": -0.02
   },
   {
    "id": "ahq-SHOP-20261130154540",
@@ -1085,8 +1171,8 @@
     "taSummary": ""
    },
    "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 137.17,
-   "unrealizedPct": 1.38
+   "lastPrice": 137.14,
+   "unrealizedPct": 1.36
   },
   {
    "id": "ahq-core-HLAL-20261130144415",
@@ -1114,8 +1200,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.68,
-   "unrealizedPct": 0.45
+   "lastPrice": 67.56,
+   "unrealizedPct": 0.27
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -1143,8 +1229,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.195,
-   "unrealizedPct": 0.43
+   "lastPrice": 55.085,
+   "unrealizedPct": 0.23
   }
  ],
  "charts": {
@@ -1593,6 +1679,46 @@
     [
      "2026-11-30T18:10:00Z",
      93724.54
+    ],
+    [
+     "2026-11-30T18:15:00Z",
+     93641.1
+    ],
+    [
+     "2026-11-30T18:20:00Z",
+     93789.81
+    ],
+    [
+     "2026-11-30T18:25:00Z",
+     93735.93
+    ],
+    [
+     "2026-11-30T18:30:00Z",
+     93687.32
+    ],
+    [
+     "2026-11-30T18:35:00Z",
+     93609.56
+    ],
+    [
+     "2026-11-30T18:40:00Z",
+     93624.86
+    ],
+    [
+     "2026-11-30T18:45:00Z",
+     93690.0
+    ],
+    [
+     "2026-11-30T18:50:00Z",
+     93629.47
+    ],
+    [
+     "2026-11-30T18:55:00Z",
+     93659.16
+    ],
+    [
+     "2026-11-30T19:00:00Z",
+     93554.94
     ]
    ],
    "1W": [
@@ -2475,10 +2601,236 @@
     [
      "2026-11-30T18:00:00Z",
      93669.7
+    ],
+    [
+     "2026-11-30T18:15:00Z",
+     93624.66
+    ],
+    [
+     "2026-11-30T18:30:00Z",
+     93687.32
+    ],
+    [
+     "2026-11-30T18:45:00Z",
+     93690.0
+    ],
+    [
+     "2026-11-30T19:00:00Z",
+     93554.94
     ]
    ]
   },
   "holdings": {
+   "TSLA": {
+    "bars": [
+     [
+      "2026-11-30T13:00:00Z",
+      417.36
+     ],
+     [
+      "2026-11-30T13:15:00Z",
+      415.7
+     ],
+     [
+      "2026-11-30T13:30:00Z",
+      411.9
+     ],
+     [
+      "2026-11-30T13:45:00Z",
+      413.29
+     ],
+     [
+      "2026-11-30T14:00:00Z",
+      412.91
+     ],
+     [
+      "2026-11-30T14:15:00Z",
+      414.14
+     ],
+     [
+      "2026-11-30T14:30:00Z",
+      409.25
+     ],
+     [
+      "2026-11-30T14:45:00Z",
+      404.98
+     ],
+     [
+      "2026-11-30T15:00:00Z",
+      407.91
+     ],
+     [
+      "2026-11-30T15:15:00Z",
+      407.28
+     ],
+     [
+      "2026-11-30T15:30:00Z",
+      407.68
+     ],
+     [
+      "2026-11-30T15:45:00Z",
+      406.55
+     ],
+     [
+      "2026-11-30T16:00:00Z",
+      407.89
+     ],
+     [
+      "2026-11-30T16:15:00Z",
+      406.355
+     ],
+     [
+      "2026-11-30T16:30:00Z",
+      406.41
+     ],
+     [
+      "2026-11-30T16:45:00Z",
+      407.195
+     ],
+     [
+      "2026-11-30T17:00:00Z",
+      408.34
+     ],
+     [
+      "2026-11-30T17:15:00Z",
+      409.545
+     ],
+     [
+      "2026-11-30T17:30:00Z",
+      410.32
+     ],
+     [
+      "2026-11-30T17:45:00Z",
+      412.095
+     ],
+     [
+      "2026-11-30T18:00:00Z",
+      413.215
+     ],
+     [
+      "2026-11-30T18:15:00Z",
+      412.94
+     ],
+     [
+      "2026-11-30T18:30:00Z",
+      414.65
+     ],
+     [
+      "2026-11-30T18:45:00Z",
+      412.52
+     ]
+    ],
+    "entry": 412.63,
+    "stop": 400.25,
+    "target": 437.39,
+    "openedAt": "2026-11-30T19:00:14Z",
+    "qty": 1
+   },
+   "MU": {
+    "bars": [
+     [
+      "2026-11-30T13:00:00Z",
+      678.4
+     ],
+     [
+      "2026-11-30T13:15:00Z",
+      675.11
+     ],
+     [
+      "2026-11-30T13:30:00Z",
+      673.1
+     ],
+     [
+      "2026-11-30T13:45:00Z",
+      673.18
+     ],
+     [
+      "2026-11-30T14:00:00Z",
+      668.2
+     ],
+     [
+      "2026-11-30T14:15:00Z",
+      677.18
+     ],
+     [
+      "2026-11-30T14:30:00Z",
+      687.5
+     ],
+     [
+      "2026-11-30T14:45:00Z",
+      687.67
+     ],
+     [
+      "2026-11-30T15:00:00Z",
+      687.09
+     ],
+     [
+      "2026-11-30T15:15:00Z",
+      682.63
+     ],
+     [
+      "2026-11-30T15:30:00Z",
+      686.52
+     ],
+     [
+      "2026-11-30T15:45:00Z",
+      686.48
+     ],
+     [
+      "2026-11-30T16:00:00Z",
+      692.005
+     ],
+     [
+      "2026-11-30T16:15:00Z",
+      686.79
+     ],
+     [
+      "2026-11-30T16:30:00Z",
+      688.88
+     ],
+     [
+      "2026-11-30T16:45:00Z",
+      692.58
+     ],
+     [
+      "2026-11-30T17:00:00Z",
+      697.29
+     ],
+     [
+      "2026-11-30T17:15:00Z",
+      698.03
+     ],
+     [
+      "2026-11-30T17:30:00Z",
+      698.22
+     ],
+     [
+      "2026-11-30T17:45:00Z",
+      702.38
+     ],
+     [
+      "2026-11-30T18:00:00Z",
+      698.24
+     ],
+     [
+      "2026-11-30T18:15:00Z",
+      697.625
+     ],
+     [
+      "2026-11-30T18:30:00Z",
+      698.53
+     ],
+     [
+      "2026-11-30T18:45:00Z",
+      696.29
+     ]
+    ],
+    "entry": 698.7,
+    "stop": 677.82,
+    "target": null,
+    "openedAt": "2026-11-30T18:24:29Z",
+    "qty": 1
+   },
    "AVGO": {
     "bars": [
      [
@@ -2547,12 +2899,24 @@
      ],
      [
       "2026-11-30T18:00:00Z",
-      328.06
+      328.16
+     ],
+     [
+      "2026-11-30T18:15:00Z",
+      328.8
+     ],
+     [
+      "2026-11-30T18:30:00Z",
+      329.1
+     ],
+     [
+      "2026-11-30T18:45:00Z",
+      327.51
      ]
     ],
-    "entry": 328.02,
+    "entry": 328.039167,
     "stop": 318.18,
-    "target": 347.7,
+    "target": null,
     "openedAt": "2026-11-30T18:14:13Z",
     "qty": 24
    },
@@ -2616,7 +2980,19 @@
      ],
      [
       "2026-11-30T18:00:00Z",
-      171.57
+      171.43
+     ],
+     [
+      "2026-11-30T18:15:00Z",
+      171.78
+     ],
+     [
+      "2026-11-30T18:30:00Z",
+      171.905
+     ],
+     [
+      "2026-11-30T18:45:00Z",
+      171.69
      ]
     ],
     "entry": 171.48,
@@ -2627,10 +3003,6 @@
    },
    "AMZN": {
     "bars": [
-     [
-      "2026-11-27T18:30:00Z",
-      254.29
-     ],
      [
       "2026-11-30T13:00:00Z",
       257.88
@@ -2709,7 +3081,19 @@
      ],
      [
       "2026-11-30T18:00:00Z",
-      257.155
+      257.08
+     ],
+     [
+      "2026-11-30T18:15:00Z",
+      257.46
+     ],
+     [
+      "2026-11-30T18:30:00Z",
+      257.9
+     ],
+     [
+      "2026-11-30T18:45:00Z",
+      257.525
      ]
     ],
     "entry": 257.64,
@@ -2779,6 +3163,18 @@
      [
       "2026-11-30T18:00:00Z",
       137.185
+     ],
+     [
+      "2026-11-30T18:15:00Z",
+      137.58
+     ],
+     [
+      "2026-11-30T18:30:00Z",
+      137.365
+     ],
+     [
+      "2026-11-30T18:45:00Z",
+      137.01
      ]
     ],
     "entry": 135.3,
@@ -2833,6 +3229,14 @@
      [
       "2026-11-30T17:45:00Z",
       55.26
+     ],
+     [
+      "2026-11-30T18:30:00Z",
+      55.135
+     ],
+     [
+      "2026-11-30T18:45:00Z",
+      55.12
      ]
     ],
     "entry": 54.96,
@@ -3162,7 +3566,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-11-30T18:03:14Z",
+  "updatedAt": "2026-11-30T18:33:14Z",
   "startedAt": "2026-11-25T21:57:13Z",
   "endsAt": "2026-12-02T21:57:13Z",
   "done": false,
@@ -4671,17 +5075,96 @@
  },
  "trades": [
   {
+   "id": "ahq-TSLA-20261130190014",
+   "symbol": "TSLA",
+   "asset": "stock",
+   "status": "pending",
+   "entryOrderId": "535a2278-ab1c-418a-838d-ff8e69f95423",
+   "qty": 1,
+   "cost": 412.63,
+   "estPrice": 412.63,
+   "entryPrice": 412.63,
+   "stop": 400.25,
+   "target": 437.39,
+   "openedAt": "2026-11-30T19:00:14Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Reports indicate that a potential merger between Tesla and SpaceX is moving closer, creating a massive combined entity.",
+    "category": "contract",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "SpaceX-Tesla Merger Is Getting Closer—And With It, a $1.8 Billion Bitcoin Pile",
+      "url": "https://decrypt.co/384262/spacex-tesla-merger-getting-closer-1-8-billion-bitcoin-pile?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Potential merger deal with SpaceX moving closer provides strong positive sentiment for Tesla shares.",
+    "confidence": 0.75,
+    "confirmation": "volume 1.7x normal, price -0.37% since the news",
+    "rvol": 1.69,
+    "movePct": -0.37,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   }
+  },
+  {
+   "id": "ahq-MU-20261130182429",
+   "symbol": "MU",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "dd79e628-e4be-4fc3-b5ca-b45b50f5a474",
+   "qty": 1,
+   "cost": 698.78,
+   "estPrice": 698.78,
+   "entryPrice": 698.7,
+   "stop": 677.82,
+   "target": null,
+   "openedAt": "2026-11-30T18:24:29Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Micron stock gains following a surge in South Korea that boosted memory chipmakers.",
+    "category": "contract",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Why Micron Stock Is Gaining Today",
+      "url": "https://www.fool.com/investing/2026/11/30/why-micron-stock-is-gaining-today/?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Positive momentum and surge in memory chip demand",
+    "confidence": 0.75,
+    "confirmation": "volume 1.6x normal, price +0.04% since the news",
+    "rvol": 1.62,
+    "movePct": 0.04,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "687af534-a05d-4f57-88a6-67c6ddb23a4a",
+   "lastPrice": 697.66,
+   "unrealizedPct": -0.15
+  },
+  {
    "id": "ahq-AVGO-20261130181413",
    "symbol": "AVGO",
    "asset": "stock",
-   "status": "pending",
+   "status": "open",
    "entryOrderId": "69be297b-9569-4ff2-b512-7686255fc65b",
    "qty": 24,
    "cost": 7872.48,
    "estPrice": 328.02,
-   "entryPrice": 328.02,
+   "entryPrice": 328.039167,
    "stop": 318.18,
-   "target": 347.7,
+   "target": null,
    "openedAt": "2026-11-30T18:14:13Z",
    "trail": 3.0,
    "news": {
@@ -4706,7 +5189,10 @@
     ],
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
-   }
+   },
+   "stopOrderId": "baf17e33-7dba-4ba7-9bb4-d08c2ef157fb",
+   "lastPrice": 327.955,
+   "unrealizedPct": -0.03
   },
   {
    "id": "ahq-NVDA-20261130165228",
@@ -4816,8 +5302,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 171.46,
-   "unrealizedPct": -0.01
+   "lastPrice": 171.78,
+   "unrealizedPct": 0.18
   },
   {
    "id": "ahq-AMZN-20261130154540",
@@ -4857,8 +5343,8 @@
     "taSummary": ""
    },
    "stopOrderId": "fe12459e-8672-4a6b-9b97-0a81d4639621",
-   "lastPrice": 257.09,
-   "unrealizedPct": -0.21
+   "lastPrice": 257.6,
+   "unrealizedPct": -0.02
   },
   {
    "id": "ahq-SHOP-20261130154540",
@@ -4898,8 +5384,8 @@
     "taSummary": ""
    },
    "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 137.17,
-   "unrealizedPct": 1.38
+   "lastPrice": 137.14,
+   "unrealizedPct": 1.36
   },
   {
    "id": "ahq-CVX-20261130154035",
@@ -4974,8 +5460,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.68,
-   "unrealizedPct": 0.45
+   "lastPrice": 67.56,
+   "unrealizedPct": 0.27
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -5003,8 +5489,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.195,
-   "unrealizedPct": 0.43
+   "lastPrice": 55.085,
+   "unrealizedPct": 0.23
   },
   {
    "id": "ahq-XOM-20261127144557",
@@ -7206,6 +7692,41 @@
  ],
  "decisions": [
   {
+   "t": "2026-11-30T19:00:15Z",
+   "symbol": "AMZN",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Amazon launches AI-native productivity apps to challenge Microsoft in office software."
+  },
+  {
+   "t": "2026-11-30T19:00:14Z",
+   "symbol": "TSLA",
+   "outcome": "bought",
+   "why": "volume 1.7x normal, price -0.37% since the news; TradingAgents: not used (ultra mode)",
+   "event": "Reports indicate that a potential merger between Tesla and SpaceX is moving closer, creating a massive combined entity."
+  },
+  {
+   "t": "2026-11-30T18:24:29Z",
+   "symbol": "AMZN",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Amazon launches AI-native productivity apps to challenge Microsoft in office software."
+  },
+  {
+   "t": "2026-11-30T18:24:29Z",
+   "symbol": "MU",
+   "outcome": "bought",
+   "why": "volume 1.6x normal, price +0.04% since the news; TradingAgents: not used (ultra mode)",
+   "event": "Micron stock gains following a surge in South Korea that boosted memory chipmakers."
+  },
+  {
+   "t": "2026-11-30T18:19:20Z",
+   "symbol": "AMZN",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Amazon launches AI-native productivity apps to challenge Microsoft in office software."
+  },
+  {
    "t": "2026-11-30T18:14:13Z",
    "symbol": "AVGO",
    "outcome": "bought",
@@ -7587,54 +8108,9 @@
    "outcome": "waiting",
    "why": "already $69,427 invested (max 75% of $92,627)",
    "event": "Chainlink gains attention with strong institutional backing and positive market outlook reports."
-  },
-  {
-   "t": "2026-11-27T17:25:56Z",
-   "symbol": "REGN",
-   "outcome": "waiting",
-   "why": "already $69,427 invested (max 75% of $92,627)",
-   "event": "Regeneron Pharmaceuticals receives UK regulatory approval for its drug Linvoseltamab."
-  },
-  {
-   "t": "2026-11-27T17:25:56Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Escalating attacks in the Gulf and Strait of Hormuz continue to threaten regional energy supply and support oil prices."
-  },
-  {
-   "t": "2026-11-27T17:25:55Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Escalating attacks in the Gulf and Strait of Hormuz continue to threaten regional energy supply and support oil prices."
-  },
-  {
-   "t": "2026-11-27T17:20:47Z",
-   "symbol": "REGN",
-   "outcome": "waiting",
-   "why": "already $69,403 invested (max 75% of $92,604)",
-   "event": "Regeneron Pharmaceuticals receives UK regulatory approval for its drug Linvoseltamab."
-  },
-  {
-   "t": "2026-11-27T17:20:47Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Escalating attacks in the Gulf and Strait of Hormuz continue to threaten regional energy supply and support oil prices."
   }
  ],
  "equity": [
-  {
-   "t": "2026-11-22T03:26:58Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-22T03:57:09Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
   {
    "t": "2026-11-22T04:27:20Z",
    "equity": 97402.6,
@@ -9624,6 +10100,16 @@
    "t": "2026-11-30T17:53:45Z",
    "equity": 93590.79,
    "spy": 734.03
+  },
+  {
+   "t": "2026-11-30T18:24:30Z",
+   "equity": 93724.53,
+   "spy": 734.385
+  },
+  {
+   "t": "2026-11-30T18:55:08Z",
+   "equity": 93659.16,
+   "spy": 733.655
   }
  ],
  "watch": [],
@@ -9634,6 +10120,220 @@
   "avgPct": null
  },
  "events": [
+  {
+   "summary": "Memory chip stocks such as Micron surge as a strong memory rally extends across the sector.",
+   "category": "contract",
+   "firstSeen": "2026-11-30T18:10:02Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "MU": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Micron surges following strong momentum and an ongoing memory chip rally."
+    }
+   },
+   "sources": [
+    {
+     "id": "e46fb967c0869dca",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Why Micron Stock Is Gaining Today",
+     "url": "https://www.fool.com/investing/2026/11/30/why-micron-stock-is-gaining-today/?.tsrc=rss",
+     "time": "2026-11-30T18:10:02Z"
+    },
+    {
+     "id": "fcc6fb10df55d2c5",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "SK Hynix Jumps 9%, Micron Surges 8% as Memory Rally Extends Ahead of Jensen Huang’s Congress Hearings; SanDisk Climbs 5%",
+     "url": "https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings-sandisk-climbs-5/?.tsrc=rss",
+     "time": "2026-11-30T18:48:45Z"
+    }
+   ]
+  },
+  {
+   "summary": "Reports indicate that a potential merger between Tesla and SpaceX is moving closer, creating a massive combined entity.",
+   "category": "contract",
+   "firstSeen": "2026-11-30T18:48:50Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "TSLA": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Potential merger deal with SpaceX moving closer provides strong positive sentiment for Tesla shares."
+    }
+   },
+   "sources": [
+    {
+     "id": "14b93af0b1bc3a33",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "SpaceX-Tesla Merger Is Getting Closer—And With It, a $1.8 Billion Bitcoin Pile",
+     "url": "https://decrypt.co/384262/spacex-tesla-merger-getting-closer-1-8-billion-bitcoin-pile?.tsrc=rss",
+     "time": "2026-11-30T18:48:50Z"
+    }
+   ]
+  },
+  {
+   "summary": "Fed rate hike odds hit 95% as inflation pressures keep rate hike expectations firm for December.",
+   "category": "central_bank_hawkish",
+   "firstSeen": "2026-11-30T16:56:31Z",
+   "publishers": [
+    "Axios",
+    "CoinGape",
+    "FXStreet",
+    "Forbes",
+    "Mezha.net"
+   ],
+   "assets": {
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Expectations of Fed rate hikes create a headwind for crypto assets."
+    }
+   },
+   "sources": [
+    {
+     "id": "3643f7cafc03b3f8",
+     "publisher": "Mezha.net",
+     "kind": "news",
+     "title": "Why stock-market jitters may not stop Fed rate hikes",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQR3RHVHl6RjlyenNmSHFWWUxDZE9fem53anlXUjVPam5PQzN0SUw4cjRBQmRQMEhQZ2RLSi1QQTYyNk5JTEZ3SDhvRWFGcTZpYV9HaFBGWXA4YlloN3FxSGk5aHRDZnRHUUVMWkVwZnlmTHpub29jMV9MdzhKcmJHdVVGNWZOX01zUjQw?oc=5",
+     "time": "2026-11-30T17:04:26Z"
+    },
+    {
+     "id": "0838771a407a72d8",
+     "publisher": "FXStreet",
+     "kind": "news",
+     "title": "How much further can the US Dollar rally as Fed rate hike bets persist?",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxON0dKY2VDUEUydERKcnA3dFpRektvZG5vNTZkMTFpODdsSWh4NWZzZVRjcTU4d3dCRGZfSk1fSHBUZF9oS3BaYXlJU25mREtUdnFxTXUxdGhYbUVDNTJIZE9pdjJUUGl4WERudFNrdlBreDhpQ2NLaTNXZlg4NWhhN3FvSGhlTmFRQTk0UXZXOWtIc0NsVVNaaG9ZNWVEREVBcFVJSmZVXzlnZkdwTG5KS1Rvek42QQ?oc=5",
+     "time": "2026-11-30T16:58:23Z"
+    },
+    {
+     "id": "06a5372322b0f7c8",
+     "publisher": "Axios",
+     "kind": "news",
+     "title": "What a wobbling stock market means for Fed rate hikes",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE93LXpIZXNsclZ1UlpwN251b1FzdDZuMHZrWXV0ZUlzV0hWU0c4ZUFGamhVWW5nczREM2lvbWp5U1dXM2M5MUFhaVVnWnNBamc4Q2V4VkFQMkdOTVRhNEoyYzBxb0lpRW0zYjliMEJn?oc=5",
+     "time": "2026-11-30T16:56:31Z"
+    },
+    {
+     "id": "2812b4e9a04cb97b",
+     "publisher": "Forbes",
+     "kind": "news",
+     "title": "Fed Rate Hike On December 9 Firmly Expected",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPV2YxNGt2Wnc2eW9XS19zS01FQlctTk44ZmMydmc3cW96RDg1V05WMFpZdF81RVM2dVFHcXdqQkxLM2xmTUlzbVhXaHJJbVJxMk1lV3VHWWM1d2FHQlpic1BHOHVnQi12NHlyWklsWERWMWxYa1JvTHpodUJ1ZmtZZC1CUkpVRWZFemFLZEhZUlVPcXQzeXNRVDdKQQ?oc=5",
+     "time": "2026-11-30T18:31:35Z"
+    },
+    {
+     "id": "2054dd23bc3db03d",
+     "publisher": "CoinGape",
+     "kind": "news",
+     "title": "Fed Rate Hike Odds Hit 95%: Is GOLD Price Headed for a December Crash?",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeWZTbTAzVm1WdGJ6V3dEZ3VIamdRb2F3d2d3eHFnZ0h5cWNqVzZKdktJQmc3SG9PaUVvTVpOTG16cVRpNllhNXJNWHZieFRrbmlHSHFCSGVFajdQNC01S1ZKYl8wRVdHcnFUZ3RoLXJNZjRTVWZraEdGaGdVMDFtNWZncm5lUTZaVE1Qb05nSnlUdXNTdXJKbUZZMlVpQQ?oc=5",
+     "time": "2026-11-30T18:42:03Z"
+    }
+   ]
+  },
+  {
+   "summary": "BlackRock's IBIT and broader Bitcoin ETFs drive multi-billion dollar outflows through November, maintaining downside pressure on crypto.",
+   "category": "crypto_negative",
+   "firstSeen": "2026-11-30T18:02:47Z",
+   "publishers": [
+    "Crowdfund Insider",
+    "Pluang",
+    "The Crypto Times",
+    "Traders Union"
+   ],
+   "assets": {
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.8,
+     "why": "Massive ETF outflows and negative monthly close continue to exert heavy selling pressure."
+    },
+    "ETH/USD": {
+     "direction": "down",
+     "confidence": 0.75,
+     "why": "Ongoing US spot ETF redemptions and reduced liquidity drive further downside."
+    }
+   },
+   "sources": [
+    {
+     "id": "b17a248a44190824",
+     "publisher": "Pluang",
+     "kind": "news",
+     "title": "Bitcoin drops 2% near $60,000 as Nasdaq and gol...",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPN0pCdmlZSERYeHlFTGJTckptemlja3ZHNGdHNXQtbTlyTzlJZVF3UXhXU2lqbjhGcTJCclhEZTNqb0hJMW9uX3pMS0EtbW9OazJ4dVYtQU5RRmNNUi1Bc1BrVEVjc0o0YngwVkViTDEzajhxTTdNdXFlb3AxUkducXVqQzRBRWdkU2dyQ19qZVhkdUJfNzBDV3dB?oc=5",
+     "time": "2026-11-30T18:08:18Z"
+    },
+    {
+     "id": "126169e85878941d",
+     "publisher": "The Crypto Times",
+     "kind": "news",
+     "title": "BlackRock’s Bitcoin and Ethereum ETFs Lose Nearly $6B in November",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOelhsNm1aTHNoTDNfOXZENXhEN2R2OUs4SGFJckk2Z2R4R25UNTI2em03WHJqbmFIa0hZTXUzalNObldLd2dORkh6SjExZFNwbEMxVFZOOEM1WnExRlhSUTk3RDNpV29xSUZqSkFZX2s3VVdCekNqZ29hTkNuU2FNY3dHS0R4S05uc3U3eHdGWEt0R2dQTFV4TkYtekM2VzcwTGVuWA?oc=5",
+     "time": "2026-11-30T18:02:47Z"
+    },
+    {
+     "id": "a1b94c13049a9e9c",
+     "publisher": "Crowdfund Insider",
+     "kind": "news",
+     "title": "BlackRock IBIT Drives $5.78 Billion Bitcoin ETF Outflows In November",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbjM4ck1tQ2E0YW41MDU5Z29Idk1ackV3SXRYVVVlak1LUndpSHgxYnRxYkVwR3NHV1NWd0RqOG91emtMZ1BJRW1CNFpVa2RjcGJ0eEJlYWN6MC1nbnJSTGQzN091T1VGOXM0cmQ2M3lJRkttVVJjU24zbnBscUlXMzFuQTNJVUdLNXVOOWVfYU1MQ3o2WV9mSi1vSUdvVWsxalAwSkJqR1NCZFZ0d0Z0MnNwMjhhYmc?oc=5",
+     "time": "2026-11-30T18:47:12Z"
+    },
+    {
+     "id": "36a27ddeda4eb3d5",
+     "publisher": "Traders Union",
+     "kind": "news",
+     "title": "Ethereum declines with ongoing US spot ETF redemptions and reduced institutional liquidity",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNHRIbmFGalc2RlNhRXlocDV4N1FsZ1ZOLU9SU0RMdEpNLUp5OHh0U3laTjk2VTZXc01MSWgxa1hxSEhUaURCYkpXVHJrNUVlZmUtdDJqcmRpSkw1RXhNb3lUQ0JMNkZfTW0tNGRfRDIxWWtDb0N3ai1zbnM3RUk3QWk4QUNtWFJsNzdGMzFqazI4dw?oc=5",
+     "time": "2026-11-30T18:41:34Z"
+    }
+   ]
+  },
+  {
+   "summary": "Broadcom stock pops after being named Morgan Stanley's top semiconductor pick, replacing NVIDIA.",
+   "category": "contract",
+   "firstSeen": "2026-11-30T16:19:21Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "AVGO": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Named top semiconductor pick by Morgan Stanley replacing NVIDIA"
+    },
+    "NVDA": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Replaced by Broadcom as top pick by Morgan Stanley"
+    }
+   },
+   "sources": [
+    {
+     "id": "5fbb5e74ed6ee1e8",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
+     "url": "https://247wallst.com/investing/2026/11/30/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-3/?.tsrc=rss",
+     "time": "2026-11-30T16:19:21Z"
+    },
+    {
+     "id": "cef461c0040d333d",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Why Broadcom Stock Popped Today",
+     "url": "https://www.fool.com/investing/2026/11/30/why-broadcom-stock-popped-today/?.tsrc=rss",
+     "time": "2026-11-30T18:11:47Z"
+    }
+   ]
+  },
   {
    "summary": "Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA.",
    "category": "earnings_beat",
@@ -9760,45 +10460,6 @@
      "title": "Houthis offer Saudi Arabia ceasefire deal through Oman",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWHJHS0hyN2ZpdFEzN2c4WE5QRE9iaVN6bmxqM0tfR3R4SFBBdjhmcndfTE9OaHZMZ2FTaFBOYnRyc1VwNFZEQnRGTXl3eDVabzBDOU45Q29qdnZKQm9tdUxqb1AyZlFOaEhhb1lkSm9BeDNLLUJTMWFHM2FTSGEwVHhyQ3NyUFFQTGNQUEpnWdIBlAFBVV95cUxQNnB6NER1cmRmZ2VTalZqVEJwaWpud2pXcXlFVG41R1lxclU5dHdwNFJWSFBQN3NnQ0g3N1ZoU1VqczJGeWpCemg3NVBvU0EwcGtQVFlGS1QtWGdOR21NX2RwUU80WnJleDVqcFRyWW95dU9SNlRweWJYbTZIOXExQS1MOWV3Rzg4MU5OeGVMVEdlOVha?oc=5",
      "time": "2026-11-30T12:59:27Z"
-    }
-   ]
-  },
-  {
-   "summary": "BlackRock's crypto ETFs post massive monthly outflows and Bitcoin trades lower near $60,000.",
-   "category": "crypto_negative",
-   "firstSeen": "2026-11-30T18:02:47Z",
-   "publishers": [
-    "Pluang",
-    "The Crypto Times"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Heavy ETF redemptions and persistent selling pressure weigh on Bitcoin"
-    },
-    "ETH/USD": {
-     "direction": "down",
-     "confidence": 0.65,
-     "why": "Broad crypto ETF outflows and negative sentiment drag down Ethereum"
-    }
-   },
-   "sources": [
-    {
-     "id": "b17a248a44190824",
-     "publisher": "Pluang",
-     "kind": "news",
-     "title": "Bitcoin drops 2% near $60,000 as Nasdaq and gol...",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPN0pCdmlZSERYeHlFTGJTckptemlja3ZHNGdHNXQtbTlyTzlJZVF3UXhXU2lqbjhGcTJCclhEZTNqb0hJMW9uX3pMS0EtbW9OazJ4dVYtQU5RRmNNUi1Bc1BrVEVjc0o0YngwVkViTDEzajhxTTdNdXFlb3AxUkducXVqQzRBRWdkU2dyQ19qZVhkdUJfNzBDV3dB?oc=5",
-     "time": "2026-11-30T18:08:18Z"
-    },
-    {
-     "id": "126169e85878941d",
-     "publisher": "The Crypto Times",
-     "kind": "news",
-     "title": "BlackRock’s Bitcoin and Ethereum ETFs Lose Nearly $6B in November",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOelhsNm1aTHNoTDNfOXZENXhEN2R2OUs4SGFJckk2Z2R4R25UNTI2em03WHJqbmFIa0hZTXUzalNObldLd2dORkh6SjExZFNwbEMxVFZOOEM1WnExRlhSUTk3RDNpV29xSUZqSkFZX2s3VVdCekNqZ29hTkNuU2FNY3dHS0R4S05uc3U3eHdGWEt0R2dQTFV4TkYtekM2VzcwTGVuWA?oc=5",
-     "time": "2026-11-30T18:02:47Z"
     }
    ]
   },
@@ -10011,43 +10672,6 @@
    ]
   },
   {
-   "summary": "Persistent expectations and economic commentary indicate the Federal Reserve may continue hiking or maintaining restrictive rates to combat inflation.",
-   "category": "central_bank_hawkish",
-   "firstSeen": "2026-11-30T16:56:31Z",
-   "publishers": [
-    "Axios",
-    "FXStreet",
-    "Mezha.net"
-   ],
-   "assets": {},
-   "sources": [
-    {
-     "id": "3643f7cafc03b3f8",
-     "publisher": "Mezha.net",
-     "kind": "news",
-     "title": "Why stock-market jitters may not stop Fed rate hikes",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQR3RHVHl6RjlyenNmSHFWWUxDZE9fem53anlXUjVPam5PQzN0SUw4cjRBQmRQMEhQZ2RLSi1QQTYyNk5JTEZ3SDhvRWFGcTZpYV9HaFBGWXA4YlloN3FxSGk5aHRDZnRHUUVMWkVwZnlmTHpub29jMV9MdzhKcmJHdVVGNWZOX01zUjQw?oc=5",
-     "time": "2026-11-30T17:04:26Z"
-    },
-    {
-     "id": "0838771a407a72d8",
-     "publisher": "FXStreet",
-     "kind": "news",
-     "title": "How much further can the US Dollar rally as Fed rate hike bets persist?",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxON0dKY2VDUEUydERKcnA3dFpRektvZG5vNTZkMTFpODdsSWh4NWZzZVRjcTU4d3dCRGZfSk1fSHBUZF9oS3BaYXlJU25mREtUdnFxTXUxdGhYbUVDNTJIZE9pdjJUUGl4WERudFNrdlBreDhpQ2NLaTNXZlg4NWhhN3FvSGhlTmFRQTk0UXZXOWtIc0NsVVNaaG9ZNWVEREVBcFVJSmZVXzlnZkdwTG5KS1Rvek42QQ?oc=5",
-     "time": "2026-11-30T16:58:23Z"
-    },
-    {
-     "id": "06a5372322b0f7c8",
-     "publisher": "Axios",
-     "kind": "news",
-     "title": "What a wobbling stock market means for Fed rate hikes",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE93LXpIZXNsclZ1UlpwN251b1FzdDZuMHZrWXV0ZUlzV0hWU0c4ZUFGamhVWW5nczREM2lvbWp5U1dXM2M5MUFhaVVnWnNBamc4Q2V4VkFQMkdOTVRhNEoyYzBxb0lpRW0zYjliMEJn?oc=5",
-     "time": "2026-11-30T16:56:31Z"
-    }
-   ]
-  },
-  {
    "summary": "Oil stocks face ongoing pressure as crude prices experience a significant monthly drop.",
    "category": "oil_supply",
    "firstSeen": "2026-11-30T16:38:54Z",
@@ -10074,121 +10698,6 @@
      "title": "Oil Stocks Under Pressure as Crude Prices Fall 20% in November: CVX, OXY, SHEL",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMjBhYXEzc2h1bkhrVHJ3N3VHb0p6a2RMNnU3YWVPbDVzdHF6LXNBdGRYZ3hPV0I4eFgwRWdyNWVhR1pqRXA0eWo4cXU2SVl0bGtNWDZCeGlCT0RvenRjLTVYVFV5R29XdGVlcDF1Z0luemVKb0pNdWUzZ3IwX2JNMndEdlROSHZVT2lmZjZuUVotdzltcE9ZaGpIeEZfdWtOQ3ZpaEdJdw?oc=5",
      "time": "2026-11-30T16:38:54Z"
-    }
-   ]
-  },
-  {
-   "summary": "Broadcom shares rose 4% after Morgan Stanley named it their top semiconductor pick, replacing NVIDIA.",
-   "category": "contract",
-   "firstSeen": "2026-11-30T16:19:21Z",
-   "publishers": [
-    "Yahoo Finance"
-   ],
-   "assets": {
-    "AVGO": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Named top semiconductor pick by Morgan Stanley, driving strong early buying"
-    },
-    "NVDA": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Replaced by Broadcom as top pick by Morgan Stanley"
-    }
-   },
-   "sources": [
-    {
-     "id": "5fbb5e74ed6ee1e8",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
-     "url": "https://247wallst.com/investing/2026/11/30/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-3/?.tsrc=rss",
-     "time": "2026-11-30T16:19:21Z"
-    }
-   ]
-  },
-  {
-   "summary": "CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs deployed under Meta's contract, providing a hardware and infrastructure tailwind.",
-   "category": "contract",
-   "firstSeen": "2026-11-30T13:25:18Z",
-   "publishers": [
-    "Yahoo Finance"
-   ],
-   "assets": {
-    "META": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Major AI computing infrastructure expansion backed by GPU deployment secures compute capacity."
-    },
-    "NVDA": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Large-scale debt financing directly backing massive Nvidia GPU purchases for data centers."
-    }
-   },
-   "sources": [
-    {
-     "id": "042e640c0b31368c",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "CoreWeave Seeks $4.3 Billion Loan to Finance AI Infrastructure Supporting Meta Computing Contract",
-     "url": "https://investorshub.advfn.com/market-news/article/40866/coreweave-seeks-4-3-billion-loan-to-finance-ai-infrastructure-supporting-meta-computing-contract?.tsrc=rss",
-     "time": "2026-11-30T13:25:18Z"
-    },
-    {
-     "id": "6265158597c7c70a",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "CoreWeave Reportedly Launches $4.3B Loan Sale To Finance Nvidia GPUs",
-     "url": "https://stocktwits.com/news-articles/markets/equity/core-weave-reportedly-launches-4-3-b-loan-sale-to-finance-nvidia-gp-us/cNR4kvbR985?.tsrc=rss",
-     "time": "2026-11-30T16:15:39Z"
-    }
-   ]
-  },
-  {
-   "summary": "Abbott Laboratories has reduced its fiscal 2026 sales-growth guidance to approximately 6%.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-11-30T11:06:54Z",
-   "publishers": [
-    "Yahoo Finance",
-    "fiscal.ai"
-   ],
-   "assets": {
-    "MRK": {
-     "direction": "down",
-     "confidence": 0.8,
-     "why": "Clinical trial failure and safety concerns are negative for pharma stocks."
-    },
-    "ABT": {
-     "direction": "down",
-     "confidence": 0.8,
-     "why": "Guidance cut directly weighs on the stock price."
-    }
-   },
-   "sources": [
-    {
-     "id": "a0b12204390261fb",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "What Is Merck (MRK) Signaling By Scrapping Nemtabrutinib And Fighting In Europe?",
-     "url": "https://finance.yahoo.com/healthcare/articles/merck-mrk-signaling-scrapping-nemtabrutinib-110654962.html?.tsrc=rss",
-     "time": "2026-11-30T11:06:54Z"
-    },
-    {
-     "id": "5a6523303974ce71",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "Johnson & Johnson (JNJ) Loses Louisiana Appeal Over Baby Powder Asbestos Verdict",
-     "url": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-jnj-loses-louisiana-130838559.html?.tsrc=rss",
-     "time": "2026-11-30T13:08:38Z"
-    },
-    {
-     "id": "b78780dcc5cb0862",
-     "publisher": "fiscal.ai",
-     "kind": "news",
-     "title": "Abbott Laboratories Lowers Fiscal 2026 Sales-Growth Forecast",
-     "url": "https://www.barchart.com/story/news/9052870/how-is-abbott-s-stock-performance-compared-to-other-healthcare-stocks",
-     "time": "2026-11-30T16:01:41Z"
     }
    ]
   }
