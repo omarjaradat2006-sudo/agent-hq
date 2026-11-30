@@ -101,7 +101,7 @@ class QuotaOut(RuntimeError):
     """Every model on this key is out of daily quota until midnight Pacific (3 AM Toronto)."""
 
 
-def _req(method, path, body=None, timeout=180):
+def _req_guarded(method, path, body=None, timeout=180):
     url = f"{BASE}/{path}"
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method,
@@ -170,7 +170,7 @@ def order(lite=False):
     return [m for m in ms if m not in done]
 
 
-def generate(prompt, system=None, search=False, json_out=False, temperature=0.8, retries=2, gen_extra=None, lite=False):
+def _generate_guarded(prompt, system=None, search=False, json_out=False, temperature=0.8, retries=2, gen_extra=None, lite=False):
     """Returns (text, sources). sources = [(title, url)] from Google Search grounding.
     Tries each model in order(); on 429/503 moves to the next model. A model out of daily quota is not retried
     today; if every model is out, raises QuotaOut right away instead of waiting and trying again."""
@@ -228,6 +228,89 @@ def generate(prompt, system=None, search=False, json_out=False, temperature=0.8,
             time.sleep(4)
         if not order(lite):
             raise QuotaOut(f"key #{key_hash()} is out of daily quota on every model until 3 AM Toronto. Last error: {last}")
+        if rnd < retries - 1:
+            print("All models busy, waiting 60s", flush=True)
+            time.sleep(60)
+    raise RuntimeError("All Gemini models failed. Last error: " + str(last))
+
+
+def guard_on():
+    """The quota guard is only for the Agent HQ team jobs (they all set AGENT_JOB). Anything else that imports this
+    file, like the trading bot, gets the exact original behaviour (no counting, no model skipping, no early stop)."""
+    return bool(os.environ.get("AGENT_JOB"))
+
+
+def _req(method, path, body=None, timeout=180):
+    return (_req_guarded if guard_on() else _req_classic)(method, path, body, timeout)
+
+
+def generate(prompt, system=None, search=False, json_out=False, temperature=0.8, retries=2, gen_extra=None, lite=False):
+    if guard_on():
+        return _generate_guarded(prompt, system, search, json_out, temperature, retries, gen_extra, lite)
+    return _generate_classic(prompt, system, search, json_out, temperature, retries, gen_extra)
+
+
+# ---- original client (unchanged since before Nov 30 2026), used when guard_on() is False ----
+def _req_classic(method, path, body=None, timeout=180):
+    url = f"{BASE}/{path}"
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode())
+
+
+def _generate_classic(prompt, system=None, search=False, json_out=False, temperature=0.8, retries=2, gen_extra=None):
+    """Returns (text, sources). sources = [(title, url)] from Google Search grounding.
+    Tries each model in models(); on 429/503 moves to the next model."""
+    parts = prompt if isinstance(prompt, list) else [{"text": prompt}]   # a list = text + video/image parts
+    body = {"contents": [{"role": "user", "parts": parts}],
+            "generationConfig": {"temperature": temperature, **(gen_extra or {})}}   # gen_extra e.g. {"mediaResolution": "MEDIA_RESOLUTION_LOW"}
+    if system:
+        body["systemInstruction"] = {"parts": [{"text": system}]}
+    if search:
+        body["tools"] = [{"google_search": {}}]
+    if json_out and not search:
+        body["generationConfig"]["responseMimeType"] = "application/json"
+    last = None
+    for rnd in range(retries):
+        for name in list(models()):
+            try:
+                r = _req_classic("POST", f"models/{name}:generateContent", body)
+                cand = (r.get("candidates") or [{}])[0]
+                text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+                meta = cand.get("groundingMetadata") or {}
+                sources = [(c["web"].get("title", ""), c["web"].get("uri", ""))
+                           for c in meta.get("groundingChunks", []) if "web" in c]
+                if not text.strip():
+                    raise RuntimeError(f"empty reply: {json.dumps(r)[:300]}")
+                if name != models()[0]:
+                    print(f"(answered by {name})", flush=True)
+                return text, sources
+            except urllib.error.HTTPError as e:
+                full = e.read().decode()
+                msg = full[:300]
+                last = f"Gemini HTTP {e.code} on {name}: {msg}"
+                if e.code == 429:   # record WHICH limit was hit (per-minute burst vs daily cap) so the schedule can be tuned
+                    kind = ",".join(sorted(set(re.findall(r"(PerDay|PerMinute|PerHour)", full)))) or "unknown"
+                    import hashlib
+                    key = hashlib.sha1((os.environ.get("GEMINI_API_KEY") or "").encode()).hexdigest()[:6]
+                    line = f"{time.strftime('%F %T')} QUOTA {kind} model={name} key#{key} search={search} job={os.environ.get('AGENT_JOB', '?')}"
+                    print(line, flush=True)
+                    try:
+                        with open(os.path.expanduser("~/logs/quota.log"), "a") as f:
+                            f.write(line + "\n")
+                    except OSError:
+                        pass
+                print(f"Gemini {e.code} on {name}, trying next model", flush=True)
+                if e.code in (429, 503) and len(_model) > 1:  # out of quota / overloaded: stop trying it first this run
+                    _model.remove(name); _model.append(name)
+                if e.code not in (429, 500, 503, 404, 400):
+                    raise RuntimeError(last)
+            except (urllib.error.URLError, TimeoutError, RuntimeError) as e:
+                last = f"{name}: {e}"
+                print("Gemini error on", name, "-", str(e)[:150], flush=True)
+            time.sleep(4)
         if rnd < retries - 1:
             print("All models busy, waiting 60s", flush=True)
             time.sleep(60)
