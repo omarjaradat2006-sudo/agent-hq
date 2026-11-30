@@ -189,10 +189,14 @@ def main():
     patch["viralRefs"] = {"date": str(TODAY), "createdAt": ISO, "items": refs, "note": note}
     patch["refInboxDone"] = inbox
     patch["log"].append({"t": ISO, "agent": "Reference Scout", "msg": note})
+    errors = {}   # one step failing (usually Gemini quota) must never stop the rest from saving
     if RESEARCH_DAY:
-        patch["review"] = review_step(state, metrics)
-        state["review"] = patch["review"]
-        patch["log"].append({"t": ISO, "agent": "Performance Reviewer", "msg": patch["review"].get("headline", "Review done")})
+        try:
+            patch["review"] = review_step(state, metrics)
+            state["review"] = patch["review"]
+            patch["log"].append({"t": ISO, "agent": "Performance Reviewer", "msg": patch["review"].get("headline", "Review done")})
+        except Exception as e:
+            errors["reviewer"] = f"Review skipped today: {str(e)[:120]}"; print("review failed:", e, flush=True)
     if refs:   # the references replace the old web research + plain scripts (saves 2 Gemini calls)
         patch["research"] = {"date": str(TODAY), "createdAt": ISO, "items": [
             {"title": r["title"] or r["yourVersion"].get("title", ""), "creator": r["creator"], "url": r["url"],
@@ -203,9 +207,12 @@ def main():
         rd = f"Viral references: {note}"
     else:
         if RESEARCH_DAY:
-            patch["research"] = research_step(state, metrics)
-            state.setdefault("research", []).insert(0, patch["research"])
-            patch["log"].append({"t": ISO, "agent": "Analyst", "msg": f"Found {len(patch['research']['items'])} things working right now"})
+            try:
+                patch["research"] = research_step(state, metrics)
+                state.setdefault("research", []).insert(0, patch["research"])
+                patch["log"].append({"t": ISO, "agent": "Analyst", "msg": f"Found {len(patch['research']['items'])} things working right now"})
+            except Exception as e:
+                errors["analyst"] = f"Research skipped today: {str(e)[:120]}"; print("research failed:", e, flush=True)
         rd = "No verified references today, so these are plain fallback scripts"
         last_err = None
         for _ in range(3):
@@ -216,15 +223,19 @@ def main():
             except Exception as e:
                 last_err = e; print("retrying write:", e, flush=True)
         else:
-            raise RuntimeError(f"Copywriter failed 3 times: {last_err}")
+            ideas, raw = [], {"strategy": "No scripts today (Gemini unavailable)"}
+            errors["copywriter"] = f"Couldn't write scripts today: {str(last_err)[:120]}"
     patch["ideas"] = ideas
-    patch["brief"] = brief(state, ideas)
+    try:
+        patch["brief"] = brief(state, ideas)
+    except Exception as e:
+        print("brief failed:", e, flush=True)
     patch["log"] += [{"t": ISO, "agent": "Strategist", "msg": raw.get("strategy", "Picked 3 angles")[:200]},
                      {"t": ISO, "agent": "Copywriter", "msg": f"Wrote {len(ideas)} scripts: " + "; ".join(i["title"] for i in ideas)}]
     for aid, doing in [("reviewer", rd), ("analyst", rd), ("strategist", raw.get("strategy", "")[:120]),
                        ("copywriter", f"Wrote {len(ideas)} scripts" + (" from viral references" if refs else " (fallback, no references)")),
                        ("scout", note)]:
-        patch["agents"][aid] = {"status": "ok", "doing": doing, "lastRun": ISO, "nextRun": nxt}
+        patch["agents"][aid] = {"status": "error" if aid in errors else "ok", "doing": errors.get(aid, doing), "lastRun": ISO, "nextRun": nxt}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(patch, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("Wrote", OUT, "-", ", ".join(i["title"] for i in ideas))
