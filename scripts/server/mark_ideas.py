@@ -21,6 +21,7 @@ STATE = os.path.join(HQ, "data", "youtube", "state.json")
 
 def norm(t):
     t = re.sub(r"#\S+", "", str(t or "").lower())
+    t = re.sub(r"^\s*(bounce theory|ambient escape)\s*[:\-\u2013|]\s*", "", t)   # daily.py drops the channel-name prefix
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
 
 

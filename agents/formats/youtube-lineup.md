@@ -134,6 +134,12 @@ Scenes (bodies: earth moon mars venus mercury jupiter saturn uranus neptune plut
 ```
 
 ## Omar's inspo templates (added 2026-11-29): use them a lot, and keep making MORE like them
+TITLES for these (Omar, 2026-11-30): say in plain words what the viewer SEES, as a hook. Never put the channel name ("Bounce Theory:") in a title and never use the
+template's code name or made-up jargon ("Cup Grid Cascade & Ball Dispersion" is wrong). The server adds the right hashtags itself. Good examples:
+- hiw_toilet: "What actually happens when you flush 🚽"   hiw_lock: "How a key really opens a lock 🔑"   hiw_engine: "Inside a car engine, slowed down ⚙️"
+- card_reader / card_reader2: "What happens inside an ATM when you insert your card 💳"   hiw_watch: "How a watch ticks without a battery ⌚"
+- cup_grid / split_cups: "Can you keep your eye on the gold ball? 👀" / "Track BOTH balls at once… impossible? 🤯"
+- rps_arena: "Rock vs Paper vs Scissors: who survives? ✂️"   floor_race / speed_squares: "Pick a colour before the race starts 🏁"
 These come from videos Omar picked himself, so they are the channel's direction. Bounce Theory:
 `cave_swarm`, `blade_double`, `card_reader`, `card_reader2`, `cup_grid`, `split_cups`, `string_orbs`, `speed_squares`, `double_month`, `rps_arena`, `floor_race`,
 and the how-it-works series `hiw_lock`, `hiw_toilet`, `hiw_pen`, `hiw_vending`, `hiw_engine`, `hiw_watch`. Ambient Escape: `explainer_blocky` (the Lego explainer).
