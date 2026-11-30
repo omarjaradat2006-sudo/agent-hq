@@ -468,7 +468,7 @@
    "file": null,
    "note": "FIX THE LEGO (blocky) FORMAT so Ambient Escape gets 2-3 Lego videos EVERY day. It has never posted one: blocky.py only has one fixed script (halal_rules) with scenes made for that topic, and the lineup never schedules it. Do it in bounce-engine (ambient/blocky.py, ambient/plan.py build_blocky/kind_of): 1) a reusable library of blocky village/farm scenes for everyday Islamic topics (praying, wudu, charity, helping parents, sharing food, smiling, reading Quran, planting a tree, visiting the sick, honesty at a market stall, patience in a queue, saying salam), same look and voice as the halal video; 2) when no fixed script fits, Gemini writes the script in the same schema using only library scene names, with check_ref + the meaning check on every claim; 3) test 3 Gemini-written topics end to end; 4) in agent-hq agents/formats/youtube-lineup.md: every Ambient lineup gets 2-3 'explainer_blocky' slots (topic in title/note), inside the 12 explainers. Put a sample of each test topic on this card (status built); Omar approves, then push.",
    "addedAt": "2026-11-29T20:35:50Z",
-   "status": "built",
+   "status": "approved",
    "kind": "ambient",
    "analysis": {
     "kind": "fact",
@@ -502,7 +502,8 @@
    "explain": "Lego/blocky is now a daily Ambient format (bounce-engine ambient/blocky.py + plan.py; agent-hq youtube-lineup.md: 2-3 'explainer_blocky' slots inside the 12 explainers). New scene LIBRARY of 18 village scenes (pray, wudu, charity, help_parent, share_food, smile, salam, read_quran, plant_tree, visit_sick, market_honest, queue_patience, directions, remove_harm, share_water, dua, parents_talk, village) in the same look and voice as the halal video; when no hand-written script fits, Gemini writes one using only library scene names (unknown names snap to the closest), every reference is checked against the real texts and every claim goes through the meaning check (3 tries with feedback). 3 test topics: 4 kinds of charity that cost nothing (Tirmidhi 1956), Plant a tree, earn charity (Bukhari 2320), Not even 'uff' to your parents (Quran 17:23-24).",
    "updatedAt": "2026-11-29T19:40:47-05:00",
    "builtAt": "2026-11-29T19:40:47-05:00",
-   "builtBy": "Claude Code"
+   "builtBy": "Claude Code",
+   "decidedAt": "2026-11-30T00:45:29.618Z"
   }
  ]
 }
