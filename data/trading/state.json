@@ -1,25 +1,26 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $7,173.97 since start · 40 trades · holding: nothing (all cash)",
+  "line": "Down $6,622.80 since start · 42 trades · holding: HLAL, SPUS",
   "rulesMode": "ultra",
-  "top": "Down $7,173.97 since start (-7.17%) · just holding SPY would be -3.24%",
+  "top": "Down $6,622.80 since start (-6.62%) · just holding SPY would be -3.01%",
   "up": false,
   "holding": [
-   "Nothing right now (all cash)."
+   "HLAL: buy order sent, waiting to fill",
+   "SPUS: buy order sent, waiting to fill"
   ],
   "today": [
-   "Sold HLAL (bad news: Odds of a December Fed rate hike surge to 98.4% per CME Group, sustaining hawkis): lost $636.85.",
-   "Sold SPUS (bad news: Odds of a December Fed rate hike surge to 98.4% per CME Group, sustaining hawkis): made $156.80.",
-   "Scanned the news 80 times today: read 3412 headlines, found 84 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
-   "Passed on XRP/USD: already $69,396 invested (max 75% of $92,596).",
-   "Safety rules that stepped in: max invested (x23), bad news exit (x2)."
+   "Bought HLAL after the news: Core holding: rides the whole (halal) market.",
+   "Bought SPUS after the news: Core holding: rides the whole (halal) market.",
+   "Scanned the news 40 times today: read 3554 headlines, found 106 that could move a stock or coin it's allowed to trade.",
+   "Passed on AAPL, AMZN, CVX, META, MU: order failed: not enough cash for one share.",
+   "Safety rules that stepped in: stock entry window (x72), cash only no margin (x36)."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-11-30T01:08:02Z"
+  "lastScan": "2026-11-30T14:44:12Z"
  },
  "hired": true,
- "updatedAt": "2026-11-30T01:08:09Z",
+ "updatedAt": "2026-11-30T14:44:30Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -27,8 +28,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 26 new headlines/posts, 1 market-moving stories",
-   "lastRun": "2026-11-30T01:08:08Z"
+   "doing": "Read 11 new headlines/posts, 0 market-moving stories",
+   "lastRun": "2026-11-30T14:44:15Z"
   },
   {
    "id": "analyst",
@@ -66,9 +67,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
-   "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2026-11-29T21:21:23Z"
+   "status": "working",
+   "doing": "Order for OXY failed: not enough cash for one share",
+   "lastRun": "2026-11-30T14:44:29Z"
   },
   {
    "id": "coins",
@@ -82,12 +83,482 @@
    "id": "screener",
    "name": "Halal Screener",
    "role": "Weekly Shariah screen",
-   "status": "ok",
-   "doing": "Halal screen done: 73 stocks + 9 coins pass, 17 rejected",
-   "lastRun": "2026-11-28T23:20:21Z"
+   "status": "idle",
+   "doing": "",
+   "lastRun": null
   }
  ],
  "log": [
+  {
+   "t": "2026-11-30T14:44:29Z",
+   "agent": "Trader",
+   "msg": "Order for OXY failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:29Z",
+   "agent": "Trader",
+   "msg": "Order for OXY failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:28Z",
+   "agent": "Trader",
+   "msg": "Order for OXY failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:28Z",
+   "agent": "Trader",
+   "msg": "Order for OXY failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:28Z",
+   "agent": "Trader",
+   "msg": "Order for PLTR failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:28Z",
+   "agent": "Trader",
+   "msg": "Order for PLTR failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:27Z",
+   "agent": "Trader",
+   "msg": "Order for PLTR failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:27Z",
+   "agent": "Trader",
+   "msg": "Order for PLTR failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:27Z",
+   "agent": "Trader",
+   "msg": "Order for PLTR failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:27Z",
+   "agent": "Trader",
+   "msg": "Order for PLTR failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:26Z",
+   "agent": "Trader",
+   "msg": "Order for PLTR failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:26Z",
+   "agent": "Trader",
+   "msg": "Order for CVX failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:26Z",
+   "agent": "Trader",
+   "msg": "Order for CVX failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:26Z",
+   "agent": "Trader",
+   "msg": "Order for CVX failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:25Z",
+   "agent": "Trader",
+   "msg": "Order for CVX failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:25Z",
+   "agent": "Trader",
+   "msg": "Order for CVX failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:25Z",
+   "agent": "Trader",
+   "msg": "Order for CVX failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:25Z",
+   "agent": "Trader",
+   "msg": "Order for CVX failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:24Z",
+   "agent": "Trader",
+   "msg": "Order for CVX failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:24Z",
+   "agent": "Trader",
+   "msg": "Order for SMCI failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:24Z",
+   "agent": "Trader",
+   "msg": "Order for AMZN failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:24Z",
+   "agent": "Trader",
+   "msg": "Order for AMZN failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "agent": "Trader",
+   "msg": "Order for AAPL failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "agent": "Trader",
+   "msg": "Order for TSLA failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "agent": "Trader",
+   "msg": "Order for TSLA failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "agent": "Trader",
+   "msg": "Order for META failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "agent": "Trader",
+   "msg": "Order for MU failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:22Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:22Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:22Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:22Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:21Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:21Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:21Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:21Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:20Z",
+   "agent": "Trader",
+   "msg": "Order for XOM failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-11-30T14:44:15Z",
+   "agent": "Trader",
+   "msg": "Core holding: putting $35,003 into SPUS, HLAL (target $35,003 = 50% of the budget)"
+  },
+  {
+   "t": "2026-11-30T14:44:15Z",
+   "agent": "News Scout",
+   "msg": "Read 11 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T14:39:11Z",
+   "agent": "Market Study",
+   "msg": "Market study: 19 of 82 names in uptrends; picks ABBV, COST, CVX, PG, REGN; Stock market is in an uptrend (SPY over its 200-day average); coins in a downtrend, no new coin buys"
+  },
+  {
+   "t": "2026-11-30T14:39:10Z",
+   "agent": "News Scout",
+   "msg": "Read 9 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T14:34:07Z",
+   "agent": "News Scout",
+   "msg": "Read 171 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T14:18:49Z",
+   "agent": "News Scout",
+   "msg": "Read 242 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T14:03:05Z",
+   "agent": "News Scout",
+   "msg": "Read 110 new headlines/posts, 7 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T13:47:52Z",
+   "agent": "News Scout",
+   "msg": "Read 76 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T13:32:41Z",
+   "agent": "News Scout",
+   "msg": "Read 105 new headlines/posts, 8 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T13:17:25Z",
+   "agent": "News Scout",
+   "msg": "Read 201 new headlines/posts, 7 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T13:02:10Z",
+   "agent": "News Scout",
+   "msg": "Read 77 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T12:46:16Z",
+   "agent": "News Scout",
+   "msg": "Read 182 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T12:31:05Z",
+   "agent": "News Scout",
+   "msg": "Read 81 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T12:15:55Z",
+   "agent": "News Scout",
+   "msg": "Read 100 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T12:00:41Z",
+   "agent": "News Scout",
+   "msg": "Read 99 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T11:45:14Z",
+   "agent": "News Scout",
+   "msg": "Read 132 new headlines/posts, 7 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T11:29:48Z",
+   "agent": "News Scout",
+   "msg": "Read 110 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T11:14:04Z",
+   "agent": "News Scout",
+   "msg": "Read 109 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T10:58:53Z",
+   "agent": "News Scout",
+   "msg": "Read 76 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T10:43:43Z",
+   "agent": "News Scout",
+   "msg": "Read 92 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T10:28:30Z",
+   "agent": "News Scout",
+   "msg": "Read 78 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T10:13:14Z",
+   "agent": "News Scout",
+   "msg": "Read 99 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T09:57:52Z",
+   "agent": "News Scout",
+   "msg": "Read 95 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T09:42:39Z",
+   "agent": "News Scout",
+   "msg": "Read 94 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T09:27:31Z",
+   "agent": "News Scout",
+   "msg": "Read 86 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T09:12:24Z",
+   "agent": "News Scout",
+   "msg": "Read 117 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T08:57:12Z",
+   "agent": "News Scout",
+   "msg": "Read 81 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T08:42:00Z",
+   "agent": "News Scout",
+   "msg": "Read 64 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T08:26:53Z",
+   "agent": "News Scout",
+   "msg": "Read 68 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T08:11:46Z",
+   "agent": "News Scout",
+   "msg": "Read 101 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T07:56:37Z",
+   "agent": "News Scout",
+   "msg": "Read 50 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T07:41:30Z",
+   "agent": "News Scout",
+   "msg": "Read 58 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T07:26:23Z",
+   "agent": "News Scout",
+   "msg": "Read 86 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T07:11:13Z",
+   "agent": "News Scout",
+   "msg": "Read 74 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T06:55:58Z",
+   "agent": "News Scout",
+   "msg": "Read 64 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T06:40:50Z",
+   "agent": "News Scout",
+   "msg": "Read 62 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T06:25:44Z",
+   "agent": "News Scout",
+   "msg": "Read 67 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T06:10:36Z",
+   "agent": "News Scout",
+   "msg": "Read 53 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T05:55:28Z",
+   "agent": "News Scout",
+   "msg": "Read 35 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T05:40:21Z",
+   "agent": "News Scout",
+   "msg": "Read 46 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T05:25:14Z",
+   "agent": "News Scout",
+   "msg": "Read 41 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T05:10:05Z",
+   "agent": "News Scout",
+   "msg": "Read 52 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T04:54:57Z",
+   "agent": "News Scout",
+   "msg": "Read 27 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T04:39:50Z",
+   "agent": "News Scout",
+   "msg": "Read 42 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T04:24:42Z",
+   "agent": "News Scout",
+   "msg": "Read 35 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T04:09:36Z",
+   "agent": "News Scout",
+   "msg": "Read 44 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T03:54:28Z",
+   "agent": "News Scout",
+   "msg": "Read 29 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T03:39:21Z",
+   "agent": "News Scout",
+   "msg": "Read 38 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T03:24:14Z",
+   "agent": "News Scout",
+   "msg": "Read 42 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T03:09:07Z",
+   "agent": "News Scout",
+   "msg": "Read 33 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T02:53:59Z",
+   "agent": "News Scout",
+   "msg": "Read 32 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T02:38:53Z",
+   "agent": "News Scout",
+   "msg": "Read 42 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T02:23:46Z",
+   "agent": "News Scout",
+   "msg": "Read 34 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T02:08:38Z",
+   "agent": "News Scout",
+   "msg": "Read 88 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T01:53:31Z",
+   "agent": "News Scout",
+   "msg": "Read 38 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T01:38:25Z",
+   "agent": "News Scout",
+   "msg": "Read 28 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T01:23:19Z",
+   "agent": "News Scout",
+   "msg": "Read 54 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T01:08:12Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-11-30T01:08:08Z",
    "agent": "News Scout",
@@ -367,498 +838,28 @@
    "t": "2026-11-29T13:15:43Z",
    "agent": "News Scout",
    "msg": "Read 59 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T13:00:36Z",
-   "agent": "News Scout",
-   "msg": "Read 31 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T12:45:28Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T12:30:22Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T12:15:14Z",
-   "agent": "News Scout",
-   "msg": "Read 62 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T12:00:05Z",
-   "agent": "News Scout",
-   "msg": "Read 49 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T11:44:58Z",
-   "agent": "News Scout",
-   "msg": "Read 49 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T11:29:49Z",
-   "agent": "News Scout",
-   "msg": "Read 46 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T11:13:59Z",
-   "agent": "News Scout",
-   "msg": "Read 74 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T10:58:42Z",
-   "agent": "News Scout",
-   "msg": "Read 52 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T10:43:29Z",
-   "agent": "News Scout",
-   "msg": "Read 46 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T10:28:16Z",
-   "agent": "News Scout",
-   "msg": "Read 43 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T10:13:03Z",
-   "agent": "News Scout",
-   "msg": "Read 84 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T09:57:43Z",
-   "agent": "News Scout",
-   "msg": "Read 45 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T09:42:35Z",
-   "agent": "News Scout",
-   "msg": "Read 52 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T09:27:29Z",
-   "agent": "News Scout",
-   "msg": "Read 42 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T09:12:21Z",
-   "agent": "News Scout",
-   "msg": "Read 76 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T08:57:13Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T08:41:54Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T08:26:40Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T08:11:31Z",
-   "agent": "News Scout",
-   "msg": "Read 103 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T07:56:23Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T07:41:16Z",
-   "agent": "News Scout",
-   "msg": "Read 40 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T07:26:09Z",
-   "agent": "News Scout",
-   "msg": "Read 39 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T07:10:50Z",
-   "agent": "News Scout",
-   "msg": "Read 40 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T06:55:43Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T06:40:34Z",
-   "agent": "News Scout",
-   "msg": "Read 32 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T06:25:27Z",
-   "agent": "News Scout",
-   "msg": "Read 43 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T06:10:19Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T05:55:07Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T05:39:58Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T05:24:15Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T05:08:59Z",
-   "agent": "News Scout",
-   "msg": "Read 39 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T04:53:42Z",
-   "agent": "News Scout",
-   "msg": "Read 28 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T04:38:36Z",
-   "agent": "News Scout",
-   "msg": "Read 32 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T04:23:28Z",
-   "agent": "News Scout",
-   "msg": "Read 33 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T04:08:13Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T03:52:58Z",
-   "agent": "News Scout",
-   "msg": "Read 26 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T03:37:51Z",
-   "agent": "News Scout",
-   "msg": "Read 28 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T03:22:45Z",
-   "agent": "News Scout",
-   "msg": "Read 23 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T03:07:38Z",
-   "agent": "News Scout",
-   "msg": "Read 47 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T02:52:31Z",
-   "agent": "News Scout",
-   "msg": "Read 33 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T02:37:25Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T02:22:17Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T02:07:09Z",
-   "agent": "News Scout",
-   "msg": "Read 96 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T01:51:55Z",
-   "agent": "News Scout",
-   "msg": "Read 17 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T01:36:49Z",
-   "agent": "News Scout",
-   "msg": "Read 15 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T01:21:41Z",
-   "agent": "News Scout",
-   "msg": "Read 26 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T01:06:35Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-11-29T01:06:32Z",
-   "agent": "News Scout",
-   "msg": "Read 39 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T00:51:25Z",
-   "agent": "News Scout",
-   "msg": "Read 31 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T00:36:19Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T00:21:13Z",
-   "agent": "News Scout",
-   "msg": "Read 42 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T00:05:58Z",
-   "agent": "News Scout",
-   "msg": "Read 37 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T23:50:51Z",
-   "agent": "News Scout",
-   "msg": "Read 24 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T23:35:42Z",
-   "agent": "News Scout",
-   "msg": "Read 43 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T23:20:27Z",
-   "agent": "News Scout",
-   "msg": "Read 32 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T23:20:21Z",
-   "agent": "Halal Screener",
-   "msg": "Halal screen done: 73 stocks + 9 coins pass, 17 rejected"
-  },
-  {
-   "t": "2026-11-28T23:19:27Z",
-   "agent": "Halal Screener",
-   "msg": "Re-running the weekly halal screen"
-  },
-  {
-   "t": "2026-11-28T23:04:25Z",
-   "agent": "News Scout",
-   "msg": "Read 31 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T22:49:19Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T22:34:11Z",
-   "agent": "News Scout",
-   "msg": "Read 34 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T22:19:02Z",
-   "agent": "News Scout",
-   "msg": "Read 33 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T22:03:52Z",
-   "agent": "News Scout",
-   "msg": "Read 33 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T21:48:44Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T21:33:37Z",
-   "agent": "News Scout",
-   "msg": "Read 32 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T21:18:32Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-11-28T21:18:28Z",
-   "agent": "News Scout",
-   "msg": "Read 28 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T21:03:19Z",
-   "agent": "News Scout",
-   "msg": "Read 49 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T20:48:10Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T20:33:03Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T20:17:56Z",
-   "agent": "News Scout",
-   "msg": "Read 44 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T20:02:50Z",
-   "agent": "News Scout",
-   "msg": "Read 61 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T19:47:41Z",
-   "agent": "News Scout",
-   "msg": "Read 24 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T19:32:33Z",
-   "agent": "News Scout",
-   "msg": "Read 48 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T19:17:26Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T19:02:20Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-11-28T19:02:17Z",
-   "agent": "News Scout",
-   "msg": "Read 32 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T18:47:10Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T18:32:04Z",
-   "agent": "News Scout",
-   "msg": "Read 28 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T18:16:57Z",
-   "agent": "News Scout",
-   "msg": "Read 48 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T18:01:50Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T17:46:39Z",
-   "agent": "News Scout",
-   "msg": "Read 1 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T17:31:34Z",
-   "agent": "News Scout",
-   "msg": "Read 1 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T17:01:28Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-11-28T17:01:25Z",
-   "agent": "News Scout",
-   "msg": "Read 17 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T17:01:20Z",
-   "agent": "News Scout",
-   "msg": "Google News is rate-limiting this server: pausing it for 1 hour"
-  },
-  {
-   "t": "2026-11-28T16:46:10Z",
-   "agent": "News Scout",
-   "msg": "Read 54 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T16:30:58Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T16:15:50Z",
-   "agent": "News Scout",
-   "msg": "Read 52 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T16:00:41Z",
-   "agent": "News Scout",
-   "msg": "Read 28 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T15:45:33Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T15:30:26Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T15:15:20Z",
-   "agent": "News Scout",
-   "msg": "Read 33 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-28T15:00:15Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
   }
  ],
  "brief": {
-  "date": "Sun Nov 29",
-  "createdAt": "2026-11-30T01:08:09Z",
-  "headline": "Paper account +$230 today (+0.25%), -7.17% total vs SPY -3.24% · 0 open",
-  "summary": "2 trade(s) closed today, 12/40 winners overall. TradingAgents checks used today: 0/5.",
+  "date": "Mon Nov 30",
+  "createdAt": "2026-11-30T14:44:30Z",
+  "headline": "Paper account +$781 today (+0.84%), -6.62% total vs SPY -3.01% · 2 open",
+  "summary": "0 trade(s) closed today, 12/40 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 92826.03,
-  "cash": 23199.66,
+  "equity": 93377.2,
+  "cash": 57401.8,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": 230.3,
-  "dayPct": 0.25,
-  "totalPnl": -7173.97,
-  "totalPct": -7.17,
-  "spyPct": -3.24,
-  "vsSpyPct": -3.94
+  "dayPnl": 781.47,
+  "dayPct": 0.84,
+  "totalPnl": -6622.8,
+  "totalPct": -6.62,
+  "spyPct": -3.01,
+  "vsSpyPct": -3.61
  },
  "status": {
   "killed": false,
@@ -866,7 +867,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-11-30T01:08:06Z",
+   "at": "2026-11-30T14:33:59Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -874,13 +875,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-11-30T01:08:06Z",
-    "tickers": 38,
+    "at": "2026-11-30T14:33:59Z",
+    "tickers": 29,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-11-30T01:08:06Z",
+    "at": "2026-11-30T14:34:00Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -892,1160 +893,343 @@
   },
   "alert": null
  },
- "positions": [],
+ "positions": [
+  {
+   "id": "ahq-core-HLAL-20261130144415",
+   "symbol": "HLAL",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "core",
+   "entryOrderId": "e577e01a-0368-40c1-9670-0e595458f3ed",
+   "qty": 274,
+   "cost": 17478.46,
+   "estPrice": 63.79,
+   "entryPrice": 63.79,
+   "stop": 57.41,
+   "target": 95.69,
+   "openedAt": "2026-11-30T14:44:15Z",
+   "news": {
+    "summary": "Core holding: rides the whole (halal) market",
+    "category": "core",
+    "sources": []
+   },
+   "reason": {
+    "triage": "core holding",
+    "confidence": null,
+    "confirmation": "50% of the budget",
+    "publishers": [],
+    "tradingAgents": "not used (core)"
+   }
+  },
+  {
+   "id": "ahq-core-SPUS-20261130144415",
+   "symbol": "SPUS",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "core",
+   "entryOrderId": "dcff00e6-487a-48a6-86e5-6917d3503f4b",
+   "qty": 318,
+   "cost": 17486.82,
+   "estPrice": 54.99,
+   "entryPrice": 54.99,
+   "stop": 49.49,
+   "target": 82.48,
+   "openedAt": "2026-11-30T14:44:15Z",
+   "news": {
+    "summary": "Core holding: rides the whole (halal) market",
+    "category": "core",
+    "sources": []
+   },
+   "reason": {
+    "triage": "core holding",
+    "confidence": null,
+    "confirmation": "50% of the budget",
+    "publishers": [],
+    "tradingAgents": "not used (core)"
+   }
+  }
+ ],
  "charts": {
   "account": {
    "1D": [
     [
-     "2026-11-27T09:00:00Z",
-     92964.34
+     "2026-11-30T09:00:00Z",
+     93047.45
     ],
     [
-     "2026-11-27T09:05:00Z",
-     92964.37
+     "2026-11-30T09:05:00Z",
+     93047.45
     ],
     [
-     "2026-11-27T09:10:00Z",
-     92928.52
+     "2026-11-30T09:10:00Z",
+     93114.84
     ],
     [
-     "2026-11-27T09:15:00Z",
-     92928.47
+     "2026-11-30T09:15:00Z",
+     93095.64
     ],
     [
-     "2026-11-27T09:20:00Z",
-     92928.47
+     "2026-11-30T09:20:00Z",
+     93134.04
     ],
     [
-     "2026-11-27T09:25:00Z",
-     92928.48
+     "2026-11-30T09:25:00Z",
+     93066.84
     ],
     [
-     "2026-11-27T09:30:00Z",
-     92928.49
+     "2026-11-30T09:30:00Z",
+     93066.84
     ],
     [
-     "2026-11-27T09:35:00Z",
-     92928.53
+     "2026-11-30T09:35:00Z",
+     93072.36
     ],
     [
-     "2026-11-27T09:40:00Z",
-     92928.52
+     "2026-11-30T09:40:00Z",
+     93079.26
     ],
     [
-     "2026-11-27T09:45:00Z",
-     92928.47
+     "2026-11-30T09:45:00Z",
+     93081.33
     ],
     [
-     "2026-11-27T09:50:00Z",
-     93016.48
+     "2026-11-30T09:50:00Z",
+     93081.33
     ],
     [
-     "2026-11-27T09:55:00Z",
-     93016.47
+     "2026-11-30T09:55:00Z",
+     93081.33
     ],
     [
-     "2026-11-27T10:00:00Z",
-     93127.3
+     "2026-11-30T10:00:00Z",
+     93096.92
     ],
     [
-     "2026-11-27T10:05:00Z",
-     93127.33
+     "2026-11-30T10:05:00Z",
+     93096.92
     ],
     [
-     "2026-11-27T10:10:00Z",
-     93127.33
+     "2026-11-30T10:10:00Z",
+     93096.92
     ],
     [
-     "2026-11-27T10:15:00Z",
-     93127.31
+     "2026-11-30T10:15:00Z",
+     93060.54
     ],
     [
-     "2026-11-27T10:20:00Z",
-     93127.31
+     "2026-11-30T10:20:00Z",
+     93060.54
     ],
     [
-     "2026-11-27T10:25:00Z",
-     92738.51
+     "2026-11-30T10:25:00Z",
+     93060.54
     ],
     [
-     "2026-11-27T10:30:00Z",
-     92738.51
+     "2026-11-30T10:30:00Z",
+     93060.54
     ],
     [
-     "2026-11-27T10:35:00Z",
-     92738.48
+     "2026-11-30T10:35:00Z",
+     93060.54
     ],
     [
-     "2026-11-27T10:40:00Z",
-     92738.49
+     "2026-11-30T10:40:00Z",
+     93060.54
     ],
     [
-     "2026-11-27T10:45:00Z",
-     92738.48
+     "2026-11-30T10:45:00Z",
+     93060.54
     ],
     [
-     "2026-11-27T10:50:00Z",
-     92738.5
+     "2026-11-30T10:50:00Z",
+     93059.16
     ],
     [
-     "2026-11-27T10:55:00Z",
-     92738.49
+     "2026-11-30T10:55:00Z",
+     93047.43
     ],
     [
-     "2026-11-27T11:00:00Z",
-     92738.5
+     "2026-11-30T11:00:00Z",
+     93047.43
     ],
     [
-     "2026-11-27T11:05:00Z",
-     92738.43
+     "2026-11-30T11:05:00Z",
+     93047.43
     ],
     [
-     "2026-11-27T11:10:00Z",
-     92738.46
+     "2026-11-30T11:10:00Z",
+     93053.64
     ],
     [
-     "2026-11-27T11:15:00Z",
-     92876.28
+     "2026-11-30T11:15:00Z",
+     93053.64
     ],
     [
-     "2026-11-27T11:20:00Z",
-     92876.27
+     "2026-11-30T11:20:00Z",
+     93013.6
     ],
     [
-     "2026-11-27T11:25:00Z",
-     92876.3
+     "2026-11-30T11:25:00Z",
+     93013.6
     ],
     [
-     "2026-11-27T11:30:00Z",
-     92876.3
+     "2026-11-30T11:30:00Z",
+     93013.6
     ],
     [
-     "2026-11-27T11:35:00Z",
-     92876.35
+     "2026-11-30T11:35:00Z",
+     93013.6
     ],
     [
-     "2026-11-27T11:40:00Z",
-     92876.34
+     "2026-11-30T11:40:00Z",
+     92983.24
     ],
     [
-     "2026-11-27T11:45:00Z",
-     92876.29
+     "2026-11-30T11:45:00Z",
+     92983.24
     ],
     [
-     "2026-11-27T11:50:00Z",
-     92876.24
+     "2026-11-30T11:50:00Z",
+     92983.24
     ],
     [
-     "2026-11-27T11:55:00Z",
-     92918.62
+     "2026-11-30T11:55:00Z",
+     92983.24
     ],
     [
-     "2026-11-27T12:00:00Z",
-     92918.67
+     "2026-11-30T12:00:00Z",
+     92983.24
     ],
     [
-     "2026-11-27T12:05:00Z",
-     92918.69
+     "2026-11-30T12:05:00Z",
+     92981.17
     ],
     [
-     "2026-11-27T12:10:00Z",
-     92918.67
+     "2026-11-30T12:10:00Z",
+     93007.4
     ],
     [
-     "2026-11-27T12:15:00Z",
-     92918.66
+     "2026-11-30T12:15:00Z",
+     93019.82
     ],
     [
-     "2026-11-27T12:20:00Z",
-     92918.65
+     "2026-11-30T12:20:00Z",
+     93062.62
     ],
     [
-     "2026-11-27T12:25:00Z",
-     92918.65
+     "2026-11-30T12:25:00Z",
+     93062.62
     ],
     [
-     "2026-11-27T12:30:00Z",
-     92918.64
+     "2026-11-30T12:30:00Z",
+     93062.62
     ],
     [
-     "2026-11-27T12:35:00Z",
-     92918.64
+     "2026-11-30T12:35:00Z",
+     93062.62
     ],
     [
-     "2026-11-27T12:40:00Z",
-     92918.62
+     "2026-11-30T12:40:00Z",
+     93062.62
     ],
     [
-     "2026-11-27T12:45:00Z",
-     92918.62
+     "2026-11-30T12:45:00Z",
+     93063.31
     ],
     [
-     "2026-11-27T12:50:00Z",
-     92915.47
+     "2026-11-30T12:50:00Z",
+     93063.31
     ],
     [
-     "2026-11-27T12:55:00Z",
-     92915.45
+     "2026-11-30T12:55:00Z",
+     93063.31
     ],
     [
-     "2026-11-27T13:00:00Z",
-     92915.53
+     "2026-11-30T13:00:00Z",
+     93063.31
     ],
     [
-     "2026-11-27T13:05:00Z",
-     92915.5
+     "2026-11-30T13:05:00Z",
+     93030.83
     ],
     [
-     "2026-11-27T13:10:00Z",
-     92869.41
+     "2026-11-30T13:10:00Z",
+     93030.83
     ],
     [
-     "2026-11-27T13:15:00Z",
-     92869.39
+     "2026-11-30T13:15:00Z",
+     93030.83
     ],
     [
-     "2026-11-27T13:20:00Z",
-     92869.35
+     "2026-11-30T13:20:00Z",
+     93030.83
     ],
     [
-     "2026-11-27T13:25:00Z",
-     92869.36
+     "2026-11-30T13:25:00Z",
+     93032.9
     ],
     [
-     "2026-11-27T13:30:00Z",
-     92869.37
+     "2026-11-30T13:30:00Z",
+     93024.62
     ],
     [
-     "2026-11-27T13:35:00Z",
-     92869.33
+     "2026-11-30T13:35:00Z",
+     93012.78
     ],
     [
-     "2026-11-27T13:40:00Z",
-     92869.36
+     "2026-11-30T13:40:00Z",
+     93005.88
     ],
     [
-     "2026-11-27T13:45:00Z",
-     92869.36
+     "2026-11-30T13:45:00Z",
+     93021.29
     ],
     [
-     "2026-11-27T13:50:00Z",
-     92869.41
+     "2026-11-30T13:50:00Z",
+     93021.29
     ],
     [
-     "2026-11-27T13:55:00Z",
-     92869.42
+     "2026-11-30T13:55:00Z",
+     93040.74
     ],
     [
-     "2026-11-27T14:00:00Z",
-     92869.38
+     "2026-11-30T14:00:00Z",
+     93029.7
     ],
     [
-     "2026-11-27T14:05:00Z",
-     92804.05
+     "2026-11-30T14:05:00Z",
+     93055.92
     ],
     [
-     "2026-11-27T14:10:00Z",
-     92820.34
+     "2026-11-30T14:10:00Z",
+     93060.38
     ],
     [
-     "2026-11-27T14:15:00Z",
-     92820.36
+     "2026-11-30T14:15:00Z",
+     93092.95
     ],
     [
-     "2026-11-27T14:20:00Z",
-     92787.72
+     "2026-11-30T14:20:00Z",
+     93106.06
     ],
     [
-     "2026-11-27T14:25:00Z",
-     92787.73
+     "2026-11-30T14:25:00Z",
+     93191.05
     ],
     [
-     "2026-11-27T14:30:00Z",
-     92643.74
+     "2026-11-30T14:30:00Z",
+     93237.28
     ],
     [
-     "2026-11-27T14:35:00Z",
-     92496.76
+     "2026-11-30T14:35:00Z",
+     93341.33
     ],
     [
-     "2026-11-27T14:40:00Z",
-     92496.27
-    ],
-    [
-     "2026-11-27T14:45:00Z",
-     92493.95
-    ],
-    [
-     "2026-11-27T14:50:00Z",
-     92418.04
-    ],
-    [
-     "2026-11-27T14:55:00Z",
-     92559.83
-    ],
-    [
-     "2026-11-27T15:00:00Z",
-     92460.02
-    ],
-    [
-     "2026-11-27T15:05:00Z",
-     92404.87
-    ],
-    [
-     "2026-11-27T15:10:00Z",
-     92468.48
-    ],
-    [
-     "2026-11-27T15:15:00Z",
-     92604.75
-    ],
-    [
-     "2026-11-27T15:20:00Z",
-     92604.59
-    ],
-    [
-     "2026-11-27T15:25:00Z",
-     92681.1
-    ],
-    [
-     "2026-11-27T15:30:00Z",
-     92650.16
-    ],
-    [
-     "2026-11-27T15:35:00Z",
-     92667.83
-    ],
-    [
-     "2026-11-27T15:40:00Z",
-     92799.2
-    ],
-    [
-     "2026-11-27T15:45:00Z",
-     92789.6
-    ],
-    [
-     "2026-11-27T15:50:00Z",
-     92723.22
-    ],
-    [
-     "2026-11-27T15:55:00Z",
-     92661.58
-    ],
-    [
-     "2026-11-27T16:00:00Z",
-     92687.02
-    ],
-    [
-     "2026-11-27T16:05:00Z",
-     92660.65
-    ],
-    [
-     "2026-11-27T16:10:00Z",
-     92663.91
-    ],
-    [
-     "2026-11-27T16:15:00Z",
-     92587.86
-    ],
-    [
-     "2026-11-27T16:20:00Z",
-     92608.16
-    ],
-    [
-     "2026-11-27T16:25:00Z",
-     92658.45
-    ],
-    [
-     "2026-11-27T16:30:00Z",
-     92662.01
-    ],
-    [
-     "2026-11-27T16:35:00Z",
-     92681.93
-    ],
-    [
-     "2026-11-27T16:40:00Z",
-     92706.32
-    ],
-    [
-     "2026-11-27T16:45:00Z",
-     92739.56
-    ],
-    [
-     "2026-11-27T16:50:00Z",
-     92770.65
-    ],
-    [
-     "2026-11-27T16:55:00Z",
-     92807.88
-    ],
-    [
-     "2026-11-27T17:00:00Z",
-     92752.23
-    ],
-    [
-     "2026-11-27T17:05:00Z",
-     92730.87
-    ],
-    [
-     "2026-11-27T17:10:00Z",
-     92747.38
-    ],
-    [
-     "2026-11-27T17:15:00Z",
-     92703.39
-    ],
-    [
-     "2026-11-27T17:20:00Z",
-     92705.2
-    ],
-    [
-     "2026-11-27T17:25:00Z",
-     92713.25
-    ],
-    [
-     "2026-11-27T17:30:00Z",
-     92690.95
-    ],
-    [
-     "2026-11-27T17:35:00Z",
-     92704.74
-    ],
-    [
-     "2026-11-27T17:40:00Z",
-     92657.54
-    ],
-    [
-     "2026-11-27T17:45:00Z",
-     92656.88
-    ],
-    [
-     "2026-11-27T17:50:00Z",
-     92524.52
-    ],
-    [
-     "2026-11-27T17:55:00Z",
-     92541.46
-    ],
-    [
-     "2026-11-27T18:00:00Z",
-     92729.03
-    ],
-    [
-     "2026-11-27T18:05:00Z",
-     92719.89
-    ],
-    [
-     "2026-11-27T18:10:00Z",
-     92888.37
-    ],
-    [
-     "2026-11-27T18:15:00Z",
-     92855.36
-    ],
-    [
-     "2026-11-27T18:20:00Z",
-     92789.02
-    ],
-    [
-     "2026-11-27T18:25:00Z",
-     92826.84
-    ],
-    [
-     "2026-11-27T18:30:00Z",
-     92898.8
-    ],
-    [
-     "2026-11-27T18:35:00Z",
-     92902.25
-    ],
-    [
-     "2026-11-27T18:40:00Z",
-     92899.08
-    ],
-    [
-     "2026-11-27T18:45:00Z",
-     92833.27
-    ],
-    [
-     "2026-11-27T18:50:00Z",
-     92912.86
-    ],
-    [
-     "2026-11-27T18:55:00Z",
-     92912.87
-    ],
-    [
-     "2026-11-27T19:00:00Z",
-     92923.23
-    ],
-    [
-     "2026-11-27T19:05:00Z",
-     92874.17
-    ],
-    [
-     "2026-11-27T19:10:00Z",
-     92874.82
-    ],
-    [
-     "2026-11-27T19:15:00Z",
-     92935.72
-    ],
-    [
-     "2026-11-27T19:20:00Z",
-     92932.78
-    ],
-    [
-     "2026-11-27T19:25:00Z",
-     92954.17
-    ],
-    [
-     "2026-11-27T19:30:00Z",
-     92959.01
-    ],
-    [
-     "2026-11-27T19:35:00Z",
-     92967.98
-    ],
-    [
-     "2026-11-27T19:40:00Z",
-     92961.8
-    ],
-    [
-     "2026-11-27T19:45:00Z",
-     92961.79
-    ],
-    [
-     "2026-11-27T19:50:00Z",
-     92954.17
-    ],
-    [
-     "2026-11-27T19:55:00Z",
-     92934.82
-    ],
-    [
-     "2026-11-27T20:00:00Z",
-     92934.83
-    ],
-    [
-     "2026-11-27T20:05:00Z",
-     92969.45
-    ],
-    [
-     "2026-11-27T20:10:00Z",
-     92969.43
-    ],
-    [
-     "2026-11-27T20:15:00Z",
-     92979.75
-    ],
-    [
-     "2026-11-27T20:20:00Z",
-     92983.21
-    ],
-    [
-     "2026-11-27T20:25:00Z",
-     92983.2
-    ],
-    [
-     "2026-11-27T20:30:00Z",
-     92988.73
-    ],
-    [
-     "2026-11-27T20:35:00Z",
-     92994.26
-    ],
-    [
-     "2026-11-27T20:40:00Z",
-     93066.99
-    ],
-    [
-     "2026-11-27T20:45:00Z",
-     93069.79
-    ],
-    [
-     "2026-11-27T20:50:00Z",
-     92980.74
-    ],
-    [
-     "2026-11-27T20:55:00Z",
-     93009.69
-    ],
-    [
-     "2026-11-27T21:00:00Z",
-     93009.7
-    ],
-    [
-     "2026-11-27T21:05:00Z",
-     93040.06
-    ],
-    [
-     "2026-11-27T21:10:00Z",
-     93040.07
-    ],
-    [
-     "2026-11-27T21:15:00Z",
-     93037.39
-    ],
-    [
-     "2026-11-27T21:20:00Z",
-     93036.3
-    ],
-    [
-     "2026-11-27T21:25:00Z",
-     93036.81
-    ],
-    [
-     "2026-11-27T21:30:00Z",
-     93035.59
-    ],
-    [
-     "2026-11-27T21:35:00Z",
-     92969.0
-    ],
-    [
-     "2026-11-27T21:40:00Z",
-     92971.1
-    ],
-    [
-     "2026-11-27T21:45:00Z",
-     92971.78
-    ],
-    [
-     "2026-11-27T21:50:00Z",
-     92964.2
-    ],
-    [
-     "2026-11-27T21:55:00Z",
-     92986.96
-    ],
-    [
-     "2026-11-27T22:00:00Z",
-     92987.63
+     "2026-11-30T14:40:00Z",
+     93341.2
     ]
    ],
    "1W": [
-    [
-     "2026-11-20T09:00:00Z",
-     99787.54
-    ],
-    [
-     "2026-11-20T09:15:00Z",
-     99778.22
-    ],
-    [
-     "2026-11-20T09:30:00Z",
-     99709.28
-    ],
-    [
-     "2026-11-20T09:45:00Z",
-     99640.4
-    ],
-    [
-     "2026-11-20T10:00:00Z",
-     99614.96
-    ],
-    [
-     "2026-11-20T10:15:00Z",
-     99665.7
-    ],
-    [
-     "2026-11-20T10:30:00Z",
-     99735.73
-    ],
-    [
-     "2026-11-20T10:45:00Z",
-     99838.53
-    ],
-    [
-     "2026-11-20T11:00:00Z",
-     99763.63
-    ],
-    [
-     "2026-11-20T11:15:00Z",
-     99663.95
-    ],
-    [
-     "2026-11-20T11:30:00Z",
-     99681.56
-    ],
-    [
-     "2026-11-20T11:45:00Z",
-     99612.12
-    ],
-    [
-     "2026-11-20T12:00:00Z",
-     99591.15
-    ],
-    [
-     "2026-11-20T12:15:00Z",
-     99560.02
-    ],
-    [
-     "2026-11-20T12:30:00Z",
-     99608.21
-    ],
-    [
-     "2026-11-20T12:45:00Z",
-     99526.44
-    ],
-    [
-     "2026-11-20T13:00:00Z",
-     99531.51
-    ],
-    [
-     "2026-11-20T13:15:00Z",
-     99507.87
-    ],
-    [
-     "2026-11-20T13:30:00Z",
-     99485.41
-    ],
-    [
-     "2026-11-20T13:45:00Z",
-     99499.72
-    ],
-    [
-     "2026-11-20T14:00:00Z",
-     99733.37
-    ],
-    [
-     "2026-11-20T14:15:00Z",
-     99775.7
-    ],
-    [
-     "2026-11-20T14:30:00Z",
-     99866.4
-    ],
-    [
-     "2026-11-20T14:45:00Z",
-     99562.39
-    ],
-    [
-     "2026-11-20T15:00:00Z",
-     99619.55
-    ],
-    [
-     "2026-11-20T15:15:00Z",
-     99460.18
-    ],
-    [
-     "2026-11-20T15:30:00Z",
-     99282.62
-    ],
-    [
-     "2026-11-20T15:45:00Z",
-     99282.62
-    ],
-    [
-     "2026-11-20T16:00:00Z",
-     99282.62
-    ],
-    [
-     "2026-11-20T16:15:00Z",
-     99282.62
-    ],
-    [
-     "2026-11-20T16:30:00Z",
-     99282.62
-    ],
-    [
-     "2026-11-20T16:45:00Z",
-     99282.62
-    ],
-    [
-     "2026-11-20T17:00:00Z",
-     99316.77
-    ],
-    [
-     "2026-11-20T17:15:00Z",
-     99192.59
-    ],
-    [
-     "2026-11-20T17:30:00Z",
-     98990.37
-    ],
-    [
-     "2026-11-20T17:45:00Z",
-     98856.41
-    ],
-    [
-     "2026-11-20T18:00:00Z",
-     98866.24
-    ],
-    [
-     "2026-11-20T18:15:00Z",
-     98737.96
-    ],
-    [
-     "2026-11-20T18:30:00Z",
-     98812.64
-    ],
-    [
-     "2026-11-20T18:45:00Z",
-     98820.59
-    ],
-    [
-     "2026-11-20T19:00:00Z",
-     99091.01
-    ],
-    [
-     "2026-11-20T19:15:00Z",
-     98696.68
-    ],
-    [
-     "2026-11-20T19:30:00Z",
-     98495.58
-    ],
-    [
-     "2026-11-20T19:45:00Z",
-     98570.17
-    ],
-    [
-     "2026-11-20T20:00:00Z",
-     98325.87
-    ],
-    [
-     "2026-11-20T20:15:00Z",
-     98182.69
-    ],
-    [
-     "2026-11-20T20:30:00Z",
-     98074.8
-    ],
-    [
-     "2026-11-20T20:45:00Z",
-     97711.24
-    ],
-    [
-     "2026-11-20T21:00:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T21:15:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T21:30:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T21:45:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T22:00:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T22:15:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T22:30:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T22:45:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T23:00:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T23:15:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T23:30:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-20T23:45:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-21T00:00:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-21T00:15:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-21T00:30:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-21T00:45:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-21T01:00:00Z",
-     97404.01
-    ],
-    [
-     "2026-11-23T09:00:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T09:15:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T09:30:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T09:45:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T10:00:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T10:15:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T10:30:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T10:45:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T11:00:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T11:15:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T11:30:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T11:45:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T12:00:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T12:15:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T12:30:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T12:45:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T13:00:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T13:15:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T13:30:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T13:45:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T14:00:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T14:15:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T14:30:00Z",
-     97402.6
-    ],
-    [
-     "2026-11-23T14:45:00Z",
-     97604.44
-    ],
-    [
-     "2026-11-23T15:00:00Z",
-     96908.44
-    ],
-    [
-     "2026-11-23T15:15:00Z",
-     96827.24
-    ],
-    [
-     "2026-11-23T15:30:00Z",
-     96749.52
-    ],
-    [
-     "2026-11-23T15:45:00Z",
-     97251.8
-    ],
-    [
-     "2026-11-23T16:00:00Z",
-     96081.1
-    ],
-    [
-     "2026-11-23T16:15:00Z",
-     96081.1
-    ],
-    [
-     "2026-11-23T16:30:00Z",
-     96081.1
-    ],
-    [
-     "2026-11-23T16:45:00Z",
-     96081.1
-    ],
-    [
-     "2026-11-23T17:00:00Z",
-     96216.82
-    ],
-    [
-     "2026-11-23T17:15:00Z",
-     96474.22
-    ],
-    [
-     "2026-11-23T17:30:00Z",
-     96528.04
-    ],
-    [
-     "2026-11-23T17:45:00Z",
-     96345.5
-    ],
-    [
-     "2026-11-23T18:00:00Z",
-     96590.42
-    ],
-    [
-     "2026-11-23T18:15:00Z",
-     96309.25
-    ],
-    [
-     "2026-11-23T18:30:00Z",
-     96408.7
-    ],
-    [
-     "2026-11-23T18:45:00Z",
-     96030.84
-    ],
-    [
-     "2026-11-23T19:00:00Z",
-     95738.56
-    ],
-    [
-     "2026-11-23T19:15:00Z",
-     95828.78
-    ],
-    [
-     "2026-11-23T19:30:00Z",
-     95777.77
-    ],
-    [
-     "2026-11-23T19:45:00Z",
-     95411.95
-    ],
-    [
-     "2026-11-23T20:00:00Z",
-     95636.62
-    ],
-    [
-     "2026-11-23T20:15:00Z",
-     95734.34
-    ],
-    [
-     "2026-11-23T20:30:00Z",
-     95917.44
-    ],
-    [
-     "2026-11-23T20:45:00Z",
-     95982.29
-    ],
-    [
-     "2026-11-23T21:00:00Z",
-     95686.16
-    ],
-    [
-     "2026-11-23T21:15:00Z",
-     95683.9
-    ],
-    [
-     "2026-11-23T21:30:00Z",
-     95672.18
-    ],
-    [
-     "2026-11-23T21:45:00Z",
-     95580.31
-    ],
-    [
-     "2026-11-23T22:00:00Z",
-     95716.24
-    ],
-    [
-     "2026-11-23T22:15:00Z",
-     95668.83
-    ],
-    [
-     "2026-11-23T22:30:00Z",
-     95759.99
-    ],
-    [
-     "2026-11-23T22:45:00Z",
-     95943.46
-    ],
-    [
-     "2026-11-23T23:00:00Z",
-     95821.06
-    ],
-    [
-     "2026-11-23T23:15:00Z",
-     95676.22
-    ],
-    [
-     "2026-11-23T23:30:00Z",
-     95511.14
-    ],
-    [
-     "2026-11-23T23:45:00Z",
-     95318.59
-    ],
-    [
-     "2026-11-24T00:00:00Z",
-     95415.5
-    ],
-    [
-     "2026-11-24T00:15:00Z",
-     95551.76
-    ],
-    [
-     "2026-11-24T00:30:00Z",
-     95791.71
-    ],
-    [
-     "2026-11-24T00:45:00Z",
-     95738.65
-    ],
-    [
-     "2026-11-24T01:00:00Z",
-     95870.32
-    ],
     [
      "2026-11-24T09:00:00Z",
      94633.75
@@ -2777,10 +1961,176 @@
     [
      "2026-11-27T22:00:00Z",
      92987.63
+    ],
+    [
+     "2026-11-30T09:00:00Z",
+     93067.75
+    ],
+    [
+     "2026-11-30T09:15:00Z",
+     93067.75
+    ],
+    [
+     "2026-11-30T09:30:00Z",
+     93186.34
+    ],
+    [
+     "2026-11-30T09:45:00Z",
+     93131.56
+    ],
+    [
+     "2026-11-30T10:00:00Z",
+     93133.63
+    ],
+    [
+     "2026-11-30T10:15:00Z",
+     93149.22
+    ],
+    [
+     "2026-11-30T10:30:00Z",
+     93112.84
+    ],
+    [
+     "2026-11-30T10:45:00Z",
+     93112.84
+    ],
+    [
+     "2026-11-30T11:00:00Z",
+     93111.46
+    ],
+    [
+     "2026-11-30T11:15:00Z",
+     93105.94
+    ],
+    [
+     "2026-11-30T11:30:00Z",
+     93087.3
+    ],
+    [
+     "2026-11-30T11:45:00Z",
+     93087.3
+    ],
+    [
+     "2026-11-30T12:00:00Z",
+     93056.94
+    ],
+    [
+     "2026-11-30T12:15:00Z",
+     93059.7
+    ],
+    [
+     "2026-11-30T12:30:00Z",
+     93114.92
+    ],
+    [
+     "2026-11-30T12:45:00Z",
+     93114.92
+    ],
+    [
+     "2026-11-30T13:00:00Z",
+     93109.4
+    ],
+    [
+     "2026-11-30T13:15:00Z",
+     93076.92
+    ],
+    [
+     "2026-11-30T13:30:00Z",
+     93076.92
+    ],
+    [
+     "2026-11-30T13:45:00Z",
+     93058.18
+    ],
+    [
+     "2026-11-30T14:00:00Z",
+     93066.0
+    ],
+    [
+     "2026-11-30T14:15:00Z",
+     93088.9
+    ],
+    [
+     "2026-11-30T14:30:00Z",
+     93260.78
     ]
    ]
   },
-  "holdings": {}
+  "holdings": {
+   "HLAL": {
+    "bars": [],
+    "entry": 63.79,
+    "stop": 57.41,
+    "target": 95.69,
+    "openedAt": "2026-11-30T14:44:15Z",
+    "qty": 274
+   },
+   "SPUS": {
+    "bars": [
+     [
+      "2026-11-27T14:45:00Z",
+      53.9
+     ],
+     [
+      "2026-11-27T15:00:00Z",
+      53.89
+     ],
+     [
+      "2026-11-27T15:15:00Z",
+      54.02
+     ],
+     [
+      "2026-11-27T15:30:00Z",
+      54.26
+     ],
+     [
+      "2026-11-27T15:45:00Z",
+      54.24
+     ],
+     [
+      "2026-11-27T16:00:00Z",
+      54.29
+     ],
+     [
+      "2026-11-27T16:15:00Z",
+      54.31
+     ],
+     [
+      "2026-11-27T16:30:00Z",
+      54.325
+     ],
+     [
+      "2026-11-27T16:45:00Z",
+      54.475
+     ],
+     [
+      "2026-11-27T17:00:00Z",
+      54.36
+     ],
+     [
+      "2026-11-27T17:15:00Z",
+      54.38
+     ],
+     [
+      "2026-11-27T17:30:00Z",
+      54.405
+     ],
+     [
+      "2026-11-27T17:45:00Z",
+      54.52
+     ],
+     [
+      "2026-11-30T14:30:00Z",
+      54.99
+     ]
+    ],
+    "entry": 54.99,
+    "stop": 49.49,
+    "target": 82.48,
+    "openedAt": "2026-11-30T14:44:15Z",
+    "qty": 318
+   }
+  }
  },
  "coach": {
   "updatedAt": "2026-11-24T21:35:17Z",
@@ -2837,263 +2187,263 @@
   }
  },
  "study": {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "regime": {
-   "stocks": false,
+   "stocks": true,
    "coins": false,
-   "spy": 728.86,
-   "spy200": 730.96,
-   "btc": 59967.324,
-   "btc50": 73323.19
+   "spy": 731.61,
+   "spy200": 731.24,
+   "btc": 59226.6,
+   "btc50": 72833.74
   },
   "plain": {
-   "regime": "Stock market is in a downtrend (SPY under its 200-day average): no new trend buys in stocks; coins in a downtrend, no new coin buys",
+   "regime": "Stock market is in an uptrend (SPY over its 200-day average); coins in a downtrend, no new coin buys",
    "picks": [
-    "COST: up +18% in 6 months, above its averages",
-    "ABBV: up +36% in 6 months, above its averages",
-    "REGN: up +62% in 6 months, above its averages",
-    "PG: up +22% in 6 months, above its averages",
-    "LIN: up +8% in 6 months, above its averages"
+    "ABBV: up +38% in 6 months, above its averages",
+    "COST: up +19% in 6 months, above its averages",
+    "CVX: up +18% in 6 months, above its averages",
+    "PG: up +25% in 6 months, above its averages",
+    "REGN: up +65% in 6 months, above its averages"
    ]
   },
   "picks": {
    "stocks": [
-    "COST",
     "ABBV",
-    "REGN",
+    "COST",
+    "CVX",
     "PG",
-    "LIN"
+    "REGN"
    ],
    "coins": []
   },
   "ranked": [
    {
-    "symbol": "COST",
-    "crypto": false,
-    "theme": "consumer",
-    "price": 1098.22,
-    "ma50": 975.7215,
-    "ma200": 952.2748,
-    "r3": 19.5,
-    "r6": 18.5,
-    "r12": 27.0,
-    "vol": 18.9,
-    "quality": 0.95,
-    "uptrend": true,
-    "score": 1.351
-   },
-   {
     "symbol": "ABBV",
     "crypto": false,
     "theme": "healthcare",
-    "price": 291.79,
-    "ma50": 280.8529,
-    "ma200": 241.4722,
-    "r3": 14.9,
-    "r6": 35.8,
-    "r12": 29.6,
+    "price": 290.12,
+    "ma50": 281.4105,
+    "ma200": 241.8098,
+    "r3": 13.8,
+    "r6": 38.0,
+    "r12": 31.3,
     "vol": 21.7,
     "quality": 0.58,
     "uptrend": true,
-    "score": 1.273
+    "score": 1.314
+   },
+   {
+    "symbol": "COST",
+    "crypto": false,
+    "theme": "consumer",
+    "price": 1092.17,
+    "ma50": 980.1653,
+    "ma200": 952.8978,
+    "r3": 19.1,
+    "r6": 19.0,
+    "r12": 24.4,
+    "vol": 19.0,
+    "quality": 0.95,
+    "uptrend": true,
+    "score": 1.296
    },
    {
     "symbol": "CVX",
     "crypto": false,
     "theme": "oil_gas",
-    "price": 212.59,
-    "ma50": 213.5836,
-    "ma200": 193.971,
-    "r3": 6.2,
-    "r6": 18.5,
-    "r12": 48.3,
-    "vol": 24.6,
+    "price": 214.945,
+    "ma50": 213.7289,
+    "ma200": 194.1661,
+    "r3": 5.1,
+    "r6": 17.6,
+    "r12": 48.9,
+    "vol": 24.3,
     "quality": 0.99,
-    "uptrend": false,
-    "score": 1.187
+    "uptrend": true,
+    "score": 1.177
    },
    {
     "symbol": "PSX",
     "crypto": false,
     "theme": "oil_gas",
-    "price": 242.24,
-    "ma50": 264.5967,
-    "ma200": 206.8597,
-    "r3": -0.3,
-    "r6": 39.2,
-    "r12": 85.4,
-    "vol": 35.4,
+    "price": 246.55,
+    "ma50": 264.0915,
+    "ma200": 207.3309,
+    "r3": 0.4,
+    "r6": 38.3,
+    "r12": 87.3,
+    "vol": 35.5,
     "quality": 0.41,
     "uptrend": false,
-    "score": 1.128
-   },
-   {
-    "symbol": "REGN",
-    "crypto": false,
-    "theme": "healthcare",
-    "price": 991.45,
-    "ma50": 844.4656,
-    "ma200": 753.7382,
-    "r3": 25.0,
-    "r6": 62.2,
-    "r12": 26.5,
-    "vol": 41.1,
-    "quality": 0.94,
-    "uptrend": true,
-    "score": 1.083
+    "score": 1.14
    },
    {
     "symbol": "PG",
     "crypto": false,
     "theme": "consumer",
-    "price": 172.81,
-    "ma50": 158.3864,
-    "ma200": 148.7929,
-    "r3": 21.0,
-    "r6": 22.1,
-    "r12": 19.8,
-    "vol": 21.0,
+    "price": 173.25,
+    "ma50": 158.9442,
+    "ma200": 148.8701,
+    "r3": 20.2,
+    "r6": 25.2,
+    "r12": 20.3,
+    "vol": 20.9,
     "quality": 0.71,
     "uptrend": true,
-    "score": 1.083
+    "score": 1.132
    },
    {
-    "symbol": "APA",
+    "symbol": "REGN",
     "crypto": false,
-    "theme": "oil_gas",
-    "price": 46.125,
-    "ma50": 46.2118,
-    "ma200": 39.217,
-    "r3": 9.0,
-    "r6": 28.1,
-    "r12": 97.0,
-    "vol": 40.7,
-    "quality": 0.35,
-    "uptrend": false,
-    "score": 1.033
-   },
-   {
-    "symbol": "LIN",
-    "crypto": false,
-    "theme": "materials",
-    "price": 532.515,
-    "ma50": 499.5344,
-    "ma200": 497.3107,
-    "r3": 9.1,
-    "r6": 7.7,
-    "r12": 32.4,
-    "vol": 16.8,
-    "quality": 0.63,
+    "theme": "healthcare",
+    "price": 987.41,
+    "ma50": 848.5308,
+    "ma200": 754.7745,
+    "r3": 23.6,
+    "r6": 64.7,
+    "r12": 26.4,
+    "vol": 41.1,
+    "quality": 0.94,
     "uptrend": true,
-    "score": 1.026
+    "score": 1.093
    },
    {
     "symbol": "AAPL",
     "crypto": false,
     "theme": "tech_growth",
-    "price": 358.57,
-    "ma50": 343.3277,
-    "ma200": 304.3717,
-    "r3": 12.3,
-    "r6": 15.1,
-    "r12": 29.9,
-    "vol": 22.3,
+    "price": 358.01,
+    "ma50": 343.7783,
+    "ma200": 304.8568,
+    "r3": 13.0,
+    "r6": 17.1,
+    "r12": 29.4,
+    "vol": 22.2,
     "quality": 0.95,
     "uptrend": true,
-    "score": 1.013
-   },
-   {
-    "symbol": "VLO",
-    "crypto": false,
-    "theme": "oil_gas",
-    "price": 329.14,
-    "ma50": 389.4648,
-    "ma200": 299.276,
-    "r3": -6.2,
-    "r6": 35.4,
-    "r12": 92.5,
-    "vol": 44.0,
-    "quality": 0.64,
-    "uptrend": false,
-    "score": 0.972
-   },
-   {
-    "symbol": "COP",
-    "crypto": false,
-    "theme": "oil_gas",
-    "price": 136.6,
-    "ma50": 136.5712,
-    "ma200": 123.1104,
-    "r3": 5.4,
-    "r6": 21.4,
-    "r12": 62.3,
-    "vol": 31.7,
-    "quality": 0.56,
-    "uptrend": true,
-    "score": 0.96
+    "score": 1.054
    },
    {
     "symbol": "LLY",
     "crypto": false,
     "theme": "healthcare",
-    "price": 1393.87,
-    "ma50": 1286.2128,
-    "ma200": 1122.441,
-    "r3": 18.9,
-    "r6": 26.5,
-    "r12": 26.4,
-    "vol": 29.1,
+    "price": 1392.86,
+    "ma50": 1291.0488,
+    "ma200": 1124.2451,
+    "r3": 20.4,
+    "r6": 29.1,
+    "r12": 26.8,
+    "vol": 29.0,
     "quality": 0.88,
     "uptrend": true,
-    "score": 0.947
+    "score": 1.012
+   },
+   {
+    "symbol": "LIN",
+    "crypto": false,
+    "theme": "materials",
+    "price": 531.015,
+    "ma50": 500.9497,
+    "ma200": 497.6247,
+    "r3": 8.8,
+    "r6": 7.4,
+    "r12": 32.0,
+    "vol": 16.9,
+    "quality": 0.63,
+    "uptrend": true,
+    "score": 1.005
+   },
+   {
+    "symbol": "COP",
+    "crypto": false,
+    "theme": "oil_gas",
+    "price": 139.5,
+    "ma50": 136.7416,
+    "ma200": 123.2691,
+    "r3": 6.0,
+    "r6": 22.4,
+    "r12": 64.8,
+    "vol": 31.8,
+    "quality": 0.56,
+    "uptrend": true,
+    "score": 0.999
+   },
+   {
+    "symbol": "APA",
+    "crypto": false,
+    "theme": "oil_gas",
+    "price": 46.77,
+    "ma50": 46.2546,
+    "ma200": 39.3188,
+    "r3": 8.9,
+    "r6": 25.4,
+    "r12": 95.0,
+    "vol": 40.7,
+    "quality": 0.35,
+    "uptrend": true,
+    "score": 0.996
+   },
+   {
+    "symbol": "VLO",
+    "crypto": false,
+    "theme": "oil_gas",
+    "price": 334.68,
+    "ma50": 387.928,
+    "ma200": 299.9765,
+    "r3": -6.5,
+    "r6": 33.5,
+    "r12": 95.4,
+    "vol": 44.0,
+    "quality": 0.64,
+    "uptrend": false,
+    "score": 0.979
    },
    {
     "symbol": "JNJ",
     "crypto": false,
     "theme": "healthcare",
-    "price": 275.62,
-    "ma50": 266.7354,
-    "ma200": 249.0003,
+    "price": 273.09,
+    "ma50": 266.8254,
+    "ma200": 249.1685,
     "r3": 3.3,
-    "r6": 23.6,
-    "r12": 36.2,
+    "r6": 23.4,
+    "r12": 34.3,
     "vol": 25.3,
     "quality": 0.8,
     "uptrend": true,
-    "score": 0.931
-   },
-   {
-    "symbol": "XOM",
-    "crypto": false,
-    "theme": "oil_gas",
-    "price": 160.48,
-    "ma50": 167.9304,
-    "ma200": 155.0951,
-    "r3": 3.1,
-    "r6": 11.8,
-    "r12": 43.8,
-    "vol": 27.0,
-    "quality": 0.84,
-    "uptrend": false,
-    "score": 0.825
+    "score": 0.899
    },
    {
     "symbol": "PANW",
     "crypto": false,
     "theme": "tech_growth",
-    "price": 366.81,
-    "ma50": 365.989,
-    "ma200": 285.2345,
-    "r3": -1.3,
-    "r6": 30.1,
-    "r12": 96.9,
-    "vol": 64.1,
+    "price": 393.02,
+    "ma50": 366.578,
+    "ma200": 286.3858,
+    "r3": 2.9,
+    "r6": 30.8,
+    "r12": 112.1,
+    "vol": 65.5,
     "quality": 1.0,
     "uptrend": true,
-    "score": 0.784
+    "score": 0.89
+   },
+   {
+    "symbol": "XOM",
+    "crypto": false,
+    "theme": "oil_gas",
+    "price": 162.94,
+    "ma50": 167.9458,
+    "ma200": 155.1748,
+    "r3": 1.8,
+    "r6": 10.4,
+    "r12": 45.7,
+    "vol": 26.6,
+    "quality": 0.84,
+    "uptrend": false,
+    "score": 0.826
    }
   ],
-  "uptrends": 18,
+  "uptrends": 19,
   "counted": 82,
   "rules": "Trend: price over 50-day avg over 200-day avg (coins: over 50-day). Momentum: avg 3/6/12-month return / volatility. Quality: lower debt ranks higher. New stock buys only while SPY is over its 200-day avg; coins only while BTC is over its 50-day.",
   "trendPct": 0,
@@ -3101,7 +2451,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-11-30T01:03:12Z",
+  "updatedAt": "2026-11-30T14:33:14Z",
   "startedAt": "2026-11-25T21:57:13Z",
   "endsAt": "2026-12-02T21:57:13Z",
   "done": false,
@@ -4609,6 +3959,60 @@
   "reportUrl": null
  },
  "trades": [
+  {
+   "id": "ahq-core-HLAL-20261130144415",
+   "symbol": "HLAL",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "core",
+   "entryOrderId": "e577e01a-0368-40c1-9670-0e595458f3ed",
+   "qty": 274,
+   "cost": 17478.46,
+   "estPrice": 63.79,
+   "entryPrice": 63.79,
+   "stop": 57.41,
+   "target": 95.69,
+   "openedAt": "2026-11-30T14:44:15Z",
+   "news": {
+    "summary": "Core holding: rides the whole (halal) market",
+    "category": "core",
+    "sources": []
+   },
+   "reason": {
+    "triage": "core holding",
+    "confidence": null,
+    "confirmation": "50% of the budget",
+    "publishers": [],
+    "tradingAgents": "not used (core)"
+   }
+  },
+  {
+   "id": "ahq-core-SPUS-20261130144415",
+   "symbol": "SPUS",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "core",
+   "entryOrderId": "dcff00e6-487a-48a6-86e5-6917d3503f4b",
+   "qty": 318,
+   "cost": 17486.82,
+   "estPrice": 54.99,
+   "entryPrice": 54.99,
+   "stop": 49.49,
+   "target": 82.48,
+   "openedAt": "2026-11-30T14:44:15Z",
+   "news": {
+    "summary": "Core holding: rides the whole (halal) market",
+    "category": "core",
+    "sources": []
+   },
+   "reason": {
+    "triage": "core holding",
+    "confidence": null,
+    "confirmation": "50% of the budget",
+    "publishers": [],
+    "tradingAgents": "not used (core)"
+   }
+  },
   {
    "id": "ahq-XOM-20261127144557",
    "symbol": "XOM",
@@ -6809,6 +6213,88 @@
  ],
  "decisions": [
   {
+   "t": "2026-11-30T14:44:28Z",
+   "symbol": "OXY",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "OPEC+ fails to agree on 2027 oil output policy as exports remain stable and oil heads toward its first monthly loss in five months."
+  },
+  {
+   "t": "2026-11-30T14:44:26Z",
+   "symbol": "PLTR",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "Ongoing Middle East tensions and attacks on energy facilities keep oil markets volatile and supported."
+  },
+  {
+   "t": "2026-11-30T14:44:24Z",
+   "symbol": "CVX",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "Reports of additional oil tanker explosions near the Strait of Hormuz and OPEC+ production disputes reinforce geopolitical risks and energy supply concerns."
+  },
+  {
+   "t": "2026-11-30T14:44:24Z",
+   "symbol": "SMCI",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "Super Micro Computer posts a 6.4% net margin beat."
+  },
+  {
+   "t": "2026-11-30T14:44:24Z",
+   "symbol": "AMZN",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "Amazon is actively testing its own Trainium AI chips to compete with Nvidia in data centers."
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "symbol": "AAPL",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "China-US trade progress eases tariff-related tensions."
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "symbol": "TSLA",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "CLSA upgraded Tesla to Outperform with a $520 price target, citing potential upside from a SpaceX merger."
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "symbol": "META",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "CoreWeave is financing $4.3 billion in infrastructure to support a major computing contract with Meta, providing a strong infrastructure tailwind."
+  },
+  {
+   "t": "2026-11-30T14:44:23Z",
+   "symbol": "MU",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "Analyst reports note that AI memory demand could consume a third of DRAM wafer capacity next year, providing a strong tailwind for memory chip makers."
+  },
+  {
+   "t": "2026-11-30T14:44:20Z",
+   "symbol": "XOM",
+   "outcome": "error",
+   "why": "order failed: not enough cash for one share",
+   "event": "Reports of additional oil tanker explosions near the Strait of Hormuz and OPEC+ production disputes reinforce geopolitical risks and energy supply concerns."
+  },
+  {
+   "t": "2026-11-30T14:44:15Z",
+   "symbol": "HLAL",
+   "outcome": "bought",
+   "why": "core holding: rides the market"
+  },
+  {
+   "t": "2026-11-30T14:44:15Z",
+   "symbol": "SPUS",
+   "outcome": "bought",
+   "why": "core holding: rides the market"
+  },
+  {
    "t": "2026-11-29T14:17:17Z",
    "symbol": "XRP/USD",
    "outcome": "waiting",
@@ -7143,223 +6629,9 @@
    "outcome": "waiting",
    "why": "already holding it",
    "event": "Escalating attacks in the Gulf and Strait of Hormuz continue to threaten regional energy supply and support oil prices."
-  },
-  {
-   "t": "2026-11-27T16:50:04Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:50:03Z",
-   "symbol": "REGN",
-   "outcome": "waiting",
-   "why": "already $69,455 invested (max 75% of $92,655)",
-   "event": "Regeneron Pharmaceuticals receives UK regulatory approval for its drug Linvoseltamab."
-  },
-  {
-   "t": "2026-11-27T16:50:03Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:44:57Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:44:57Z",
-   "symbol": "REGN",
-   "outcome": "waiting",
-   "why": "already $69,412 invested (max 75% of $92,613)",
-   "event": "Regeneron Pharmaceuticals receives UK regulatory approval for its drug Linvoseltamab."
-  },
-  {
-   "t": "2026-11-27T16:44:57Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:39:30Z",
-   "symbol": "REGN",
-   "outcome": "waiting",
-   "why": "already $69,390 invested (max 75% of $92,590)",
-   "event": "Regeneron Pharmaceuticals receives UK regulatory approval for its drug Linvoseltamab."
-  },
-  {
-   "t": "2026-11-27T16:39:30Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:39:30Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:34:06Z",
-   "symbol": "REGN",
-   "outcome": "waiting",
-   "why": "already $69,355 invested (max 75% of $92,555)",
-   "event": "Regeneron Pharmaceuticals receives UK regulatory approval for its drug Linvoseltamab."
-  },
-  {
-   "t": "2026-11-27T16:34:06Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:34:06Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
   }
  ],
  "equity": [
-  {
-   "t": "2026-11-21T10:30:21Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T11:02:06Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T11:32:28Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T12:02:55Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T12:33:08Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T13:03:20Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T13:33:32Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T14:05:00Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T14:35:44Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T15:06:21Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T15:36:34Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T16:07:23Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T16:37:37Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T17:07:55Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T17:38:30Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T18:08:47Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T18:39:01Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T19:09:14Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T19:39:28Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T20:09:41Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T20:39:57Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T21:10:10Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T21:40:25Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T22:10:52Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T22:41:11Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-21T23:25:06Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
   {
    "t": "2026-11-21T23:55:18Z",
    "equity": 97402.6,
@@ -9229,6 +8501,136 @@
    "t": "2026-11-30T01:08:08Z",
    "equity": 92826.03,
    "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T01:38:25Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T02:08:38Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T02:38:53Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T03:09:07Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T03:39:21Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T04:09:36Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T04:39:50Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T05:10:05Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T05:40:21Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T06:10:36Z",
+   "equity": 92829.48,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T06:40:50Z",
+   "equity": 92881.92,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T07:11:13Z",
+   "equity": 92797.39,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T07:41:31Z",
+   "equity": 92797.39,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T08:11:46Z",
+   "equity": 92984.77,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T08:42:00Z",
+   "equity": 92995.12,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T09:12:24Z",
+   "equity": 92980.94,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T09:42:39Z",
+   "equity": 93040.85,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T10:13:14Z",
+   "equity": 93054.9,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T10:43:43Z",
+   "equity": 93045.93,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T11:14:04Z",
+   "equity": 93002.65,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T11:45:14Z",
+   "equity": 93005.41,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T12:15:56Z",
+   "equity": 92956.41,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T12:46:16Z",
+   "equity": 92968.83,
+   "spy": 728.35
+  },
+  {
+   "t": "2026-11-30T13:17:25Z",
+   "equity": 92971.43,
+   "spy": 731.36
+  },
+  {
+   "t": "2026-11-30T13:47:52Z",
+   "equity": 92952.86,
+   "spy": 730.42
+  },
+  {
+   "t": "2026-11-30T14:18:54Z",
+   "equity": 92982.89,
+   "spy": 730.07
   }
  ],
  "watch": [],
@@ -9240,841 +8642,716 @@
  },
  "events": [
   {
-   "summary": "OPEC+ fails to reach an agreement on 2027 output targets amidst quota disputes, further exacerbating oil supply uncertainties.",
-   "category": "oil_supply",
-   "firstSeen": "2026-11-29T21:45:26Z",
+   "summary": "Tesla gains positive sentiment following strong tech recovery updates and AI milestones.",
+   "category": "contract",
+   "firstSeen": "2026-11-30T09:35:02Z",
    "publishers": [
-    "Arab Times Kuwait News",
-    "FXEmpire",
-    "FXLeaders",
-    "FXStreet",
-    "Moomoo",
-    "New York Post",
-    "Pluang",
-    "Proactive Investors Australia",
-    "Reuters",
-    "The Business Times",
-    "The Washington Post",
-    "Ticker News",
-    "Vietnam.vn",
-    "Українські Національні Новини (УНН)",
-    "شفق نيوز"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.65,
-     "why": "OPEC+ output disagreements and supply risks support higher oil prices."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.65,
-     "why": "OPEC+ output disagreements and supply risks support higher oil prices."
-    },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Geopolitical escalation and supply threats in major shipping lanes benefit crude producers."
-    },
-    "PLTR": {
-     "direction": "up",
-     "confidence": 0.65,
-     "why": "Ongoing military conflict and tanker attacks support demand for defense technology."
-    }
-   },
-   "sources": [
-    {
-     "id": "ba1fa2760c22fc5b",
-     "publisher": "Pluang",
-     "kind": "news",
-     "title": "OPEC+ warns of ongoing energy supply disruptions amid geopolitical tensions, no new 2027 production plans yet",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQS1kwUXpteXRNZFhSdk5UbU1JekV6aUNWWlB0Y05xUjhNbmhkcVBTWTE1eXJfYjlRRUYzM3k1LXlKNW5IMUpiQnhrX0JHdGtlTy1MeF9fZU1RSDZRbmVEQVkxeGVnTGdaazM1R0J1eE84UG5qTG5wNENWUk1ZQ2NQNm5wb3JRVjdteHVPT01kTFhEZWxUV3BPT0tEOA?oc=5",
-     "time": "2026-11-29T22:05:24Z"
-    },
-    {
-     "id": "5d9e8d3b7c9c85ce",
-     "publisher": "The Washington Post",
-     "kind": "news",
-     "title": "OPEC+ fails to agree on 2027 output targets amid infighting over quotas",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWmdPakZVS3VUZXlheU5NMHpkclFBenI3MkJDN0poNDdSX29SS0laaUc1ZHpoYUQ0UjlQOWJCRElXNDlSNERBYlZqZFBIcl96NVJna25YYW9vc1VJZE5OOE9LRTFObTdFNmE5LS1mTXpadUVqZ1BtSDk1UzI0U3Z6RmlOaDM5NjdZck1kbjJZem5qNkh6QWpiR2FreTl4b1Z3QTY4OFA3VHJXeWh3X3c?oc=5",
-     "time": "2026-11-29T22:02:16Z"
-    },
-    {
-     "id": "edf64becb5fc3a50",
-     "publisher": "Українські Національні Новини (УНН)",
-     "kind": "news",
-     "title": "An oil refinery in Russia's Tatarstan was hit, sparking a large-scale fire",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNcnNtbk13b2hmM3EtVkZ1QzR5TWdmQm91MnZmX3JHdERIWjlOaTRGUWFSa191NFlfZnp0aWhudk9IbFpKbTdLY3pnZXYzV3hKYkNTeUtuSkZteE1SaWtqcWllbUVQbWFTdGg2THFkbE53ZnQxQzFUVDZEVlk2M180TzZGVVJyckJ1UEJlMDZtOGhsU3pjaDR1YmtVd9IBmgFBVV95cUxOaXRhbER4V1d2ZTRnR2VxQjlZYnJ0VEN0X1ZfOXVjcXAwTXpVSWRfTC1kbnNiaFZ1R0FabHJBSl9QbUpmYmQ3ZkJ1dzZSUFM1UUZZZ3p6YUUzZDJNZzZtb0dHUWpPUGJUN0pwaElQNmwzYTJqb2xoa2VsVHkwTXhJbXhfRDB0Q1FUOHJOaG43SUJPVUlDaGJmaXV3?oc=5",
-     "time": "2026-11-29T21:53:26Z"
-    },
-    {
-     "id": "a82633c83bc787b4",
-     "publisher": "Arab Times Kuwait News",
-     "kind": "news",
-     "title": "IRGC reports three oil tanker explosions in Strait of Hormuz in one day",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNcjJrR0pwRkZsQzctS0pTcElBQ2Z1MzhoaGNxZENCLVdLQVZXZEI3eHpQLUJpb1I2TVVUZ3M5NWc3cjBlQUZKWm5MaVdIMmpHbmRCVmxjME9lQk42clZQR2RsdmNISHEyVHJUZmpZRlo3QlhLUU92VmQ3VWNtdElNRFZ0ZFJNVTNxRFlZakFfMDlyd3VWNkd0b0Fyd0QyOE1nTkhrYmItQXJLaUNRZ2c?oc=5",
-     "time": "2026-11-29T21:51:15Z"
-    },
-    {
-     "id": "131e8a30461053d6",
-     "publisher": "New York Post",
-     "kind": "news",
-     "title": "Major OPEC+ members end meeting without disclosing 2027 production targets",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNlZuMjZ5VTVwdW1uSnU5eWM5R29RTDFFcjBrT0NsT25sakdBdS1HSzFYbmEzdEtrRHhoMjBGblNkeGtSUWoyLUhhUS03b3hXOHROc0xaSGduSzFkUUt5QWJ2UjN5OG5PU1VwV29yckZWR3J3MHpPam1hdUVSTEt1YnVMT2ZkeUU2TmRvb1VzbjNPU2Q4dEhkMnVESHNNczlkSG5rb1BpUlRyYmV5TlF5Rk9zdw?oc=5",
-     "time": "2026-11-29T21:49:00Z"
-    }
-   ]
-  },
-  {
-   "summary": "Bitcoin ETFs suffer massive record outflows as Bitcoin's price dips below $60,000.",
-   "category": "crypto_negative",
-   "firstSeen": "2026-11-29T23:13:17Z",
-   "publishers": [
-    "Bitcoin News",
-    "Businesskorea",
-    "Pluang",
-    "bloomingbit",
-    "www.tokenpost.com",
-    "조선일보"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.85,
-     "why": "Record ETF outflows and dropping below key support levels drive bearish momentum."
-    },
-    "ETH/USD": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Broad crypto market downside follows Bitcoin's drop below key levels."
-    }
-   },
-   "sources": [
-    {
-     "id": "e7f47babf539fd49",
-     "publisher": "bloomingbit",
-     "kind": "news",
-     "title": "Bitcoin Falls Below $59,000",
-     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4tT1BpM0tQYWItRTZWZDJpdHc5elJ3TGVNQmZIdG5XUnhLMWNtbUMxeXJiX1Z1SWRBRU9tVENNbm5JanRkeEltQWpaSTZhZHhQcEhmdA?oc=5",
-     "time": "2026-11-29T23:13:17Z"
-    },
-    {
-     "id": "abac99f94477438c",
-     "publisher": "Bitcoin News",
-     "kind": "news",
-     "title": "Bitcoin Price Faces 20% November Loss as Analysts Question Tax Selling",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQS1ZwZnlHMXczS1lWZmlYOEQ4ay0yMmt6OGZ5TFoxUUw0SklsV01kTDNnejhIM2pPU0JhaXpDcE1zamNidE5NYkZ2dTBYYjFnRGVDU0YxSEstai1oXzJERjdWQlk2bTJrREk4NGtwTmV0VEdSVHpUY0tZZGNoUU1CcTdPOUp0dF9kTkVvNHBlVGRzbDVNd3g2alI1OUFwb2ZENjVhWnE0dw?oc=5",
-     "time": "2026-11-29T23:40:08Z"
-    },
-    {
-     "id": "fbd2a09086a0a907",
-     "publisher": "조선일보",
-     "kind": "news",
-     "title": "Gold, Bitcoin Plunge on Rate Hike Fears",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNR3BSRVdVeDdXNFR4LUdXaDdDaVJ0REtnZUg1LTNsVkxIS0JfQzFoc0toN2stUWh5dE1MQzBPaEE3cDM1R2JUa0YyaXFTVERkYm9EcDZtWWV1WDFwN2N0ZzJ3UFE4d3NVS3p6VjBuUWhtWTNzblVsTllhdjF6Z1RjZFBYazFyU1FmTGw1MjZ3?oc=5",
-     "time": "2026-11-29T23:36:58Z"
-    },
-    {
-     "id": "4b4ffef367f0e4e2",
-     "publisher": "www.tokenpost.com",
-     "kind": "news",
-     "title": "Bitcoin Stays on Track for 20% November Loss as ETF Outflows Reach $5.78B",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lSGJ4enF2SVlaWlAzTTBlUEI4dlVsSkp0Y05KVmZvY1JMSVNRRjlSZWFVN25PM1ZkSnpua0t4c1dxVGZ0TW5kRUhPRUxvRmozODBPaGdySmwxQQ?oc=5",
-     "time": "2026-11-29T23:36:57Z"
-    },
-    {
-     "id": "31b72b015d78c522",
-     "publisher": "Pluang",
-     "kind": "news",
-     "title": "BlackRock's Bitcoin ETF sell-off drags Bitcoin price below $60,000 amid record outflows.",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTVpwZV9LZzNacktMVFNwTmhOdlJ6VXRKTk5zNjdVYlEydU1XMkV1MzhxajNKR3FWalE1WEo5dm4yRk1BM1RDR0gtcVphRzg5SzVOdEZsM1hKVnQySmExU2xiVEhPQ2ZKSVFiUWZZa3FKOTNselZRM19CeERGV25rNnhMQ2pxVUdLWFJLMExZRFZ6MlpfU2RLUHNJMmQtM2M?oc=5",
-     "time": "2026-11-29T23:35:41Z"
-    }
-   ]
-  },
-  {
-   "summary": "Iran reports a third oil tanker explosion after hitting a sea mine near the Strait of Hormuz, exacerbating supply fears and geopolitical risk.",
-   "category": "oil_supply",
-   "firstSeen": "2026-11-29T22:31:00Z",
-   "publishers": [
-    "grafa.com",
-    "صحيفة سبق الإلكترونية",
-    "아시아경제"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Strait of Hormuz tanker attacks push oil supply concerns higher, benefiting major oil companies."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Geopolitical disruption in the Middle East supports higher oil prices and energy stocks."
-    }
-   },
-   "sources": [
-    {
-     "id": "7e77af90be7eed22",
-     "publisher": "grafa.com",
-     "kind": "news",
-     "title": "Brent crude oil falls 20% to US$95.44",
-     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9YVXVEZzF0bnZuOFVwVjNheFJBNzRHSWtYb2d2OHpjbVA1eDZ1WlMtY0c2UUlPNDZRQkpKQ3NPYkhnZTFtbWpBQkNVMjlZdDRESXczbG0xbzlCb194R0U4M0QxOHR3QWthSldFSmhqZkFYcVpNYW9FNw?oc=5",
-     "time": "2026-11-29T22:40:03Z"
-    },
-    {
-     "id": "a9ebe2dfe6ea11d6",
-     "publisher": "아시아경제",
-     "kind": "news",
-     "title": "OPEC+ Delays Crude Production Decision Until Next Year as Supply Glut Concerns Grow",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9qZUVvMEtmQ1E1Z3BRVGxlaEczWVd2b0lLbmUxdDVRM1BqZm04ZlZwT01CWER6aFFYMUV1M0hMaHF4Z3JGTV92WmdrbDMtemE4bW9NMVdGNGxGaDZvbnBjX0tvVGQ?oc=5",
-     "time": "2026-11-29T22:31:00Z"
-    },
-    {
-     "id": "e249b1c35d24e6d2",
-     "publisher": "صحيفة سبق الإلكترونية",
-     "kind": "news",
-     "title": "Iran's Revolutionary Guard Says Third Oil Tanker Explodes After Hitting Sea Mine Near Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPRjYwbkRSR1ktNFRoekotR3RuaXB0UUM4U0E4aUdaNzY2amZsekxoMDY3T19pbFBzdVFUdk1FSTMwQlpJdDg2TkhNMFhvZmplTl9rYmFmT0pDMktUT0w0c0hyWVlrS2NEVXFsZHprZGNaMEx4LV8tUUR4cU5MZDVvWk5fNDRPTHpUYkdhZVJ5NDJwc2ZVM0JJdGtlV0p5TDJXV0tHdkdYdHNRVm8?oc=5",
-     "time": "2026-11-29T23:12:07Z"
-    }
-   ]
-  },
-  {
-   "summary": "Reports of additional oil tanker explosions near the Strait of Hormuz and OPEC+ production disputes reinforce geopolitical risks and energy supply concerns.",
-   "category": "oil_supply",
-   "firstSeen": "2026-11-29T15:25:27Z",
-   "publishers": [
-    "Apa.az",
-    "Belaaz",
-    "Bloomberg.com",
-    "Business Upturn",
     "CNBC",
-    "Demokratis.co.id",
-    "Dimsum Daily",
-    "Dungog Chronicle",
-    "Free Malaysia Today",
-    "News Mobile",
-    "Peradaban.id",
-    "Reuters",
-    "Rudaw",
-    "THV11",
-    "The Hawk",
-    "WE News English",
-    "WSJ",
-    "cwibc.co.id",
-    "وكالة سبأ"
+    "Yahoo Finance"
    ],
    "assets": {
-    "XOM": {
+    "TSLA": {
      "direction": "up",
-     "confidence": 0.82,
-     "why": "Strait of Hormuz tanker explosions and OPEC+ production disputes escalate supply threats, supporting higher oil prices."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.81,
-     "why": "Oil supply risks in the Middle East due to tanker explosions support oil majors."
-    },
-    "PLTR": {
-     "direction": "up",
-     "confidence": 0.65,
-     "why": "Escalating Middle East military conflicts increase defense technology demand."
+     "confidence": 0.7,
+     "why": "Technological milestones and potential strategic mergers are bullish catalysts for the stock."
     }
    },
    "sources": [
     {
-     "id": "a39c9efb49a35d8e",
-     "publisher": "News Mobile",
+     "id": "d619146fcdd498f3",
+     "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "Houthis Threaten Saudi Red Sea Ports In Retaliation For Ras Isa Attack",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVTZUUzcxTHVjZnBuek1JelM4MU1veVk4SGhYZjVZVUFFUkNGSGttOTJiaVpKaUthSGpFekFvZ3N6VWNMUjRYZ3hWc3pNNTdIQmhYMHBKMTFNU2RQZWJhczZsWVZEQklraWVWN1dJcmxsTThSc0hVTk9ZS1ZkMHFvRlpPcGl5ZzQ5dUpEWkthVTBKOUtWc3FrVTJ0M2FNS25MZ3NDcnlR?oc=5",
-     "time": "2026-11-29T15:46:02Z"
+     "title": "Elon Musk Says Tesla's AI5 Chips Are Headed for Optimus. That's a Bigger Deal for Shareholders Than It Sounds.",
+     "url": "https://www.fool.com/investing/2026/11/30/elon-musk-says-teslas-ai5-chips-are-headed-for-optimus-thats-a-bigger-deal-for-shareholders-than-it-sounds/?.tsrc=rss",
+     "time": "2026-11-30T09:35:02Z"
     },
     {
-     "id": "3e0f4d25b34a260a",
-     "publisher": "WE News English",
+     "id": "9d3f2693f442932d",
+     "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "OPEC+ Countries Stress Safety Of Maritime Routes To Protect Global Energy Supplies",
-     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE8tdjF4MkpVOTZadGZEV3FFanJMUXd3R3pOVjdDWFJsS3RtMWdLampINWRIQlp1SXFzQm40am1PeWd3enpRVzdBOFRMYkd2NGtWOVRwcmExLU1rMFNNVzZuR09ETVA1dzN4WWYyN3FmRUJWUQ?oc=5",
-     "time": "2026-11-29T15:42:01Z"
+     "title": "This is how much Elon Musk could receive in a SpaceX-Tesla merger",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/much-elon-musk-could-receive-131727911.html?.tsrc=rss",
+     "time": "2026-11-30T13:17:27Z"
     },
     {
-     "id": "a9a8895048b45b12",
-     "publisher": "WSJ",
+     "id": "313488ea39023dc4",
+     "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "OPEC, Allies Say War Weakens Ability to Stabilize Markets",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYS04NnhqaEJacTVIVlA4Y21VRElPTm0xcDJUajZiaFNqTl9QQ3NhblpTMThRN3BnUW5FdXdZNjJpS2dTWjU2RnZRZV9LMVp1ZW16cVVyRzhqZGw2WXBRTTFUX0t5dWJWVU1na0FGTUptN3ZONGtEamhTcEpIdDdNdlE5bHUzWE1mS0pWQVh4Uk9jbVNsb3VYNEFqT1U1OE1aLVV4em5NVzg?oc=5",
-     "time": "2026-11-29T15:31:00Z"
+     "title": "Tesla stock rises, SpaceX shares slip as merger talks advance",
+     "url": "https://finance.yahoo.com/markets/stocks/article/tesla-stock-rises-spacex-shares-slip-as-merger-talks-advance-135950990.html?.tsrc=rss",
+     "time": "2026-11-30T13:59:50Z"
     },
     {
-     "id": "b9460fe1d48c8222",
-     "publisher": "Bloomberg.com",
+     "id": "69c25a87fea62a0f",
+     "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "OPEC+ Extends Output Capacity Review Into 2027, Delegates Say",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQOEZFNFM0ZUtWT3VXUGdaQnZjSnI4X3BNZTVBWFhsaXpnSWgyRnhSRTBoYU5KOFFNbkQ3X2pycnBNSWQ1QnNHTm1CczVPMVZ3elVEMHc5WDFSSE92a0prX2hSNDJNZHlYbGw5X09pV05KZ0ZoWW9remwwUTdkS252ZW51VFlLcFpVNmlnc05yV0Z2MktKcmdWY3oxV0J1dTJFb3dWSjQzWjNmaVdBU0ZF?oc=5",
-     "time": "2026-11-29T15:25:27Z"
+     "title": "Tesla and SpaceX Are Reportedly Haggling Over the Merger Price",
+     "url": "https://247wallst.com/investing/2026/11/30/tesla-and-spacex-are-reportedly-haggling-over-the-merger-price/?.tsrc=rss",
+     "time": "2026-11-30T13:53:18Z"
     },
     {
-     "id": "5755637a37c19aed",
-     "publisher": "Free Malaysia Today",
+     "id": "b62826c0db133711",
+     "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "Opec+ set to keep oil output unchanged as Iran war, capacity rifts persist",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSk0wNmlOYlU1akpNYVBRTm1xelZFcmZFRVNTVnRjeFZ1eDVXTVdEUzJ2LVB0UXlCU0tmVzhCQkVBSk1SRC1JUm9HQ0otTENOaXRSY2tCbDM5Rk9iYWQzZEFaUFNqWFlPTUJCQXlyaW9ZTUYyaDhKMDN6Tk9HcXFMQUttNzd4bHZvb1pSbU9FSFB6UE5jb210eVpxRHk2OEg1RFMtWXR4T3BSTy1BTjVKbkdQTFV1NEhBTWhvcm1nY2NEX0VLU2ZEWUdUcGlkSTVl?oc=5",
-     "time": "2026-11-29T15:55:03Z"
+     "title": "Tesla Upgraded For 'Speeding Toward A Merger' With SpaceX",
+     "url": "https://finance.yahoo.com/m/6c8a6a38-976a-39ed-85e7-28202f0402eb/tesla-upgraded-for-%27speeding.html?.tsrc=rss",
+     "time": "2026-11-30T13:39:26Z"
     }
    ]
   },
   {
-   "summary": "Expectations grow that the Federal Reserve will raise rates by 0.25% in December to combat inflation pressures.",
-   "category": "central_bank_hawkish",
-   "firstSeen": "2026-11-29T16:11:41Z",
-   "publishers": [
-    "FXLeaders",
-    "Moomoo",
-    "Pluang"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.8,
-     "why": "Expectation of a Fed rate hike increases macro pressure on crypto."
-    },
-    "SPUS": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Hawkish Fed rate hike expectations create broader market headwinds."
-    },
-    "HLAL": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Broad equity pressure from surging rate hike expectations."
-    },
-    "AEM": {
-     "direction": "down",
-     "confidence": 0.65,
-     "why": "Hawkish Fed shift and trimmed long-term forecasts pressure gold miners."
-    },
-    "NEM": {
-     "direction": "down",
-     "confidence": 0.65,
-     "why": "Hawkish Fed shift and trimmed long-term forecasts pressure gold miners."
-    }
-   },
-   "sources": [
-    {
-     "id": "908fddecada477f5",
-     "publisher": "Moomoo",
-     "kind": "news",
-     "title": "🚨𝗝𝗨𝗦𝗧 𝗜𝗡: Odds of the Fed hiking rates on December 9 surge to 98.4%, per CME Group.",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTEtrUnd0LWo2UGtyb3o5MGdpWDktMXQ1YkRLZXkyZ0pxMC1RYTFjUWN1MGNTNHd0b3lJbFR0bE1UQmJiUkd5dnhPNzY0REpxUkNfNXRvUGpWVElBNkh3cjVZWnFlOUhvRVFsRTE1YVZ2cHJXZmZzVUJwNm45WUJXTzhpdms5a0FYWTlXUFdDaUc3cUxNMWtVZmg3bkNHLUgxWFpHZQ?oc=5",
-     "time": "2026-11-29T16:11:41Z"
-    },
-    {
-     "id": "564b65c2074d92d1",
-     "publisher": "FXLeaders",
-     "kind": "news",
-     "title": "Gold Rebounds From 15-Month Lows, But Wall Street Trims Long-Term Forecasts Amid Hawkish Fed Shift",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNcmN5aXlmZHJ3VFdUQXlkVkV1Z3h0Y19lQ1pCOTVQS3E0dnhlNFM0THpBZlYxVFZCNzRDcWhxNHdHWURwTi1OWExDUG5wWHZ1VFRGYnNvMHVhTkRTUV8wU3BvbWpCRkE2SnFmeWRxbDhSYWlIamVrLWJlOUt6Nl9ZaUZlYjNiZW4yX094d0M2Rmx0VnB2TGYzQVZEOGhaOHNPN3BMMDNJbzFseVA2ZFJfX240c096SmI1LW45VWp4c0dzUFRrTDRac0NrYmNKQmNMTmRVM1lZcw?oc=5",
-     "time": "2026-11-29T16:56:49Z"
-    },
-    {
-     "id": "9c29d24da40f20b6",
-     "publisher": "Pluang",
-     "kind": "news",
-     "title": "Fed likely to raise rates by 0.25% to fight per...",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPaTFxUVFFZFcyUDZ0em1SbkhrekQ3VlBJNklWcDVkQmlLMEJWWVRLQ1pEbWpndVdVMkxnUzhITjFybmJHV2ZZenhLSjJmYU1VSzJENGZkRkdMcVRIZW94aFlVOVdwYkZSVmV1SXNGX0hoT2Vqd1dsN2lSWEIxV0JiZVJUN3MxaFVsUXNGXw?oc=5",
-     "time": "2026-11-29T21:05:16Z"
-    }
-   ]
-  },
-  {
-   "summary": "Escalating Middle East conflict, including troop deployments to Saudi Arabia and ongoing security threats, maintains upward pressure on oil and defense stocks.",
-   "category": "oil_supply",
-   "firstSeen": "2026-11-29T14:11:20Z",
-   "publishers": [
-    "AOL.com",
-    "ARYnews.tv",
-    "Al Arabiya English",
-    "BigGo Finance",
-    "Briefs Finance",
-    "DNE Africa",
-    "DZRH",
-    "Daily Sabah",
-    "Forbes Middle East",
-    "Hindustan Times",
-    "India Today",
-    "Internazionale",
-    "Investing.com Canada",
-    "Investing.com India",
-    "Investing.com Nigeria",
-    "Kurdistan24",
-    "Livemint",
-    "Oklahoma Energy Today",
-    "Reuters",
-    "The Economic Times",
-    "The National",
-    "The New Region",
-    "The Sun Nigeria",
-    "The Washington Post",
-    "UA.NEWS",
-    "Vanguard News",
-    "WTOP News",
-    "Washington Times",
-    "Yahoo Finance Singapore",
-    "astig.ph",
-    "marketscreener.com",
-    "thefact.ng",
-    "سانا"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "OPEC+ keeping output unchanged alongside constrained Strait of Hormuz flows supports higher oil prices."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Tight oil supplies and constrained Hormuz flows support major energy producers."
-    },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "OPEC+ output freeze amid Middle East conflict supports oil prices."
-    },
-    "PLTR": {
-     "direction": "up",
-     "confidence": 0.68,
-     "why": "Expanding regional conflicts drive defense technology demand."
-    }
-   },
-   "sources": [
-    {
-     "id": "e48a2e0a6f3ca230",
-     "publisher": "AOL.com",
-     "kind": "news",
-     "title": "OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBoaXIwOF9lVXpiX3Yxa0M5MWNNYnNFMjFSZ2xYeENhVGd2aFZvdlMxRlpaOHhjNHlWREZ3NFlaa3NRWGhQSzlxV2N3d3E2ZjlmU0VRckRVVElTc2picDlIS3FRckZXdlR6dENrWlB0XzRiLUpNZnl3?oc=5",
-     "time": "2026-11-29T14:22:27Z"
-    },
-    {
-     "id": "31ea7abf324ded3e",
-     "publisher": "سانا",
-     "kind": "news",
-     "title": "Hormuz oil flows remain near half pre-war levels nine months into Iran war",
-     "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE0wb19Xd3lIUFprWFljaFpnT21Idzh3Q0xZZi1MemxxTzNxZEI1TmE5WHFaOERGQWpyamRjTVVqYkFlZVBHVmFpU2ViY1I?oc=5",
-     "time": "2026-11-29T14:11:20Z"
-    },
-    {
-     "id": "1f4905f8eb1946b8",
-     "publisher": "Daily Sabah",
-     "kind": "news",
-     "title": "OPEC+ skips to mention any 2027 quotas after meeting | Daily Sabah",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQekRKQVFJSW9ISHI5OGdGcVlwcmd3UWZQU3lWUXdwaV91TVNrOEV1OVlqOWhYT0U2b2FJQVBiQk1LTWtFY0tNQzhfT053TUthLUhqOVpMbjFtOVc0MDI3LU84UnluaG1OSjc4MWdKQXdITGQzUngtUkV6d3ZtbHRkMkRjSVNYUGxwT2R3X1hnQWoxOFA1cVltZGN30gGfAUFVX3lxTE12cllpMU1NLVMxUzR2aWgtMjhlWWpEMjRTaXNzRXloeEFGS0Y0X1lOQ2h4T3NER3ppT2p0SVNNS2xDa3Bsa2NRZ2VFbk4wZUpBTWxtZ1Azc2NHdVpBa1djOHhkOGFUNHNDRDY1QjlwUzJBUTE4enFIU0lLMmZvVTJ1Tk1WTlFoTzNOOGNCUWplelBubWdva0FudmxhSVM4cw?oc=5",
-     "time": "2026-11-29T14:33:00Z"
-    },
-    {
-     "id": "70bbc075d525b647",
-     "publisher": "marketscreener.com",
-     "kind": "news",
-     "title": "OPEC+ seven members do not mention any 2027 oil quotas after meeting",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdU5EOWlMc1g5QWZsRXlfRjlGMURtVzVIVTFISEh4NWFZM0pkSktpQ1NuTkxBOS1nYVY1bkNoTXE0d3hyeTZCNi1aWWpxRWNLWjhGY0tnVjdjRVc1bXptTnBjVzVuRF9CZjM3TkczVzluNVVsTl94dEdKWXRWeUtNNF9Da1BUWFFUaUxLTl84UFpsM2hUOWlHWEJfS0FMeE1vMW1hWmYwMzNPamNpLUNZMHRNZ1pMcUl1c2Y0TQ?oc=5",
-     "time": "2026-11-29T14:30:15Z"
-    },
-    {
-     "id": "16e66d4899d19f31",
-     "publisher": "ARYnews.tv",
-     "kind": "news",
-     "title": "OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNcWdEamd2NEtKaF9CTTU1SFhTMkoxczNFcWtyTHdpNWo5eDF6REFrSUpKbUxVNElIYVIwNW00Z29TVzExdEotOHBZNjdMMFdSOVpyalh0c1ctQjJ1dTRGVExhR1Y5QUNQalNOR2NiWmRLRnFQOFdqOVNUX3FBQWNwM0tjbnA1aEVXdE5RcFJtbmU0bk5SLUE?oc=5",
-     "time": "2026-11-29T14:53:38Z"
-    }
-   ]
-  },
-  {
-   "summary": "U.S. spot Bitcoin ETFs post record monthly outflows amid continued negative crypto market sentiment.",
+   "summary": "Bitcoin drops below $60,000 and posts its worst month since June 2022 amid record ETF outflows.",
    "category": "crypto_negative",
-   "firstSeen": "2026-11-29T14:23:00Z",
+   "firstSeen": "2026-11-30T11:35:19Z",
    "publishers": [
-    "Coinpaper",
-    "Cryptonews.net",
-    "Decrypt",
-    "Kriptofoni",
-    "NFTevening",
+    "24/7 Wall St.",
+    "Altcoin Buzz",
+    "Bitcoinist.com",
+    "Bitfinex",
+    "Blockonomi",
+    "CNBC",
+    "Coin Edition",
+    "Crypto News",
+    "Economies.com",
     "Pluang",
-    "Stocks Down Under",
+    "Quartz",
+    "Seeking Alpha",
+    "StealthEX",
+    "The Market Periodical",
     "Traders Union",
+    "TradingView",
+    "Wisevoter",
+    "Yahoo Finance",
     "ad-hoc-news.de"
    ],
    "assets": {
     "BTC/USD": {
      "direction": "down",
      "confidence": 0.85,
-     "why": "Record ETF outflows and sustained selling pressure drive bearish momentum."
+     "why": "Bitcoin breaking below $60,000 with record outflows and heavy monthly losses"
     },
     "ETH/USD": {
      "direction": "down",
-     "confidence": 0.8,
-     "why": "Continuous ETF outflow risk weighs heavily on Ethereum supply dynamics."
+     "confidence": 0.75,
+     "why": "Broad market weakness and negative crypto sentiment weigh heavily on major altcoins."
     }
    },
    "sources": [
     {
-     "id": "d19b367b3567e9c1",
-     "publisher": "ad-hoc-news.de",
+     "id": "9494b8191623f068",
+     "publisher": "Pluang",
      "kind": "news",
-     "title": "Nearly 11 Million Bitcoin Sit Underwater — Yet the Real Test Is Whether Fund Money Comes Back - ad-hoc-news.de",
-     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPUzc5aEdFQkd1Umx2eHFpRmxsQTdVb2dHeGJWOE1jNEoxTG5jSFY5SDNtWTBaRWdjd1ZldzdWaFo0ZHJxRXZTMVpSOENlTnE2a01lZTBsdHdLM2V0bGVFRVhPazNTd1A5aDljcTBKd3E3MzJBZTI5QWY2dlJ0QXU5NldnazRtQmZhTi1hUXhGTTd1dll1eGZaa1gteGRFaUJ2TEo2UWZwU2JvMV9yeHhPc1N0YUYwVVJrOWtydkNkSEJpeDdqaTFwNWlDVnBuOEd5TEw2R1ZBel8yX1puLWpqTVkyQWhmbG8wTnAtNGlLV0ZVN0hHanc?oc=5",
-     "time": "2026-11-29T14:34:41Z"
+     "title": "Bitcoin market cap drops $350B in November amid ETF outflows and rate hike fears",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNjB1VFNQb0UtSWVuby02dlFoc2F2aXVPS0FXVDR0YjY3Ulp1RlZRWUJ2XzJGT1d5TE03M25rLW81bXFQaS1KTmtPYlNUU1hfcGRteXg1ZFNDcXRfT1E3T0JHaHdkVm55TUZUWm9vcUxiQTNGZnJjVkUzNmU4VDF2UVByUWZFbnRvdnRGV09nMmNueDg3TU5TdDVCWQ?oc=5",
+     "time": "2026-11-30T11:56:49Z"
     },
     {
-     "id": "8f2b331d200465f3",
-     "publisher": "Kriptofoni",
+     "id": "1d63c08969642a2d",
+     "publisher": "Wisevoter",
      "kind": "news",
-     "title": "Bitcoin Selling Pressure Mounts as Long-Term Holder Exchange Inflows Reach Historic Levels",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9UdTBPbDhIMmo1VFVSMF9rTG9wMlc5emE0YWlaTHRFRjNocXJQLU92dFFIWDJZWldxTi1PWFZBQ0pqMHpTQmV2cVRlOE5tYzZlZlA1ci1zekdUUkVPQkZMc19td3NxSV9US2k3YnR4dnVYa01UYU1sZ0xwQVpWQQ?oc=5",
-     "time": "2026-11-29T14:23:00Z"
+     "title": "Bitcoin Slides Below $60,000 in Biggest Monthly Drop",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNHZPdXN1eVdaSHdZQUY5clNBaDc5MUsxNVVLQllQWnY5ZUVtTTNuQ0hBTVNCcVptaUNpbHRjUXNOSmhORDlJMVk3NG1BYW9KUnFZVzFsaEpmblc0TENrRWdXeGd1UjF1Q1dBb1AwSVFtSGhIWHY3YjhTMDV0OXRuSXM3SmdfZFdCbzNhbVBB?oc=5",
+     "time": "2026-11-30T11:44:58Z"
     },
     {
-     "id": "9063186112fa64ec",
-     "publisher": "NFTevening",
+     "id": "5968b14716813c19",
+     "publisher": "Crypto News",
      "kind": "news",
-     "title": "U.S. Bitcoin ETF Outflows Reach Record $5.78B in November, With Accounting for 84%",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMXFxZzdXVm1IWkJMLVU3clpfSURfWi1SU1g0U1FzR3d3cm5EQlRENUY2U1lFSWh2ZENzbFM0RUluYTV1U04xTEZPamdzTXBDb3RMdXlKeHJHZG1aX01XUC1RaDdKN2M3ZTVvRFFRMHNFMGZqVXhMdEhHWHpFQ1hjTDRlenlYM1U?oc=5",
-     "time": "2026-11-29T16:25:55Z"
+     "title": "Bitcoin heads for worst November since 2018 after eight straight weekly losses, QCP eyes Fed policy shift",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRHc0TFBmSXNfaEcxVEg0cDB3LXM2a2RFQWg3RnNnc1RDNnNyUDZjWkh0UVJGVjRyUFFMS3BnbEVWajJuNk9KVkpaTlNmOVo3SW5HdFJEUm5Rcks2dC1KdndTR014QlM4VGxRTW4ybjg4cnRrMEtrWEl2U0ViOUJ6Mw?oc=5",
+     "time": "2026-11-30T11:40:00Z"
     },
     {
-     "id": "8c793731b01bee1b",
-     "publisher": "Stocks Down Under",
+     "id": "c76e2cd2e0fa5e1a",
+     "publisher": "Bitcoinist.com",
      "kind": "news",
-     "title": "Bitcoin Price Rebounds Towards $60,000 as Investors Await US Jobs Report",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9iWDJ2WGF4SmwwTTQ4Yk50S19qZ25pNTdvNGRaQnBDaHpkZDY1UkFNQUlaYW43YVZjVmRSdEQyZmxlMHhGZDJrczFsbHhKcWpQb25jYllvS2x0d2JBTTUyZnd3bUp0RTdXQlVueF90QjlPTWNsZDZEZ1FhZw?oc=5",
-     "time": "2026-11-29T16:59:07Z"
+     "title": "Bitcoin Bottom Signal Returns, but Supply Remains a Risk",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA4ejFWNS1rblg1TExreHVpOE9veElNWXR3ZDBUek1CclJqcUw1S2h2WmJfSWhGYzFtbHRaS2dWeGlFWDc0UDF1UDNiQlNUYlVlam5kTTl1cTdfUXFDNUdENzJhYzRkWHRDSnpVam5BTdIBdEFVX3lxTE5uMjhTSEJNcWtKSDF3UkJOSGFTajhQMjQ3eG5XRl9mR09zMkhXblp5c3VSYVktLU84U0t5a0hzTmhpczVMZExIamtIZDN1NlR2dkZ4b3drd0o2SXpXNlctckMxWTZaY21Ua29udHJhUDJRWXVV?oc=5",
+     "time": "2026-11-30T11:39:34Z"
     },
     {
-     "id": "0bd9772412b40cf1",
-     "publisher": "Decrypt",
+     "id": "2b1c63acc2408b2e",
+     "publisher": "TradingView",
      "kind": "news",
-     "title": "Bitcoin ETFs Shatter Monthly Outflow Record With $5.5 Billion Exit in November",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNajNmVElVS2VZSFF2R3RDeE9wTmJJSWc3UzEtV2gycFVIeU1aNE5YdFZXdmFSYzF6RU84ZHBzdEZMUnU4SG9yVF83TWdtRUE1ZXpSM3hCb3Q2RG9JYW5pVW9FZFpzOFRhS3BYUF8tUEZyMUREWVcxV3htb3JMNGZfM0tQdUU?oc=5",
-     "time": "2026-11-29T17:01:02Z"
+     "title": "Binance moves 7,500 BTC out of SAFU fund and swaps in $500 million in USDC",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTHIyQnYxQ1h6UUdYZk9kaTZNWE5lMlhHR1R1OHhVT3k0THNKSEhmN0tuOFdNUTkxeENtaE9rUHBFZGc3SjRwZnBWT2tabDg4RWNESkRMXzNWZVRVb2Q3VU9hWWljZlYxTGlicnU3TjlBQ1lZaFQwOU16RlFJYnVzYzcyYTI3TGRBcXFvWmxjUk9Fb1JLdHB5cnpTTTg2Y3NzT1JQcl84ZGtOYWxtNmhQSGdFa3FuUjBoMVotMmc5Z216eGtQQXljbG5Kdm82Y0ZnSVJOTg?oc=5",
+     "time": "2026-11-30T11:35:19Z"
     }
    ]
   },
   {
-   "summary": "Continued concerns over the impact of tariffs on economic costs and inflation persist.",
-   "category": "tariffs",
-   "firstSeen": "2026-11-29T16:53:49Z",
+   "summary": "CLSA upgraded Tesla to Outperform with a $520 price target, citing potential upside from a SpaceX merger.",
+   "category": "contract",
+   "firstSeen": "2026-11-30T12:25:40Z",
    "publishers": [
-    "Duluth News Tribune",
-    "Hindustan Times"
-   ],
-   "assets": {},
-   "sources": [
-    {
-     "id": "420971c6c0acb449",
-     "publisher": "Duluth News Tribune",
-     "kind": "news",
-     "title": "Pro/Con: Trump's failed tariffs are making our lives more expensive",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQY29nYWFLcTI0TlhTSjJ6TkR1MEpoWjcxck5LVTV4a3Z6SXVYWm9ZVmp3UksxbFpHSFYyY3IxeXlOLVFLTnNMN0pQclBlWVZacUJQdzdNVWx2LVVGSmlTcVFvQ2lRcUM1STZYLTFQdW9rMmFNTWtsTTQ4WFRUOVYwbTRsZUp0bEhLNDNEX1BUTWFhemRVVGhZNFpMV29iWjcwcC1NOFRBbXI0Zm43X0U2R1NMUGNiUQ?oc=5",
-     "time": "2026-11-29T17:00:34Z"
-    },
-    {
-     "id": "233e8c04548a84c1",
-     "publisher": "Hindustan Times",
-     "kind": "news",
-     "title": "Trump's tariffs, Iran war lift Social Security COLA as 2032 trust fund shortfall raises cut fears | Hindustan Times",
-     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPQU1qWjBWcmdxLVpEYUxtU3ZVRmoxUTg3d1VxWkRCMWtvQmtiS182aWhJRi1wTDlIVndUYXdZRHBPY0xHUWV0NDk0dFVyY1IyUVB4N2EwUHRZTVoxTzhNWEdGZG9zRGtxeHlFenVjSlY4TlRhQXFjeWt1V0VjdFpqNHJOZTZJVU5Bai1NTnpfMXlSblkwcXJfZWR3Q1paZGF6RGVZN29OdXpLV081YXRrX0xZUVVHYWM0RFg1eTZfa1YzM3FmZk5mU2ItX0JDb1ZNZndpM20yUk1NdVlnUmFaSDZkLUdNeTdmaEd4VE1fQ0hkeXI0a0NoamdB0gH_AUFVX3lxTE5qOTRSRE9CXzkxS1V2U0tZVTlXdlhoV2c1bkVZNHZVNk9ZRGlNLTMyYmZpeTNOaXRtZWdCbHBiRF9uSkt1S1E5Q2t6bWhsVzZGMEl6OGQyMDFqaU1vUExFSFlTYzVEdElkNUw0dDJBNk1TZi1jY0s5U0c0N3dCRGdnaFhQSUh3WXA1RWhTTUlsTmljRmlqY3FINVpWOXd0a29LY1dSOTh0X2g3emJUd2QyM3RYSEYxdG1UeGtpOHlSRDlwS2QzX2Z5UFZmU0xJM09yOS0tN3UxVmxLRGpYalBFMlNwaUZjMTNlR01zbXVVT2lIMjdpMS1YeUR0bFBuaw?oc=5",
-     "time": "2026-11-29T16:53:49Z"
-    }
-   ]
-  },
-  {
-   "summary": "Super Micro Computer posts a 6.4% net margin beat.",
-   "category": "earnings_beat",
-   "firstSeen": "2026-11-29T15:10:35Z",
-   "publishers": [
-    "Foreign Policy Journal",
-    "www.foreignpolicyjournal.com"
+    "CNBC",
+    "Yahoo Finance",
+    "fiscal.ai"
    ],
    "assets": {
-    "SMCI": {
+    "TSLA": {
      "direction": "up",
      "confidence": 0.75,
-     "why": "Company posted a positive net margin beat."
+     "why": "Analyst price target hike and upgrade citing potential SpaceX merger upside."
     }
    },
    "sources": [
     {
-     "id": "d3017a67c44c56e6",
-     "publisher": "www.foreignpolicyjournal.com",
+     "id": "b2928ce0144a1cf7",
+     "publisher": "CNBC",
      "kind": "news",
-     "title": "Super Micro Computer (NASDAQ: SMCI) Posts 6.4% Net Margin Beat But Shares Remain Near 30% Below Year-Ago Levels",
-     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNOHRJU2E5ZHRNT2hkbUtPQUZlazFuZWNnbjlqaGNZODVBTXJEUjZiYlhDSzlldWxVT0VZNVlnM3FGaWtRcFRTSVowRFpZNVBRZkNFTTBiR3dVVmp5YzZ3YTA3c25jX0QzU1RqOUhfWTNrLWF2d0lreEJGcld0WW1lalotSjF0N3RYNEp0YS02UG5fNkRHUGpuR3QyUEhQU0lPQWN4TkpqX09aSkt1TUd4eTdBMEQwOFVwelRyZG5FckZnbjd4alNfRTQtbVJ4UXlCaUZ6bERta2k4aGVBbHRTN1dOek90RDNyY2dR?oc=5",
-     "time": "2026-11-29T15:10:35Z"
+     "title": "A potential SpaceX merger makes Tesla a buy, says CLSA",
+     "url": "https://www.cnbc.com/2026/11/30/tesla-spacex-merger-clsa-upgrade.html",
+     "time": "2026-11-30T12:25:40Z"
     },
     {
-     "id": "4a1b1545019774f6",
-     "publisher": "Foreign Policy Journal",
+     "id": "fe94eccec8db660f",
+     "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "Super Micro Computer (NASDAQ: SMCI) Posts 6.4% Net Margin Beat But Shares Remain Near 30% Below Year-Ago Levels",
-     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNOHRJU2E5ZHRNT2hkbUtPQUZlazFuZWNnbjlqaGNZODVBTXJEUjZiYlhDSzlldWxVT0VZNVlnM3FGaWtRcFRTSVowRFpZNVBRZkNFTTBiR3dVVmp5YzZ3YTA3c25jX0QzU1RqOUhfWTNrLWF2d0lreEJGcld0WW1lalotSjF0N3RYNEp0YS02UG5fNkRHUGpuR3QyUEhQU0lPQWN4TkpqX09aSkt1TUd4eTdBMEQwOFVwelRyZG5FckZnbjd4alNfRTQtbVJ4UXlCaUZ6bERta2k4aGVBbHRTN1dOek90RDNyY2dR?oc=5",
-     "time": "2026-11-29T15:10:35Z"
+     "title": "CLSA Upgrades Tesla to Outperform, Estimates Elon Musk Could Receive Up to $152 Billion from SpaceX Merger",
+     "url": "https://investorshub.advfn.com/market-news/article/40868/clsa-upgrades-tesla-to-outperform-estimates-elon-musk-could-receive-up-to-152-billion-from-spacex-merger?.tsrc=rss",
+     "time": "2026-11-30T13:27:09Z"
+    },
+    {
+     "id": "e7b3274043d01789",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "CLSA Raises Tesla Price Target to $520",
+     "url": "https://www.moomoo.com/hans/news/post/1006143099/tesla-price-target-raised-to-520-00-share-from-400",
+     "time": "2026-11-30T14:31:20Z"
     }
    ]
   },
   {
-   "summary": "Iran reports two oil tankers struck sea mines in the Strait of Hormuz, escalating regional conflict and threatening global energy supplies.",
-   "category": "oil_supply",
-   "firstSeen": "2026-11-29T10:03:14Z",
+   "summary": "Markets remain certain of a December Federal Reserve rate hike as expectations for monetary tightening grow.",
+   "category": "central_bank_hawkish",
+   "firstSeen": "2026-11-30T13:28:03Z",
    "publishers": [
-    "Al Jazeera",
-    "Anadolu Ajansı",
-    "Business Day",
-    "Business Standard",
-    "BusinessWorld Online",
-    "Demócrata",
-    "Haberler.com",
-    "Howl.Link",
-    "ISNA News Agency",
-    "MTV Lebanon",
-    "Mehr News Agency",
-    "NDTV Profit",
-    "News Mobile",
-    "Newsmax",
-    "Pakistan Today",
-    "Pars Today",
-    "Ratopati",
-    "Report.az",
+    "CU Today",
+    "FXStreet",
+    "kalkine.ca",
+    "www.tmgm.com",
+    "www.tokenpost.com"
+   ],
+   "assets": {
+    "AAPL": {
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Hawkish Fed expectations pressure growth stocks."
+    },
+    "NVDA": {
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Hawkish Fed expectations pressure growth stocks."
+    },
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.65,
+     "why": "Rate hike expectations weigh on risk assets like crypto."
+    }
+   },
+   "sources": [
+    {
+     "id": "5704fe458cf6dbd6",
+     "publisher": "www.tokenpost.com",
+     "kind": "news",
+     "title": "Dollar Index Rises 0.3% as Investors Price Possible December Fed Hike",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0RjNrcGJqR2t5OWsyalhnM1hvdXpDalpyS2pTWGt3bG9OUjhZaWpUME5SSE5CQ0NYZXE3OEZybEZkOFVOWWxDVXRLS29ROXQ1WWRuTW93M3BhQQ?oc=5",
+     "time": "2026-11-30T13:28:03Z"
+    },
+    {
+     "id": "3774123147e2e9eb",
+     "publisher": "FXStreet",
+     "kind": "news",
+     "title": "Australian Dollar loses ground as Fed hike bets lift the US Dollar again",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPb0Y2cDRNTTBsRHhacTk0YTVUaXNrcURXUWpSRHEteEVLbFV6c3BwS1JpZWNrcWFnTldlTjdYSkxSQ1YxaGVkdUllYkZsWmRHdjFPUXNicVNJbldkcDB3SFZvRS14TkFBWHA3bmFzOU1wdlRpNjVYay1KTURhQXAyYUVXT0dGUkw5TF9PT3A2azdjUE92N3ZWRk1QcWtsWnd2enlkM2lSLUdxbm12d1lyZDl4bG9DRFJITVRj?oc=5",
+     "time": "2026-11-30T13:57:33Z"
+    },
+    {
+     "id": "15a42eccd4e08ef1",
+     "publisher": "FXStreet",
+     "kind": "news",
+     "title": "Federal Reserve: Three further hikes expected - Deutsche Bank",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNa0N3UHFtT0h3Nm80azM2YUZBOVU0TVVxd3JVUDJZaWxvdW5jTTEwNm9yRTNkYUtiVlJjLVhVX1kzaW1Pa0ZjT0xDQWVsajhuUU82MjhSNTFLaS1hbXpsSDJOek1EQ0s3Nk5JSjBOaVgtTEVfT2huNzFNbDYzNHliQnlVZTh0YnhFSnl5RUJfQ0hqUXM2WnVvQWxLVFNjSXdWY2M4?oc=5",
+     "time": "2026-11-30T13:51:58Z"
+    },
+    {
+     "id": "3af4cb11fcc30402",
+     "publisher": "www.tmgm.com",
+     "kind": "news",
+     "title": "US Dollar: Year-end strength underpinned by Fed hike bets - MUFG",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeWczZG84MUJiN3NGWW9tUC03bWhwQjVnb2ZpWjR6Nmh6UENVbHNDM0F3T1d2RHJJRWZHZzVmQ1NEcEptZnhmWWRkTUwxalZ0Yzh5cTAwcEhaeklxVnVvRG1PMnV4aUl0ZlpwNHh2MUNSSkFsN0lvRkxDc3BDTmhobU1lSkJCRWpoSTU0V2pUWFRIRFllSUZvbVNXd1NiNnFrQWYwZnZZb3VuX2xUcHNSdk14WElvMFpXb1pFR0lid28?oc=5",
+     "time": "2026-11-30T13:55:47Z"
+    },
+    {
+     "id": "5cc06911e2cbbf30",
+     "publisher": "kalkine.ca",
+     "kind": "news",
+     "title": "Wall Street Enters December With Rate Hike Bets Driving the Next Market Move",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTmVMemVRWG83UURtbVJYOEJnZERNN2pfS1RnNUZQZXV2bDJBWjdwUmMtb0xWejlhV2x6SnhQNjFxYkVBWVlXamE1UGxOVllpOEJDZTdzZG53YWVUQmtDTlM3bi1ZSXVnN2lqaXlBV0FhVFJoTHR5WWpSbFJSb0hWU3ZRTUNEYXN5bzhycUR6RGNCb2Z0Q2VHbFBOZU14MUhZTW1DQllRSDVqWDc0b216bUhUWQ?oc=5",
+     "time": "2026-11-30T14:05:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "CoreWeave is financing $4.3 billion in infrastructure to support a major computing contract with Meta, providing a strong infrastructure tailwind.",
+   "category": "contract",
+   "firstSeen": "2026-11-30T13:25:18Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "META": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Major infrastructure investment confirms scaling of AI capabilities."
+    }
+   },
+   "sources": [
+    {
+     "id": "042e640c0b31368c",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "CoreWeave Seeks $4.3 Billion Loan to Finance AI Infrastructure Supporting Meta Computing Contract",
+     "url": "https://investorshub.advfn.com/market-news/article/40866/coreweave-seeks-4-3-billion-loan-to-finance-ai-infrastructure-supporting-meta-computing-contract?.tsrc=rss",
+     "time": "2026-11-30T13:25:18Z"
+    }
+   ]
+  },
+  {
+   "summary": "Iran hints at potential use of Starlink in the ongoing conflict, keeping geopolitical risks elevated in the Middle East.",
+   "category": "oil_supply",
+   "firstSeen": "2026-11-30T14:02:09Z",
+   "publishers": [
+    "CBS News",
+    "MLQ.ai"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "OPEC tensions and supply uncertainty support oil prices."
+    },
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical risks and potential supply disruption support oil majors."
+    }
+   },
+   "sources": [
+    {
+     "id": "ed0774a8ad588e89",
+     "publisher": "MLQ.ai",
+     "kind": "news",
+     "title": "Iraq weighs suspending its OPEC membership after a capacity clash",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUngySGxuUmtZNjBuaDZIWHN1TUtVcGtwRm00U3Y5c3NOb1E2eHJRS3c3X0U2dFV5SGdkU2YzQU5oTVUwVzVZOTB3dzBGQzJ3eDVMckJDaUF2bXo0ZXpfSWdmcU4xenVtRTc3TGhMRjRHY3NITDVnV2pldXMxX2hBeEdILUdzMEI5eGJobnQxcw?oc=5",
+     "time": "2026-11-30T14:02:09Z"
+    },
+    {
+     "id": "84d3eccd9277adc1",
+     "publisher": "CBS News",
+     "kind": "news",
+     "title": "Iran hints at use of Starlink in war after SpaceX denies it, but Trump calls it possible",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN2U4b0labTdhZ213Q21Jb2tJa2VDUjdWTlhMV0JSRW1Ddkx2dUVwQVZmUUUzWVEwSVVZOWM2RGFIMHpYQTJfc3NaUFo3UkZ1OU1wU1lBV0ktNVBCU3BGR1A4WW03UmZ1VTNVZ3lzWERnaWhKRWJvajhzeGowUUl0bjY0UU91MUJqSmVNNE9Id0pWbWlqNURqNzdB?oc=5",
+     "time": "2026-11-30T14:32:17Z"
+    }
+   ]
+  },
+  {
+   "summary": "Microchip Technology raised its 3Q revenue guidance and announced plans to spin off its data center business.",
+   "category": "earnings_beat",
+   "firstSeen": "2026-11-30T11:51:00Z",
+   "publishers": [
+    "CNBC",
+    "WSJ",
+    "scanx.trade"
+   ],
+   "assets": {
+    "QCOM": {
+     "direction": "up",
+     "confidence": 0.5,
+     "why": "Positive guidance in the semiconductor sector."
+    }
+   },
+   "sources": [
+    {
+     "id": "78850bbe877861ac",
+     "publisher": "WSJ",
+     "kind": "news",
+     "title": "Microchip Technology to Spin Off Data Center Solutions Business; Raises 3Q Revenue Guidance",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPUnN5cEhibUJDSE5oc253TXBTcUZoZ3NnVGJVdnlrdWRnUGZucnRUMEI3a2FIMm1xWkhpX3FMQ3dWbEJQVS1zaVRqSTZBaVdzdkNvbUd2dUtQOFlUWklNRjlpLWV2Y3E5dEpkMUdTZkNwNDhycnFCWHF2RW5VelRkR09oallSeS1VRFBFNDc0RV9DS29PSHRKaUpoVnZGYnRQWHFPLTF4T1FtdllWa2NpR3NULTJsTXFtcFNxRkpDcFRxWURhN0JjN0hPQ0pUaHNm?oc=5",
+     "time": "2026-11-30T11:51:00Z"
+    },
+    {
+     "id": "86200a65c498816b",
+     "publisher": "scanx.trade",
+     "kind": "news",
+     "title": "Microchip plans IPO for data center unit, retains 80% stake",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNalFvS09TSjljdlljWXVuYjc1VVhoaVQyd0xjbm1GWkx5c1F4cjdvMWJvZlBLcEVvSXVyTFNDWE0tZjZxV1dnd1NUbEFiOExWeXBWZmU2cTRLY2txNUVkWVlTV042WUpvMzRBdGpkaUV0b1hSVTBvU2QxNm5QRkQtMGg1bTYzeWV0LVRsSTc4VGFGYVlzdFVsbmFRWlp2dWpFWlhzOFR4RQ?oc=5",
+     "time": "2026-11-30T13:24:10Z"
+    },
+    {
+     "id": "d969c7f28fa2a539",
+     "publisher": "CNBC",
+     "kind": "news",
+     "title": "We're making a second buy in our other chip stock",
+     "url": "https://www.cnbc.com/investingclub/2026/11/30/were-making-a-second-buy-in-our-other-chip-stock.html",
+     "time": "2026-11-30T13:52:45Z"
+    }
+   ]
+  },
+  {
+   "summary": "Iran has threatened the US with a major economic crisis if the conflict resumes, maintaining high geopolitical risk.",
+   "category": "oil_supply",
+   "firstSeen": "2026-11-30T12:47:16Z",
+   "publishers": [
+    "23ABC News Bakersfield",
+    "A News",
+    "BGNES",
+    "CNN",
+    "DD India",
+    "DD News",
+    "GoldSeek",
+    "News of Bahrain",
+    "NewsBytes",
+    "Pluang",
+    "Pragativadi",
     "Reuters",
-    "St George & Sutherland Shire Leader",
-    "TV ONE USA",
-    "The Business Standard",
-    "The Canberra Times",
-    "The Economic Times",
-    "The Star",
-    "The Washington Post",
-    "Türkiye Today",
+    "Rigzone",
+    "The Siasat Daily",
+    "fiscal.ai",
+    "www.engine.online"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical threats to oil supply increase risk premiums."
+    },
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical threats to oil supply increase risk premiums."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical threats to Middle East energy infrastructure support oil prices."
+    },
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Defense tech benefits from heightened regional conflict risks."
+    }
+   },
+   "sources": [
+    {
+     "id": "a52abc29b9810799",
+     "publisher": "www.engine.online",
+     "kind": "news",
+     "title": "OPEC+ holds off on setting monthly production quotas",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOY2ljZnlUYmhRMjYyWDRCWmsySVlpREtTQnhmTTZQRUZveWlMM2JVOEJJeEN1U1Fpc1BpeWI0SlcwNUlvSzlXN1VrY0JlSXZJMkVVYkJVQzhwcEtMbDdCcjRsVlNRQnYzekhUTFhPWlhiN21lUEVVNWxINTNXeXFrSFJxZHhUb2F3SDhkM05aZkw?oc=5",
+     "time": "2026-11-30T12:47:16Z"
+    },
+    {
+     "id": "fe55f9889d2368ed",
+     "publisher": "News of Bahrain",
+     "kind": "news",
+     "title": "OPEC+ Delays 2027 Oil Output Decision",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVmk0Y2xDa2tqQ0F5RGozTDZ4cDZYVFlwb1pyOXNsVUhBbzFkSzNOM1JyQThmYjdUVXl2eUh2MXEtcy1LdmxpU1d6a0NVYkxSdkk0LXdYVkQ5RFRTaWFPU0V3Tk5ibndSYkJ3RU1XbEVHSnZuQXVicUc5ck9VTUtVcDRoSHJaTGFU?oc=5",
+     "time": "2026-11-30T12:50:20Z"
+    },
+    {
+     "id": "e26b6c4a5a7a49ab",
+     "publisher": "DD News",
+     "kind": "news",
+     "title": "OPEC+ keeps oil production policy unchanged, defers decision on 2027 targets to June",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQVQxM0hSeHBOZnZZc0ZTU1NQMUxmX1czTl9RcExYQ2x2QW0xWVlfb2ZYeDNzRHljYUh1amFVSFg0SC1pRllEMFo3NFJaX2MzaUY2MDdWaEI5U1dfS3R5MGptbXNJRENFbnVORXB5eFEwOEQ0d1ZiaHlvZ1RCWm1DOFNNd0tsMUk2cDMxaFc1NlMxSmc5TTV6bVRHZUVWR0ZXTXYxOFVNU2xBVEU0?oc=5",
+     "time": "2026-11-30T13:16:26Z"
+    },
+    {
+     "id": "db3fdba4019e9766",
+     "publisher": "Pragativadi",
+     "kind": "news",
+     "title": "Oil Prices Rise on Monday but Remain Set for 20% Monthly Fall as OPEC+ Delays 2027 Production Decisions Amid Global Supply Surplus Fears",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNUmw1eFRpYnI4bVlMVGt0UGhDYUhsRm5MTTRpR2k1NkthUmxKcU41UElWNmtXNVZHbWc4M0NucjVhaUFadDROVHZacXVwMEdobDN5a1FVODF0SUxaOWxTdWdPMVBhU0VjcEhRZV9yTThFdjZtYUhFWDBnWEp1Q2hFVWhPakJ6dnBZMVBRYjU0b3dWbjA2QTFRT2o4bmk5NXBpTEVrSVh0UFRuOEFVa0d2U0EyQ0ZMeEkxUGRzWTd3Smk4M0pJR3BmeTIwc0ZsRG5rZTB1VXBNZFptUGdOMldzV0M5TG1TV2EwSlk1X3ZIb2k?oc=5",
+     "time": "2026-11-30T13:03:57Z"
+    },
+    {
+     "id": "40d1cac6d438799c",
+     "publisher": "The Siasat Daily",
+     "kind": "news",
+     "title": "Houthis offer Saudi Arabia ceasefire deal through Oman",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWHJHS0hyN2ZpdFEzN2c4WE5QRE9iaVN6bmxqM0tfR3R4SFBBdjhmcndfTE9OaHZMZ2FTaFBOYnRyc1VwNFZEQnRGTXl3eDVabzBDOU45Q29qdnZKQm9tdUxqb1AyZlFOaEhhb1lkSm9BeDNLLUJTMWFHM2FTSGEwVHhyQ3NyUFFQTGNQUEpnWdIBlAFBVV95cUxQNnB6NER1cmRmZ2VTalZqVEJwaWpud2pXcXlFVG41R1lxclU5dHdwNFJWSFBQN3NnQ0g3N1ZoU1VqczJGeWpCemg3NVBvU0EwcGtQVFlGS1QtWGdOR21NX2RwUU80WnJleDVqcFRyWW95dU9SNlRweWJYbTZIOXExQS1MOWV3Rzg4MU5OeGVMVEdlOVha?oc=5",
+     "time": "2026-11-30T12:59:27Z"
+    }
+   ]
+  },
+  {
+   "summary": "Reports indicate that foreign peacekeepers are expected to enter Gaza by January, signaling potential regional de-escalation.",
+   "category": "deescalation",
+   "firstSeen": "2026-11-30T08:09:36Z",
+   "publishers": [
+    "A News",
+    "Dagens.com",
+    "Daijiworld",
+    "KPAX News",
+    "Moneycontrol.com",
     "Yeni Safak English"
    ],
    "assets": {
     "XOM": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Strait of Hormuz tanker incidents heighten oil supply concerns, pushing oil and gas stocks higher."
+     "direction": "down",
+     "confidence": 0.65,
+     "why": "De-escalation lowers geopolitical risk premiums, pressuring oil and defense stocks."
     },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Strait of Hormuz tanker incidents heighten oil supply concerns, pushing oil and gas stocks higher."
-    },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "Geopolitical risk in the Strait of Hormuz threatens oil supply, supporting energy prices."
+    "AVAV": {
+     "direction": "down",
+     "confidence": 0.65,
+     "why": "Peace talks and potential ceasefire diminish demand expectations for defense tech."
     },
     "PLTR": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "Defense tech benefits from escalating international conflicts and military deployments."
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Lower geopolitical conflict expectations weigh on defense-related software and tech."
+    },
+    "NEM": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Decreased safe-haven demand resulting from peace signals lowers gold miner valuations."
+    },
+    "CVX": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "COP": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "APA": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "DVN": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "EOG": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "FANG": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "HAL": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "OXY": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "PSX": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
     },
     "SLB": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Escalating Middle East supply risks benefit oilfield services."
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
+    },
+    "VLO": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation reduces geopolitical risk premium on oil."
     }
    },
    "sources": [
     {
-     "id": "f445aef65249d214",
-     "publisher": "Ratopati",
+     "id": "cac6a731b2e28d6b",
+     "publisher": "Dagens.com",
      "kind": "news",
-     "title": "Pakistan to Send Troops to Saudi Arabia Amid Houthi Attacks",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcTdHU2NnbDBSMV80b3NJRmhoRzZ1V0dXY2hXazJwZUVhYjFCMDl0VlBfM0RibERVaEFZeEtsM1cyYjczdVRJdWstUUJBUUtYMW51cTZ0dVNodmRtd2NzSHRjejlXdnFIRjhFUTZ3dVQzVmI0NkpXdEp2NG84c3ZEUGlLcWJJc1ktZXBhQWp4c2R1RGlhczFCSy1FbHYyYnJqd0xJTWg4V05yNE53OTBtQzFiODVBNzlzN0E?oc=5",
-     "time": "2026-11-29T10:25:53Z"
+     "title": "“Let’s stop here and go to diplomacy”: Zelenskyy says Ukraine will accept ceasefire at current front line",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLXFuMjBkelRfVzM5bklBSVlkeU9VZ1laY2YwaVRyaW9TN1g1SGhLY0d5NlJXa1dZa0NRNjRGUE56UExmcHM5VjN0eWc1RVNsUmdJdHFpMk50dVlUdjRKWHphV3VlSEtTLTFDeFFGMk8wdzRMejRVMktfX0FoQUI1SC04OW1kYW9PNERxeS0wX05UOXE3WFdWcTM4eWFfU2ZJVGdDVmFOX3ZtMFFvdmI1dHJwOXF6Z3IydEx0R1RWZURiY2JUV29z?oc=5",
+     "time": "2026-11-30T08:09:36Z"
     },
     {
-     "id": "be572db9849882a3",
-     "publisher": "Mehr News Agency",
+     "id": "bb0dec08dde07856",
+     "publisher": "Moneycontrol.com",
      "kind": "news",
-     "title": "2 non-compliant oil tankers hit mines, catch fire in Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOYkpscnJROFYzQUtyYkpPUWdaNDFxRG5GZmJ0Y2E2THhsVWtUcHNNeEN5bkRJZm45RllyamNPZHlHeHZldkVJUF9xM1Vsb3Rnc1ppOVU0TTZSdElBNXVhZkFGMTFyampnWjBZZmRFT3BFOXZuWHRUSkRBRjFIZG1SSENNQlFjZDBxcTk5WjZhVjQ5bGRQUlFublJ3?oc=5",
-     "time": "2026-11-29T10:21:00Z"
+     "title": "Israel allows entry of multinational force in war-torn Gaza to disarm Hamas",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZll0N3JQTUhzWHlTTlJOVE5fUlR0RkI3ZktzVnVOLWo1LW1sU25lamdNcWVsaUhTYk80T2ZEV1A4TUt3aFNZYVdoU21STHBEUHBJT01ienBoTkVSYmNhN2JBZm80eTJxSzJ1XzJjZWxnaU5sZHJYUk5yeEVSODluZVdzeTIwN0EtT2k5T1UyNUhqOFg3ZWk3ak00SGx3ZWJnVkRHU1JRdDd3eEpYUTB1ZEhYaHItV2drMXVvSFBHazJsTGJoc0JLQ3kwanM?oc=5",
+     "time": "2026-11-30T08:35:17Z"
     },
     {
-     "id": "605546f8bfab5243",
-     "publisher": "Türkiye Today",
+     "id": "52c9a9cce34b2cc2",
+     "publisher": "Yeni Safak English",
      "kind": "news",
-     "title": "Saudi-led coalition launches fresh military operation against Houthis in Yemen",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTHJPckd5STg2aXktcW81QWl5djlhNnAyUWZXM1o0cGZJYjk1X01lNzRORmdaN0dFTm1qY2l0MDJSSDRGRTVNWU5qaWZnOUx2ZnYtM2NLZVZjTy0yWDJ0cll5V2VYWFZ0Y2xXaGRhZG1RTkJjRnZuM2s2Yzl2RG44aUFCNF9KaGtiT2VkRERUQlZJbGhPeUpCMEswYWN6Sm55YlgxTV9WaTFISjczelNIT3ZFOHhtZ0V0d3E5NFU3Zw?oc=5",
-     "time": "2026-11-29T10:20:44Z"
+     "title": "Hamas says Israel's ISF approval must not distract from ceasefire",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNlhRemdUMTBVY2gyVHRmNUU5N2dpXzE4T3NZODBQeUVSNUxGUW5FbTAwTXdiRVZ0NnVrbXZLRlA0NFZxMER3Q3puWHNaMF9BbUdnQVd3VDBUR1NrM0lYbXFPWUxfXzkyRlVxLTlOWmtidzZXY25BVHA1ei1YTFlCY1NiVFdETXhHcG44cEhQaU5MemFYUTJfRlRYZDE0dzBMWjl4RWV3?oc=5",
+     "time": "2026-11-30T10:04:51Z"
     },
     {
-     "id": "c6b19e293bbddd32",
-     "publisher": "St George & Sutherland Shire Leader",
+     "id": "2fde306ef72abafc",
+     "publisher": "Daijiworld",
      "kind": "news",
-     "title": "Iran war to keep OPEC+ oil output unchanged",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTTRnTEM5aENWRXdQS2t6M1IxR2pNMzcwOVdCMHZJXzVFbGFoT1hIdmZkX2FhNWtTUGtXQmVveHJHcm9tNlA1V3I4dFF3WmJzRkN3UFJ1R2dzU3ZON1hRTHN1UFF3MHR6Y25oa1VIOFMzcWtOc2sxd2loZTNKYjJxRDN2Wmo2Q1laUm5KazJPbw?oc=5",
-     "time": "2026-11-29T10:20:23Z"
+     "title": "Yemen Houthis outline terms for ceasefire with Saudi Arabia",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBtTFByVDdNU3hBMDItMGtMM0g2cnczbE1DWmh6d0tXdlV0cXFad3FvcHdqMHBnSXFKOTZ1ck44QXMwNDZ3VVMwRTFJMmNBbVJHTEVaNDhpMFVQOWJ1ODhaRXYxU1A2bWdQTnc?oc=5",
+     "time": "2026-11-30T10:19:02Z"
     },
     {
-     "id": "52d48c9323d0cc66",
-     "publisher": "The Canberra Times",
+     "id": "6d0062f642f77b64",
+     "publisher": "KPAX News",
      "kind": "news",
-     "title": "Iran war to keep OPEC+ oil output unchanged",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQLXRfNWI3ZDczSWJzZENFZEc0QTZoWnNMUW9MdHNqTEZnRDZ1NC1TMkp6MFlJdkp4emx1TElxVmdzTUwtS0U4NnpLdm1QVloyVGtXMThBc0toN3lxcmtwdFBBU2J2eXJQYnEtb2RfMU5sSkpHSVZ0c2NKSjN3d3Q1cFpHanhfSVFHdmE2TG4zXzBkc2hp?oc=5",
-     "time": "2026-11-29T10:19:22Z"
+     "title": "Hamas calls for ‘genuine ceasefire’ in Gaza",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZ3Rwekh4WTBJSkRCRHMxSFJMS3FrbWItdzducGZjckF6MzgzRVBfOC00X2tsTVB2MDN1UFloYWZVWnZCMUZsT3JEemt0RDFsclpFdFlKNnZ1UDN1cmhPVVh0ZVF6Y3czWXFkR08yRDBpbi1NMTc0MU1tS3o5ek5sSA?oc=5",
+     "time": "2026-11-30T12:39:02Z"
     }
    ]
   },
   {
-   "summary": "Ripple (XRP) ETFs defy broader bearish trends as investor demand for the product rebounds.",
-   "category": "crypto_positive",
-   "firstSeen": "2026-11-29T13:55:00Z",
+   "summary": "Amazon is actively testing its own Trainium AI chips to compete with Nvidia in data centers.",
+   "category": "contract",
+   "firstSeen": "2026-11-30T11:14:06Z",
    "publishers": [
-    "CryptoPotato"
+    "Yahoo Finance",
+    "fiscal.ai"
    ],
    "assets": {
-    "XRP/USD": {
+    "AMZN": {
      "direction": "up",
-     "confidence": 0.65,
-     "why": "Resurgent institutional ETF demand for XRP contrasts with broader market selloffs."
+     "confidence": 0.6,
+     "why": "Expansion into proprietary AI hardware reduces reliance on third-party suppliers and improves long-term margins."
+    },
+    "NVDA": {
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Increased competition from major cloud providers developing their own AI chips threatens Nvidia's market dominance."
+    },
+    "MSFT": {
+     "direction": "down",
+     "confidence": 0.4,
+     "why": "Direct competition from Amazon in the productivity software space."
     }
    },
    "sources": [
     {
-     "id": "cbd6056c22092d81",
-     "publisher": "CryptoPotato",
+     "id": "1cffd049962ea8a1",
+     "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "Ripple (XRP) ETFs Defy Bearish Trend as Investor Demand Rebounds",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNX3U0dzk1R3FpU0dHbGNDVjlNVlJERDBtR2dVZGxrT1dLRjZaWE9xMThQRGN4SVIyOXJkcUs1QnphbXJ6bkV0MkVHS3N1ZVBQbVBjUEFNdndfQkh3LVpmOGY0YzNsX3ZRUzBoV2YxcXFhSkpVazV0emVEaWZqTWdXdDJ0eXY4dGpSQUdMbXprUm5Idw?oc=5",
-     "time": "2026-11-29T13:55:00Z"
+     "title": "Amazon Is Building a Multibillion-Dollar AI Chip Business to Challange Nvidia",
+     "url": "https://finance.yahoo.com/technology/ai/articles/amazon-building-multibillion-dollar-ai-111406400.html?.tsrc=rss",
+     "time": "2026-11-30T11:14:06Z"
+    },
+    {
+     "id": "6abc936836093c38",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Amazon stock climbs as AWS takes on Microsoft and Google at work",
+     "url": "https://finance.yahoo.com/technology/ai/articles/amazon-stock-climbs-aws-takes-113137082.html?.tsrc=rss",
+     "time": "2026-11-30T11:31:37Z"
+    },
+    {
+     "id": "688560f9160318c4",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "Amazon Unveils AWS Quick AI-Powered Productivity Suite",
+     "url": "https://newsfilter.io/articles/amazon-unveils-ai-powered-word-processor-spreadsheet-apps-to-challenge-microsoft-e3ff1421b1585dceb1f1ec6a9177b160",
+     "time": "2026-11-30T11:31:29Z"
+    },
+    {
+     "id": "e1b89e69fbc2f1da",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "Genomics Ltd. Integrates Mystra Platform with AWS Quick",
+     "url": "https://www.moomoo.com/news/post/1006129451/genomics-ltd-s-mystra-platform-set-to-connect-to-aws",
+     "time": "2026-11-30T11:31:29Z"
+    },
+    {
+     "id": "256e8fb376eb207b",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "Amazon Unveils Productivity Apps to Compete with Microsoft Office",
+     "url": "https://newsfilter.io/articles/amazon-unveils-ai-powered-word-processor-spreadsheet-apps-to-challenge-microsoft-e3ff1421b1585dceb1f1ec6a9177b160",
+     "time": "2026-11-30T11:31:10Z"
     }
    ]
   },
   {
-   "summary": "Escalating Houthi attacks targeting Saudi oil facilities, Riyadh airport, and naval mines striking tankers in the Strait of Hormuz heighten geopolitical risk and threaten global oil supplies.",
-   "category": "oil_supply",
-   "firstSeen": "2026-11-29T07:25:05Z",
+   "summary": "Merck has halted its nemtabrutinib clinical program due to safety concerns.",
+   "category": "company_bad_news",
+   "firstSeen": "2026-11-30T11:06:54Z",
    "publishers": [
-    "24NewsHD",
-    "Al Jazeera",
-    "Ammon News",
-    "Arab Times Kuwait News",
-    "Business Standard",
-    "Business Upturn",
-    "BusinessToday Malaysia",
-    "Daily Beirut",
-    "Eastern Riverina Chronicle",
-    "Egypt Independent",
-    "France 24",
-    "Globes - Israel Business News",
-    "Hum News English",
-    "Inshorts",
-    "Investing.com",
-    "Kurdistan24",
-    "Kyiv Post",
-    "Macau Business",
-    "Mehr News Agency",
-    "Newsday",
-    "Organiser",
-    "Report.az",
-    "Republic World",
-    "Reuters",
-    "Rudaw",
-    "The Hans India",
-    "The Straits Times",
-    "The Times of Israel",
-    "The Washington Post",
-    "Ynetnews",
-    "Zamin.uz",
-    "blue News",
-    "en.bd-pratidin.com",
-    "marketscreener.com",
-    "Українські Національні Новини (УНН)",
-    "خبرگزاری بین المللی قدس",
-    "شبكة تواصل الإخبارية",
-    "صوت الإمارات",
-    "联合早报"
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "MRK": {
+     "direction": "down",
+     "confidence": 0.8,
+     "why": "Clinical trial failure and safety concerns are negative for pharma stocks."
+    }
+   },
+   "sources": [
+    {
+     "id": "a0b12204390261fb",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "What Is Merck (MRK) Signaling By Scrapping Nemtabrutinib And Fighting In Europe?",
+     "url": "https://finance.yahoo.com/healthcare/articles/merck-mrk-signaling-scrapping-nemtabrutinib-110654962.html?.tsrc=rss",
+     "time": "2026-11-30T11:06:54Z"
+    },
+    {
+     "id": "5a6523303974ce71",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Johnson & Johnson (JNJ) Loses Louisiana Appeal Over Baby Powder Asbestos Verdict",
+     "url": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-jnj-loses-louisiana-130838559.html?.tsrc=rss",
+     "time": "2026-11-30T13:08:38Z"
+    }
+   ]
+  },
+  {
+   "summary": "Yemen's Houthis have submitted a ceasefire proposal to Saudi Arabia, signaling potential regional de-escalation.",
+   "category": "deescalation",
+   "firstSeen": "2026-11-30T12:14:06Z",
+   "publishers": [
+    "Türkiye Today"
    ],
    "assets": {
     "XOM": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Severe Middle East oil supply disruptions drive oil prices higher."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Geopolitical conflict in the Strait of Hormuz benefits major oil producers."
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Potential ceasefire de-escalation reduces war-risk premium on oil."
     },
     "AVAV": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Expanding regional conflict increases demand for defense tech."
+     "direction": "down",
+     "confidence": 0.55,
+     "why": "Regional de-escalation dampens demand for defense technology."
     },
     "OXY": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Strait of Hormuz attacks and constrained output support higher crude prices."
-    },
-    "PLTR": {
-     "direction": "up",
-     "confidence": 0.65,
-     "why": "Escalating geopolitical conflict increases demand for defense tech."
-    },
-    "COP": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Attacks on regional energy infrastructure boost energy sector valuations."
-    },
-    "SLB": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Elevated geopolitical risk and supply concerns support oilfield services."
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Potential de-escalation in the Middle East reduces the geopolitical risk premium on oil."
     }
    },
    "sources": [
     {
-     "id": "c27cb779a674c7a7",
-     "publisher": "خبرگزاری بین المللی قدس",
+     "id": "da6a61dc876034e7",
+     "publisher": "Türkiye Today",
      "kind": "news",
-     "title": "​​​​​​​Iranian Navy: Oil tanker catches fire after striking naval mine in eastern Strait of Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5ZRk41WFRxbHRyQTgtNnVGQlhxVXJoenV1aC1WbGtoYWR1b1cwNld2bVdJa3VaM3AtelBYcW5WT1B2QQ?oc=5",
-     "time": "2026-11-29T07:25:05Z"
-    },
-    {
-     "id": "653a3e8fecf20a4e",
-     "publisher": "Rudaw",
-     "kind": "news",
-     "title": "Iran reports tanker hitting naval mine, accuses US of targeting fishing boat",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFB5djhNeG15UmZfaWVRVWNOVVJrdFpJU3dtNzlYdG9nWjQzU2xidXQ4RWFuTXlCSUpOdHZIS3R5UTdkM0E2czgzYVo0Snc5OEt6QTZNeHlOSEpDNWREelE?oc=5",
-     "time": "2026-11-29T08:09:30Z"
-    },
-    {
-     "id": "d856ad1a8746ad40",
-     "publisher": "Zamin.uz",
-     "kind": "news",
-     "title": "Russia attacks Ukraine with 140 drones: 101 neutralized",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcFJpSGFYWndwWk5EalZmNjhLa3FWY29FNXN2RG9KUkluaXFQejdORkllS3Nja0M2bFdNWm5qS052aDZMQmowV1pYQWJ5OEhRVDVmQnpqeXI0QzIxT2U2ck1DR1BDTUxfOHpNeWZBSkpqVFFNZ3FDMmhYaDNiRFZhX01sODFDTUlZOUpWN2FWQnoybWI0b2xR?oc=5",
-     "time": "2026-11-29T07:55:00Z"
-    },
-    {
-     "id": "9a34901766f2cd6f",
-     "publisher": "Українські Національні Новини (УНН)",
-     "kind": "news",
-     "title": "A woman was killed in Odesa region as a result of a Russian attack; five people were injured",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWUk0MGkxazRkZEpDWlR1X2J4NmVtUDBIeGlnb2tqSUgzaGpfSWtiTE9zQ0pPUnFDZXVDQW1seWZ4Z0JMbE5pVUxEeF96RVBvWUxfaUttUjM2TnFBdjgwNy1MZlBoZ0x0Q3NXWE5aMmN4V3hRT1lnOER0bUJwdjFtWjJIMXd4MnlvRE5NV1ZhWE90cHdKVmFpTzhTMnBTY1JmSHJvMnBUVlVRYXYxTEQ0dHgxcnHSAbMBQVVfeXFMUGU5TDNyRFZ6emRqSEEyMW9XWXBTZDc5Z21jdWozOU9UUHVZMzNnMXFhVjhMSUVjMVFYdEJYMnp5WV9ENHM5dmpfaElFQy1YTXdwd3ZMTV9WNXk4WVVLQ1VfX0RHNnVGdG5WNmpmaUw5QzNMSncwSlBVdS1rLV9hQVhxZ3VSdTV1RjFnRi15YnJNQ1VzVWM5SFVtSHA4NjRWank5NFZXRXlfdXNCNVMzMnJCd3M?oc=5",
-     "time": "2026-11-29T07:48:15Z"
-    },
-    {
-     "id": "49617ece5169377e",
-     "publisher": "Kyiv Post",
-     "kind": "news",
-     "title": "Ukraine Hits 40 Russian Oil and Defense Sites in 50 Days in Record Long-Range Campaign",
-     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBiSW5nZ3lVd0JRb1VXLWVDbGFiT0ItZW9RbTBWczd0WHNyZzRRRDdaeHZUN1V4OWNmZnJ5QktRRmxwTmFGY3g5NFZyNA?oc=5",
-     "time": "2026-11-29T08:21:31Z"
+     "title": "Yemen's Houthis submit ceasefire proposal to Saudi Arabia through Oman",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPN2JMV3hkLS1zOXRWVnlYc2I4c3ozc0U1cm92NDlhdTBLN0FxYWh0YTd4U2FSRnZuTjY4VG1DbUwyN0taWDhkQmNJdTZrSXlpV3BDZlNRQ3VUbVFtOXNRU2g5Z1N2R2FtMW9oSFdwX3o0a3N5TmJTM2hpSWdNaGtBQjUyTXJaZm5jdE5MeFFVbm9FVUdXSnBuSFJzVHl2eWQ3Ul9RV0hoUWp1ZERzRndySDQtbw?oc=5",
+     "time": "2026-11-30T12:14:06Z"
     }
    ]
   }
