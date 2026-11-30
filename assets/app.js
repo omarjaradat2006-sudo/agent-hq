@@ -16,7 +16,16 @@
   function until(iso) { if (!iso) return ""; const s = Math.round((Date.parse(iso) - Date.now()) / 1000); if (isNaN(s)) return ""; if (s <= 0) return "any minute";
     if (s < 3600) return "in " + Math.ceil(s / 60) + "m"; if (s < 86400) return "in " + Math.floor(s / 3600) + "h " + Math.floor((s % 3600) / 60) + "m"; return "in " + Math.floor(s / 86400) + "d"; }
   const clock = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
-  async function getJSON(p) { try { const r = await fetch(ROOT + p + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch { return null; } }
+  // A failed read (network blip, GitHub mid-update) retries once, then keeps the last good copy instead of showing the team as "not hired".
+  const LAST = {};
+  async function getJSON(p) {
+    for (let i = 0; i < 2; i++) {
+      try { const r = await fetch(ROOT + p + "?t=" + Date.now(), { cache: "no-store" }); if (r.status === 404) return LAST[p] || null;
+        if (r.ok) { const j = await r.json(); LAST[p] = j; return j; } } catch {}
+      await new Promise(ok => setTimeout(ok, 1500));
+    }
+    return LAST[p] || null;
+  }
   function toast(t) { let x = $(".toast"); if (!x) { x = el("div", "toast"); document.body.append(x); } x.textContent = t; x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => x.hidden = true, 2200); }
 
   /* ---------------- model ---------------- */
