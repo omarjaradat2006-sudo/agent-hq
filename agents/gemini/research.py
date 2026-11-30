@@ -625,7 +625,20 @@ def site_usage():
     print("wrote data/hq/usage.json")
 
 
+def load_env():
+    """When run by hand over SSH, read ~/.agent-hq.env so status/usage can see which keys exist (never prints them)."""
+    try:
+        for ln in open(os.path.expanduser("~/.agent-hq.env"), encoding="utf-8"):
+            ln = ln.strip().removeprefix("export ").strip()
+            if ln and not ln.startswith("#") and "=" in ln:
+                k, v = ln.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    except OSError:
+        pass
+
+
 if __name__ == "__main__":
+    load_env()
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "chunk":
         chunk(sys.argv[2])
