@@ -1,7 +1,7 @@
 {
   "team": "linkedai",
   "hired": true,
-  "updatedAt": "2026-11-23T15:17:02Z",
+  "updatedAt": "2026-11-30T05:41:02Z",
   "agents": [
     {
       "id": "lead",
@@ -58,12 +58,28 @@
       "id": "cheap",
       "name": "Cheap Growth",
       "role": "$0-50 ways to get installs, weekly",
-      "status": "idle",
-      "doing": "Hired Nov 27. First research chunk Sat 3:11 AM, first plan Sun 12:41 PM.",
-      "nextRun": "2026-11-29T17:41:00Z"
+      "status": "ok",
+      "doing": "This week: Value-first post on r/resumes and r/jobsearchhacks; Student co-op post on r/uwaterloo and r/UofT; Show HN launch post for LinkedA",
+      "nextRun": "2026-11-29T17:41:00Z",
+      "lastRun": "2026-11-30T05:41:02Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-11-30T05:41:02Z",
+      "agent": "Cheap Growth",
+      "msg": "Ranked 10 acquisition channels prioritizing zero-cost organic student and job seeker communities."
+    },
+    {
+      "t": "2026-11-30T05:41:02Z",
+      "agent": "Cheap Growth",
+      "msg": "Selected top 3 zero-cost tactics for this week totaling under 2 hours."
+    },
+    {
+      "t": "2026-11-30T05:41:02Z",
+      "agent": "Cheap Growth",
+      "msg": "Drafted plain, non-hype copy emphasizing anti-spam messaging and pricing transparency without emojis or em dashes."
+    },
     {
       "t": "2026-11-23T15:17:02Z",
       "agent": "Gemini team",
@@ -1092,5 +1108,330 @@
       "Reddit: disclose you're the dev and ask for feedback (needs Omar to post it himself; the page comes first so there's something to link)"
     ],
     "request": "Find the current Chrome Web Store user counts and recent review themes for Simplify, Teal and Careerflow (the store pages couldn't be opened from this run)."
-  }
+  },
+  "cheapGrowth": {
+    "date": "2026-11-30",
+    "createdAt": "2026-11-30T05:41:02Z",
+    "headline": "Focus on student job seekers and anti-spam organic channels this week",
+    "summary": "LinkedAI currently has 12 users and a $50 budget. The best immediate acquisition comes from targeting job seekers and university students on Reddit and Hacker News who are tired of generic auto-apply spam and weekly billing traps. The top three actions for this week are completely free and take under two hours combined.",
+    "thisWeek": [
+      "reddit-jobsearch-value",
+      "ontario-student-subreddits",
+      "hacker-news-show-hn"
+    ],
+    "methods": [
+      {
+        "id": "reddit-jobsearch-value",
+        "name": "Value-first post on r/resumes and r/jobsearchhacks",
+        "channel": "Reddit and communities",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 45,
+        "expected": "15-40 extension installs and constructive feedback from active job seekers",
+        "score": 9,
+        "why": "Directly addresses job seekers frustrated by mass auto-applications and hidden weekly fees",
+        "steps": [
+          "Draft a text post explaining why mass auto-applying fails and how common ground outreach improves response rates.",
+          "Include transparent disclosure that you built LinkedAI as an Ontario university student.",
+          "Share links to the free profile audit page and the Chrome Web Store listing in the text body."
+        ],
+        "post": {
+          "where": "r/resumes or r/jobsearchhacks",
+          "title": "Why mass auto-applying to 100 jobs gets zero replies (and what works better)",
+          "text": "I am a university student in Ontario. Over the past year, I watched many friends send out hundreds of generic auto-generated applications and get zero responses. Recruiters now easily spot bulk auto-apply tools, and many candidates end up paying 20 dollars a week for subscriptions they forgot to cancel.\n\nInstead of mass applying, finding real common ground in your outreach gets much higher reply rates. Mentioning a shared university, past company, or specific detail in a job post shows you actually read their profile.\n\nI built a free Chrome extension called LinkedAI to make this process faster. It reads a LinkedIn profile or job post, summarizes key points, and drafts tailored messages or tailored resumes based on real shared connections.\n\nYou can test your profile for free at https://linkedai-audit.web.app or find the extension on the Chrome Web Store: https://chromewebstore.google.com/detail/linkedai-%E2%80%94-smart-linkedin/pjbdjikbmncplbhiljcdipkhoidklngp\n\nI made this to solve my own job search headaches. I would love your feedback on how to make it more useful for job seekers."
+        },
+        "links": [
+          {
+            "title": "LinkedAI Chrome Web Store Listing",
+            "url": "https://chromewebstore.google.com/detail/linkedai-%E2%80%94-smart-linkedin/pjbdjikbmncplbhiljcdipkhoidklngp"
+          }
+        ],
+        "rules": "Follow subreddit self-promotion rules; maintain value-first educational framing."
+      },
+      {
+        "id": "ontario-student-subreddits",
+        "name": "Student co-op post on r/uwaterloo and r/UofT",
+        "channel": "Students and campuses",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 40,
+        "expected": "20-50 installs from Ontario university students applying for co-op terms",
+        "score": 9,
+        "why": "Strong peer connection as a local student founder solving the Ontario co-op application grind",
+        "steps": [
+          "Write a post tailored to Ontario university students hunting for co-op or entry-level positions.",
+          "Highlight how LinkedAI finds common ground for networking and tailors resumes for job descriptions.",
+          "Respond directly to every comment and offer support to fellow students."
+        ],
+        "post": {
+          "where": "r/uwaterloo or r/UofT",
+          "title": "Built a free LinkedIn outreach tool for co-op and internship applications",
+          "text": "Hey everyone. I am a university student in Ontario, and I know how frustrating co-op and internship hunting can be.\n\nSending generic connection requests on LinkedIn usually gets ignored. Recruiters receive dozens of identical AI messages every day.\n\nI built a free Chrome extension called LinkedAI to fix this. It scans a LinkedIn profile, finds real common ground between your background and theirs, and writes realistic connection notes in three tones. It also helps tailor your resume and cover letter to specific job descriptions.\n\nIt has a free tier to get started. You can also run a quick audit on your profile at https://linkedai-audit.web.app or search for LinkedAI on the Chrome Web Store.\n\nSince I am actively updating this tool, I would really appreciate any feedback from fellow students who are currently applying for jobs."
+        },
+        "links": [
+          {
+            "title": "LinkedAI Audit Tool",
+            "url": "https://linkedai-audit.web.app"
+          }
+        ],
+        "rules": "Comply with subreddit rules regarding student project showcases."
+      },
+      {
+        "id": "hacker-news-show-hn",
+        "name": "Show HN launch post for LinkedAI",
+        "channel": "Launch sites and directories",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 30,
+        "expected": "30-80 visits and detailed feedback from tech-savvy early adopters",
+        "score": 8,
+        "why": "Hacker News values plain, honest student projects with transparent features",
+        "steps": [
+          "Submit a new Show HN post formatted with a simple title.",
+          "Write a clear, concise text post introducing yourself, the problem, and how LinkedAI works.",
+          "Reply to all technical and product questions in the comments promptly."
+        ],
+        "post": {
+          "where": "Hacker News (news.ycombinator.com)",
+          "title": "Show HN: LinkedAI – Free Chrome extension for LinkedIn common-ground outreach",
+          "text": "Hi HN, I am a university student in Ontario. I built LinkedAI to tackle two problems in the job search process: generic mass auto-apply tools that get candidates blacklisted, and expensive weekly billing traps.\n\nLinkedAI is a Chrome extension that analyzes LinkedIn profiles and job descriptions. It extracts genuine common ground between your profile and the target person to draft realistic, human-sounding outreach messages. It also generates tailored resumes and cover letters directly from job posts.\n\nYou can try the free web audit at https://linkedai-audit.web.app or inspect the extension on the Chrome Web Store: https://chromewebstore.google.com/detail/linkedai-%E2%80%94-smart-linkedin/pjbdjikbmncplbhiljcdipkhoidklngp\n\nI would love feedback from the HN community on product usability and technical improvements."
+        },
+        "links": [
+          {
+            "title": "Hacker News",
+            "url": "https://news.ycombinator.com"
+          }
+        ],
+        "rules": "Use standard 'Show HN:' title prefix; avoid sales language or marketing claims."
+      },
+      {
+        "id": "cws-seo-transparency",
+        "name": "Update Chrome Web Store metadata for anti-spam & transparent pricing",
+        "channel": "Chrome Web Store",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 30,
+        "expected": "Improved search relevance and higher listing conversion for job seekers",
+        "score": 8,
+        "why": "Directly incorporates brief guidance to highlight anti-spam common ground and clear student pricing",
+        "steps": [
+          "Open Google Chrome Developer Console for LinkedAI.",
+          "Add clear statements in the detailed description emphasizing anti-spam common-ground messaging.",
+          "Explicitly mention transparent student pricing with no weekly surprise billing."
+        ],
+        "post": {
+          "where": "Chrome Web Store Developer Dashboard",
+          "title": "",
+          "text": "LinkedAI helps job seekers and students stand out on LinkedIn without sending generic spam. Unlike tools that mass auto-apply to hundreds of listings and get your profile flagged, LinkedAI analyzes real common ground between your profile and recruiters to write thoughtful, personalized connection messages. Features include profile summaries, outreach writing in 3 tones, tailored resume and cover letter generation, and profile optimization tips. Transparent freemium model with clear pricing and no hidden weekly fees."
+        },
+        "links": [
+          {
+            "title": "LinkedAI Chrome Web Store Listing",
+            "url": "https://chromewebstore.google.com/detail/linkedai-%E2%80%94-smart-linkedin/pjbdjikbmncplbhiljcdipkhoidklngp"
+          }
+        ],
+        "rules": "Follow Web Store metadata guidelines; avoid keyword stuffing."
+      },
+      {
+        "id": "ontario-university-newsletters",
+        "name": "Pitch Ontario student career clubs for weekly newsletter inclusion",
+        "channel": "Newsletters",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 45,
+        "expected": "25-60 targeted student installs across 2-3 club newsletters",
+        "score": 8,
+        "why": "Direct access to active student applicants through trusted campus organizations",
+        "steps": [
+          "Find contact emails for tech and business student clubs at Ontario universities.",
+          "Send a short message offering a free career tool resource for their weekly member newsletter.",
+          "Provide a ready-to-paste text blurb for the newsletter editor."
+        ],
+        "post": {
+          "where": "Direct email to student club executives",
+          "title": "Free resume and LinkedIn tool for your members",
+          "text": "Hi there, my name is Omar and I am a university student in Ontario. I built a free tool called LinkedAI to help students tailor their resumes and write personalized LinkedIn connection notes for co-op and job applications. It also includes a free resume audit at https://linkedai-audit.web.app. If you share resources in your weekly email newsletter, I would love for you to include this free tool for your members."
+        },
+        "links": [
+          {
+            "title": "LinkedAI Audit Tool",
+            "url": "https://linkedai-audit.web.app"
+          }
+        ],
+        "rules": "Keep requests focused on free student utility."
+      },
+      {
+        "id": "linkedin-build-in-public",
+        "name": "Post student founder update on LinkedIn about quality outreach",
+        "channel": "LinkedIn itself",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 35,
+        "expected": "10-30 profile views and secondary extension installs",
+        "score": 7,
+        "why": "Builds authority on LinkedIn where the core product operates",
+        "steps": [
+          "Write a text post sharing your experience building LinkedAI as an Ontario student.",
+          "Highlight the difference between generic auto-application spam and quality common-ground messaging.",
+          "Include a link to the free audit tool in the post comments."
+        ],
+        "post": {
+          "where": "Omar's personal LinkedIn profile",
+          "title": "",
+          "text": "I spent the last few months building LinkedAI, a free Chrome extension to help job seekers network smarter on LinkedIn.\n\nA lot of candidates are using mass auto-apply tools that send hundreds of generic applications. Recruiters tell me these get ignored instantly.\n\nLinkedAI takes a different approach. It scans a profile, finds actual shared context between you and the other person, and drafts a genuine message.\n\nAs a student founder, I wanted something transparent with no hidden weekly charges. You can try our free web audit page linked in the comments."
+        },
+        "links": [
+          {
+            "title": "LinkedIn",
+            "url": "https://www.linkedin.com"
+          }
+        ],
+        "rules": "Place external web links in comments if organic feed reach drops."
+      },
+      {
+        "id": "taaft-directory-submission",
+        "name": "Submit LinkedAI to There's An AI For That directory",
+        "channel": "Newsletters",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 20,
+        "expected": "15-35 referral visitors to Chrome Web Store listing",
+        "score": 7,
+        "why": "High organic discovery volume for AI productivity extensions",
+        "steps": [
+          "Go to the submission page on TheresAnAIForThat.com.",
+          "Fill out the tool name, description, freemium pricing model, and Chrome Web Store URL.",
+          "Categorize under Job Search, LinkedIn, and Resume."
+        ],
+        "post": {
+          "where": "TheresAnAIForThat submission form",
+          "title": "",
+          "text": "LinkedAI is a free Chrome extension for LinkedIn that summarizes profiles, writes common-ground outreach messages, and tailors resumes to job posts."
+        },
+        "links": [
+          {
+            "title": "There's An AI For That",
+            "url": "https://theresanaiforthat.com"
+          }
+        ],
+        "rules": "Ensure product category tags match tool functionality accurately."
+      },
+      {
+        "id": "in-extension-review-prompt",
+        "name": "Implement organic happy-moment review prompt in extension",
+        "channel": "Chrome Web Store",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 60,
+        "expected": "Steady conversion of satisfied users into 5-star Chrome Web Store ratings",
+        "score": 7,
+        "why": "Improves Web Store search ranking through genuine user ratings",
+        "steps": [
+          "Identify a successful user milestone inside the extension (e.g. generating a tailored resume download).",
+          "Display a subtle prompt asking if the user is finding LinkedAI helpful.",
+          "Provide a direct link to the Chrome Web Store review tab for positive responses."
+        ],
+        "post": {
+          "where": "In-extension modal prompt",
+          "title": "",
+          "text": "Enjoying LinkedAI? If this saved you time on your job application, leaving a review on the Chrome Web Store helps other students find us."
+        },
+        "links": [
+          {
+            "title": "LinkedAI Chrome Web Store Listing",
+            "url": "https://chromewebstore.google.com/detail/linkedai-%E2%80%94-smart-linkedin/pjbdjikbmncplbhiljcdipkhoidklngp"
+          }
+        ],
+        "rules": "Never offer free credits or incentives for reviews; maintain strict compliance with Google Web Store developer policies."
+      },
+      {
+        "id": "product-hunt-launch",
+        "name": "Schedule launch on Product Hunt",
+        "channel": "Launch sites and directories",
+        "cost": "$0",
+        "costUSD": 0.0,
+        "needsYes": false,
+        "timeMinutes": 90,
+        "expected": "40-100 site visits and feedback from early tech adopters",
+        "score": 6,
+        "why": "Standard launchpad for browser extensions and indie hacker products",
+        "steps": [
+          "Create Product Hunt maker profile and listing draft.",
+          "Upload extension screenshots demonstrating profile summary and outreach generation.",
+          "Write maker comment explaining the student founder story and publish at 12:01 AM PT."
+        ],
+        "post": {
+          "where": "Product Hunt Maker Comment",
+          "title": "LinkedAI – Smart LinkedIn outreach & resume tailoring",
+          "text": "Hi Product Hunt community. I am Omar, a university student in Ontario. I built LinkedAI because job searching is stressful and current tools either spam recruiters or charge hidden weekly subscription fees. LinkedAI finds real common ground for networking and tailors your resume for specific job posts. I would love your thoughts and feedback."
+        },
+        "links": [
+          {
+            "title": "Product Hunt",
+            "url": "https://www.producthunt.com"
+          }
+        ],
+        "rules": "Do not solicit upvotes explicitly or use automated voting rings."
+      },
+      {
+        "id": "google-search-ads-test",
+        "name": "Low budget Google Search Ads test for high-intent keywords",
+        "channel": "Small ad tests",
+        "cost": "$15 total test",
+        "costUSD": 15.0,
+        "needsYes": true,
+        "timeMinutes": 45,
+        "expected": "10-25 high-intent clicks targeting specific LinkedIn extension searches",
+        "score": 5,
+        "why": "Tests direct search conversion while keeping spend well within the $50 total budget",
+        "steps": [
+          "Set up Google Ads campaign targeting exact match keywords like 'LinkedIn AI outreach extension'.",
+          "Set a strict total budget cap of $15 over 3 days.",
+          "Direct ad traffic to the Chrome Web Store listing."
+        ],
+        "post": {
+          "where": "Google Search Ad Copy",
+          "title": "Free LinkedIn AI Extension | Smart Resume & Outreach Tool",
+          "text": "Summarize LinkedIn profiles and write personalized outreach notes based on real common ground. Free Chrome extension built for job seekers."
+        },
+        "links": [
+          {
+            "title": "Google Ads",
+            "url": "https://ads.google.com"
+          }
+        ],
+        "rules": "Requires manual approval before spending budget; set strict budget caps."
+      }
+    ],
+    "followUps": [],
+    "budget": {
+      "total": 50,
+      "spent": 0,
+      "left": 50
+    },
+    "research": {
+      "chunks": 8,
+      "of": 9,
+      "missing": [
+        "Affiliates, partners and free listings"
+      ],
+      "oldestDays": 0.3
+    }
+  },
+  "cheapGrowthStore": [
+    {
+      "at": "2026-11-30T05:41:02Z",
+      "users": 12,
+      "rating": 5.0,
+      "ratings": 3
+    }
+  ]
 }
