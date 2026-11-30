@@ -96,10 +96,10 @@ def card_reader2(path, seed=1, text=True, dry=False, card=None, name=None, outco
     ok = outcome != "declined"
     T_PUSH, T_BEEP = 1.9, 2.0; T_GRAB = 2.4; T_STOP = T_GRAB + (X_STOP - X_IN) / speed; T_DET = T_STOP + 0.25
     T_LOWER = T_DET + 1.9; T_TOUCH = T_LOWER + 2.3; T_ARC = T_TOUCH + 1.5; T_DATA = T_ARC + 1.8; T_RES = T_DATA + 2.6; total = T_RES + 3.2
-    HEAD_X, HEAD_Y = 830.0, 770.0
+    HEAD_X, HEAD_Y = 720.0, 770.0
     cam = _Cam([(0.0, 330, 905, 1.55), (T_GRAB, 330, 905, 1.55), (T_GRAB + 1.6, 560, 880, 1.0), (T_STOP, 640, 880, 1.04),
-                (T_DET + 0.6, 760, 800, 1.22), (T_LOWER, 790, 840, 1.6), (T_TOUCH, 790, 880, 2.35), (T_ARC + 0.8, 800, 860, 2.2),
-                (T_DATA + 0.4, 820, 690, 1.6), (T_RES - 0.2, 820, 700, 1.5), (T_RES + 0.6, 650, 820, 1.05), (total, 640, 830, 1.0)])
+                (T_DET + 0.6, 680, 720, 1.25), (T_LOWER, 690, 860, 1.6), (T_TOUCH, 690, 935, 2.3), (T_ARC + 0.8, 700, 915, 2.15),
+                (T_DATA + 0.4, 720, 640, 1.6), (T_RES - 0.2, 720, 620, 1.55), (T_RES + 0.6, 640, 780, 1.05), (total, 630, 800, 1.0)])
     img = _card_img(col, name, digits)
     A = Audio(); V = Writer(path, dry); fr = Frame(); sp = _Sparks(rng)
     _put(A, 0, _hum(total, 220.0), 0.10)
@@ -168,14 +168,15 @@ def card_reader2(path, seed=1, text=True, dry=False, card=None, name=None, outco
                 c.drawPath(polyline(tr), stroke_paint((90, 255, 200), 7, 70, blur=5)); c.drawPath(polyline(tr), stroke_paint((170, 255, 220), 2.5))
                 _flow(c, tr, t, 1.1, 3, (110, 255, 200), 18, k * 0.21)
             _glow(c, HEAD_X, HEAD_Y - 185, 90, (90, 255, 200), 120 + 60 * math.sin(t * 12))
-        scr = skia.Rect(860, 450, 1050, 560)
+        scr = skia.Rect(570, 430, 870, 530)
         good = OLED; bad = (255, 70, 70)
         if t < T_DET: lines, sc = (["INSERT", "CARD"] if int(t * 2) % 2 == 0 or t > T_GRAB else ["", ""]), good
         elif t < T_DATA: lines, sc = ["CARD", "DETECTED"], good
         elif t < T_RES: lines, sc = ["READING", "CHIP" + "." * (1 + int(t * 3) % 3)], good
         else: lines, sc = (["CARD VERIFIED", "SUCCESSFULLY"] if ok else ["CARD", "DECLINED"]), (good if ok else bad)
-        _oled(c, scr, lines, sc, 1.0 if t < T_RES else 1.6)
-        _led(c, 840, 640, (60, 255, 120) if (t >= T_DET and (ok or t < T_RES)) else (255, 50, 50), on=t >= T_DET, r=9)
+        _ccx, _ccy, _cz = cam.at(t)
+        if H / 2 - 60 + (scr.bottom() + 18 - _ccy) * _cz > 400: _oled(c, scr, lines, sc, 1.0 if t < T_RES else 1.6)   # hidden while it would sit under the title
+        _led(c, HEAD_X + 230, 640, (60, 255, 120) if (t >= T_DET and (ok or t < T_RES)) else (255, 50, 50), on=t >= T_DET, r=9)
         # contact arcs + sparks
         if T_TOUCH <= t < T_ARC + 1.4:
             if f % 2 == 0: sp.emit(rng.choice([p[0] for p in tips]), chip_y - 4, 4, 380, t, (180, 220, 255) if t > T_ARC else (255, 220, 140), 200)
@@ -206,7 +207,7 @@ def card_reader2(path, seed=1, text=True, dry=False, card=None, name=None, outco
         # ---- screen-space overlays
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=vig))
         if text:
-            c.drawRect(skia.Rect(0, 0, W, 330), fill_paint((0, 0, 0), 0, shader=skia.GradientShader.MakeLinear([(0, 0), (0, 330)], [rgb((0, 0, 0), 210), rgb((0, 0, 0), 0)])))
+            c.drawRect(skia.Rect(0, 0, W, 380), fill_paint((0, 0, 0), 0, shader=skia.GradientShader.MakeLinear([(0, 0), (0, 380)], [rgb((0, 0, 0), 245), rgb((0, 0, 0), 235), rgb((0, 0, 0), 0)], [0, 0.6, 1])))
             title(c, l1, l2, 170, 70)
             def S(x, y):
                 cx, cy, zz = cam.at(t); return W / 2 + (x - cx) * zz, H / 2 - 60 + (y - cy) * zz

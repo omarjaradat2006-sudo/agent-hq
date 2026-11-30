@@ -132,7 +132,7 @@ def hiw_watch(path, seed=1, text=True, dry=False, plate=None, wind_secs=3.0, slo
         c.restore()
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=vig))
         if text:
-            c.drawRect(skia.Rect(0, 0, W, 330), fill_paint((0, 0, 0), 0, shader=skia.GradientShader.MakeLinear([(0, 0), (0, 330)], [rgb((0, 0, 0), 210), rgb((0, 0, 0), 0)])))
+            c.drawRect(skia.Rect(0, 0, W, 380), fill_paint((0, 0, 0), 0, shader=skia.GradientShader.MakeLinear([(0, 0), (0, 380)], [rgb((0, 0, 0), 245), rgb((0, 0, 0), 235), rgb((0, 0, 0), 0)], [0, 0.6, 1])))
             title(c, l1, l2, 170, 64)
             def S(x, y):
                 cx, cy, zz = cam.at(t); return W / 2 + (x - cx) * zz, H / 2 - 60 + (y - cy) * zz

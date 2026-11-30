@@ -145,7 +145,7 @@
    "file": null,
    "note": null,
    "addedAt": "2026-11-25T23:01:59Z",
-   "status": "rejected",
+   "status": "built",
    "startedAt": "2026-11-28T14:47:02-05:00",
    "analysis": {
     "kind": "physics",
@@ -174,13 +174,12 @@
     "White circular number labels centered on cup faces"
    ],
    "kind": "physics",
-   "explain": "9-cup 3x3 shell game: gold ball shown, 3-2-1, ~30 fast curved swaps (double swaps at the end), numbers 1-9, 4-tick guess, reveal. Vary seed (swap order + answer), swaps, d0/d1 (speed), cups (teal/ruby/violet/silver/emerald), ball (gold/pink/cyan/lime), start, l1/l2.",
-   "updatedAt": "2026-11-29T14:10:23-05:00",
+   "explain": "v2 from the real reel: 9 frosted-top teal cups in perspective (smaller back row), small orange subtitle, swaps on a 120 BPM beat (doubles near the end), dark numbers, 'WHICH CUP? / Comment the number', 'IT WAS CUP 4'. New designed sounds matched to the reel: countdown beeps, kick + airy hat while shuffling, a swish per swap, freeze whoosh, fading clock ticks, bell + sparkle reveal. Vary: seed, bpm, shuffle_secs, cups (teal/ruby/violet/silver/emerald), ball, start, ticks, double_from, l1/l2.",
+   "updatedAt": "2026-11-29T19:40:47-05:00",
    "template": "cup_grid",
    "sample": "data/youtube/inspo_samples/in-20261125-ff20.mp4",
-   "builtAt": "2026-11-29T14:10:23-05:00",
+   "builtAt": "2026-11-29T19:40:47-05:00",
    "builtBy": "Claude Code",
-   "rejectNote": "doesn't look enough like the inspiration; Omar: fix the sound effects (they were bad), and match the inspo's look more closely",
    "decidedAt": "2026-11-29T21:53:55.519Z"
   },
   {
@@ -242,7 +241,7 @@
    "file": null,
    "note": null,
    "addedAt": "2026-11-25T23:02:44Z",
-   "status": "rejected",
+   "status": "built",
    "startedAt": "2026-11-28T14:47:02-05:00",
    "analysis": {
     "kind": "physics",
@@ -275,13 +274,12 @@
     "glowing electrical trace lines on PCB"
    ],
    "kind": "physics",
-   "explain": "Top-down ATM card-reader cutaway: hand inserts card, gears + rollers pull it in, gold pins drop on the chip (sparks), data races along PCB traces, screen APPROVED (or DECLINED), card ejects. Vary seed (card colour/name), card, speed, outcome, read_secs, l1/l2.",
-   "updatedAt": "2026-11-29T14:10:23-05:00",
-   "template": "card_reader",
+   "explain": "ATM card reader v2 from the real reel (saved as auto_inspo_card_reader2.py; the live card_reader is untouched): hand inserts the card at the ATM front, the panel slides away, brass spoked gears + timing belts + steel rollers pull it in, CARD DETECTED on the green OLED, push-in on 8 gold contact pins, arcs + sparks, traces light up to the secure processor, CARD VERIFIED SUCCESSFULLY. Foley matched to the reel: machine hum, insert beep, servo whir + belt ticks, stop clunk, detect beeps, contact chatter, arc crackle, data tone, G-major chime. Vary: seed (card colour/name), outcome (approved/declined), speed, labels, steps, l1/l2.",
+   "updatedAt": "2026-11-29T19:40:47-05:00",
+   "template": "card_reader2",
    "sample": "data/youtube/inspo_samples/in-20261125-psvg.mp4",
-   "builtAt": "2026-11-29T14:10:23-05:00",
-   "builtBy": "Claude Code",
-   "rejectNote": "Omar likes it, but rebuild it better here in Claude Code from the real reel (it was built from a text description). Keep the current card_reader template live until the new one is approved: save the new one as auto_inspo_card_reader2.py in inspo_builds/."
+   "builtAt": "2026-11-29T19:40:47-05:00",
+   "builtBy": "Claude Code"
   },
   {
    "id": "in-20261125-3c9d",
@@ -424,7 +422,7 @@
    "file": null,
    "note": "SERIES, not one video: Omar loves the ATM card-reader cutaway (template card_reader). Build 6 NEW 'how it works' mechanism cutaways in exactly that style (same camera, cutaway look, gears/parts animation, labels, payoff screen, sound feel), each its own template, subjects YOU choose so they're all different and satisfying to watch: e.g. a pin-tumbler lock opening with a key, a flush toilet cistern, a zipper, a click pen, a vending machine spiral, a 4-stroke car engine, a camera shutter, a mechanical watch escapement. Use card_reader (data/youtube/auto_templates/auto_inspo_card_reader.py) as the base style and reuse its helpers. One sample per template.",
    "addedAt": "2026-11-29T20:34:38Z",
-   "status": "analyzed",
+   "status": "built",
    "kind": "physics",
    "analysis": {
     "kind": "physics",
@@ -447,7 +445,21 @@
     "buildable": true,
     "why_not": null,
     "spec": "1080x1920 canvas, 19 seconds. Objects: ATM slot (x:50, y:200, width:400, height:600), gear mechanisms (x:500, y:100, radius:150), card reader track (x:200, y:800, width:680). Rules: card moves from left to right at constant speed 150px/s until halted by contact block at t=7s. Pin block descends at t=7.5s. LED screen updates text at t=8s and t=18s. Win condition: complete card insertion and verification cycle."
-   }
+   },
+   "template": "how_it_works",
+   "sample": "data/youtube/inspo_samples/in-20261129-hiw6.mp4",
+   "samples": [
+    "data/youtube/inspo_samples/in-20261129-hiw6-lock.mp4",
+    "data/youtube/inspo_samples/in-20261129-hiw6-toilet.mp4",
+    "data/youtube/inspo_samples/in-20261129-hiw6-pen.mp4",
+    "data/youtube/inspo_samples/in-20261129-hiw6-watch.mp4",
+    "data/youtube/inspo_samples/in-20261129-hiw6-engine.mp4",
+    "data/youtube/inspo_samples/in-20261129-hiw6-vending.mp4"
+   ],
+   "explain": "6 new how-it-works cutaways in the ATM style, each its own template (approving this card makes all six live): hiw_lock (pin tumblers, wrong key jams, shear line, bolt), hiw_toilet (flapper, flow model, siphon, float + fill valve), hiw_pen (unrolled cam in a magnifier, click in/out, slow-mo), hiw_watch (mainspring, escape wheel + pallet fork, balance slow-mo then 4 Hz, 28,800 ticks an hour), hiw_engine (piston/crank/cam valves, intake-compression-power-exhaust, rev-up), hiw_vending (coins, B4, spiral screws snacks forward, drop-sensor re-spin twist). Shared drawing kit + designed sound library. 'sample' = the lock; 'samples' has all six.",
+   "updatedAt": "2026-11-29T19:40:47-05:00",
+   "builtAt": "2026-11-29T19:40:47-05:00",
+   "builtBy": "Claude Code"
   },
   {
    "id": "in-20261129-lego",
@@ -456,7 +468,7 @@
    "file": null,
    "note": "FIX THE LEGO (blocky) FORMAT so Ambient Escape gets 2-3 Lego videos EVERY day. It has never posted one: blocky.py only has one fixed script (halal_rules) with scenes made for that topic, and the lineup never schedules it. Do it in bounce-engine (ambient/blocky.py, ambient/plan.py build_blocky/kind_of): 1) a reusable library of blocky village/farm scenes for everyday Islamic topics (praying, wudu, charity, helping parents, sharing food, smiling, reading Quran, planting a tree, visiting the sick, honesty at a market stall, patience in a queue, saying salam), same look and voice as the halal video; 2) when no fixed script fits, Gemini writes the script in the same schema using only library scene names, with check_ref + the meaning check on every claim; 3) test 3 Gemini-written topics end to end; 4) in agent-hq agents/formats/youtube-lineup.md: every Ambient lineup gets 2-3 'explainer_blocky' slots (topic in title/note), inside the 12 explainers. Put a sample of each test topic on this card (status built); Omar approves, then push.",
    "addedAt": "2026-11-29T20:35:50Z",
-   "status": "analyzed",
+   "status": "built",
    "kind": "ambient",
    "analysis": {
     "kind": "fact",
@@ -479,7 +491,18 @@
     "buildable": true,
     "why_not": "",
     "spec": "Format: 1080x1920 vertical 3D render. Topic: Explaining Halal slaughter rules visually using Roblox/Lego aesthetic. Scene 1 (0-3s): Character presents Halal icon. Scene 2 (4-11s): Rule 1 - Sharpen knife hidden from animals. Scene 3 (12-17s): Rule 2 - Keep animals out of sight during processing. Scene 4 (18-21s): Rule 3 - Provide water beforehand. Scene 5 (22-27s): Rule 4 - Recite blessing and make a swift, pain-free cut. Scene 6 (28-37s): Wrap up showing final package and 4 rule icons, closing with CTA."
-   }
+   },
+   "template": "blocky",
+   "sample": "data/youtube/inspo_samples/in-20261129-lego-1.mp4",
+   "samples": [
+    "data/youtube/inspo_samples/in-20261129-lego-1.mp4",
+    "data/youtube/inspo_samples/in-20261129-lego-2.mp4",
+    "data/youtube/inspo_samples/in-20261129-lego-3.mp4"
+   ],
+   "explain": "Lego/blocky is now a daily Ambient format (bounce-engine ambient/blocky.py + plan.py; agent-hq youtube-lineup.md: 2-3 'explainer_blocky' slots inside the 12 explainers). New scene LIBRARY of 18 village scenes (pray, wudu, charity, help_parent, share_food, smile, salam, read_quran, plant_tree, visit_sick, market_honest, queue_patience, directions, remove_harm, share_water, dua, parents_talk, village) in the same look and voice as the halal video; when no hand-written script fits, Gemini writes one using only library scene names (unknown names snap to the closest), every reference is checked against the real texts and every claim goes through the meaning check (3 tries with feedback). 3 test topics: 4 kinds of charity that cost nothing (Tirmidhi 1956), Plant a tree, earn charity (Bukhari 2320), Not even 'uff' to your parents (Quran 17:23-24).",
+   "updatedAt": "2026-11-29T19:40:47-05:00",
+   "builtAt": "2026-11-29T19:40:47-05:00",
+   "builtBy": "Claude Code"
   }
  ]
 }
