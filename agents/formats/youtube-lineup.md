@@ -132,3 +132,12 @@ Scenes (bodies: earth moon mars venus mercury jupiter saturn uranus neptune plut
   card     {"big": "5h 19m", "sub": "ROUND TRIP"}       - final pop-up card
 
 ```
+
+## Omar's inspo templates (added 2026-11-29): use them a lot, and keep making MORE like them
+These come from videos Omar picked himself, so they are the channel's direction. Bounce Theory:
+`cave_swarm`, `blade_double`, `card_reader`, `card_reader2`, `cup_grid`, `split_cups`, `string_orbs`, `speed_squares`, `double_month`, `rps_arena`, `floor_race`,
+and the how-it-works series `hiw_lock`, `hiw_toilet`, `hiw_pen`, `hiw_vending`, `hiw_engine`, `hiw_watch`. Ambient Escape: `explainer_blocky` (the Lego explainer).
+- Put at least 8 of them in every Bounce lineup, each with a clearly different twist from its last run (knobs: counts, colours, speeds, hooks, rules).
+- Every day add 2-3 NEW board ideas that are variations or sequels of these: the same mechanic with a new twist, or for how-it-works a new
+  everyday mechanism (fridge, bike gears, elevator, piano key, lightbulb, parking meter, microwave...). These ideas feed the 3x-a-week template
+  builder and Omar's Inspo builds, so the channel keeps growing in the styles he likes. Never repeat an idea already on the board.
