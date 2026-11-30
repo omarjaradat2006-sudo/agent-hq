@@ -2,7 +2,7 @@
 
 Every team gets this file. If an idea is already listed here as something that exists, it is NOT an upgrade: drop it.
 "Exists" means built and running. Upgrades must build on top of what exists, never re-pitch it.
-Last updated: 2026-11-27 (by Claude, from the real setup). Omar or Claude update it when something ships.
+Last updated: 2026-11-30 (by Claude, from the real setup). Omar or Claude update it when something ships.
 
 ## STATUS BOARD
 | Part | Status |
@@ -21,7 +21,8 @@ Last updated: 2026-11-27 (by Claude, from the real setup). Omar or Claude update
 
 ## THE MACHINE (where everything runs)
 - **Oracle Cloud server "openclaw"** (Always Free A1: 2 CPU, 12 GB RAM, Ubuntu 24.04, Toronto). Runs everything below by cron (`scripts/server/crontab.txt`). Laptop can be off.
-- **Brains: Google Gemini API, FREE tier only.** Zero Claude in daily operation (Claude is only used by Omar to build). Separate Gemini keys/projects per area so one running out doesn't stop the others: shared, VIDEO, YOUTUBE, FIGHT, TRADING, WANTED. `agents/gemini/gemini.py` falls back across Flash models on 429/503 and demotes models that hit quota; non-text models (tts, image, live, etc.) are filtered out; broken JSON is repaired.
+- **Brains: Google Gemini API, FREE tier only.** Zero Claude in daily operation (Claude is only used by Omar to build). Separate Gemini keys/projects per area so one running out doesn't stop the others: shared, VIDEO, YOUTUBE, TIKTOK, FIGHT, TRADING, WANTED, AMBIENT, BOUNCE, GROWTH, LINKEDIN (LinkedAI team), RND (R&D Lab), OPPS, REPOS, PROMO.
+- **Quota guard (exists since Nov 30 2026):** `gemini.py` counts every call per real key per quota day (3 AM Toronto) in `~/logs/gemini_usage.json`, skips any model that said "out of daily quota" for the rest of the day (no more walking the whole model list twice), and logs the key actually used in `~/logs/quota.log`. Research chunks use Flash-Lite first (much bigger free daily quota than Flash). Gemini calls per key today are on the Schedule tab. `agents/gemini/gemini.py` falls back across Flash models on 429/503 and demotes models that hit quota; non-text models (tts, image, live, etc.) are filtered out; broken JSON is repaired.
 - **Agent HQ site:** GitHub Pages from repo `omarjaradat2006-sudo/agent-hq`. Each team writes `data/<team>/state.json`; the server runs `run_team.sh` (team.py -> apply_patch.py -> git push). Omar's Approve / Skip / I did it buttons commit straight to the repo. Done loop: pending -> approved / skipped -> done.
 - **Private repo `bounce-engine`:** video engine, render and upload code (server has a deploy key).
 - **Known weak spots (good places for SYSTEM upgrades):** Gemini free-tier quota and 429s, web-search quota (smaller than normal calls), a single server with no alerting when a job fails, git push races between jobs, logs only in `~/logs` on the server (Omar has to SSH to see them), no ntfy/phone alert yet for failures, render time on 2 ARM CPUs, disk space from renders.
@@ -30,12 +31,14 @@ Last updated: 2026-11-27 (by Claude, from the real setup). Omar or Claude update
 ## TEAMS ON THE SERVER (Gemini, cron)
 - **TikTok team** daily 9:41 AM: performance review (Mon/Wed/Fri), caption packs, and the **Viral references** tab (since Nov 27 2026): 3-5 REAL viral videos from his niche (YouTube Data API Shorts search + one Gemini web search for TikTok links + links Omar pastes on the tab), every link opened on the server with yt-dlp/YouTube API and views read from the platform (Gemini never supplies links or numbers), Gemini WATCHES each video and writes why it worked (hook, pacing, on-screen text, structure, framing, emotion, payoff, watch-to-end, shares) plus Omar's own version in his content-scripts/VoicePrint scene format. Those versions are the day's scripts (plain Gemini scripts only as a fallback when nothing could be verified). Research runs in small chunks every hour 3:52-8:52 AM (`run_refs.sh` -> `agents/gemini/viral_refs.py`, max 2 Gemini calls each, ~6 a day total), saved in `~/research/tiktok-refs/` on the server, skips anything shown in the last 30 days, and the 9:41 run only assembles. No job/resume/LinkedAI videos.
 - **YouTube team** daily 6:13 AM: writes the full day's lineup for both channels (24 Shorts each + longs), uses approved board ideas FIRST and tags each slot with ideaId, never reuses an uploaded title or recent template+settings combo, performance review.
-- **LinkedAI team** weekly Mon: full competitor study + 3 install/conversion ideas (no promo scripts: the Promo Studio writes those).
+- **LinkedAI team** weekly Tue: full competitor study + 2-3 install/conversion ideas from the week's research (no promo scripts: the Promo Studio writes those).
 - **LinkedAI Promo Studio** (connects the TikTok + LinkedAI teams, `agents/gemini/promo_studio.py`): research in small chunks, one an hour 3:37-8:37 AM daily (max 1 Gemini call each, saved to `~/research/promo/` on the server, fresh items skipped): Style Coach studies Omar's full TikTok history (`data/tiktok/history.json`) weekly; Ad Scout has Gemini watch one real AI-tool marketing Short (found with real view counts by the GitHub collector, `data/linkedai/ad_candidates.json`) and searches TikTok/Instagram examples (links kept only if Google loaded them or TikTok oEmbed confirms them). Mon/Wed/Fri 9:12 AM the Promo Director puts it together in one call: 2 promo videos in his content-scripts/VoicePrint format, each modeled on a real video (his or theirs, real link), with screen-recording shots. Shown on the LinkedAI floor's Promo lab tab.
 - **LinkedAI Cheap Growth** (`agents/gemini/cheap_growth.py`): researches $0-50 install channels in 9 small chunks (1 Gemini search call an hour, Sat+Sun 3:11-11:11 AM, topics under 5 days old skipped, saved in `~/research/cheap-growth/` on the server), then Sun 12:41 PM one call ranks them into a weekly plan (top 3, steps, ready posts, $50 budget tracker, Chrome Web Store user count) on the LinkedAI floor's Cheap Growth tab. Omar records what he tried there. Never posts or spends.
-- **AI Opportunities** weekly Wed: money ideas with build prompts + 100-person simulated test.
-- **R&D Lab** every 3 days: SYSTEM upgrades + per-business upgrades (see rnd-lab.md).
-- **GitHub Scout** every 3 days: free repos, answers Omar's repo requests.
+- **ALL-WEEK RESEARCH (exists since Nov 30 2026, `agents/gemini/research.py`, `run_research.sh <team>`):** R&D Lab, AI Opportunities, LinkedAI, TikTok, YouTube and GitHub Scout each run 4-8 small research chunks a day (after 3 AM). One chunk = ONE thing: an arXiv paper, a YouTube video Gemini watches, a GitHub repo, a Hacker News story + comments, a competitor page, or our own logs/errors/stats. Finding is free (no Gemini); max 2 Gemini calls per chunk on the team's OWN key only; notes saved in `~/research/<team>/notes/` on the server; already-read items skipped (120 days). The guard slows a team (60% of its budget: every other hour; 85%: stops until 3 AM) and budgets learn from days a key ran out. DuckDuckGo blocks the server, so it isn't used.
+- **Weekly deliveries (2-3 ideas each, every idea with "evidence" lines and the note links):** Mon 12:23 PM R&D Lab, Tue 10:17 AM LinkedAI, Wed 10:23 AM AI Opportunities, Thu 3:37 PM GitHub Scout, Fri 12:47 PM TikTok research desk (`tiktok-ideas`), Sat 2:13 PM YouTube research desk (`youtube-ideas`, ideas start pending). On delivery day the week's notes replace the team's web-search call.
+- **AI Opportunities** weekly Wed: money ideas with build prompts + 100-person simulated test (from the week's research).
+- **R&D Lab** weekly Mon: SYSTEM upgrades + per-business upgrades (see rnd-lab.md), from the week's research.
+- **GitHub Scout** Mon/Wed 3:37 PM answers ONE repo request (no new ideas); Thu 3:37 PM request + 1-3 repo ideas from the week's research.
 - **Chief of Staff** weekly: one brief across all teams.
 - **Growth Architect team + Upgrade Lab:** PAUSED (do not run).
 
@@ -67,6 +70,7 @@ NBA same-game parlays daily (+100 / +500 / +1000 targets), UFC parlays + underdo
 
 ## TRADING DESK
 News-driven paper trading bot (`agenthq-trading` service): news scout -> Gemini triage -> confirmation -> deep analysis (max 5 a day) -> risk officer -> Alpaca PAPER orders; halal screen; meme coins watch-only. Never live money without Omar's explicit authorization.
+- **Forward test (exists since Nov 30 2026, `trading_bot/shadow.py`, `agenthq-shadow.timer` every 15 min, `tb forward`):** every NEW bot trade is copied into 3 simulated lanes with the Research Lab post-mortem's exits (8% stop, 2x ATR stop, hold 10 days no stop; 10-day max; lanes keep the -3% day halt and -10% kill switch). Same buys, different exits, 0 Gemini calls, no orders. Trading Desk "Forward test" tab. Runs ~2 weeks before any bot setting changes.
 
 ## HARD RULES FOR EVERY IDEA
 - Free or near-free. No paid service or API without showing Omar the cost and getting his yes.

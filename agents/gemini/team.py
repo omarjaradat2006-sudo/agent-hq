@@ -52,6 +52,14 @@ TEAMS = {
     agents=["scout", "tester", "lead"], hour="Sun 20:37",
     job="""GitHub Scout. Answer the ONE request named in the research notes (one request per run): the notes hold REAL live GitHub search results for it (stars, licence, last push, README). For each request compare the 3-5 best of those candidates and pick the best one, saying what it does, why it beats the others, licence, whether it runs on his laptop CPU or needs a GPU, and the first setup step. Key requestAnswers by the exact [key] shown for that request. Only answer "Nothing good enough yet" if the candidate list is empty or none of them does the job (say which ones you rejected and why). Then find 1-3 free, open-source GitHub repos that make his work easier or cheaper, checked properly (alive, licence, safety, runs on his laptop CPU or needs a GPU), in the exact github-scout.md format with a buildPrompt. Only real repos, real stars, real licences. Then a brief.""",
     research="useful free open-source GitHub repos released or popular recently for: AI voice/TTS that runs on CPU, video automation and rendering, YouTube/TikTok automation, Python simulation, MCP servers, AI agent frameworks."),
+  # Weekly research deliveries for the two daily teams (their daily lineup/scripts jobs are unchanged). Built from the week's
+  # hourly research notes (agents/gemini/research.py); 1 Gemini call, no web search.
+  "tiktok-ideas": dict(state="tiktok", prefix="tiktok-r", search=False, research_team="tiktok", formats=["tiktok-scripts.md"],
+    keys=["ideas"], agents=["research"], hour="Fri 12:47",
+    job="""TikTok research desk (weekly delivery). From this week's research notes on how talking-head creators grow, hooks, retention, and Omar's own stats, write 2-3 STRATEGY ideas for Omar's TikTok page (a format to test, a hook pattern, a posting or series change, a retention fix), each with a concrete first video he can film sitting down in his content-scripts/VoicePrint scene format (put it in "script"). Most NOT about Islam. No job/resume/LinkedAI videos. format = "Research pick"."""),
+  "youtube-ideas": dict(state="youtube", prefix="youtube-r", search=False, research_team="youtube", formats=["youtube-lineup.md"],
+    keys=["ideas"], agents=["research"], hour="Sat 14:13",
+    job="""YouTube research desk (weekly delivery). From this week's research notes (other channels' winning Shorts and longs, both channels' stats, and our batch errors), write 2-3 ideas for Bounce Theory or Ambient Escape (say which channel in the title, e.g. "Bounce Theory: ..."; channels strictly separate, English only): a new format or series to test, a fix for a weak spot the stats show, or a lineup change. Each idea's "script" holds production notes the server or Omar can act on. format = "Research pick". These start as pending: Omar approves them before they reach a lineup."""),
   "chief": dict(state="hq", prefix="hq", search=False, extra=["briefs", "metrics:youtube", "metrics:tiktok"], formats=[],
     keys=["brief"], agents=["chief"], hour="Mon 16:42",
     job="""Chief of Staff. Read every team's brief and status plus the stats, and write ONE short brief for Omar: headline (<12 words), summary (2-3 plain sentences: the most important thing across all teams, with any stat that moved), filmToday (1-3 '<team>: <title> - <hook>'), approvals (how many ideas wait + top 2-3 titles + oldest 'Waiting on Omar' items), notes (1-3 heads-ups, e.g. any agent in error)."""),
@@ -356,8 +364,24 @@ def main(job):
     system = f"You are an Agent HQ team working for Omar.\n{OMAR}\n\n{RULES}"
     notes, sources = "", []
     found = {}
+    # The week's research notes (hourly chunks, research.py). When there are any, they replace the team's one web-search
+    # call (saves the small search quota) and the run must build its 2-3 ideas from them, with evidence.
+    week, week_src = "", []
+    rteam = cfg.get("research_team") or (job if job in ("lab", "opps", "linkedai", "repos") else None)
+    if rteam:
+        try:
+            import research
+            week, week_src = research.digest(rteam)
+        except Exception as e:
+            print("research notes unavailable:", str(e)[:160], flush=True)
     if job == "repos":
         notes, sources, found, gh_errors = github_research(state, system)
+        if week:
+            notes = week + "\n\n" + notes
+            sources = week_src + sources
+    elif week:
+        notes, sources = week, week_src
+        print(f"using this week's research notes ({len(week_src)} linked sources) instead of a web search", flush=True)
     elif cfg.get("search"):
         # Web-search calls have a much smaller free quota than normal calls. If search is out of quota or busy,
         # the team still does its job from the metrics and earlier research instead of failing the whole day.
@@ -368,7 +392,11 @@ def main(job):
             notes = ("(No web search today: Gemini search was out of quota or busy. Work from the metrics, the performance data and "
                      "earlier research in the state; don't claim new outside trends or add links that aren't already in the data.)")
     src = "\n".join(f"- {t}: {u}" for t, u in sources[:40])
-    prompt = f"""Today is {TODAY} ({TODAY:%A}). Your job:\n{cfg['job']}
+    requests_only = job == "repos" and os.environ.get("REQUESTS_ONLY") == "1"   # Mon/Wed: answer Omar's request, no new ideas
+    job_text = cfg["job"] + ("\n\n" + research.DELIVERY_RULES if week and not requests_only else "")
+    if requests_only:
+        job_text += "\n\nTHIS RUN: answer the request only. Return an EMPTY ideas list (new repo ideas come on Thursday's delivery)."
+    prompt = f"""Today is {TODAY} ({TODAY:%A}). Your job:\n{job_text}
 
 What Omar's system is and does TODAY (never pitch anything listed here as new; Growth Architect is paused):\n{sysmap}
 
@@ -378,8 +406,8 @@ Format files you must follow exactly:\n{fmts}
 
 Current state and data:\n{context(cfg, state)}
 
-Research notes from today's web search:\n{notes[:15000]}
-Links found by the search (only use these, or links already in the data):\n{src}
+Research notes:\n{notes[:24000]}
+Links found by the research (only use these, or links already in the data):\n{src}
 
 Return ONE JSON object with only these keys: {cfg['keys']} plus "log" (list of 2-4 short plain lines on what you did) and "doing" (one short line).
 - "ideas": list of NEW ideas only, every field the format file asks for (no "id", I add it).
@@ -415,6 +443,9 @@ Include every key listed above."""
         for k in ("decidedAt", "doneAt"):
             i.pop(k, None)
         ideas.append(i)
+    if requests_only:
+        ideas = []
+        patch.pop("ideas", None)
     if ideas:
         patch["ideas"] = ideas
     name = {"reviewer": "Performance Reviewer", "lead": "Lead", "chief": "Chief of Staff", "upgrades": "Upgrade Lab"}
@@ -422,6 +453,8 @@ Include every key listed above."""
         patch["log"].append({"t": ISO, "agent": "Gemini team", "msg": str(line)[:240]})
     for a in cfg["agents"]:
         patch["agents"][a] = {"status": "ok", "doing": str(raw.get("doing", "Done (Gemini)"))[:140], "lastRun": ISO}
+    if "research" in patch["agents"]:
+        patch["agents"]["research"].update(name="Research Desk", role="Researches all week in small hourly chunks, delivers 2-3 ideas with evidence weekly")
     if job == "youtube":
         fix_repeats(patch, system)
         check_idea_slots(patch, state)

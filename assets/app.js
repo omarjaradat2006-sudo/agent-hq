@@ -16,6 +16,7 @@
   function until(iso) { if (!iso) return ""; const s = Math.round((Date.parse(iso) - Date.now()) / 1000); if (isNaN(s)) return ""; if (s <= 0) return "any minute";
     if (s < 3600) return "in " + Math.ceil(s / 60) + "m"; if (s < 86400) return "in " + Math.floor(s / 3600) + "h " + Math.floor((s % 3600) / 60) + "m"; return "in " + Math.floor(s / 86400) + "d"; }
   const clock = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+  let USAGE = null;
   // A failed read (network blip, GitHub mid-update) retries once, then keeps the last good copy instead of showing the team as "not hired".
   const LAST = {};
   async function getJSON(p) {
@@ -35,11 +36,13 @@
     const hasT = CFG.teams.some(t => t.id === "trading");
     const bt = hasT ? await getJSON("data/trading/backtest.json") : null;
     const wk = hasT ? await getJSON("data/trading/report_7d.json") : null;
+    const fwd = hasT ? await getJSON("data/trading/shadow.json") : null;
+    USAGE = await getJSON("data/hq/usage.json");
     const hasY = CFG.teams.some(t => t.id === "youtube");
     const camp = hasY ? await getJSON("data/youtube/wanted_campaigns.json") : null;
     const dec = hasY ? await getJSON("data/youtube/wanted_decisions.json") : null;
     const inspo = hasY ? await getJSON("data/youtube/inspo.json") : null;
-    const sig = JSON.stringify([res, bt && bt.ranAt, wk && wk.updatedAt, camp && camp.updatedAt, dec, inspo]); if (sig === raw) return false; raw = sig;
+    const sig = JSON.stringify([res, bt && bt.ranAt, wk && wk.updatedAt, fwd && fwd.updatedAt, USAGE && USAGE.at, camp && camp.updatedAt, dec, inspo]); if (sig === raw) return false; raw = sig;
     const teams = {};
     res.forEach(([id, st, mt]) => {
       const cfg = CFG.teams.find(t => t.id === id); const s = st || {}; const hired = !!s.hired;
@@ -53,7 +56,7 @@
       const log = [...(s.log || []), ...((mt && mt.log) || []).map(l => ({ ...l, agent: l.agent || "Data Collector" }))].sort((a, b) => (b.t || "").localeCompare(a.t || ""));
       teams[id] = { cfg, hired, state: s, metrics: mt, agents, log };
     });
-    if (teams.trading) { teams.trading.backtest = bt; teams.trading.week = wk; }
+    if (teams.trading) { teams.trading.backtest = bt; teams.trading.week = wk; teams.trading.forward = fwd; }
     if (teams.youtube) { teams.youtube.camp = camp; teams.youtube.dec = dec || {}; teams.youtube.inspo = inspo || { items: [] }; }
     M = { teams };
     return true;
@@ -263,7 +266,7 @@
     if (t.cfg.virtual) return [["schedule", "Schedule"], ["overview", "Brief"], ["activity", "Activity"]];
     if (t.cfg.paused) return [["overview", "Paused"]];
     if (t.cfg.id === "fight") return [["overview", "NBA"], ["ufc", "UFC"], ["record", "Record"], ["books", "Odds & cost"], ["activity", "Activity"]];
-    if (t.cfg.id === "trading") return [["overview", "Overview"], ["positions", "Positions"], ["trades", "Trades"], ["pnl", "P&L vs SPY"], ["week", "7-day test"], ["news", "News desk"], ["coins", "Coin watch"], ["backtest", "Backtest"], ["activity", "Activity"]];
+    if (t.cfg.id === "trading") return [["overview", "Overview"], ["positions", "Positions"], ["trades", "Trades"], ["pnl", "P&L vs SPY"], ["week", "7-day test"], ["forward", "Forward test"], ["news", "News desk"], ["coins", "Coin watch"], ["backtest", "Backtest"], ["activity", "Activity"]];
     const out = [["overview", "Overview"], ["ideas", t.cfg.ideaWord || "Ideas"]];
     if (t.metrics) out.push(["stats", "Stats"]);
     if (t.metrics && (t.metrics.trending || []).length) out.push(["trending", "Trending"]);
@@ -297,7 +300,7 @@
     ph.append(tabs); p.append(ph);
     const body = el("div", "pb"); p.append(body);
     if (t.cfg.paused) { vPaused(t, body); return; }
-    ({ viral: vViral, schedule: vSchedule, promo: vPromo, overview: vOverview, ideas: vIdeas, upgrades: vUpgrades, review: vReview, competitors: vCompetitors, cheapgrowth: vCheapGrowth, swarm: vSwarm, leads: vLeads, lineup: vLineup, inspo: vInspo, picks: vFToday, ufc: vFUfc, record: vFRecord, books: vFBooks, positions: vTPositions, trades: vTTrades, pnl: vTPnl, news: vTNews, coins: vTCoins, backtest: vTBacktest, week: vTWeek, shots: vShots, clips: vClips, stats: vStats, trending: vTrending, research: vResearch, activity: vActivity, ...(t.cfg.id === "fight" && !agentSel ? { overview: vFToday } : {}) }[tab] || vOverview)(t, body);
+    ({ viral: vViral, schedule: vSchedule, promo: vPromo, overview: vOverview, ideas: vIdeas, upgrades: vUpgrades, review: vReview, competitors: vCompetitors, cheapgrowth: vCheapGrowth, swarm: vSwarm, leads: vLeads, lineup: vLineup, inspo: vInspo, picks: vFToday, ufc: vFUfc, record: vFRecord, books: vFBooks, positions: vTPositions, trades: vTTrades, pnl: vTPnl, news: vTNews, coins: vTCoins, backtest: vTBacktest, week: vTWeek, forward: vTForward, shots: vShots, clips: vClips, stats: vStats, trending: vTrending, research: vResearch, activity: vActivity, ...(t.cfg.id === "fight" && !agentSel ? { overview: vFToday } : {}) }[tab] || vOverview)(t, body);
   }
   function pill(s) { return el("span", "pill s-" + (s || "idle"), ST[s] || s || "Idle"); }
   function empty(title, text) { const e = el("div", "empty"); e.append(el("strong", null, title)); e.append(el("span", null, text)); return e; }
@@ -476,7 +479,12 @@
     "run_wanted.sh": "WANTED LEVEL: post a GTA 6 clip", "run_autotemplate.sh": "Bounce: turn board ideas into new templates", "run_inspo.sh": "Inspo builder: your inspo videos into templates",
     "run_fight.sh picks nba": "Fight & Court: NBA parlays", "run_fight.sh picks ufc": "Fight & Court: UFC card picks", "run_fight.sh picks ufc --dwcs": "Fight & Court: Contender Series picks",
     "run_fight.sh splits nba": "Fight & Court: NBA betting splits", "run_fight.sh grade": "Fight & Court: grade yesterday's picks",
-    "run_cheap_growth.sh chunk": "LinkedAI Cheap Growth: one research chunk", "run_cheap_growth.sh assemble": "LinkedAI Cheap Growth: this week's plan" };
+    "run_cheap_growth.sh chunk": "LinkedAI Cheap Growth: one research chunk", "run_cheap_growth.sh assemble": "LinkedAI Cheap Growth: this week's plan",
+    "run_research.sh lab": "R&D Lab: research chunk", "run_research.sh opps": "AI Opportunities: research chunk", "run_research.sh linkedai": "LinkedAI: research chunk",
+    "run_research.sh tiktok": "TikTok: research chunk", "run_research.sh youtube": "YouTube: research chunk", "run_research.sh repos": "GitHub Scout: research chunk",
+    "run_team.sh tiktok-ideas": "TikTok: weekly ideas from the research (delivery)", "run_team.sh youtube-ideas": "YouTube: weekly ideas from the research (delivery)" };
+  // Weekly delivery runs: 2-3 ideas with evidence, built from the week's research notes (drawn with a bold outline)
+  const DELIVERY = new Set(["run_team.sh lab", "run_team.sh opps", "run_team.sh linkedai", "run_team.sh repos", "run_team.sh tiktok-ideas", "run_team.sh youtube-ideas"]);
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   function cronField(f, lo, hi) { if (f === "*") return null; const out = new Set();
     f.split(",").forEach(part => { const [r, st] = part.split("/"); const step = +(st || 1); let a = lo, b = hi;
@@ -486,7 +494,11 @@
       if (l.startsWith("#") && !paused) return null; const raw = l.replace(/^#[^:]*:\s*/, ""); const p = raw.split(/\s+/); if (p.length < 6) return null;
       const cmd = p.slice(5).join(" ").replace(/^.*scripts\/server\//, "").replace(/\s*>.*$/, "");
       const key = Object.keys(JOBNAME).sort((a, b) => b.length - a.length).find(k => cmd.startsWith(k));
-      return { paused, cmd, f: p.slice(0, 5), name: key ? JOBNAME[key] : cmd, m: cronField(p[0], 0, 59), h: cronField(p[1], 0, 23), dom: cronField(p[2], 1, 31), mon: cronField(p[3], 1, 12), dow: cronField(p[4], 0, 6) }; }).filter(Boolean); }
+      const reqOnly = /REQUESTS_ONLY=1/.test(raw);
+      const dname = reqOnly ? "GitHub Scout: answer your repo request" : key === "run_team.sh repos" ? "GitHub Scout: weekly repo ideas + your request (delivery)"
+        : key === "run_team.sh lab" ? "R&D Lab: weekly upgrades from the research (delivery)" : key === "run_team.sh opps" ? "AI Opportunities: weekly ideas from the research (delivery)"
+        : key === "run_team.sh linkedai" ? "LinkedAI team: competitor study + ideas from the research (delivery)" : null;
+      return { paused, cmd, delivery: !reqOnly && DELIVERY.has(cmd.split(/\s+/).slice(0, 2).join(" ")), f: p.slice(0, 5), name: dname || (key ? JOBNAME[key] : cmd), m: cronField(p[0], 0, 59), h: cronField(p[1], 0, 23), dom: cronField(p[2], 1, 31), mon: cronField(p[3], 1, 12), dow: cronField(p[4], 0, 6) }; }).filter(Boolean); }
   function nextRun(j, from) { const now = from || new Date();
     for (let d = 0; d < 45; d++) { const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
       if (j.dom && !j.dom.includes(day.getDate())) continue; if (j.mon && !j.mon.includes(day.getMonth() + 1)) continue; if (j.dow && !j.dow.includes(day.getDay())) continue;
@@ -495,13 +507,15 @@
   const hm = (h, m) => new Date(2000, 0, 1, h, m).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   function howOften(j) { const t = j.h && j.h.length === 1 && j.m ? hm(j.h[0], j.m[0]) : null;
     if (!j.h) return "Every hour at :" + String((j.m || [0])[0]).padStart(2, "0");
+    if (j.h.length > 1) return (j.dow ? j.dow.map(x => DOW[x]).join(", ") : "Every day") + " at " + j.h.map(h => hm(h, (j.m || [0])[0])).join(", ");
     if (j.f[2].startsWith("*/")) return "Every " + j.f[2].slice(2) + " days at " + t;
     if (j.dow) return j.dow.map(x => DOW[x]).join(", ") + " at " + t;
     return "Every day at " + t; }
   function whenLabel(d) { if (!d) return "-"; const now = new Date(); const day = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
     return (day === 0 ? "Today" : day === 1 ? "Tomorrow" : DOW[d.getDay()] + " " + d.toLocaleDateString([], { month: "short", day: "numeric" })) + " · " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
-  function jobTeam(j) { const c = j.cmd || ""; const m = c.match(/run_team\.sh (\w+)/);
-    if (m) return { chief: "hq", promo: "linkedai" }[m[1]] || m[1]; if (/promo/.test(c)) return "linkedai"; if (/fight/.test(c)) return "fight"; if (/run_refs/.test(c)) return "tiktok"; if (/cheap_growth/.test(c)) return "linkedai"; if (/trading/.test(c)) return "trading"; return "youtube"; }
+  function jobTeam(j) { const c = j.cmd || ""; const m = c.match(/run_team\.sh ([\w-]+)/);
+    if (m) return { chief: "hq", promo: "linkedai", "tiktok-ideas": "tiktok", "youtube-ideas": "youtube" }[m[1]] || m[1];
+    const rs = c.match(/run_research\.sh (\w+)/); if (rs) return rs[1]; if (/promo/.test(c)) return "linkedai"; if (/fight/.test(c)) return "fight"; if (/run_refs/.test(c)) return "tiktok"; if (/cheap_growth/.test(c)) return "linkedai"; if (/trading/.test(c)) return "trading"; return "youtube"; }
   async function loadCron() { if (!CRON) { try { const r = await fetch(ROOT + "scripts/server/crontab.txt?t=" + Date.now(), { cache: "no-store" }); CRON = r.ok ? parseCron(await r.text()) : []; } catch { CRON = []; } } return CRON; }
   let calWeek = 0;
   async function openCalendar() {
@@ -542,6 +556,7 @@
         x.style.top = top + "px"; x.style.left = `calc(${(e.lane / n) * 100}% + 2px)`; x.style.width = `calc(${100 / n}% - 4px)`;
         const t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(e.mins / 60), e.mins % 60);
         if (t0 < now) x.classList.add("past");
+        if (e.j.delivery) { x.classList.add("delivery"); x.style.outline = "2px solid var(--c)"; x.style.fontWeight = "700"; }
         x.append(el("b", null, hm(Math.floor(e.mins / 60), e.mins % 60)), el("span", null, e.j.name)); x.title = e.j.name + " · " + howOften(e.j);
         if (cfg.id && M.teams[cfg.id]) x.onclick = () => { ov.hidden = true; focusTeam(cfg.id); };
         body.append(x); });
@@ -561,6 +576,14 @@
         const l = el("div"); l.append(el("strong", null, j.name)); l.append(el("div", "small muted", howOften(j))); r.append(l, el("span", paused ? "pill s-recharging" : "pill s-idle", paused ? "Paused" : whenLabel(j.next))); c.append(r); });
       body.append(c); };
     card("Next up", jobs.slice(0, 6));
+    const dl = jobs.filter(j => j.delivery); if (dl.length) card("Weekly idea deliveries (2-3 ideas each, with evidence)", dl);
+    if (USAGE && (USAGE.keys || []).length) { const c = el("div", "card"); c.append(el("div", "label", `Gemini calls today per key (resets 3 AM Toronto) · updated ${ago(USAGE.at)}`));
+      USAGE.keys.forEach(k => { const r = el("div", "row between"); r.style.cssText = "padding:6px 0;border-top:1px solid rgba(255,255,255,.06);gap:12px";
+        const l = el("div"); l.append(el("strong", null, k.key)); const jobsTxt = Object.entries(k.jobs || {}).sort((a, b) => b[1] - a[1]).map(([j, n]) => j + " " + n).join(" · ");
+        l.append(el("div", "small muted", (jobsTxt || "no calls yet") + ((k.out || []).length ? " · out today: " + k.out.join(", ") : "")));
+        r.append(l, el("span", (k.out || []).length ? "pill s-error" : "pill s-idle", `${k.ok}${k.budget ? " / " + k.budget : ""} calls${k.refused ? " · " + k.refused + " refused" : ""}`)); c.append(r); });
+      const nt = USAGE.notesThisWeek || {}; if (Object.keys(nt).length) c.append(el("div", "small", "Research notes this week: " + Object.entries(nt).map(([k2, v]) => `${k2} ${v}`).join(" · ")));
+      body.append(c); }
     card("Everything, in order of next run", jobs.slice(6));
     const extra = el("div", "card"); extra.append(el("div", "label", "Always on")); extra.append(el("div", null, "Trading Desk: runs all day as a service on the server (checks news and the market every few minutes while it's open).")); body.append(extra);
     const ps = CRON.filter(j => j.paused); if (ps.length) card("Paused", ps, true);
@@ -581,6 +604,8 @@
       const tg = el("div", "row"); if (i.format) tg.append(el("span", "pill s-idle", i.format)); if (i.score != null) tg.append(el("span", "small", "Fit " + i.score + "/10")); r.append(tg); c.append(r);
       if (i.hook) c.append(el("div", "hook", i.hook)); if (i.why) c.append(el("div", "why", i.why));
       if (i.onScreen) c.append(el("div", "small", "On screen: " + i.onScreen));
+      const evid = Array.isArray(i.evidence) ? i.evidence : (i.evidence ? [i.evidence] : []);
+      if (evid.length) { const d = el("details"); d.open = true; d.append(el("summary", null, "Evidence from this week's research")); const ul = el("ul"); ul.style.margin = "4px 0"; ul.style.paddingLeft = "18px"; evid.forEach(x => ul.append(el("li", "small", String(x)))); d.append(ul); c.append(d); }
       if (i.formatted) { const d = el("details"); d.open = true; d.append(el("summary", null, "Script")); d.append(mdBlock(i.formatted)); c.append(d); }
       else if (Array.isArray(i.scenes) && i.scenes.length) { const d = el("details"); d.open = false; d.append(el("summary", null, `Scenes (${i.scenes.length}${i.length ? " · ~" + i.length + "s" : ""}${i.hookFamily ? " · " + i.hookFamily : ""})`));
         const w = el("div"); w.style.display = "grid"; w.style.gap = "10px"; w.style.marginTop = "8px";
@@ -1378,6 +1403,32 @@ Server breakdown (Gemini watched it with sound):
     (w.tradeList || []).slice().reverse().forEach(x => { const row = el("div", "vid"); row.append(el("span", "t", `${x.symbol} · ${x.news || ""}`)); row.append(el("span", "n " + sgn(x.pnl), x.pnlPct == null ? x.status : pct(x.pnlPct))); row.append(el("span", "m", ago(x.openedAt))); row.append(el("span", "m", x.exitReason || "")); c.append(row); });
     body.append(c);
     const cv = el("div", "card"); cv.append(el("div", "label", "Read this before trusting it")); const ul = el("ul"); (w.caveats || []).forEach(x => ul.append(el("li", null, x))); cv.append(ul); body.append(cv);
+  }
+  function vTForward(t, body) {
+    const f = t.forward;
+    if (!f || !f.lanes) { body.append(empty("Forward test not started", "On the server run: tb forward start. It copies every NEW bot trade into 3 simulated lanes with the Research Lab's exit settings. Simulation only, no orders.")); return; }
+    body.append(el("div", "small", `PAPER simulation, no orders · started ${new Date(f.startedAt).toLocaleDateString()} · planned end ${new Date(f.plannedEnd).toLocaleDateString()} · updated ${ago(f.updatedAt)}`));
+    body.append(el("div", "why", f.verdict || ""));
+    const COL = { bot: t.cfg.color || "#c9c3e6", stop8: "#6fd3ff", atr2: "#ffcf6f", hold10: "#ff8fb1" };
+    const k = el("div", "kpis");
+    Object.entries(f.lanes).forEach(([id, L]) => { const s2 = L.summary || {}; k.append(tk(pct(s2.pnlPct), L.name, `${s2.trades || 0} trades · ${s2.wins || 0}/${s2.closed || 0} won${s2.skipped ? " · " + s2.skipped + " skipped" : ""}${L.killed ? " · KILLED" : ""}`, sgn(s2.pnlPct))); });
+    body.append(k);
+    const cv = f.curve || [];
+    if (cv.length >= 2) { const c = el("div", "card"); c.append(el("div", "label", "Account value of each lane (same $100k, same buys, different exits)"));
+      const leg = el("div", "row"); Object.entries(f.lanes).forEach(([id, L]) => { const sp = el("span", "small"); sp.style.color = COL[id]; sp.textContent = "■ " + L.name; leg.append(sp); }); c.append(leg);
+      c.append(lineChart(Object.keys(f.lanes).map(id => ({ vals: cv.map(p => p[id] == null ? null : p[id]), color: COL[id], dash: id === "bot" ? "" : "" })), cv.map(p => new Date(p.t).toLocaleDateString([], { month: "short", day: "numeric" }))));
+      body.append(c); }
+    else body.append(empty("Chart starts after the bot's first new trade", "Lanes only copy trades the bot opens after the test started."));
+    Object.entries(f.lanes).forEach(([id, L]) => { const c = el("div", "card"); c.append(el("div", "label", L.name));
+      const tr = (L.trades || []).slice().reverse(); if (!tr.length) c.append(el("div", "small", "No copied trades yet."));
+      tr.slice(0, 25).forEach(x => { const r = el("div", "vid"); const p2 = x.status === "closed" ? (x.exitPrice / x.entry - 1) * 100 : ((x.lastPrice || x.entry) / x.entry - 1) * 100;
+        r.append(el("span", "t", `${x.symbol} · $${fmt(Math.round(x.cost))}`)); r.append(el("span", "n " + sgn(p2), x.skipped ? "skipped" : pct(Math.round(p2 * 100) / 100)));
+        r.append(el("span", "m", ago(x.openedAt) + (x.stop ? " · stop $" + Number(x.stop).toPrecision(5) : ""))); r.append(el("span", "m", x.skipped || (x.status === "closed" ? (x.why || "closed") : "open"))); c.append(r); });
+      body.append(c); });
+    const n = el("div", "card"); n.append(el("div", "label", "Read this before trusting it")); const ul = el("ul");
+    ["Same buys, different exits: this tests only WHEN to sell, which is what the lab's study changed.", "The lab's +8% came from replaying 40 old trades after the fact. This only counts trades made after the test started.",
+     "Hold 10 days has no stop-loss. Your rules keep a stop, so switching to it would be a rule change you decide on.", "Wait for at least 10 closed trades per lane before reading much into it. Never live money."].forEach(x => ul.append(el("li", null, x)));
+    n.append(ul); body.append(n);
   }
   function vTBacktest(t, body) {
     const b = t.backtest; if (!b) { body.append(empty("No backtest yet", "On the Oracle server run: ~/agent-hq-trading/trading_bot/server/tb backtest 365. It replays the rules over past news and prices.")); return; }

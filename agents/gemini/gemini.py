@@ -1,9 +1,104 @@
-"""Tiny Gemini API client (stdlib only). Key comes from the GEMINI_API_KEY environment variable."""
-import json, os, re, time, urllib.request, urllib.error
+"""Tiny Gemini API client (stdlib only). Key comes from the GEMINI_API_KEY environment variable.
+
+Quota guard (Nov 30 2026): every generateContent call is counted per REAL key (the one actually sent, not the env var)
+per quota day (midnight Pacific = 3 AM Toronto) in ~/logs/gemini_usage.json. A model that answers "out of daily quota"
+(PerDay, or the plain "You exceeded your current quota") is skipped for the rest of that day on that key, so a job no
+longer burns 12 refused calls walking the whole model list twice. `usage_today()` / `key_hash()` are used by
+agents/gemini/research.py to slow research down before a key hits its cap.
+"""
+import io, json, os, re, time, hashlib, datetime, urllib.request, urllib.error
+from zoneinfo import ZoneInfo
 
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 KEY = (os.environ.get("GEMINI_API_KEY") or "").strip()
 _model = None
+
+
+USAGE = os.path.expanduser(os.environ.get("GEMINI_USAGE_FILE", "~/logs/gemini_usage.json"))
+PT = ZoneInfo("America/Los_Angeles")          # free daily quotas reset at midnight Pacific (3 AM Toronto)
+
+
+def key_hash(k=None):
+    """Short fingerprint of a key (never the key itself). Same format as quota.log's key#."""
+    return hashlib.sha1(((KEY if k is None else k) or "").encode()).hexdigest()[:6]
+
+
+def quota_day():
+    return datetime.datetime.now(PT).date().isoformat()
+
+
+def _usage_update(fn):
+    """Read-modify-write ~/logs/gemini_usage.json under a file lock (many cron jobs write it). Never raises."""
+    try:
+        import fcntl
+        os.makedirs(os.path.dirname(USAGE), exist_ok=True)
+        with open(USAGE + ".lock", "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            try:
+                u = json.load(open(USAGE, encoding="utf-8"))
+            except Exception:
+                u = {}
+            day = quota_day()
+            fn(u.setdefault(day, {}))
+            for d in sorted(u)[:-10]:          # keep 10 quota days
+                u.pop(d, None)
+            tmp = USAGE + ".tmp"
+            json.dump(u, open(tmp, "w", encoding="utf-8"), indent=1)
+            os.replace(tmp, USAGE)
+    except Exception as e:  # noqa: BLE001 - counting must never break a job
+        print("usage counter:", str(e)[:120], flush=True)
+
+
+def _slot(day, kh):
+    return day.setdefault(kh, {"ok": 0, "refused": 0, "jobs": {}, "doneModels": [], "minuteHits": 0})
+
+
+def record(ok, model=None, kind=None, key=None):
+    """Count one call on the real key. kind: None (answered), 'day' (model out for today), 'minute', 'other'."""
+    kh, job = key_hash(key), os.environ.get("AGENT_JOB", "?")
+    def f(day):
+        s = _slot(day, kh)
+        if ok:
+            s["ok"] += 1
+            s["jobs"][job] = s["jobs"].get(job, 0) + 1
+        else:
+            s["refused"] += 1
+            if kind == "day" and model and model not in s["doneModels"]:
+                s["doneModels"].append(model)
+            if kind == "minute":
+                s["minuteHits"] += 1
+        s["last"] = time.strftime("%H:%M")
+    _usage_update(f)
+
+
+def usage_today(key=None):
+    """{"ok", "refused", "jobs", "doneModels", ...} for this key today (empty counts if unused)."""
+    try:
+        u = json.load(open(USAGE, encoding="utf-8"))
+    except Exception:
+        u = {}
+    return u.get(quota_day(), {}).get(key_hash(key), {"ok": 0, "refused": 0, "jobs": {}, "doneModels": [], "minuteHits": 0})
+
+
+def usage_all():
+    try:
+        return json.load(open(USAGE, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def classify_429(body):
+    """'minute' for per-minute limits, 'day' for daily caps and the plain 'You exceeded your current quota'."""
+    kinds = set(re.findall(r"(PerDay|PerMinute|PerHour)", body))
+    if "PerDay" in kinds:
+        return "day"
+    if kinds & {"PerMinute", "PerHour"}:
+        return "minute"
+    return "day" if re.search(r"exceeded your current quota|RESOURCE_EXHAUSTED", body, re.I) else "other"
+
+
+class QuotaOut(RuntimeError):
+    """Every model on this key is out of daily quota until midnight Pacific (3 AM Toronto)."""
 
 
 def _req(method, path, body=None, timeout=180):
@@ -11,8 +106,19 @@ def _req(method, path, body=None, timeout=180):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
+    counted = method == "POST" and ":generateContent" in path
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            out = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raw = e.read()
+        if counted and e.code == 429:
+            record(False, path.split("/")[-1].split(":")[0], classify_429(raw.decode(errors="ignore")))
+        # hand the body back to the caller (it reads e.read() for the error message)
+        raise urllib.error.HTTPError(e.url, e.code, e.msg, e.hdrs, io.BytesIO(raw))
+    if counted:
+        record(True)
+    return out
 
 
 def models():
@@ -54,9 +160,20 @@ def model():
     return models()[0]
 
 
-def generate(prompt, system=None, search=False, json_out=False, temperature=0.8, retries=2, gen_extra=None):
+def order(lite=False):
+    """Model order for this call: research chunks (lite=True) use Flash-Lite first, which has far more free daily
+    quota than Flash; big jobs use Flash first. Models already out of daily quota on this key today are skipped."""
+    ms = list(models())
+    if lite or os.environ.get("GEMINI_PREFER_LITE") == "1":
+        ms = [m for m in ms if "lite" in m] + [m for m in ms if "lite" not in m]
+    done = set(usage_today().get("doneModels", []))
+    return [m for m in ms if m not in done]
+
+
+def generate(prompt, system=None, search=False, json_out=False, temperature=0.8, retries=2, gen_extra=None, lite=False):
     """Returns (text, sources). sources = [(title, url)] from Google Search grounding.
-    Tries each model in models(); on 429/503 moves to the next model."""
+    Tries each model in order(); on 429/503 moves to the next model. A model out of daily quota is not retried
+    today; if every model is out, raises QuotaOut right away instead of waiting and trying again."""
     parts = prompt if isinstance(prompt, list) else [{"text": prompt}]   # a list = text + video/image parts
     body = {"contents": [{"role": "user", "parts": parts}],
             "generationConfig": {"temperature": temperature, **(gen_extra or {})}}   # gen_extra e.g. {"mediaResolution": "MEDIA_RESOLUTION_LOW"}
@@ -68,7 +185,12 @@ def generate(prompt, system=None, search=False, json_out=False, temperature=0.8,
         body["generationConfig"]["responseMimeType"] = "application/json"
     last = None
     for rnd in range(retries):
-        for name in list(models()):
+        names = order(lite)
+        if not names:
+            raise QuotaOut(f"key #{key_hash()} is out of daily quota on every model until 3 AM Toronto")
+        for name in names:
+            if name in usage_today().get("doneModels", []):
+                continue
             try:
                 r = _req("POST", f"models/{name}:generateContent", body)
                 cand = (r.get("candidates") or [{}])[0]
@@ -78,7 +200,7 @@ def generate(prompt, system=None, search=False, json_out=False, temperature=0.8,
                            for c in meta.get("groundingChunks", []) if "web" in c]
                 if not text.strip():
                     raise RuntimeError(f"empty reply: {json.dumps(r)[:300]}")
-                if name != models()[0]:
+                if name != names[0]:
                     print(f"(answered by {name})", flush=True)
                 return text, sources
             except urllib.error.HTTPError as e:
@@ -87,9 +209,8 @@ def generate(prompt, system=None, search=False, json_out=False, temperature=0.8,
                 last = f"Gemini HTTP {e.code} on {name}: {msg}"
                 if e.code == 429:   # record WHICH limit was hit (per-minute burst vs daily cap) so the schedule can be tuned
                     kind = ",".join(sorted(set(re.findall(r"(PerDay|PerMinute|PerHour)", full)))) or "unknown"
-                    import hashlib
-                    key = hashlib.sha1((os.environ.get("GEMINI_API_KEY") or "").encode()).hexdigest()[:6]
-                    line = f"{time.strftime('%F %T')} QUOTA {kind} model={name} key#{key} search={search} job={os.environ.get('AGENT_JOB', '?')}"
+                    # key# = the key actually sent (KEY), not the env var: jobs like Cheap Growth swap keys in Python
+                    line = f"{time.strftime('%F %T')} QUOTA {kind} model={name} key#{key_hash()} search={search} job={os.environ.get('AGENT_JOB', '?')}"
                     print(line, flush=True)
                     try:
                         with open(os.path.expanduser("~/logs/quota.log"), "a") as f:
@@ -105,6 +226,8 @@ def generate(prompt, system=None, search=False, json_out=False, temperature=0.8,
                 last = f"{name}: {e}"
                 print("Gemini error on", name, "-", str(e)[:150], flush=True)
             time.sleep(4)
+        if not order(lite):
+            raise QuotaOut(f"key #{key_hash()} is out of daily quota on every model until 3 AM Toronto. Last error: {last}")
         if rnd < retries - 1:
             print("All models busy, waiting 60s", flush=True)
             time.sleep(60)

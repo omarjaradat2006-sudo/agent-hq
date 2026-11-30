@@ -4,15 +4,16 @@
 52 3-8 * * *   /home/ubuntu/agent-hq/scripts/server/run_refs.sh
 41 9  * * *    /home/ubuntu/agent-hq/scripts/server/run_team.sh tiktok
 13 6  * * *    /home/ubuntu/agent-hq/scripts/server/run_team.sh youtube
-17 10 * * 1    /home/ubuntu/agent-hq/scripts/server/run_team.sh linkedai
+17 10 * * 2    /home/ubuntu/agent-hq/scripts/server/run_team.sh linkedai
 # LinkedAI Promo Studio: one small research chunk an hour after the Gemini quota resets (3 AM), then Mon/Wed/Fri it writes 2 promo videos.
 37 3-8 * * *   /home/ubuntu/agent-hq/scripts/server/run_promo.sh chunk
 12 9  * * 1,3,5  /home/ubuntu/agent-hq/scripts/server/run_team.sh promo
 # PAUSED (Growth Architect rebuild): 19 10 * * 2    /home/ubuntu/agent-hq/scripts/server/run_team.sh growth
 # PAUSED (Growth Architect rebuild): 41 13 * * 1,4  /home/ubuntu/agent-hq/scripts/server/run_team.sh upgrades
 23 10 * * 3    /home/ubuntu/agent-hq/scripts/server/run_team.sh opps
-23 6  */3 * *  /home/ubuntu/agent-hq/scripts/server/run_team.sh lab
-37 15 * * 1,3,5  /home/ubuntu/agent-hq/scripts/server/run_team.sh repos
+23 12 * * 1    /home/ubuntu/agent-hq/scripts/server/run_team.sh lab
+37 15 * * 1,3  REQUESTS_ONLY=1 /home/ubuntu/agent-hq/scripts/server/run_team.sh repos
+37 15 * * 4    /home/ubuntu/agent-hq/scripts/server/run_team.sh repos
 42 11 * * 1    /home/ubuntu/agent-hq/scripts/server/run_team.sh chief
 
 # Bounce Theory daily batch: plan from today's lineup -> render -> upload (scheduled 5 PM - 8 AM) -> mark Agent HQ. No Claude.
@@ -41,3 +42,17 @@
 # Topics collected in the last 5 days are skipped (0 calls). Sunday 12:41 PM: 1 call turns the saved research into the week's plan.
 11 3-11 * * 6,0   /home/ubuntu/agent-hq/scripts/server/run_cheap_growth.sh chunk
 41 12 * * 0       /home/ubuntu/agent-hq/scripts/server/run_cheap_growth.sh assemble
+
+# ALL-WEEK RESEARCH (Nov 30 2026): each team reads ONE thing per chunk (a paper, a video, a repo, a competitor page, or our own
+# logs/stats), max 2 Gemini calls on its OWN key (Flash-Lite first), saved to ~/research/<team>/ on the server, already-read
+# items skipped. The quota guard slows a team down before its key hits the daily cap. Starts after the 3 AM quota reset.
+3  3,5,7,10,13,16,19,22 * * *  /home/ubuntu/agent-hq/scripts/server/run_research.sh lab
+17 4,6,9,12,15,18,21 * * *     /home/ubuntu/agent-hq/scripts/server/run_research.sh opps
+24 3,8,11,14,17,20 * * *       /home/ubuntu/agent-hq/scripts/server/run_research.sh linkedai
+58 10,13,16,19 * * *           /home/ubuntu/agent-hq/scripts/server/run_research.sh tiktok
+29 8,11,15,20 * * *            /home/ubuntu/agent-hq/scripts/server/run_research.sh youtube
+44 4,9,14,19,23 * * *          /home/ubuntu/agent-hq/scripts/server/run_research.sh repos
+# WEEKLY DELIVERIES: 2-3 ideas with evidence from the week's notes, one team per day (Mon R&D Lab 12:23 PM, Tue LinkedAI 10:17 AM,
+# Wed AI Opportunities 10:23 AM, Thu GitHub Scout 3:37 PM: all above), plus:
+47 12 * * 5    /home/ubuntu/agent-hq/scripts/server/run_team.sh tiktok-ideas
+13 14 * * 6    /home/ubuntu/agent-hq/scripts/server/run_team.sh youtube-ideas
