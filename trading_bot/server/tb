@@ -22,8 +22,6 @@
 #   tb coach            run the Coach's review now (what it learned + its own settings); tb coach reset = undo all
 #   tb universe         re-run the halal screen now and show how many stocks + coins pass
 #   tb unlock           turn the kill switch off again (only after you've reviewed why it fired)
-#   tb forward          forward paper test: the bot vs the lab's 3 exit settings on NEW trades (simulation, no orders)
-#   tb forward start    install + start its 15-minute timer (first time) | tb forward restart = start over from now
 #   tb update           pull the newest code from GitHub and restart the bot
 set -euo pipefail
 REPO=~/agent-hq-trading
@@ -79,14 +77,6 @@ case "${1:-help}" in
                   *)      "$PY" -m trading_bot.lab status ;;
                 esac ;;
   study-backtest) "$PY" -m trading_bot.study backtest "${2:-12}" ;;
-  forward)      case "${2:-status}" in
-                  start)   for u in agenthq-shadow.service agenthq-shadow.timer; do
-                             sed "s#__REPO__#$REPO#g; s#__USER__#$(whoami)#g" "trading_bot/server/$u" | sudo tee "/etc/systemd/system/$u" >/dev/null; done
-                           sudo systemctl daemon-reload && sudo systemctl enable --now agenthq-shadow.timer >/dev/null 2>&1
-                           "$PY" -m trading_bot.shadow && echo "Forward test running: updates every 15 min, shown on the Trading Desk (Forward test tab)." ;;
-                  restart) "$PY" -m trading_bot.shadow restart && "$PY" -m trading_bot.shadow ;;
-                  *)       "$PY" -m trading_bot.shadow status ;;
-                esac ;;
   trend)        M="${2:-}"; case "$M" in ''|*[!0-9]*) echo "Use: tb trend <0-90>  (now: $(grep -h '^TREND_PCT' ~/.trading-bot.env 2>/dev/null | cut -d= -f2 || true) / 0 = off if blank)"; exit 1;; esac
                 sed -i '/^TREND_PCT=/d' ~/.trading-bot.env && echo "TREND_PCT=$M" >> ~/.trading-bot.env
                 sudo systemctl restart agenthq-trading && echo "Trend sleeve now: $M% of the invested budget in the Market Study picks (core first, then trend, then news). Bot restarted." ;;

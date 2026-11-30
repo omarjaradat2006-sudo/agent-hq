@@ -36,13 +36,12 @@
     const hasT = CFG.teams.some(t => t.id === "trading");
     const bt = hasT ? await getJSON("data/trading/backtest.json") : null;
     const wk = hasT ? await getJSON("data/trading/report_7d.json") : null;
-    const fwd = hasT ? await getJSON("data/trading/shadow.json") : null;
     USAGE = await getJSON("data/hq/usage.json");
     const hasY = CFG.teams.some(t => t.id === "youtube");
     const camp = hasY ? await getJSON("data/youtube/wanted_campaigns.json") : null;
     const dec = hasY ? await getJSON("data/youtube/wanted_decisions.json") : null;
     const inspo = hasY ? await getJSON("data/youtube/inspo.json") : null;
-    const sig = JSON.stringify([res, bt && bt.ranAt, wk && wk.updatedAt, fwd && fwd.updatedAt, USAGE && USAGE.at, camp && camp.updatedAt, dec, inspo]); if (sig === raw) return false; raw = sig;
+    const sig = JSON.stringify([res, bt && bt.ranAt, wk && wk.updatedAt, USAGE && USAGE.at, camp && camp.updatedAt, dec, inspo]); if (sig === raw) return false; raw = sig;
     const teams = {};
     res.forEach(([id, st, mt]) => {
       const cfg = CFG.teams.find(t => t.id === id); const s = st || {}; const hired = !!s.hired;
@@ -56,7 +55,7 @@
       const log = [...(s.log || []), ...((mt && mt.log) || []).map(l => ({ ...l, agent: l.agent || "Data Collector" }))].sort((a, b) => (b.t || "").localeCompare(a.t || ""));
       teams[id] = { cfg, hired, state: s, metrics: mt, agents, log };
     });
-    if (teams.trading) { teams.trading.backtest = bt; teams.trading.week = wk; teams.trading.forward = fwd; }
+    if (teams.trading) { teams.trading.backtest = bt; teams.trading.week = wk; }
     if (teams.youtube) { teams.youtube.camp = camp; teams.youtube.dec = dec || {}; teams.youtube.inspo = inspo || { items: [] }; }
     M = { teams };
     return true;
@@ -266,7 +265,7 @@
     if (t.cfg.virtual) return [["schedule", "Schedule"], ["overview", "Brief"], ["activity", "Activity"]];
     if (t.cfg.paused) return [["overview", "Paused"]];
     if (t.cfg.id === "fight") return [["overview", "NBA"], ["ufc", "UFC"], ["record", "Record"], ["books", "Odds & cost"], ["activity", "Activity"]];
-    if (t.cfg.id === "trading") return [["overview", "Overview"], ["positions", "Positions"], ["trades", "Trades"], ["pnl", "P&L vs SPY"], ["week", "7-day test"], ["forward", "Forward test"], ["news", "News desk"], ["coins", "Coin watch"], ["backtest", "Backtest"], ["activity", "Activity"]];
+    if (t.cfg.id === "trading") return [["overview", "Overview"], ["positions", "Positions"], ["trades", "Trades"], ["pnl", "P&L vs SPY"], ["week", "7-day test"], ["news", "News desk"], ["coins", "Coin watch"], ["backtest", "Backtest"], ["activity", "Activity"]];
     const out = [["overview", "Overview"], ["ideas", t.cfg.ideaWord || "Ideas"]];
     if (t.metrics) out.push(["stats", "Stats"]);
     if (t.metrics && (t.metrics.trending || []).length) out.push(["trending", "Trending"]);
@@ -300,7 +299,7 @@
     ph.append(tabs); p.append(ph);
     const body = el("div", "pb"); p.append(body);
     if (t.cfg.paused) { vPaused(t, body); return; }
-    ({ viral: vViral, schedule: vSchedule, promo: vPromo, overview: vOverview, ideas: vIdeas, upgrades: vUpgrades, review: vReview, competitors: vCompetitors, cheapgrowth: vCheapGrowth, swarm: vSwarm, leads: vLeads, lineup: vLineup, inspo: vInspo, picks: vFToday, ufc: vFUfc, record: vFRecord, books: vFBooks, positions: vTPositions, trades: vTTrades, pnl: vTPnl, news: vTNews, coins: vTCoins, backtest: vTBacktest, week: vTWeek, forward: vTForward, shots: vShots, clips: vClips, stats: vStats, trending: vTrending, research: vResearch, activity: vActivity, ...(t.cfg.id === "fight" && !agentSel ? { overview: vFToday } : {}) }[tab] || vOverview)(t, body);
+    ({ viral: vViral, schedule: vSchedule, promo: vPromo, overview: vOverview, ideas: vIdeas, upgrades: vUpgrades, review: vReview, competitors: vCompetitors, cheapgrowth: vCheapGrowth, swarm: vSwarm, leads: vLeads, lineup: vLineup, inspo: vInspo, picks: vFToday, ufc: vFUfc, record: vFRecord, books: vFBooks, positions: vTPositions, trades: vTTrades, pnl: vTPnl, news: vTNews, coins: vTCoins, backtest: vTBacktest, week: vTWeek, shots: vShots, clips: vClips, stats: vStats, trending: vTrending, research: vResearch, activity: vActivity, ...(t.cfg.id === "fight" && !agentSel ? { overview: vFToday } : {}) }[tab] || vOverview)(t, body);
   }
   function pill(s) { return el("span", "pill s-" + (s || "idle"), ST[s] || s || "Idle"); }
   function empty(title, text) { const e = el("div", "empty"); e.append(el("strong", null, title)); e.append(el("span", null, text)); return e; }
@@ -1403,32 +1402,6 @@ Server breakdown (Gemini watched it with sound):
     (w.tradeList || []).slice().reverse().forEach(x => { const row = el("div", "vid"); row.append(el("span", "t", `${x.symbol} · ${x.news || ""}`)); row.append(el("span", "n " + sgn(x.pnl), x.pnlPct == null ? x.status : pct(x.pnlPct))); row.append(el("span", "m", ago(x.openedAt))); row.append(el("span", "m", x.exitReason || "")); c.append(row); });
     body.append(c);
     const cv = el("div", "card"); cv.append(el("div", "label", "Read this before trusting it")); const ul = el("ul"); (w.caveats || []).forEach(x => ul.append(el("li", null, x))); cv.append(ul); body.append(cv);
-  }
-  function vTForward(t, body) {
-    const f = t.forward;
-    if (!f || !f.lanes) { body.append(empty("Forward test not started", "On the server run: tb forward start. It copies every NEW bot trade into 3 simulated lanes with the Research Lab's exit settings. Simulation only, no orders.")); return; }
-    body.append(el("div", "small", `PAPER simulation, no orders · started ${new Date(f.startedAt).toLocaleDateString()} · planned end ${new Date(f.plannedEnd).toLocaleDateString()} · updated ${ago(f.updatedAt)}`));
-    body.append(el("div", "why", f.verdict || ""));
-    const COL = { bot: t.cfg.color || "#c9c3e6", stop8: "#6fd3ff", atr2: "#ffcf6f", hold10: "#ff8fb1" };
-    const k = el("div", "kpis");
-    Object.entries(f.lanes).forEach(([id, L]) => { const s2 = L.summary || {}; k.append(tk(pct(s2.pnlPct), L.name, `${s2.trades || 0} trades · ${s2.wins || 0}/${s2.closed || 0} won${s2.skipped ? " · " + s2.skipped + " skipped" : ""}${L.killed ? " · KILLED" : ""}`, sgn(s2.pnlPct))); });
-    body.append(k);
-    const cv = f.curve || [];
-    if (cv.length >= 2) { const c = el("div", "card"); c.append(el("div", "label", "Account value of each lane (same $100k, same buys, different exits)"));
-      const leg = el("div", "row"); Object.entries(f.lanes).forEach(([id, L]) => { const sp = el("span", "small"); sp.style.color = COL[id]; sp.textContent = "■ " + L.name; leg.append(sp); }); c.append(leg);
-      c.append(lineChart(Object.keys(f.lanes).map(id => ({ vals: cv.map(p => p[id] == null ? null : p[id]), color: COL[id], dash: id === "bot" ? "" : "" })), cv.map(p => new Date(p.t).toLocaleDateString([], { month: "short", day: "numeric" }))));
-      body.append(c); }
-    else body.append(empty("Chart starts after the bot's first new trade", "Lanes only copy trades the bot opens after the test started."));
-    Object.entries(f.lanes).forEach(([id, L]) => { const c = el("div", "card"); c.append(el("div", "label", L.name));
-      const tr = (L.trades || []).slice().reverse(); if (!tr.length) c.append(el("div", "small", "No copied trades yet."));
-      tr.slice(0, 25).forEach(x => { const r = el("div", "vid"); const p2 = x.status === "closed" ? (x.exitPrice / x.entry - 1) * 100 : ((x.lastPrice || x.entry) / x.entry - 1) * 100;
-        r.append(el("span", "t", `${x.symbol} · $${fmt(Math.round(x.cost))}`)); r.append(el("span", "n " + sgn(p2), x.skipped ? "skipped" : pct(Math.round(p2 * 100) / 100)));
-        r.append(el("span", "m", ago(x.openedAt) + (x.stop ? " · stop $" + Number(x.stop).toPrecision(5) : ""))); r.append(el("span", "m", x.skipped || (x.status === "closed" ? (x.why || "closed") : "open"))); c.append(r); });
-      body.append(c); });
-    const n = el("div", "card"); n.append(el("div", "label", "Read this before trusting it")); const ul = el("ul");
-    ["Same buys, different exits: this tests only WHEN to sell, which is what the lab's study changed.", "The lab's +8% came from replaying 40 old trades after the fact. This only counts trades made after the test started.",
-     "Hold 10 days has no stop-loss. Your rules keep a stop, so switching to it would be a rule change you decide on.", "Wait for at least 10 closed trades per lane before reading much into it. Never live money."].forEach(x => ul.append(el("li", null, x)));
-    n.append(ul); body.append(n);
   }
   function vTBacktest(t, body) {
     const b = t.backtest; if (!b) { body.append(empty("No backtest yet", "On the Oracle server run: ~/agent-hq-trading/trading_bot/server/tb backtest 365. It replays the rules over past news and prices.")); return; }

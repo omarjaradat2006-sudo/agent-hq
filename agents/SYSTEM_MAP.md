@@ -71,7 +71,6 @@ NBA same-game parlays daily (+100 / +500 / +1000 targets), UFC parlays + underdo
 
 ## TRADING DESK
 News-driven paper trading bot (`agenthq-trading` service): news scout -> Gemini triage -> confirmation -> deep analysis (max 5 a day) -> risk officer -> Alpaca PAPER orders; halal screen; meme coins watch-only. Never live money without Omar's explicit authorization.
-- **Forward test (exists since Nov 30 2026, `trading_bot/shadow.py`, `agenthq-shadow.timer` every 15 min, `tb forward`):** every NEW bot trade is copied into 3 simulated lanes with the Research Lab post-mortem's exits (8% stop, 2x ATR stop, hold 10 days no stop; 10-day max; lanes keep the -3% day halt and -10% kill switch). Same buys, different exits, 0 Gemini calls, no orders. Trading Desk "Forward test" tab. Runs ~2 weeks before any bot setting changes.
 
 ## HARD RULES FOR EVERY IDEA
 - Free or near-free. No paid service or API without showing Omar the cost and getting his yes.
