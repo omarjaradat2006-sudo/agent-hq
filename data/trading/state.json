@@ -1,26 +1,34 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $6,719.15 since start · 42 trades · holding: HLAL, SPUS",
+  "line": "Down $6,560.42 since start · 46 trades · holding: PLTR, AMZN, SHOP, CVX, HLAL, SPUS",
   "rulesMode": "ultra",
-  "top": "Down $6,719.15 since start (-6.72%) · just holding SPY would be -2.86%",
+  "top": "Down $6,560.42 since start (-6.56%) · just holding SPY would be -2.82%",
   "up": false,
   "holding": [
-   "HLAL: 274 shares worth $18,424.03, down $38.09 (sells at $95.69 or stops at $57.41)",
-   "SPUS: 318 shares worth $17,455.02, down $22.26 (sells at $82.48 or stops at $49.49)"
+   "PLTR: 57 shares worth $9,785.19, up $10.83 (trailing stop: sells if it falls 3% from its high)",
+   "AMZN: 35 shares worth $8,996.23, down $21.18 (trailing stop: sells if it falls 3% from its high)",
+   "SHOP: 45 shares worth $6,131.70, up $43.20 (trailing stop: sells if it falls 3% from its high)",
+   "CVX: 43 shares worth $9,181.36, up $18.49 (trailing stop: sells if it falls 3% from its high)",
+   "HLAL: 274 shares worth $18,470.34, up $8.22 (sells at $95.69 or stops at $57.41)",
+   "SPUS: 318 shares worth $17,517.03, up $39.75 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
+   "Bought PLTR after the news: Ongoing geopolitical tensions and regional conflicts involving energy infrastructure maintain upward pressure on oil supply and defense stocks.",
+   "Bought AMZN after the news: Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator.",
+   "Bought SHOP after the news: Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator.",
+   "Bought CVX after the news: Chevron has commenced drilling the Nabba-1X well offshore Namibia, marking a significant step in its regional exploration push.",
    "Bought HLAL after the news: Core holding: rides the whole (halal) market.",
    "Bought SPUS after the news: Core holding: rides the whole (halal) market.",
-   "Scanned the news 49 times today: read 3733 headlines, found 108 that could move a stock or coin it's allowed to trade.",
+   "Scanned the news 58 times today: read 3996 headlines, found 118 that could move a stock or coin it's allowed to trade.",
    "Passed on AAPL, AMZN, CVX, META, MU: order failed: not enough cash for one share.",
    "Safety rules that stepped in: stock entry window (x72), cash only no margin (x36)."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-11-30T15:30:17Z"
+  "lastScan": "2026-11-30T16:16:22Z"
  },
  "hired": true,
- "updatedAt": "2026-11-30T15:30:19Z",
+ "updatedAt": "2026-11-30T16:16:25Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -28,16 +36,16 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 2 new headlines/posts, 0 market-moving stories",
-   "lastRun": "2026-11-30T15:30:18Z"
+   "doing": "Read 7 new headlines/posts, 0 market-moving stories",
+   "lastRun": "2026-11-30T16:16:24Z"
   },
   {
    "id": "analyst",
    "name": "News Analyst",
    "role": "Gemini: is it real, what moves, which way",
-   "status": "ok",
-   "doing": "Bad news for SPUS: Odds of a December Fed rate hike surge to 98.4% per CME Group, sustaining hawkish market pressure.",
-   "lastRun": "2026-11-29T16:33:40Z"
+   "status": "idle",
+   "doing": "",
+   "lastRun": null
   },
   {
    "id": "confirm",
@@ -59,17 +67,17 @@
    "id": "risk",
    "name": "Risk Officer",
    "role": "Hard limits, stop-losses, kill switch",
-   "status": "idle",
-   "doing": "",
-   "lastRun": null
+   "status": "working",
+   "doing": "Trailing stop for PLTR placed on Alpaca: sells if it falls 3% from its high",
+   "lastRun": "2026-11-30T16:11:16Z"
   },
   {
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
-   "doing": "Bought 318 SPUS at $54.96 (stop $49.49, target $82.48)",
-   "lastRun": "2026-11-30T14:49:32Z"
+   "status": "working",
+   "doing": "Bought 57 PLTR at $171.48 (stop $166.35, target $181.79)",
+   "lastRun": "2026-11-30T16:11:16Z"
   },
   {
    "id": "coins",
@@ -89,6 +97,116 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-11-30T16:16:24Z",
+   "agent": "News Scout",
+   "msg": "Read 7 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T16:11:19Z",
+   "agent": "News Scout",
+   "msg": "Read 9 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T16:11:16Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for PLTR placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-11-30T16:11:16Z",
+   "agent": "Trader",
+   "msg": "Bought 57 PLTR at $171.48 (stop $166.35, target $181.79)"
+  },
+  {
+   "t": "2026-11-30T16:06:14Z",
+   "agent": "Trader",
+   "msg": "BUY PLTR: Ongoing geopolitical tensions and regional conflicts involving energy infrastructure maint | volume 0.2x normal, price -0.31% since the news | TradingAgents not used (ultra mode)"
+  },
+  {
+   "t": "2026-11-30T16:06:14Z",
+   "agent": "News Scout",
+   "msg": "Read 108 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T16:00:59Z",
+   "agent": "News Scout",
+   "msg": "Read 7 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T15:55:54Z",
+   "agent": "News Scout",
+   "msg": "Read 4 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T15:50:49Z",
+   "agent": "News Scout",
+   "msg": "Read 42 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T15:50:42Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for SHOP placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-11-30T15:50:42Z",
+   "agent": "Trader",
+   "msg": "Bought 45 SHOP at $135.30 (stop $131.14, target $143.31)"
+  },
+  {
+   "t": "2026-11-30T15:50:42Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for AMZN placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-11-30T15:50:42Z",
+   "agent": "Trader",
+   "msg": "Bought 35 AMZN at $257.64 (stop $249.92, target $273.11)"
+  },
+  {
+   "t": "2026-11-30T15:45:40Z",
+   "agent": "Trader",
+   "msg": "BUY AMZN: Record online Black Friday spending of $13.1 billion provides a positive consumer demand i | volume 0.4x normal, price -0.01% since the news | TradingAgents not used (ultra mode)"
+  },
+  {
+   "t": "2026-11-30T15:45:40Z",
+   "agent": "Trader",
+   "msg": "BUY SHOP: Record online Black Friday spending of $13.1 billion provides a positive consumer demand i | volume 0.9x normal, price -0.23% since the news | TradingAgents not used (ultra mode)"
+  },
+  {
+   "t": "2026-11-30T15:45:39Z",
+   "agent": "News Scout",
+   "msg": "Read 5 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T15:45:36Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for CVX placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-11-30T15:45:36Z",
+   "agent": "Trader",
+   "msg": "Bought 43 CVX at $213.09 (stop $206.68, target $225.85)"
+  },
+  {
+   "t": "2026-11-30T15:40:35Z",
+   "agent": "Trader",
+   "msg": "BUY CVX: Chevron has commenced drilling the Nabba-1X well offshore Namibia, marking a significant s | volume 0.4x normal, price -0.00% since the news | TradingAgents not used (ultra mode)"
+  },
+  {
+   "t": "2026-11-30T15:40:34Z",
+   "agent": "News Scout",
+   "msg": "Read 5 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T15:35:30Z",
+   "agent": "News Scout",
+   "msg": "Read 76 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-11-30T15:30:21Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-11-30T15:30:18Z",
    "agent": "News Scout",
@@ -728,138 +846,28 @@
    "t": "2026-11-29T19:50:32Z",
    "agent": "News Scout",
    "msg": "Read 27 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T19:35:24Z",
-   "agent": "News Scout",
-   "msg": "Read 39 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T19:20:18Z",
-   "agent": "News Scout",
-   "msg": "Read 48 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T19:05:11Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-11-29T19:05:07Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T18:50:01Z",
-   "agent": "News Scout",
-   "msg": "Read 44 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T18:34:53Z",
-   "agent": "News Scout",
-   "msg": "Read 40 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T18:19:44Z",
-   "agent": "News Scout",
-   "msg": "Read 54 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T18:04:37Z",
-   "agent": "News Scout",
-   "msg": "Read 42 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T17:49:30Z",
-   "agent": "News Scout",
-   "msg": "Read 46 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T17:34:21Z",
-   "agent": "News Scout",
-   "msg": "Read 54 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T17:19:14Z",
-   "agent": "News Scout",
-   "msg": "Read 52 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T17:04:07Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-11-29T17:04:03Z",
-   "agent": "News Scout",
-   "msg": "Read 53 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T16:48:51Z",
-   "agent": "News Scout",
-   "msg": "Read 33 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T16:33:42Z",
-   "agent": "Trader",
-   "msg": "Closed SPUS: bad news: Odds of a December Fed rate hike surge to 98.4% per CME Group, sustaining hawkis, +0.91% ($+156.80)"
-  },
-  {
-   "t": "2026-11-29T16:33:40Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for SPUS: Odds of a December Fed rate hike surge to 98.4% per CME Group, sustaining hawkish market pressure."
-  },
-  {
-   "t": "2026-11-29T16:33:40Z",
-   "agent": "Trader",
-   "msg": "Closed HLAL: bad news: Odds of a December Fed rate hike surge to 98.4% per CME Group, sustaining hawkis, -3.55% ($-636.85)"
-  },
-  {
-   "t": "2026-11-29T16:33:37Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for HLAL: Odds of a December Fed rate hike surge to 98.4% per CME Group, sustaining hawkish market pressure."
-  },
-  {
-   "t": "2026-11-29T16:33:37Z",
-   "agent": "News Scout",
-   "msg": "Read 32 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T16:18:29Z",
-   "agent": "News Scout",
-   "msg": "Read 54 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T16:03:22Z",
-   "agent": "News Scout",
-   "msg": "Read 43 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-29T15:48:14Z",
-   "agent": "News Scout",
-   "msg": "Read 38 new headlines/posts, 1 market-moving stories"
   }
  ],
  "brief": {
   "date": "Mon Nov 30",
-  "createdAt": "2026-11-30T15:30:19Z",
-  "headline": "Paper account +$685 today (+0.74%), -6.72% total vs SPY -2.86% · 2 open",
+  "createdAt": "2026-11-30T16:16:25Z",
+  "headline": "Paper account +$844 today (+0.91%), -6.56% total vs SPY -2.82% · 6 open",
   "summary": "0 trade(s) closed today, 12/40 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 93280.85,
-  "cash": 57401.8,
+  "equity": 93439.58,
+  "cash": 23358.67,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": 685.12,
-  "dayPct": 0.74,
-  "totalPnl": -6719.15,
-  "totalPct": -6.72,
-  "spyPct": -2.86,
-  "vsSpyPct": -3.86
+  "dayPnl": 843.85,
+  "dayPct": 0.91,
+  "totalPnl": -6560.42,
+  "totalPct": -6.56,
+  "spyPct": -2.82,
+  "vsSpyPct": -3.74
  },
  "status": {
   "killed": false,
@@ -867,7 +875,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-11-30T15:20:05Z",
+   "at": "2026-11-30T16:06:09Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -875,13 +883,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-11-30T15:20:05Z",
-    "tickers": 8,
-    "items": 0,
+    "at": "2026-11-30T16:06:09Z",
+    "tickers": 46,
+    "items": 3,
     "key": false
    },
    "ape": {
-    "at": "2026-11-30T15:20:06Z",
+    "at": "2026-11-30T16:06:10Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -894,6 +902,188 @@
   "alert": null
  },
  "positions": [
+  {
+   "id": "ahq-PLTR-20261130160614",
+   "symbol": "PLTR",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "28e8e88c-1ace-402c-9b57-a88a1f3552db",
+   "qty": 57,
+   "cost": 9775.5,
+   "estPrice": 171.5,
+   "entryPrice": 171.48,
+   "stop": 166.35,
+   "target": null,
+   "openedAt": "2026-11-30T16:06:14Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Ongoing geopolitical tensions and regional conflicts involving energy infrastructure maintain upward pressure on oil supply and defense stocks.",
+    "category": "oil_supply",
+    "sources": [
+     {
+      "publisher": "MLQ.ai",
+      "title": "Iraq weighs suspending its OPEC membership after a capacity clash",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUngySGxuUmtZNjBuaDZIWHN1TUtVcGtwRm00U3Y5c3NOb1E2eHJRS3c3X0U2dFV5SGdkU2YzQU5oTVUwVzVZOTB3dzBGQzJ3eDVMckJDaUF2bXo0ZXpfSWdmcU4xenVtRTc3TGhMRjRHY3NITDVnV2pldXMxX2hBeEdILUdzMEI5eGJobnQxcw?oc=5"
+     },
+     {
+      "publisher": "CBS News",
+      "title": "Iran hints at use of Starlink in war after SpaceX denies it, but Trump calls it possible",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN2U4b0labTdhZ213Q21Jb2tJa2VDUjdWTlhMV0JSRW1Ddkx2dUVwQVZmUUUzWVEwSVVZOWM2RGFIMHpYQTJfc3NaUFo3UkZ1OU1wU1lBV0ktNVBCU3BGR1A4WW03UmZ1VTNVZ3lzWERnaWhKRWJvajhzeGowUUl0bjY0UU91MUJqSmVNNE9Id0pWbWlqNURqNzdB?oc=5"
+     },
+     {
+      "publisher": "Il Sole 24 ORE",
+      "title": "Latest war news. Russian air strikes on energy infrastructure in six Ukrainian regions",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOY2JmNEp0dTlwY3hLc1NHSm9iYWN1bElUSDMyR3Z2MzRoOFlBQ1oybmVTbHJFbkxXVFRQYklNbGs3b0RTMGlaUUxXcWk0anNvdm9GUWM3ajRqNHdMb3hFMEdZeUpvbUZiOTNvN3I5bkQ5MEg3Ym5ISFdwdDZHdFJaLUMxdTQyQzFhQWRHc0g2VHlRSGZ2UDFPWlZ4MA?oc=5"
+     },
+     {
+      "publisher": "Цензор.НЕТ",
+      "title": "The Russians attacked Zaporizhzhia, Cherkasy and Poltava regions: one person has been wounded",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeTBKRllDS1BWanlSYllxV0hlc2RUZTY4bEZYZzZFdDZWSDdPWldRa2ltcUFBenVoOFZRaVBJU1BMR09qTlFIckVDVmlrVDl4LVphTHZ6LVkwQkh6b2kwNWtKc1FZem5tTGhZV3NyLTY1SU83NjFsSVZocmN4YWhqcUVPRXFGT2hjQ3JJNjRZQ0t1LUh1ajVjLWZaQzlvbFhKb1pIcmVIQnFPWHFzN3VTRE5JUFg0Z0lpRFItTXlzdVpUZnhYc25B?oc=5"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Elevated global conflict and regional threats boost defense technology demand.",
+    "confidence": 0.6,
+    "confirmation": "volume 0.2x normal, price -0.31% since the news",
+    "rvol": 0.21,
+    "movePct": -0.31,
+    "publishers": [
+     "CBS News",
+     "Il Sole 24 ORE",
+     "MLQ.ai",
+     "Цензор.НЕТ"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
+   "lastPrice": 171.675,
+   "unrealizedPct": 0.11
+  },
+  {
+   "id": "ahq-AMZN-20261130154540",
+   "symbol": "AMZN",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "880ad65e-2c24-4116-a4a2-4a6661cb46d7",
+   "qty": 35,
+   "cost": 9017.75,
+   "estPrice": 257.65,
+   "entryPrice": 257.64,
+   "stop": 249.92,
+   "target": null,
+   "openedAt": "2026-11-30T15:45:40Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator.",
+    "category": "earnings_beat",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Online Shoppers Spend a Record $13.1 Billion on Black Friday",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/online-shoppers-spend-record-13-153400851.html?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Record Black Friday online shopping surge supports retail and e-commerce leaders.",
+    "confidence": 0.65,
+    "confirmation": "volume 0.4x normal, price -0.01% since the news",
+    "rvol": 0.39,
+    "movePct": -0.01,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "fe12459e-8672-4a6b-9b97-0a81d4639621",
+   "lastPrice": 257.07,
+   "unrealizedPct": -0.22
+  },
+  {
+   "id": "ahq-SHOP-20261130154540",
+   "symbol": "SHOP",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "b0884fde-7b7b-4314-88f1-a672e452c769",
+   "qty": 45,
+   "cost": 6084.0,
+   "estPrice": 135.2,
+   "entryPrice": 135.3,
+   "stop": 131.14,
+   "target": null,
+   "openedAt": "2026-11-30T15:45:40Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator.",
+    "category": "earnings_beat",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Online Shoppers Spend a Record $13.1 Billion on Black Friday",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/online-shoppers-spend-record-13-153400851.html?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Strong e-commerce sales figures benefit platform providers like Shopify.",
+    "confidence": 0.6,
+    "confirmation": "volume 0.9x normal, price -0.23% since the news",
+    "rvol": 0.89,
+    "movePct": -0.23,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
+   "lastPrice": 136.25,
+   "unrealizedPct": 0.7
+  },
+  {
+   "id": "ahq-CVX-20261130154035",
+   "symbol": "CVX",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "42db9348-1f42-4a61-a355-42840e8efdfb",
+   "qty": 43,
+   "cost": 9162.01,
+   "estPrice": 213.07,
+   "entryPrice": 213.09,
+   "stop": 206.68,
+   "target": null,
+   "openedAt": "2026-11-30T15:40:35Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Chevron has commenced drilling the Nabba-1X well offshore Namibia, marking a significant step in its regional exploration push.",
+    "category": "contract",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Chevron starts Nabba-1X well in offshore Namibia drilling boom, Bloomberg says",
+      "url": "https://finance.yahoo.com/energy/articles/chevron-starts-nabba-1x-well-152618336.html?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Chevron begins promising offshore exploration drilling in Namibia.",
+    "confidence": 0.65,
+    "confirmation": "volume 0.4x normal, price -0.00% since the news",
+    "rvol": 0.44,
+    "movePct": -0.0,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "2aae72ab-d77f-4e2d-8946-f9e9b3a1b682",
+   "lastPrice": 213.485,
+   "unrealizedPct": 0.18
+  },
   {
    "id": "ahq-core-HLAL-20261130144415",
    "symbol": "HLAL",
@@ -920,8 +1110,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.241,
-   "unrealizedPct": -0.21
+   "lastPrice": 67.41,
+   "unrealizedPct": 0.04
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -949,8 +1139,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 54.89,
-   "unrealizedPct": -0.13
+   "lastPrice": 55.085,
+   "unrealizedPct": 0.23
   }
  ],
  "charts": {
@@ -1271,6 +1461,42 @@
     [
      "2026-11-30T15:30:00Z",
      93271.63
+    ],
+    [
+     "2026-11-30T15:35:00Z",
+     93239.14
+    ],
+    [
+     "2026-11-30T15:40:00Z",
+     93333.01
+    ],
+    [
+     "2026-11-30T15:45:00Z",
+     93332.65
+    ],
+    [
+     "2026-11-30T15:50:00Z",
+     93405.54
+    ],
+    [
+     "2026-11-30T15:55:00Z",
+     93454.89
+    ],
+    [
+     "2026-11-30T16:00:00Z",
+     93393.7
+    ],
+    [
+     "2026-11-30T16:05:00Z",
+     93321.72
+    ],
+    [
+     "2026-11-30T16:10:00Z",
+     93397.37
+    ],
+    [
+     "2026-11-30T16:15:00Z",
+     93460.86
     ]
    ],
    "1W": [
@@ -2113,10 +2339,310 @@
     [
      "2026-11-30T15:30:00Z",
      93271.63
+    ],
+    [
+     "2026-11-30T15:45:00Z",
+     93332.65
+    ],
+    [
+     "2026-11-30T16:00:00Z",
+     93433.43
+    ],
+    [
+     "2026-11-30T16:15:00Z",
+     93460.86
     ]
    ]
   },
   "holdings": {
+   "PLTR": {
+    "bars": [
+     [
+      "2026-11-27T16:30:00Z",
+      172.53
+     ],
+     [
+      "2026-11-27T16:45:00Z",
+      172.34
+     ],
+     [
+      "2026-11-27T17:00:00Z",
+      171.825
+     ],
+     [
+      "2026-11-27T17:15:00Z",
+      171.72
+     ],
+     [
+      "2026-11-27T17:30:00Z",
+      171.4
+     ],
+     [
+      "2026-11-27T17:45:00Z",
+      172.03
+     ],
+     [
+      "2026-11-30T14:30:00Z",
+      172.59
+     ],
+     [
+      "2026-11-30T14:45:00Z",
+      170.885
+     ],
+     [
+      "2026-11-30T15:00:00Z",
+      171.1
+     ],
+     [
+      "2026-11-30T15:15:00Z",
+      172.23
+     ],
+     [
+      "2026-11-30T15:30:00Z",
+      171.9
+     ],
+     [
+      "2026-11-30T15:45:00Z",
+      171.965
+     ],
+     [
+      "2026-11-30T16:00:00Z",
+      171.85
+     ],
+     [
+      "2026-11-30T16:15:00Z",
+      171.86
+     ]
+    ],
+    "entry": 171.48,
+    "stop": 166.35,
+    "target": null,
+    "openedAt": "2026-11-30T16:06:14Z",
+    "qty": 57
+   },
+   "AMZN": {
+    "bars": [
+     [
+      "2026-11-27T16:30:00Z",
+      253.825
+     ],
+     [
+      "2026-11-27T16:45:00Z",
+      253.61
+     ],
+     [
+      "2026-11-27T17:00:00Z",
+      253.93
+     ],
+     [
+      "2026-11-27T17:15:00Z",
+      254.75
+     ],
+     [
+      "2026-11-27T17:30:00Z",
+      254.93
+     ],
+     [
+      "2026-11-27T17:45:00Z",
+      254.21
+     ],
+     [
+      "2026-11-27T18:30:00Z",
+      254.29
+     ],
+     [
+      "2026-11-30T13:00:00Z",
+      257.88
+     ],
+     [
+      "2026-11-30T13:15:00Z",
+      257.57
+     ],
+     [
+      "2026-11-30T13:30:00Z",
+      256.3
+     ],
+     [
+      "2026-11-30T14:00:00Z",
+      256.4
+     ],
+     [
+      "2026-11-30T14:15:00Z",
+      256.71
+     ],
+     [
+      "2026-11-30T14:30:00Z",
+      257.07
+     ],
+     [
+      "2026-11-30T14:45:00Z",
+      256.81
+     ],
+     [
+      "2026-11-30T15:00:00Z",
+      255.96
+     ],
+     [
+      "2026-11-30T15:15:00Z",
+      257.56
+     ],
+     [
+      "2026-11-30T15:30:00Z",
+      257.735
+     ],
+     [
+      "2026-11-30T15:45:00Z",
+      257.54
+     ],
+     [
+      "2026-11-30T16:00:00Z",
+      257.135
+     ],
+     [
+      "2026-11-30T16:15:00Z",
+      257.07
+     ]
+    ],
+    "entry": 257.64,
+    "stop": 249.92,
+    "target": null,
+    "openedAt": "2026-11-30T15:45:40Z",
+    "qty": 35
+   },
+   "SHOP": {
+    "bars": [
+     [
+      "2026-11-27T16:30:00Z",
+      142.23
+     ],
+     [
+      "2026-11-27T16:45:00Z",
+      141.68
+     ],
+     [
+      "2026-11-27T17:00:00Z",
+      141.515
+     ],
+     [
+      "2026-11-27T17:15:00Z",
+      141.93
+     ],
+     [
+      "2026-11-27T17:30:00Z",
+      141.4
+     ],
+     [
+      "2026-11-27T17:45:00Z",
+      141.885
+     ],
+     [
+      "2026-11-30T14:30:00Z",
+      135.53
+     ],
+     [
+      "2026-11-30T14:45:00Z",
+      135.23
+     ],
+     [
+      "2026-11-30T15:00:00Z",
+      135.92
+     ],
+     [
+      "2026-11-30T15:15:00Z",
+      135.57
+     ],
+     [
+      "2026-11-30T15:30:00Z",
+      134.82
+     ],
+     [
+      "2026-11-30T15:45:00Z",
+      136.535
+     ],
+     [
+      "2026-11-30T16:00:00Z",
+      136.05
+     ],
+     [
+      "2026-11-30T16:15:00Z",
+      136.25
+     ]
+    ],
+    "entry": 135.3,
+    "stop": 131.14,
+    "target": null,
+    "openedAt": "2026-11-30T15:45:40Z",
+    "qty": 45
+   },
+   "CVX": {
+    "bars": [
+     [
+      "2026-11-27T16:30:00Z",
+      213.62
+     ],
+     [
+      "2026-11-27T16:45:00Z",
+      213.87
+     ],
+     [
+      "2026-11-27T17:00:00Z",
+      213.59
+     ],
+     [
+      "2026-11-27T17:15:00Z",
+      213.37
+     ],
+     [
+      "2026-11-27T17:30:00Z",
+      213.26
+     ],
+     [
+      "2026-11-27T17:45:00Z",
+      212.585
+     ],
+     [
+      "2026-11-27T18:00:00Z",
+      212.59
+     ],
+     [
+      "2026-11-30T14:30:00Z",
+      214.655
+     ],
+     [
+      "2026-11-30T14:45:00Z",
+      214.28
+     ],
+     [
+      "2026-11-30T15:00:00Z",
+      213.48
+     ],
+     [
+      "2026-11-30T15:15:00Z",
+      213.06
+     ],
+     [
+      "2026-11-30T15:30:00Z",
+      213.125
+     ],
+     [
+      "2026-11-30T15:45:00Z",
+      213.42
+     ],
+     [
+      "2026-11-30T16:00:00Z",
+      213.27
+     ],
+     [
+      "2026-11-30T16:15:00Z",
+      213.45
+     ]
+    ],
+    "entry": 213.09,
+    "stop": 206.68,
+    "target": null,
+    "openedAt": "2026-11-30T15:40:35Z",
+    "qty": 43
+   },
    "HLAL": {
     "bars": [],
     "entry": 67.38,
@@ -2127,18 +2653,6 @@
    },
    "SPUS": {
     "bars": [
-     [
-      "2026-11-27T15:45:00Z",
-      54.24
-     ],
-     [
-      "2026-11-27T16:00:00Z",
-      54.29
-     ],
-     [
-      "2026-11-27T16:15:00Z",
-      54.31
-     ],
      [
       "2026-11-27T16:30:00Z",
       54.325
@@ -2174,6 +2688,18 @@
      [
       "2026-11-30T15:00:00Z",
       55.01
+     ],
+     [
+      "2026-11-30T15:30:00Z",
+      54.82
+     ],
+     [
+      "2026-11-30T15:45:00Z",
+      55.015
+     ],
+     [
+      "2026-11-30T16:00:00Z",
+      55.095
      ]
     ],
     "entry": 54.96,
@@ -2503,7 +3029,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-11-30T15:03:14Z",
+  "updatedAt": "2026-11-30T16:03:14Z",
   "startedAt": "2026-11-25T21:57:13Z",
   "endsAt": "2026-12-02T21:57:13Z",
   "done": false,
@@ -4012,6 +4538,188 @@
  },
  "trades": [
   {
+   "id": "ahq-PLTR-20261130160614",
+   "symbol": "PLTR",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "28e8e88c-1ace-402c-9b57-a88a1f3552db",
+   "qty": 57,
+   "cost": 9775.5,
+   "estPrice": 171.5,
+   "entryPrice": 171.48,
+   "stop": 166.35,
+   "target": null,
+   "openedAt": "2026-11-30T16:06:14Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Ongoing geopolitical tensions and regional conflicts involving energy infrastructure maintain upward pressure on oil supply and defense stocks.",
+    "category": "oil_supply",
+    "sources": [
+     {
+      "publisher": "MLQ.ai",
+      "title": "Iraq weighs suspending its OPEC membership after a capacity clash",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUngySGxuUmtZNjBuaDZIWHN1TUtVcGtwRm00U3Y5c3NOb1E2eHJRS3c3X0U2dFV5SGdkU2YzQU5oTVUwVzVZOTB3dzBGQzJ3eDVMckJDaUF2bXo0ZXpfSWdmcU4xenVtRTc3TGhMRjRHY3NITDVnV2pldXMxX2hBeEdILUdzMEI5eGJobnQxcw?oc=5"
+     },
+     {
+      "publisher": "CBS News",
+      "title": "Iran hints at use of Starlink in war after SpaceX denies it, but Trump calls it possible",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN2U4b0labTdhZ213Q21Jb2tJa2VDUjdWTlhMV0JSRW1Ddkx2dUVwQVZmUUUzWVEwSVVZOWM2RGFIMHpYQTJfc3NaUFo3UkZ1OU1wU1lBV0ktNVBCU3BGR1A4WW03UmZ1VTNVZ3lzWERnaWhKRWJvajhzeGowUUl0bjY0UU91MUJqSmVNNE9Id0pWbWlqNURqNzdB?oc=5"
+     },
+     {
+      "publisher": "Il Sole 24 ORE",
+      "title": "Latest war news. Russian air strikes on energy infrastructure in six Ukrainian regions",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOY2JmNEp0dTlwY3hLc1NHSm9iYWN1bElUSDMyR3Z2MzRoOFlBQ1oybmVTbHJFbkxXVFRQYklNbGs3b0RTMGlaUUxXcWk0anNvdm9GUWM3ajRqNHdMb3hFMEdZeUpvbUZiOTNvN3I5bkQ5MEg3Ym5ISFdwdDZHdFJaLUMxdTQyQzFhQWRHc0g2VHlRSGZ2UDFPWlZ4MA?oc=5"
+     },
+     {
+      "publisher": "Цензор.НЕТ",
+      "title": "The Russians attacked Zaporizhzhia, Cherkasy and Poltava regions: one person has been wounded",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeTBKRllDS1BWanlSYllxV0hlc2RUZTY4bEZYZzZFdDZWSDdPWldRa2ltcUFBenVoOFZRaVBJU1BMR09qTlFIckVDVmlrVDl4LVphTHZ6LVkwQkh6b2kwNWtKc1FZem5tTGhZV3NyLTY1SU83NjFsSVZocmN4YWhqcUVPRXFGT2hjQ3JJNjRZQ0t1LUh1ajVjLWZaQzlvbFhKb1pIcmVIQnFPWHFzN3VTRE5JUFg0Z0lpRFItTXlzdVpUZnhYc25B?oc=5"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Elevated global conflict and regional threats boost defense technology demand.",
+    "confidence": 0.6,
+    "confirmation": "volume 0.2x normal, price -0.31% since the news",
+    "rvol": 0.21,
+    "movePct": -0.31,
+    "publishers": [
+     "CBS News",
+     "Il Sole 24 ORE",
+     "MLQ.ai",
+     "Цензор.НЕТ"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
+   "lastPrice": 171.675,
+   "unrealizedPct": 0.11
+  },
+  {
+   "id": "ahq-AMZN-20261130154540",
+   "symbol": "AMZN",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "880ad65e-2c24-4116-a4a2-4a6661cb46d7",
+   "qty": 35,
+   "cost": 9017.75,
+   "estPrice": 257.65,
+   "entryPrice": 257.64,
+   "stop": 249.92,
+   "target": null,
+   "openedAt": "2026-11-30T15:45:40Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator.",
+    "category": "earnings_beat",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Online Shoppers Spend a Record $13.1 Billion on Black Friday",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/online-shoppers-spend-record-13-153400851.html?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Record Black Friday online shopping surge supports retail and e-commerce leaders.",
+    "confidence": 0.65,
+    "confirmation": "volume 0.4x normal, price -0.01% since the news",
+    "rvol": 0.39,
+    "movePct": -0.01,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "fe12459e-8672-4a6b-9b97-0a81d4639621",
+   "lastPrice": 257.07,
+   "unrealizedPct": -0.22
+  },
+  {
+   "id": "ahq-SHOP-20261130154540",
+   "symbol": "SHOP",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "b0884fde-7b7b-4314-88f1-a672e452c769",
+   "qty": 45,
+   "cost": 6084.0,
+   "estPrice": 135.2,
+   "entryPrice": 135.3,
+   "stop": 131.14,
+   "target": null,
+   "openedAt": "2026-11-30T15:45:40Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator.",
+    "category": "earnings_beat",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Online Shoppers Spend a Record $13.1 Billion on Black Friday",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/online-shoppers-spend-record-13-153400851.html?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Strong e-commerce sales figures benefit platform providers like Shopify.",
+    "confidence": 0.6,
+    "confirmation": "volume 0.9x normal, price -0.23% since the news",
+    "rvol": 0.89,
+    "movePct": -0.23,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
+   "lastPrice": 136.25,
+   "unrealizedPct": 0.7
+  },
+  {
+   "id": "ahq-CVX-20261130154035",
+   "symbol": "CVX",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "42db9348-1f42-4a61-a355-42840e8efdfb",
+   "qty": 43,
+   "cost": 9162.01,
+   "estPrice": 213.07,
+   "entryPrice": 213.09,
+   "stop": 206.68,
+   "target": null,
+   "openedAt": "2026-11-30T15:40:35Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Chevron has commenced drilling the Nabba-1X well offshore Namibia, marking a significant step in its regional exploration push.",
+    "category": "contract",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Chevron starts Nabba-1X well in offshore Namibia drilling boom, Bloomberg says",
+      "url": "https://finance.yahoo.com/energy/articles/chevron-starts-nabba-1x-well-152618336.html?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Chevron begins promising offshore exploration drilling in Namibia.",
+    "confidence": 0.65,
+    "confirmation": "volume 0.4x normal, price -0.00% since the news",
+    "rvol": 0.44,
+    "movePct": -0.0,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "2aae72ab-d77f-4e2d-8946-f9e9b3a1b682",
+   "lastPrice": 213.485,
+   "unrealizedPct": 0.18
+  },
+  {
    "id": "ahq-core-HLAL-20261130144415",
    "symbol": "HLAL",
    "asset": "stock",
@@ -4037,8 +4745,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.241,
-   "unrealizedPct": -0.21
+   "lastPrice": 67.41,
+   "unrealizedPct": 0.04
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -4066,8 +4774,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 54.89,
-   "unrealizedPct": -0.13
+   "lastPrice": 55.085,
+   "unrealizedPct": 0.23
   },
   {
    "id": "ahq-XOM-20261127144557",
@@ -6269,6 +6977,34 @@
  ],
  "decisions": [
   {
+   "t": "2026-11-30T16:06:14Z",
+   "symbol": "PLTR",
+   "outcome": "bought",
+   "why": "volume 0.2x normal, price -0.31% since the news; TradingAgents: not used (ultra mode)",
+   "event": "Ongoing geopolitical tensions and regional conflicts involving energy infrastructure maintain upward pressure on oil supply and defense stocks."
+  },
+  {
+   "t": "2026-11-30T15:45:40Z",
+   "symbol": "AMZN",
+   "outcome": "bought",
+   "why": "volume 0.4x normal, price -0.01% since the news; TradingAgents: not used (ultra mode)",
+   "event": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator."
+  },
+  {
+   "t": "2026-11-30T15:45:40Z",
+   "symbol": "SHOP",
+   "outcome": "bought",
+   "why": "volume 0.9x normal, price -0.23% since the news; TradingAgents: not used (ultra mode)",
+   "event": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator."
+  },
+  {
+   "t": "2026-11-30T15:40:35Z",
+   "symbol": "CVX",
+   "outcome": "bought",
+   "why": "volume 0.4x normal, price -0.00% since the news; TradingAgents: not used (ultra mode)",
+   "event": "Chevron has commenced drilling the Nabba-1X well offshore Namibia, marking a significant step in its regional exploration push."
+  },
+  {
    "t": "2026-11-30T14:44:28Z",
    "symbol": "OXY",
    "outcome": "error",
@@ -6657,42 +7393,9 @@
    "outcome": "waiting",
    "why": "already holding it",
    "event": "Escalating attacks in the Gulf and Strait of Hormuz continue to threaten regional energy supply and support oil prices."
-  },
-  {
-   "t": "2026-11-27T16:55:14Z",
-   "symbol": "REGN",
-   "outcome": "waiting",
-   "why": "already $69,503 invested (max 75% of $92,704)",
-   "event": "Regeneron Pharmaceuticals receives UK regulatory approval for its drug Linvoseltamab."
-  },
-  {
-   "t": "2026-11-27T16:55:14Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:55:14Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict and attacks on energy infrastructure continue to heighten regional energy supply disruption risks."
-  },
-  {
-   "t": "2026-11-27T16:55:13Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Escalating attacks in the Gulf and Strait of Hormuz continue to threaten regional energy supply and support oil prices."
   }
  ],
  "equity": [
-  {
-   "t": "2026-11-22T00:55:43Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
   {
    "t": "2026-11-22T01:25:57Z",
    "equity": 97402.6,
@@ -8687,6 +9390,11 @@
    "t": "2026-11-30T15:20:11Z",
    "equity": 93313.85,
    "spy": 731.21
+  },
+  {
+   "t": "2026-11-30T15:50:50Z",
+   "equity": 93399.58,
+   "spy": 731.51
   }
  ],
  "watch": [],
@@ -8698,11 +9406,140 @@
  },
  "events": [
   {
+   "summary": "Abbott Laboratories has reduced its fiscal 2026 sales-growth guidance to approximately 6%.",
+   "category": "company_bad_news",
+   "firstSeen": "2026-11-30T11:06:54Z",
+   "publishers": [
+    "Yahoo Finance",
+    "fiscal.ai"
+   ],
+   "assets": {
+    "MRK": {
+     "direction": "down",
+     "confidence": 0.8,
+     "why": "Clinical trial failure and safety concerns are negative for pharma stocks."
+    },
+    "ABT": {
+     "direction": "down",
+     "confidence": 0.8,
+     "why": "Guidance cut directly weighs on the stock price."
+    }
+   },
+   "sources": [
+    {
+     "id": "a0b12204390261fb",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "What Is Merck (MRK) Signaling By Scrapping Nemtabrutinib And Fighting In Europe?",
+     "url": "https://finance.yahoo.com/healthcare/articles/merck-mrk-signaling-scrapping-nemtabrutinib-110654962.html?.tsrc=rss",
+     "time": "2026-11-30T11:06:54Z"
+    },
+    {
+     "id": "5a6523303974ce71",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Johnson & Johnson (JNJ) Loses Louisiana Appeal Over Baby Powder Asbestos Verdict",
+     "url": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-jnj-loses-louisiana-130838559.html?.tsrc=rss",
+     "time": "2026-11-30T13:08:38Z"
+    },
+    {
+     "id": "b78780dcc5cb0862",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "Abbott Laboratories Lowers Fiscal 2026 Sales-Growth Forecast",
+     "url": "https://www.barchart.com/story/news/9052870/how-is-abbott-s-stock-performance-compared-to-other-healthcare-stocks",
+     "time": "2026-11-30T16:01:41Z"
+    }
+   ]
+  },
+  {
+   "summary": "Bitcoin ETFs shed $1.64 billion with daily outflows jumping 15% as losing streaks hit 5 weeks.",
+   "category": "crypto_negative",
+   "firstSeen": "2026-11-30T11:35:19Z",
+   "publishers": [
+    "24/7 Wall St.",
+    "Altcoin Buzz",
+    "Bitcoin News",
+    "Bitcoinist.com",
+    "Bitfinex",
+    "Blockonomi",
+    "CNBC",
+    "Coin Edition",
+    "Crypto News",
+    "Economies.com",
+    "Pluang",
+    "Quartz",
+    "Seeking Alpha",
+    "StealthEX",
+    "The Market Periodical",
+    "Traders Union",
+    "TradingView",
+    "Wisevoter",
+    "Yahoo Finance",
+    "ad-hoc-news.de"
+   ],
+   "assets": {
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.85,
+     "why": "Massive continuing ETF outflows put heavy downside pressure on Bitcoin."
+    },
+    "ETH/USD": {
+     "direction": "down",
+     "confidence": 0.75,
+     "why": "Fading November rebound and negative sentiment dragging down altcoins."
+    }
+   },
+   "sources": [
+    {
+     "id": "9494b8191623f068",
+     "publisher": "Pluang",
+     "kind": "news",
+     "title": "Bitcoin market cap drops $350B in November amid ETF outflows and rate hike fears",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNjB1VFNQb0UtSWVuby02dlFoc2F2aXVPS0FXVDR0YjY3Ulp1RlZRWUJ2XzJGT1d5TE03M25rLW81bXFQaS1KTmtPYlNUU1hfcGRteXg1ZFNDcXRfT1E3T0JHaHdkVm55TUZUWm9vcUxiQTNGZnJjVkUzNmU4VDF2UVByUWZFbnRvdnRGV09nMmNueDg3TU5TdDVCWQ?oc=5",
+     "time": "2026-11-30T11:56:49Z"
+    },
+    {
+     "id": "1d63c08969642a2d",
+     "publisher": "Wisevoter",
+     "kind": "news",
+     "title": "Bitcoin Slides Below $60,000 in Biggest Monthly Drop",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNHZPdXN1eVdaSHdZQUY5clNBaDc5MUsxNVVLQllQWnY5ZUVtTTNuQ0hBTVNCcVptaUNpbHRjUXNOSmhORDlJMVk3NG1BYW9KUnFZVzFsaEpmblc0TENrRWdXeGd1UjF1Q1dBb1AwSVFtSGhIWHY3YjhTMDV0OXRuSXM3SmdfZFdCbzNhbVBB?oc=5",
+     "time": "2026-11-30T11:44:58Z"
+    },
+    {
+     "id": "5968b14716813c19",
+     "publisher": "Crypto News",
+     "kind": "news",
+     "title": "Bitcoin heads for worst November since 2018 after eight straight weekly losses, QCP eyes Fed policy shift",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRHc0TFBmSXNfaEcxVEg0cDB3LXM2a2RFQWg3RnNnc1RDNnNyUDZjWkh0UVJGVjRyUFFMS3BnbEVWajJuNk9KVkpaTlNmOVo3SW5HdFJEUm5Rcks2dC1KdndTR014QlM4VGxRTW4ybjg4cnRrMEtrWEl2U0ViOUJ6Mw?oc=5",
+     "time": "2026-11-30T11:40:00Z"
+    },
+    {
+     "id": "c76e2cd2e0fa5e1a",
+     "publisher": "Bitcoinist.com",
+     "kind": "news",
+     "title": "Bitcoin Bottom Signal Returns, but Supply Remains a Risk",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA4ejFWNS1rblg1TExreHVpOE9veElNWXR3ZDBUek1CclJqcUw1S2h2WmJfSWhGYzFtbHRaS2dWeGlFWDc0UDF1UDNiQlNUYlVlam5kTTl1cTdfUXFDNUdENzJhYzRkWHRDSnpVam5BTdIBdEFVX3lxTE5uMjhTSEJNcWtKSDF3UkJOSGFTajhQMjQ3eG5XRl9mR09zMkhXblp5c3VSYVktLU84U0t5a0hzTmhpczVMZExIamtIZDN1NlR2dkZ4b3drd0o2SXpXNlctckMxWTZaY21Ua29udHJhUDJRWXVV?oc=5",
+     "time": "2026-11-30T11:39:34Z"
+    },
+    {
+     "id": "2b1c63acc2408b2e",
+     "publisher": "TradingView",
+     "kind": "news",
+     "title": "Binance moves 7,500 BTC out of SAFU fund and swaps in $500 million in USDC",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTHIyQnYxQ1h6UUdYZk9kaTZNWE5lMlhHR1R1OHhVT3k0THNKSEhmN0tuOFdNUTkxeENtaE9rUHBFZGc3SjRwZnBWT2tabDg4RWNESkRMXzNWZVRVb2Q3VU9hWWljZlYxTGlicnU3TjlBQ1lZaFQwOU16RlFJYnVzYzcyYTI3TGRBcXFvWmxjUk9Fb1JLdHB5cnpTTTg2Y3NzT1JQcl84ZGtOYWxtNmhQSGdFa3FuUjBoMVotMmc5Z216eGtQQXljbG5Kdm82Y0ZnSVJOTg?oc=5",
+     "time": "2026-11-30T11:35:19Z"
+    }
+   ]
+  },
+  {
    "summary": "Reports of a potential Tesla and SpaceX merger before the end of the year drive positive sentiment for Tesla.",
    "category": "contract",
    "firstSeen": "2026-11-30T12:25:40Z",
    "publishers": [
     "CNBC",
+    "Reddit",
     "Yahoo Finance",
     "fiscal.ai"
    ],
@@ -8745,6 +9582,319 @@
      "title": "Tesla–SpaceX merger could happen before the end of the year: WSJ",
      "url": "https://finance.yahoo.com/video/teslaspacex-merger-could-happen-before-the-end-of-the-year-wsj-150331518.html?.tsrc=rss",
      "time": "2026-11-30T15:03:31Z"
+    },
+    {
+     "id": "05c21d271036736b",
+     "publisher": "Reddit",
+     "kind": "social",
+     "title": "r/wallstreetbets buzz: TSLA 26 comments today, Bullish (+0.21)",
+     "url": "https://tradestie.com/apps/reddit/",
+     "time": "2026-11-30T16:06:09Z"
+    }
+   ]
+  },
+  {
+   "summary": "Ongoing geopolitical tensions and regional conflicts involving energy infrastructure maintain upward pressure on oil supply and defense stocks.",
+   "category": "oil_supply",
+   "firstSeen": "2026-11-30T14:02:09Z",
+   "publishers": [
+    "CBS News",
+    "Il Sole 24 ORE",
+    "MLQ.ai",
+    "Цензор.НЕТ"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.65,
+     "why": "Continuous energy infrastructure attacks in conflict zones support oil and gas prices."
+    },
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.65,
+     "why": "Ongoing geopolitical risks in oil-producing regions maintain upward pressure on major energy producers."
+    },
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Elevated global conflict and regional threats boost defense technology demand."
+    }
+   },
+   "sources": [
+    {
+     "id": "ed0774a8ad588e89",
+     "publisher": "MLQ.ai",
+     "kind": "news",
+     "title": "Iraq weighs suspending its OPEC membership after a capacity clash",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUngySGxuUmtZNjBuaDZIWHN1TUtVcGtwRm00U3Y5c3NOb1E2eHJRS3c3X0U2dFV5SGdkU2YzQU5oTVUwVzVZOTB3dzBGQzJ3eDVMckJDaUF2bXo0ZXpfSWdmcU4xenVtRTc3TGhMRjRHY3NITDVnV2pldXMxX2hBeEdILUdzMEI5eGJobnQxcw?oc=5",
+     "time": "2026-11-30T14:02:09Z"
+    },
+    {
+     "id": "84d3eccd9277adc1",
+     "publisher": "CBS News",
+     "kind": "news",
+     "title": "Iran hints at use of Starlink in war after SpaceX denies it, but Trump calls it possible",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN2U4b0labTdhZ213Q21Jb2tJa2VDUjdWTlhMV0JSRW1Ddkx2dUVwQVZmUUUzWVEwSVVZOWM2RGFIMHpYQTJfc3NaUFo3UkZ1OU1wU1lBV0ktNVBCU3BGR1A4WW03UmZ1VTNVZ3lzWERnaWhKRWJvajhzeGowUUl0bjY0UU91MUJqSmVNNE9Id0pWbWlqNURqNzdB?oc=5",
+     "time": "2026-11-30T14:32:17Z"
+    },
+    {
+     "id": "d6cc44b609c446cc",
+     "publisher": "Il Sole 24 ORE",
+     "kind": "news",
+     "title": "Latest war news. Russian air strikes on energy infrastructure in six Ukrainian regions",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOY2JmNEp0dTlwY3hLc1NHSm9iYWN1bElUSDMyR3Z2MzRoOFlBQ1oybmVTbHJFbkxXVFRQYklNbGs3b0RTMGlaUUxXcWk0anNvdm9GUWM3ajRqNHdMb3hFMEdZeUpvbUZiOTNvN3I5bkQ5MEg3Ym5ISFdwdDZHdFJaLUMxdTQyQzFhQWRHc0g2VHlRSGZ2UDFPWlZ4MA?oc=5",
+     "time": "2026-11-30T15:57:50Z"
+    },
+    {
+     "id": "137ea08f486acceb",
+     "publisher": "Цензор.НЕТ",
+     "kind": "news",
+     "title": "The Russians attacked Zaporizhzhia, Cherkasy and Poltava regions: one person has been wounded",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeTBKRllDS1BWanlSYllxV0hlc2RUZTY4bEZYZzZFdDZWSDdPWldRa2ltcUFBenVoOFZRaVBJU1BMR09qTlFIckVDVmlrVDl4LVphTHZ6LVkwQkh6b2kwNWtKc1FZem5tTGhZV3NyLTY1SU83NjFsSVZocmN4YWhqcUVPRXFGT2hjQ3JJNjRZQ0t1LUh1ajVjLWZaQzlvbFhKb1pIcmVIQnFPWHFzN3VTRE5JUFg0Z0lpRFItTXlzdVpUZnhYc25B?oc=5",
+     "time": "2026-11-30T15:55:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Recent inflation data reinforces expectations that the Federal Reserve will raise interest rates in December.",
+   "category": "central_bank_hawkish",
+   "firstSeen": "2026-11-30T13:28:03Z",
+   "publishers": [
+    "CU Today",
+    "FXStreet",
+    "The Motley Fool",
+    "Yahoo Finance",
+    "kalkine.ca",
+    "www.tmgm.com",
+    "www.tokenpost.com"
+   ],
+   "assets": {
+    "AAPL": {
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Hawkish Fed expectations pressure growth stocks."
+    },
+    "NVDA": {
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Hawkish Fed expectations pressure growth stocks."
+    },
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Hawkish rate hike expectations pressure risk-on assets like crypto."
+    }
+   },
+   "sources": [
+    {
+     "id": "5704fe458cf6dbd6",
+     "publisher": "www.tokenpost.com",
+     "kind": "news",
+     "title": "Dollar Index Rises 0.3% as Investors Price Possible December Fed Hike",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0RjNrcGJqR2t5OWsyalhnM1hvdXpDalpyS2pTWGt3bG9OUjhZaWpUME5SSE5CQ0NYZXE3OEZybEZkOFVOWWxDVXRLS29ROXQ1WWRuTW93M3BhQQ?oc=5",
+     "time": "2026-11-30T13:28:03Z"
+    },
+    {
+     "id": "3774123147e2e9eb",
+     "publisher": "FXStreet",
+     "kind": "news",
+     "title": "Australian Dollar loses ground as Fed hike bets lift the US Dollar again",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPb0Y2cDRNTTBsRHhacTk0YTVUaXNrcURXUWpSRHEteEVLbFV6c3BwS1JpZWNrcWFnTldlTjdYSkxSQ1YxaGVkdUllYkZsWmRHdjFPUXNicVNJbldkcDB3SFZvRS14TkFBWHA3bmFzOU1wdlRpNjVYay1KTURhQXAyYUVXT0dGUkw5TF9PT3A2azdjUE92N3ZWRk1QcWtsWnd2enlkM2lSLUdxbm12d1lyZDl4bG9DRFJITVRj?oc=5",
+     "time": "2026-11-30T13:57:33Z"
+    },
+    {
+     "id": "15a42eccd4e08ef1",
+     "publisher": "FXStreet",
+     "kind": "news",
+     "title": "Federal Reserve: Three further hikes expected - Deutsche Bank",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNa0N3UHFtT0h3Nm80azM2YUZBOVU0TVVxd3JVUDJZaWxvdW5jTTEwNm9yRTNkYUtiVlJjLVhVX1kzaW1Pa0ZjT0xDQWVsajhuUU82MjhSNTFLaS1hbXpsSDJOek1EQ0s3Nk5JSjBOaVgtTEVfT2huNzFNbDYzNHliQnlVZTh0YnhFSnl5RUJfQ0hqUXM2WnVvQWxLVFNjSXdWY2M4?oc=5",
+     "time": "2026-11-30T13:51:58Z"
+    },
+    {
+     "id": "3af4cb11fcc30402",
+     "publisher": "www.tmgm.com",
+     "kind": "news",
+     "title": "US Dollar: Year-end strength underpinned by Fed hike bets - MUFG",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeWczZG84MUJiN3NGWW9tUC03bWhwQjVnb2ZpWjR6Nmh6UENVbHNDM0F3T1d2RHJJRWZHZzVmQ1NEcEptZnhmWWRkTUwxalZ0Yzh5cTAwcEhaeklxVnVvRG1PMnV4aUl0ZlpwNHh2MUNSSkFsN0lvRkxDc3BDTmhobU1lSkJCRWpoSTU0V2pUWFRIRFllSUZvbVNXd1NiNnFrQWYwZnZZb3VuX2xUcHNSdk14WElvMFpXb1pFR0lid28?oc=5",
+     "time": "2026-11-30T13:55:47Z"
+    },
+    {
+     "id": "5cc06911e2cbbf30",
+     "publisher": "kalkine.ca",
+     "kind": "news",
+     "title": "Wall Street Enters December With Rate Hike Bets Driving the Next Market Move",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTmVMemVRWG83UURtbVJYOEJnZERNN2pfS1RnNUZQZXV2bDJBWjdwUmMtb0xWejlhV2x6SnhQNjFxYkVBWVlXamE1UGxOVllpOEJDZTdzZG53YWVUQmtDTlM3bi1ZSXVnN2lqaXlBV0FhVFJoTHR5WWpSbFJSb0hWU3ZRTUNEYXN5bzhycUR6RGNCb2Z0Q2VHbFBOZU14MUhZTW1DQllRSDVqWDc0b216bUhUWQ?oc=5",
+     "time": "2026-11-30T14:05:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Two oil tankers hitting mines near Hormuz and ongoing regional threats maintain upward pressure on oil and defense stocks.",
+   "category": "oil_supply",
+   "firstSeen": "2026-11-30T12:47:16Z",
+   "publishers": [
+    "23ABC News Bakersfield",
+    "A News",
+    "BGNES",
+    "CNN",
+    "CircleID",
+    "DD India",
+    "DD News",
+    "GoldSeek",
+    "News of Bahrain",
+    "NewsBytes",
+    "Pluang",
+    "Pragativadi",
+    "Reuters",
+    "Rigzone",
+    "The Siasat Daily",
+    "en.bd-pratidin.com",
+    "fiscal.ai",
+    "www.engine.online",
+    "www.marketscreener.com"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical threats to oil supply increase risk premiums."
+    },
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.65,
+     "why": "Oil tanker explosions and supply risks push energy prices higher."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical threats to Middle East energy infrastructure support oil prices."
+    },
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Middle East military escalations support defense technology."
+    }
+   },
+   "sources": [
+    {
+     "id": "a52abc29b9810799",
+     "publisher": "www.engine.online",
+     "kind": "news",
+     "title": "OPEC+ holds off on setting monthly production quotas",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOY2ljZnlUYmhRMjYyWDRCWmsySVlpREtTQnhmTTZQRUZveWlMM2JVOEJJeEN1U1Fpc1BpeWI0SlcwNUlvSzlXN1VrY0JlSXZJMkVVYkJVQzhwcEtMbDdCcjRsVlNRQnYzekhUTFhPWlhiN21lUEVVNWxINTNXeXFrSFJxZHhUb2F3SDhkM05aZkw?oc=5",
+     "time": "2026-11-30T12:47:16Z"
+    },
+    {
+     "id": "fe55f9889d2368ed",
+     "publisher": "News of Bahrain",
+     "kind": "news",
+     "title": "OPEC+ Delays 2027 Oil Output Decision",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVmk0Y2xDa2tqQ0F5RGozTDZ4cDZYVFlwb1pyOXNsVUhBbzFkSzNOM1JyQThmYjdUVXl2eUh2MXEtcy1LdmxpU1d6a0NVYkxSdkk0LXdYVkQ5RFRTaWFPU0V3Tk5ibndSYkJ3RU1XbEVHSnZuQXVicUc5ck9VTUtVcDRoSHJaTGFU?oc=5",
+     "time": "2026-11-30T12:50:20Z"
+    },
+    {
+     "id": "e26b6c4a5a7a49ab",
+     "publisher": "DD News",
+     "kind": "news",
+     "title": "OPEC+ keeps oil production policy unchanged, defers decision on 2027 targets to June",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQVQxM0hSeHBOZnZZc0ZTU1NQMUxmX1czTl9RcExYQ2x2QW0xWVlfb2ZYeDNzRHljYUh1amFVSFg0SC1pRllEMFo3NFJaX2MzaUY2MDdWaEI5U1dfS3R5MGptbXNJRENFbnVORXB5eFEwOEQ0d1ZiaHlvZ1RCWm1DOFNNd0tsMUk2cDMxaFc1NlMxSmc5TTV6bVRHZUVWR0ZXTXYxOFVNU2xBVEU0?oc=5",
+     "time": "2026-11-30T13:16:26Z"
+    },
+    {
+     "id": "db3fdba4019e9766",
+     "publisher": "Pragativadi",
+     "kind": "news",
+     "title": "Oil Prices Rise on Monday but Remain Set for 20% Monthly Fall as OPEC+ Delays 2027 Production Decisions Amid Global Supply Surplus Fears",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNUmw1eFRpYnI4bVlMVGt0UGhDYUhsRm5MTTRpR2k1NkthUmxKcU41UElWNmtXNVZHbWc4M0NucjVhaUFadDROVHZacXVwMEdobDN5a1FVODF0SUxaOWxTdWdPMVBhU0VjcEhRZV9yTThFdjZtYUhFWDBnWEp1Q2hFVWhPakJ6dnBZMVBRYjU0b3dWbjA2QTFRT2o4bmk5NXBpTEVrSVh0UFRuOEFVa0d2U0EyQ0ZMeEkxUGRzWTd3Smk4M0pJR3BmeTIwc0ZsRG5rZTB1VXBNZFptUGdOMldzV0M5TG1TV2EwSlk1X3ZIb2k?oc=5",
+     "time": "2026-11-30T13:03:57Z"
+    },
+    {
+     "id": "40d1cac6d438799c",
+     "publisher": "The Siasat Daily",
+     "kind": "news",
+     "title": "Houthis offer Saudi Arabia ceasefire deal through Oman",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWHJHS0hyN2ZpdFEzN2c4WE5QRE9iaVN6bmxqM0tfR3R4SFBBdjhmcndfTE9OaHZMZ2FTaFBOYnRyc1VwNFZEQnRGTXl3eDVabzBDOU45Q29qdnZKQm9tdUxqb1AyZlFOaEhhb1lkSm9BeDNLLUJTMWFHM2FTSGEwVHhyQ3NyUFFQTGNQUEpnWdIBlAFBVV95cUxQNnB6NER1cmRmZ2VTalZqVEJwaWpud2pXcXlFVG41R1lxclU5dHdwNFJWSFBQN3NnQ0g3N1ZoU1VqczJGeWpCemg3NVBvU0EwcGtQVFlGS1QtWGdOR21NX2RwUU80WnJleDVqcFRyWW95dU9SNlRweWJYbTZIOXExQS1MOWV3Rzg4MU5OeGVMVEdlOVha?oc=5",
+     "time": "2026-11-30T12:59:27Z"
+    }
+   ]
+  },
+  {
+   "summary": "Vertex Pharmaceuticals sinks following potential blood monitoring requirements and delays for its IgA nephropathy drug.",
+   "category": "earnings_miss",
+   "firstSeen": "2026-11-30T15:40:00Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "VRTX": {
+     "direction": "down",
+     "confidence": 0.75,
+     "why": "Negative regulatory headwind and commercial disadvantage for key drug."
+    }
+   },
+   "sources": [
+    {
+     "id": "526bac0c72c5975a",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Vertex sinks on kidney drug delay; Bayer strikes $3.1B ADC deal",
+     "url": "https://www.biopharmadive.com/news/vertex-povetacicept-bayer-hansoh-jnj-proteologix-ideaya-kelso/875825/?.tsrc=rss",
+     "time": "2026-11-30T15:40:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator.",
+   "category": "earnings_beat",
+   "firstSeen": "2026-11-30T15:34:00Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "AMZN": {
+     "direction": "up",
+     "confidence": 0.65,
+     "why": "Record Black Friday online shopping surge supports retail and e-commerce leaders."
+    },
+    "SHOP": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Strong e-commerce sales figures benefit platform providers like Shopify."
+    }
+   },
+   "sources": [
+    {
+     "id": "f1b5004f6987867d",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Online Shoppers Spend a Record $13.1 Billion on Black Friday",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/online-shoppers-spend-record-13-153400851.html?.tsrc=rss",
+     "time": "2026-11-30T15:34:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Chevron has commenced drilling the Nabba-1X well offshore Namibia, marking a significant step in its regional exploration push.",
+   "category": "contract",
+   "firstSeen": "2026-11-30T15:26:18Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.65,
+     "why": "Chevron begins promising offshore exploration drilling in Namibia."
+    }
+   },
+   "sources": [
+    {
+     "id": "bf859c58e3d8b1c3",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Chevron starts Nabba-1X well in offshore Namibia drilling boom, Bloomberg says",
+     "url": "https://finance.yahoo.com/energy/articles/chevron-starts-nabba-1x-well-152618336.html?.tsrc=rss",
+     "time": "2026-11-30T15:26:18Z"
     }
    ]
   },
@@ -8856,157 +10006,6 @@
    ]
   },
   {
-   "summary": "Bitcoin drops below $60,000 and posts its worst month since June 2022 amid record ETF outflows.",
-   "category": "crypto_negative",
-   "firstSeen": "2026-11-30T11:35:19Z",
-   "publishers": [
-    "24/7 Wall St.",
-    "Altcoin Buzz",
-    "Bitcoinist.com",
-    "Bitfinex",
-    "Blockonomi",
-    "CNBC",
-    "Coin Edition",
-    "Crypto News",
-    "Economies.com",
-    "Pluang",
-    "Quartz",
-    "Seeking Alpha",
-    "StealthEX",
-    "The Market Periodical",
-    "Traders Union",
-    "TradingView",
-    "Wisevoter",
-    "Yahoo Finance",
-    "ad-hoc-news.de"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.85,
-     "why": "Bitcoin breaking below $60,000 with record outflows and heavy monthly losses"
-    },
-    "ETH/USD": {
-     "direction": "down",
-     "confidence": 0.75,
-     "why": "Broad market weakness and negative crypto sentiment weigh heavily on major altcoins."
-    }
-   },
-   "sources": [
-    {
-     "id": "9494b8191623f068",
-     "publisher": "Pluang",
-     "kind": "news",
-     "title": "Bitcoin market cap drops $350B in November amid ETF outflows and rate hike fears",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNjB1VFNQb0UtSWVuby02dlFoc2F2aXVPS0FXVDR0YjY3Ulp1RlZRWUJ2XzJGT1d5TE03M25rLW81bXFQaS1KTmtPYlNUU1hfcGRteXg1ZFNDcXRfT1E3T0JHaHdkVm55TUZUWm9vcUxiQTNGZnJjVkUzNmU4VDF2UVByUWZFbnRvdnRGV09nMmNueDg3TU5TdDVCWQ?oc=5",
-     "time": "2026-11-30T11:56:49Z"
-    },
-    {
-     "id": "1d63c08969642a2d",
-     "publisher": "Wisevoter",
-     "kind": "news",
-     "title": "Bitcoin Slides Below $60,000 in Biggest Monthly Drop",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNHZPdXN1eVdaSHdZQUY5clNBaDc5MUsxNVVLQllQWnY5ZUVtTTNuQ0hBTVNCcVptaUNpbHRjUXNOSmhORDlJMVk3NG1BYW9KUnFZVzFsaEpmblc0TENrRWdXeGd1UjF1Q1dBb1AwSVFtSGhIWHY3YjhTMDV0OXRuSXM3SmdfZFdCbzNhbVBB?oc=5",
-     "time": "2026-11-30T11:44:58Z"
-    },
-    {
-     "id": "5968b14716813c19",
-     "publisher": "Crypto News",
-     "kind": "news",
-     "title": "Bitcoin heads for worst November since 2018 after eight straight weekly losses, QCP eyes Fed policy shift",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRHc0TFBmSXNfaEcxVEg0cDB3LXM2a2RFQWg3RnNnc1RDNnNyUDZjWkh0UVJGVjRyUFFMS3BnbEVWajJuNk9KVkpaTlNmOVo3SW5HdFJEUm5Rcks2dC1KdndTR014QlM4VGxRTW4ybjg4cnRrMEtrWEl2U0ViOUJ6Mw?oc=5",
-     "time": "2026-11-30T11:40:00Z"
-    },
-    {
-     "id": "c76e2cd2e0fa5e1a",
-     "publisher": "Bitcoinist.com",
-     "kind": "news",
-     "title": "Bitcoin Bottom Signal Returns, but Supply Remains a Risk",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA4ejFWNS1rblg1TExreHVpOE9veElNWXR3ZDBUek1CclJqcUw1S2h2WmJfSWhGYzFtbHRaS2dWeGlFWDc0UDF1UDNiQlNUYlVlam5kTTl1cTdfUXFDNUdENzJhYzRkWHRDSnpVam5BTdIBdEFVX3lxTE5uMjhTSEJNcWtKSDF3UkJOSGFTajhQMjQ3eG5XRl9mR09zMkhXblp5c3VSYVktLU84U0t5a0hzTmhpczVMZExIamtIZDN1NlR2dkZ4b3drd0o2SXpXNlctckMxWTZaY21Ua29udHJhUDJRWXVV?oc=5",
-     "time": "2026-11-30T11:39:34Z"
-    },
-    {
-     "id": "2b1c63acc2408b2e",
-     "publisher": "TradingView",
-     "kind": "news",
-     "title": "Binance moves 7,500 BTC out of SAFU fund and swaps in $500 million in USDC",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTHIyQnYxQ1h6UUdYZk9kaTZNWE5lMlhHR1R1OHhVT3k0THNKSEhmN0tuOFdNUTkxeENtaE9rUHBFZGc3SjRwZnBWT2tabDg4RWNESkRMXzNWZVRVb2Q3VU9hWWljZlYxTGlicnU3TjlBQ1lZaFQwOU16RlFJYnVzYzcyYTI3TGRBcXFvWmxjUk9Fb1JLdHB5cnpTTTg2Y3NzT1JQcl84ZGtOYWxtNmhQSGdFa3FuUjBoMVotMmc5Z216eGtQQXljbG5Kdm82Y0ZnSVJOTg?oc=5",
-     "time": "2026-11-30T11:35:19Z"
-    }
-   ]
-  },
-  {
-   "summary": "Markets remain certain of a December Federal Reserve rate hike as expectations for monetary tightening grow.",
-   "category": "central_bank_hawkish",
-   "firstSeen": "2026-11-30T13:28:03Z",
-   "publishers": [
-    "CU Today",
-    "FXStreet",
-    "kalkine.ca",
-    "www.tmgm.com",
-    "www.tokenpost.com"
-   ],
-   "assets": {
-    "AAPL": {
-     "direction": "down",
-     "confidence": 0.5,
-     "why": "Hawkish Fed expectations pressure growth stocks."
-    },
-    "NVDA": {
-     "direction": "down",
-     "confidence": 0.5,
-     "why": "Hawkish Fed expectations pressure growth stocks."
-    },
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.65,
-     "why": "Rate hike expectations weigh on risk assets like crypto."
-    }
-   },
-   "sources": [
-    {
-     "id": "5704fe458cf6dbd6",
-     "publisher": "www.tokenpost.com",
-     "kind": "news",
-     "title": "Dollar Index Rises 0.3% as Investors Price Possible December Fed Hike",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA0RjNrcGJqR2t5OWsyalhnM1hvdXpDalpyS2pTWGt3bG9OUjhZaWpUME5SSE5CQ0NYZXE3OEZybEZkOFVOWWxDVXRLS29ROXQ1WWRuTW93M3BhQQ?oc=5",
-     "time": "2026-11-30T13:28:03Z"
-    },
-    {
-     "id": "3774123147e2e9eb",
-     "publisher": "FXStreet",
-     "kind": "news",
-     "title": "Australian Dollar loses ground as Fed hike bets lift the US Dollar again",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPb0Y2cDRNTTBsRHhacTk0YTVUaXNrcURXUWpSRHEteEVLbFV6c3BwS1JpZWNrcWFnTldlTjdYSkxSQ1YxaGVkdUllYkZsWmRHdjFPUXNicVNJbldkcDB3SFZvRS14TkFBWHA3bmFzOU1wdlRpNjVYay1KTURhQXAyYUVXT0dGUkw5TF9PT3A2azdjUE92N3ZWRk1QcWtsWnd2enlkM2lSLUdxbm12d1lyZDl4bG9DRFJITVRj?oc=5",
-     "time": "2026-11-30T13:57:33Z"
-    },
-    {
-     "id": "15a42eccd4e08ef1",
-     "publisher": "FXStreet",
-     "kind": "news",
-     "title": "Federal Reserve: Three further hikes expected - Deutsche Bank",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNa0N3UHFtT0h3Nm80azM2YUZBOVU0TVVxd3JVUDJZaWxvdW5jTTEwNm9yRTNkYUtiVlJjLVhVX1kzaW1Pa0ZjT0xDQWVsajhuUU82MjhSNTFLaS1hbXpsSDJOek1EQ0s3Nk5JSjBOaVgtTEVfT2huNzFNbDYzNHliQnlVZTh0YnhFSnl5RUJfQ0hqUXM2WnVvQWxLVFNjSXdWY2M4?oc=5",
-     "time": "2026-11-30T13:51:58Z"
-    },
-    {
-     "id": "3af4cb11fcc30402",
-     "publisher": "www.tmgm.com",
-     "kind": "news",
-     "title": "US Dollar: Year-end strength underpinned by Fed hike bets - MUFG",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQeWczZG84MUJiN3NGWW9tUC03bWhwQjVnb2ZpWjR6Nmh6UENVbHNDM0F3T1d2RHJJRWZHZzVmQ1NEcEptZnhmWWRkTUwxalZ0Yzh5cTAwcEhaeklxVnVvRG1PMnV4aUl0ZlpwNHh2MUNSSkFsN0lvRkxDc3BDTmhobU1lSkJCRWpoSTU0V2pUWFRIRFllSUZvbVNXd1NiNnFrQWYwZnZZb3VuX2xUcHNSdk14WElvMFpXb1pFR0lid28?oc=5",
-     "time": "2026-11-30T13:55:47Z"
-    },
-    {
-     "id": "5cc06911e2cbbf30",
-     "publisher": "kalkine.ca",
-     "kind": "news",
-     "title": "Wall Street Enters December With Rate Hike Bets Driving the Next Market Move",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPTmVMemVRWG83UURtbVJYOEJnZERNN2pfS1RnNUZQZXV2bDJBWjdwUmMtb0xWejlhV2x6SnhQNjFxYkVBWVlXamE1UGxOVllpOEJDZTdzZG53YWVUQmtDTlM3bi1ZSXVnN2lqaXlBV0FhVFJoTHR5WWpSbFJSb0hWU3ZRTUNEYXN5bzhycUR6RGNCb2Z0Q2VHbFBOZU14MUhZTW1DQllRSDVqWDc0b216bUhUWQ?oc=5",
-     "time": "2026-11-30T14:05:00Z"
-    }
-   ]
-  },
-  {
    "summary": "CoreWeave is financing $4.3 billion in infrastructure to support a major computing contract with Meta, providing a strong infrastructure tailwind.",
    "category": "contract",
    "firstSeen": "2026-11-30T13:25:18Z",
@@ -9028,408 +10027,6 @@
      "title": "CoreWeave Seeks $4.3 Billion Loan to Finance AI Infrastructure Supporting Meta Computing Contract",
      "url": "https://investorshub.advfn.com/market-news/article/40866/coreweave-seeks-4-3-billion-loan-to-finance-ai-infrastructure-supporting-meta-computing-contract?.tsrc=rss",
      "time": "2026-11-30T13:25:18Z"
-    }
-   ]
-  },
-  {
-   "summary": "Iran hints at potential use of Starlink in the ongoing conflict, keeping geopolitical risks elevated in the Middle East.",
-   "category": "oil_supply",
-   "firstSeen": "2026-11-30T14:02:09Z",
-   "publishers": [
-    "CBS News",
-    "MLQ.ai"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "OPEC tensions and supply uncertainty support oil prices."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Geopolitical risks and potential supply disruption support oil majors."
-    }
-   },
-   "sources": [
-    {
-     "id": "ed0774a8ad588e89",
-     "publisher": "MLQ.ai",
-     "kind": "news",
-     "title": "Iraq weighs suspending its OPEC membership after a capacity clash",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUngySGxuUmtZNjBuaDZIWHN1TUtVcGtwRm00U3Y5c3NOb1E2eHJRS3c3X0U2dFV5SGdkU2YzQU5oTVUwVzVZOTB3dzBGQzJ3eDVMckJDaUF2bXo0ZXpfSWdmcU4xenVtRTc3TGhMRjRHY3NITDVnV2pldXMxX2hBeEdILUdzMEI5eGJobnQxcw?oc=5",
-     "time": "2026-11-30T14:02:09Z"
-    },
-    {
-     "id": "84d3eccd9277adc1",
-     "publisher": "CBS News",
-     "kind": "news",
-     "title": "Iran hints at use of Starlink in war after SpaceX denies it, but Trump calls it possible",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQN2U4b0labTdhZ213Q21Jb2tJa2VDUjdWTlhMV0JSRW1Ddkx2dUVwQVZmUUUzWVEwSVVZOWM2RGFIMHpYQTJfc3NaUFo3UkZ1OU1wU1lBV0ktNVBCU3BGR1A4WW03UmZ1VTNVZ3lzWERnaWhKRWJvajhzeGowUUl0bjY0UU91MUJqSmVNNE9Id0pWbWlqNURqNzdB?oc=5",
-     "time": "2026-11-30T14:32:17Z"
-    }
-   ]
-  },
-  {
-   "summary": "Microchip Technology raised its 3Q revenue guidance and announced plans to spin off its data center business.",
-   "category": "earnings_beat",
-   "firstSeen": "2026-11-30T11:51:00Z",
-   "publishers": [
-    "CNBC",
-    "WSJ",
-    "scanx.trade"
-   ],
-   "assets": {
-    "QCOM": {
-     "direction": "up",
-     "confidence": 0.5,
-     "why": "Positive guidance in the semiconductor sector."
-    }
-   },
-   "sources": [
-    {
-     "id": "78850bbe877861ac",
-     "publisher": "WSJ",
-     "kind": "news",
-     "title": "Microchip Technology to Spin Off Data Center Solutions Business; Raises 3Q Revenue Guidance",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPUnN5cEhibUJDSE5oc253TXBTcUZoZ3NnVGJVdnlrdWRnUGZucnRUMEI3a2FIMm1xWkhpX3FMQ3dWbEJQVS1zaVRqSTZBaVdzdkNvbUd2dUtQOFlUWklNRjlpLWV2Y3E5dEpkMUdTZkNwNDhycnFCWHF2RW5VelRkR09oallSeS1VRFBFNDc0RV9DS29PSHRKaUpoVnZGYnRQWHFPLTF4T1FtdllWa2NpR3NULTJsTXFtcFNxRkpDcFRxWURhN0JjN0hPQ0pUaHNm?oc=5",
-     "time": "2026-11-30T11:51:00Z"
-    },
-    {
-     "id": "86200a65c498816b",
-     "publisher": "scanx.trade",
-     "kind": "news",
-     "title": "Microchip plans IPO for data center unit, retains 80% stake",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNalFvS09TSjljdlljWXVuYjc1VVhoaVQyd0xjbm1GWkx5c1F4cjdvMWJvZlBLcEVvSXVyTFNDWE0tZjZxV1dnd1NUbEFiOExWeXBWZmU2cTRLY2txNUVkWVlTV042WUpvMzRBdGpkaUV0b1hSVTBvU2QxNm5QRkQtMGg1bTYzeWV0LVRsSTc4VGFGYVlzdFVsbmFRWlp2dWpFWlhzOFR4RQ?oc=5",
-     "time": "2026-11-30T13:24:10Z"
-    },
-    {
-     "id": "d969c7f28fa2a539",
-     "publisher": "CNBC",
-     "kind": "news",
-     "title": "We're making a second buy in our other chip stock",
-     "url": "https://www.cnbc.com/investingclub/2026/11/30/were-making-a-second-buy-in-our-other-chip-stock.html",
-     "time": "2026-11-30T13:52:45Z"
-    }
-   ]
-  },
-  {
-   "summary": "Iran has threatened the US with a major economic crisis if the conflict resumes, maintaining high geopolitical risk.",
-   "category": "oil_supply",
-   "firstSeen": "2026-11-30T12:47:16Z",
-   "publishers": [
-    "23ABC News Bakersfield",
-    "A News",
-    "BGNES",
-    "CNN",
-    "DD India",
-    "DD News",
-    "GoldSeek",
-    "News of Bahrain",
-    "NewsBytes",
-    "Pluang",
-    "Pragativadi",
-    "Reuters",
-    "Rigzone",
-    "The Siasat Daily",
-    "fiscal.ai",
-    "www.engine.online"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Geopolitical threats to oil supply increase risk premiums."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Geopolitical threats to oil supply increase risk premiums."
-    },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Geopolitical threats to Middle East energy infrastructure support oil prices."
-    },
-    "PLTR": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Defense tech benefits from heightened regional conflict risks."
-    }
-   },
-   "sources": [
-    {
-     "id": "a52abc29b9810799",
-     "publisher": "www.engine.online",
-     "kind": "news",
-     "title": "OPEC+ holds off on setting monthly production quotas",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOY2ljZnlUYmhRMjYyWDRCWmsySVlpREtTQnhmTTZQRUZveWlMM2JVOEJJeEN1U1Fpc1BpeWI0SlcwNUlvSzlXN1VrY0JlSXZJMkVVYkJVQzhwcEtMbDdCcjRsVlNRQnYzekhUTFhPWlhiN21lUEVVNWxINTNXeXFrSFJxZHhUb2F3SDhkM05aZkw?oc=5",
-     "time": "2026-11-30T12:47:16Z"
-    },
-    {
-     "id": "fe55f9889d2368ed",
-     "publisher": "News of Bahrain",
-     "kind": "news",
-     "title": "OPEC+ Delays 2027 Oil Output Decision",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVmk0Y2xDa2tqQ0F5RGozTDZ4cDZYVFlwb1pyOXNsVUhBbzFkSzNOM1JyQThmYjdUVXl2eUh2MXEtcy1LdmxpU1d6a0NVYkxSdkk0LXdYVkQ5RFRTaWFPU0V3Tk5ibndSYkJ3RU1XbEVHSnZuQXVicUc5ck9VTUtVcDRoSHJaTGFU?oc=5",
-     "time": "2026-11-30T12:50:20Z"
-    },
-    {
-     "id": "e26b6c4a5a7a49ab",
-     "publisher": "DD News",
-     "kind": "news",
-     "title": "OPEC+ keeps oil production policy unchanged, defers decision on 2027 targets to June",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQVQxM0hSeHBOZnZZc0ZTU1NQMUxmX1czTl9RcExYQ2x2QW0xWVlfb2ZYeDNzRHljYUh1amFVSFg0SC1pRllEMFo3NFJaX2MzaUY2MDdWaEI5U1dfS3R5MGptbXNJRENFbnVORXB5eFEwOEQ0d1ZiaHlvZ1RCWm1DOFNNd0tsMUk2cDMxaFc1NlMxSmc5TTV6bVRHZUVWR0ZXTXYxOFVNU2xBVEU0?oc=5",
-     "time": "2026-11-30T13:16:26Z"
-    },
-    {
-     "id": "db3fdba4019e9766",
-     "publisher": "Pragativadi",
-     "kind": "news",
-     "title": "Oil Prices Rise on Monday but Remain Set for 20% Monthly Fall as OPEC+ Delays 2027 Production Decisions Amid Global Supply Surplus Fears",
-     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNUmw1eFRpYnI4bVlMVGt0UGhDYUhsRm5MTTRpR2k1NkthUmxKcU41UElWNmtXNVZHbWc4M0NucjVhaUFadDROVHZacXVwMEdobDN5a1FVODF0SUxaOWxTdWdPMVBhU0VjcEhRZV9yTThFdjZtYUhFWDBnWEp1Q2hFVWhPakJ6dnBZMVBRYjU0b3dWbjA2QTFRT2o4bmk5NXBpTEVrSVh0UFRuOEFVa0d2U0EyQ0ZMeEkxUGRzWTd3Smk4M0pJR3BmeTIwc0ZsRG5rZTB1VXBNZFptUGdOMldzV0M5TG1TV2EwSlk1X3ZIb2k?oc=5",
-     "time": "2026-11-30T13:03:57Z"
-    },
-    {
-     "id": "40d1cac6d438799c",
-     "publisher": "The Siasat Daily",
-     "kind": "news",
-     "title": "Houthis offer Saudi Arabia ceasefire deal through Oman",
-     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWHJHS0hyN2ZpdFEzN2c4WE5QRE9iaVN6bmxqM0tfR3R4SFBBdjhmcndfTE9OaHZMZ2FTaFBOYnRyc1VwNFZEQnRGTXl3eDVabzBDOU45Q29qdnZKQm9tdUxqb1AyZlFOaEhhb1lkSm9BeDNLLUJTMWFHM2FTSGEwVHhyQ3NyUFFQTGNQUEpnWdIBlAFBVV95cUxQNnB6NER1cmRmZ2VTalZqVEJwaWpud2pXcXlFVG41R1lxclU5dHdwNFJWSFBQN3NnQ0g3N1ZoU1VqczJGeWpCemg3NVBvU0EwcGtQVFlGS1QtWGdOR21NX2RwUU80WnJleDVqcFRyWW95dU9SNlRweWJYbTZIOXExQS1MOWV3Rzg4MU5OeGVMVEdlOVha?oc=5",
-     "time": "2026-11-30T12:59:27Z"
-    }
-   ]
-  },
-  {
-   "summary": "Reports indicate that foreign peacekeepers are expected to enter Gaza by January, signaling potential regional de-escalation.",
-   "category": "deescalation",
-   "firstSeen": "2026-11-30T08:09:36Z",
-   "publishers": [
-    "A News",
-    "Dagens.com",
-    "Daijiworld",
-    "KPAX News",
-    "Moneycontrol.com",
-    "Yeni Safak English"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "down",
-     "confidence": 0.65,
-     "why": "De-escalation lowers geopolitical risk premiums, pressuring oil and defense stocks."
-    },
-    "AVAV": {
-     "direction": "down",
-     "confidence": 0.65,
-     "why": "Peace talks and potential ceasefire diminish demand expectations for defense tech."
-    },
-    "PLTR": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Lower geopolitical conflict expectations weigh on defense-related software and tech."
-    },
-    "NEM": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Decreased safe-haven demand resulting from peace signals lowers gold miner valuations."
-    },
-    "CVX": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "COP": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "APA": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "DVN": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "EOG": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "FANG": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "HAL": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "OXY": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "PSX": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "SLB": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    },
-    "VLO": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "De-escalation reduces geopolitical risk premium on oil."
-    }
-   },
-   "sources": [
-    {
-     "id": "cac6a731b2e28d6b",
-     "publisher": "Dagens.com",
-     "kind": "news",
-     "title": "“Let’s stop here and go to diplomacy”: Zelenskyy says Ukraine will accept ceasefire at current front line",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLXFuMjBkelRfVzM5bklBSVlkeU9VZ1laY2YwaVRyaW9TN1g1SGhLY0d5NlJXa1dZa0NRNjRGUE56UExmcHM5VjN0eWc1RVNsUmdJdHFpMk50dVlUdjRKWHphV3VlSEtTLTFDeFFGMk8wdzRMejRVMktfX0FoQUI1SC04OW1kYW9PNERxeS0wX05UOXE3WFdWcTM4eWFfU2ZJVGdDVmFOX3ZtMFFvdmI1dHJwOXF6Z3IydEx0R1RWZURiY2JUV29z?oc=5",
-     "time": "2026-11-30T08:09:36Z"
-    },
-    {
-     "id": "bb0dec08dde07856",
-     "publisher": "Moneycontrol.com",
-     "kind": "news",
-     "title": "Israel allows entry of multinational force in war-torn Gaza to disarm Hamas",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZll0N3JQTUhzWHlTTlJOVE5fUlR0RkI3ZktzVnVOLWo1LW1sU25lamdNcWVsaUhTYk80T2ZEV1A4TUt3aFNZYVdoU21STHBEUHBJT01ienBoTkVSYmNhN2JBZm80eTJxSzJ1XzJjZWxnaU5sZHJYUk5yeEVSODluZVdzeTIwN0EtT2k5T1UyNUhqOFg3ZWk3ak00SGx3ZWJnVkRHU1JRdDd3eEpYUTB1ZEhYaHItV2drMXVvSFBHazJsTGJoc0JLQ3kwanM?oc=5",
-     "time": "2026-11-30T08:35:17Z"
-    },
-    {
-     "id": "52c9a9cce34b2cc2",
-     "publisher": "Yeni Safak English",
-     "kind": "news",
-     "title": "Hamas says Israel's ISF approval must not distract from ceasefire",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNlhRemdUMTBVY2gyVHRmNUU5N2dpXzE4T3NZODBQeUVSNUxGUW5FbTAwTXdiRVZ0NnVrbXZLRlA0NFZxMER3Q3puWHNaMF9BbUdnQVd3VDBUR1NrM0lYbXFPWUxfXzkyRlVxLTlOWmtidzZXY25BVHA1ei1YTFlCY1NiVFdETXhHcG44cEhQaU5MemFYUTJfRlRYZDE0dzBMWjl4RWV3?oc=5",
-     "time": "2026-11-30T10:04:51Z"
-    },
-    {
-     "id": "2fde306ef72abafc",
-     "publisher": "Daijiworld",
-     "kind": "news",
-     "title": "Yemen Houthis outline terms for ceasefire with Saudi Arabia",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBtTFByVDdNU3hBMDItMGtMM0g2cnczbE1DWmh6d0tXdlV0cXFad3FvcHdqMHBnSXFKOTZ1ck44QXMwNDZ3VVMwRTFJMmNBbVJHTEVaNDhpMFVQOWJ1ODhaRXYxU1A2bWdQTnc?oc=5",
-     "time": "2026-11-30T10:19:02Z"
-    },
-    {
-     "id": "6d0062f642f77b64",
-     "publisher": "KPAX News",
-     "kind": "news",
-     "title": "Hamas calls for ‘genuine ceasefire’ in Gaza",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZ3Rwekh4WTBJSkRCRHMxSFJMS3FrbWItdzducGZjckF6MzgzRVBfOC00X2tsTVB2MDN1UFloYWZVWnZCMUZsT3JEemt0RDFsclpFdFlKNnZ1UDN1cmhPVVh0ZVF6Y3czWXFkR08yRDBpbi1NMTc0MU1tS3o5ek5sSA?oc=5",
-     "time": "2026-11-30T12:39:02Z"
-    }
-   ]
-  },
-  {
-   "summary": "Amazon is actively testing its own Trainium AI chips to compete with Nvidia in data centers.",
-   "category": "contract",
-   "firstSeen": "2026-11-30T11:14:06Z",
-   "publishers": [
-    "Yahoo Finance",
-    "fiscal.ai"
-   ],
-   "assets": {
-    "AMZN": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Expansion into proprietary AI hardware reduces reliance on third-party suppliers and improves long-term margins."
-    },
-    "NVDA": {
-     "direction": "down",
-     "confidence": 0.5,
-     "why": "Increased competition from major cloud providers developing their own AI chips threatens Nvidia's market dominance."
-    },
-    "MSFT": {
-     "direction": "down",
-     "confidence": 0.4,
-     "why": "Direct competition from Amazon in the productivity software space."
-    }
-   },
-   "sources": [
-    {
-     "id": "1cffd049962ea8a1",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "Amazon Is Building a Multibillion-Dollar AI Chip Business to Challange Nvidia",
-     "url": "https://finance.yahoo.com/technology/ai/articles/amazon-building-multibillion-dollar-ai-111406400.html?.tsrc=rss",
-     "time": "2026-11-30T11:14:06Z"
-    },
-    {
-     "id": "6abc936836093c38",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "Amazon stock climbs as AWS takes on Microsoft and Google at work",
-     "url": "https://finance.yahoo.com/technology/ai/articles/amazon-stock-climbs-aws-takes-113137082.html?.tsrc=rss",
-     "time": "2026-11-30T11:31:37Z"
-    },
-    {
-     "id": "688560f9160318c4",
-     "publisher": "fiscal.ai",
-     "kind": "news",
-     "title": "Amazon Unveils AWS Quick AI-Powered Productivity Suite",
-     "url": "https://newsfilter.io/articles/amazon-unveils-ai-powered-word-processor-spreadsheet-apps-to-challenge-microsoft-e3ff1421b1585dceb1f1ec6a9177b160",
-     "time": "2026-11-30T11:31:29Z"
-    },
-    {
-     "id": "e1b89e69fbc2f1da",
-     "publisher": "fiscal.ai",
-     "kind": "news",
-     "title": "Genomics Ltd. Integrates Mystra Platform with AWS Quick",
-     "url": "https://www.moomoo.com/news/post/1006129451/genomics-ltd-s-mystra-platform-set-to-connect-to-aws",
-     "time": "2026-11-30T11:31:29Z"
-    },
-    {
-     "id": "256e8fb376eb207b",
-     "publisher": "fiscal.ai",
-     "kind": "news",
-     "title": "Amazon Unveils Productivity Apps to Compete with Microsoft Office",
-     "url": "https://newsfilter.io/articles/amazon-unveils-ai-powered-word-processor-spreadsheet-apps-to-challenge-microsoft-e3ff1421b1585dceb1f1ec6a9177b160",
-     "time": "2026-11-30T11:31:10Z"
-    }
-   ]
-  },
-  {
-   "summary": "Merck has halted its nemtabrutinib clinical program due to safety concerns.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-11-30T11:06:54Z",
-   "publishers": [
-    "Yahoo Finance"
-   ],
-   "assets": {
-    "MRK": {
-     "direction": "down",
-     "confidence": 0.8,
-     "why": "Clinical trial failure and safety concerns are negative for pharma stocks."
-    }
-   },
-   "sources": [
-    {
-     "id": "a0b12204390261fb",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "What Is Merck (MRK) Signaling By Scrapping Nemtabrutinib And Fighting In Europe?",
-     "url": "https://finance.yahoo.com/healthcare/articles/merck-mrk-signaling-scrapping-nemtabrutinib-110654962.html?.tsrc=rss",
-     "time": "2026-11-30T11:06:54Z"
-    },
-    {
-     "id": "5a6523303974ce71",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "Johnson & Johnson (JNJ) Loses Louisiana Appeal Over Baby Powder Asbestos Verdict",
-     "url": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-jnj-loses-louisiana-130838559.html?.tsrc=rss",
-     "time": "2026-11-30T13:08:38Z"
     }
    ]
   }
