@@ -1,10 +1,48 @@
 {
  "trades": [
   {
+   "id": "ahq-AVGO-20261130181413",
+   "symbol": "AVGO",
+   "asset": "stock",
+   "status": "pending",
+   "entryOrderId": "69be297b-9569-4ff2-b512-7686255fc65b",
+   "qty": 24,
+   "cost": 7872.48,
+   "estPrice": 328.02,
+   "entryPrice": 328.02,
+   "stop": 318.18,
+   "target": 347.7,
+   "openedAt": "2026-11-30T18:14:13Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA.",
+    "category": "earnings_beat",
+    "sources": [
+     {
+      "publisher": "Yahoo Finance",
+      "title": "Broadcom Replaces Nvidia as Morgan Stanley's Top AI Chip Pick",
+      "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-replaces-nvidia-morgan-stanleys-180229806.html?.tsrc=rss"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Named top AI chip pick by Morgan Stanley replacing NVIDIA",
+    "confidence": 0.75,
+    "confirmation": "volume 0.3x normal, price +0.01% since the news",
+    "rvol": 0.34,
+    "movePct": 0.01,
+    "publishers": [
+     "Yahoo Finance"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   }
+  },
+  {
    "id": "ahq-NVDA-20261130165228",
    "symbol": "NVDA",
    "asset": "stock",
-   "status": "open",
+   "status": "closed",
    "entryOrderId": "bbc6cd72-9349-4890-b3ca-93c09aea96a4",
    "qty": 61,
    "cost": 9168.3,
@@ -43,8 +81,14 @@
     "taSummary": ""
    },
    "stopOrderId": "5de4c20a-7ade-4f47-ae54-eced4690450c",
-   "lastPrice": 151.16,
-   "unrealizedPct": 0.56
+   "lastPrice": 151.3,
+   "unrealizedPct": 0.66,
+   "closing": "bad news: Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA.",
+   "closedAt": "2026-11-30T18:14:12Z",
+   "exitPrice": 151.3,
+   "exitReason": "bad news: Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA.",
+   "pnl": 60.39,
+   "pnlPct": 0.66
   },
   {
    "id": "ahq-PLTR-20261130160614",
@@ -102,8 +146,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 170.8,
-   "unrealizedPct": -0.4
+   "lastPrice": 171.46,
+   "unrealizedPct": -0.01
   },
   {
    "id": "ahq-AMZN-20261130154540",
@@ -143,8 +187,8 @@
     "taSummary": ""
    },
    "stopOrderId": "fe12459e-8672-4a6b-9b97-0a81d4639621",
-   "lastPrice": 256.58,
-   "unrealizedPct": -0.41
+   "lastPrice": 257.09,
+   "unrealizedPct": -0.21
   },
   {
    "id": "ahq-SHOP-20261130154540",
@@ -184,8 +228,8 @@
     "taSummary": ""
    },
    "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 136.71,
-   "unrealizedPct": 1.04
+   "lastPrice": 137.17,
+   "unrealizedPct": 1.38
   },
   {
    "id": "ahq-CVX-20261130154035",
@@ -260,8 +304,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.41,
-   "unrealizedPct": 0.04
+   "lastPrice": 67.68,
+   "unrealizedPct": 0.45
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -289,8 +333,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.0278,
-   "unrealizedPct": 0.12
+   "lastPrice": 55.195,
+   "unrealizedPct": 0.43
   },
   {
    "id": "ahq-XOM-20261127144557",
@@ -7285,9 +7329,33 @@
    "t": "2026-11-30T16:52:29Z",
    "equity": 93223.6,
    "spy": 730.67
+  },
+  {
+   "t": "2026-11-30T17:23:10Z",
+   "equity": 93566.96,
+   "spy": 732.94
+  },
+  {
+   "t": "2026-11-30T17:53:45Z",
+   "equity": 93590.79,
+   "spy": 734.03
   }
  ],
  "decisions": [
+  {
+   "t": "2026-11-30T18:14:13Z",
+   "symbol": "AVGO",
+   "outcome": "bought",
+   "why": "volume 0.3x normal, price +0.01% since the news; TradingAgents: not used (ultra mode)",
+   "event": "Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA."
+  },
+  {
+   "t": "2026-11-30T18:03:55Z",
+   "symbol": "AMZN",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Amazon launches AI-native productivity apps to challenge Microsoft in office software."
+  },
   {
    "t": "2026-11-30T16:52:28Z",
    "symbol": "AVGO",
@@ -8316,20 +8384,6 @@
   {
    "t": "2026-11-25T20:14:45Z",
    "symbol": "OXY",
-   "outcome": "waiting",
-   "why": "down 3% today, no new trades until tomorrow",
-   "event": "Ongoing regional conflicts and shipping restrictions following attacks continue to impact oil and energy supply routes."
-  },
-  {
-   "t": "2026-11-25T20:14:45Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "down 3% today, no new trades until tomorrow",
-   "event": "Ongoing regional conflicts and shipping restrictions following attacks continue to impact oil and energy supply routes."
-  },
-  {
-   "t": "2026-11-25T20:14:45Z",
-   "symbol": "XOM",
    "outcome": "waiting",
    "why": "down 3% today, no new trades until tomorrow",
    "event": "Ongoing regional conflicts and shipping restrictions following attacks continue to impact oil and energy supply routes."
