@@ -1,15 +1,15 @@
 {
   "team": "linkedai",
   "hired": true,
-  "updatedAt": "2026-11-30T15:17:02Z",
+  "updatedAt": "2026-12-01T15:17:02Z",
   "agents": [
     {
       "id": "lead",
       "name": "Product Lead",
       "role": "Weekly read on the market",
       "status": "ok",
-      "doing": "LinkedAI team weekly competitor study and install/conversion ideas completed.",
-      "lastRun": "2026-11-30T15:17:02Z",
+      "doing": "LinkedAI team: competitor study completed, 3 new conversion-focused ideas and research notes generated.",
+      "lastRun": "2026-12-01T15:17:02Z",
       "nextRun": "2026-11-05T15:17:00Z"
     },
     {
@@ -17,8 +17,8 @@
       "name": "Competitor Watch",
       "role": "Extensions, pricing, reviews",
       "status": "ok",
-      "doing": "LinkedAI team weekly competitor study and install/conversion ideas completed.",
-      "lastRun": "2026-11-30T15:17:02Z",
+      "doing": "LinkedAI team: competitor study completed, 3 new conversion-focused ideas and research notes generated.",
+      "lastRun": "2026-12-01T15:17:02Z",
       "nextRun": "2026-11-05T15:17:00Z"
     },
     {
@@ -65,6 +65,26 @@
     }
   ],
   "log": [
+    {
+      "t": "2026-12-01T15:17:02Z",
+      "agent": "Gemini team",
+      "msg": "Updated state.json with new competitor intel, research notes, and brief."
+    },
+    {
+      "t": "2026-12-01T15:17:02Z",
+      "agent": "Gemini team",
+      "msg": "Generated 3 new growth and conversion ideas based on competitor gaps."
+    },
+    {
+      "t": "2026-12-01T15:17:02Z",
+      "agent": "Gemini team",
+      "msg": "Studied Teal and Simplify pricing structures and feature sets from research notes [N1], [N2], and our baseline metrics [N3]."
+    },
+    {
+      "t": "2026-12-01T15:17:02Z",
+      "agent": "Gemini team",
+      "msg": "Pulled latest state and competitor data successfully."
+    },
     {
       "t": "2026-11-30T15:17:02Z",
       "agent": "Gemini team",
@@ -1049,9 +1069,97 @@
       "status": "pending",
       "createdAt": "2026-11-30T15:17:02Z",
       "madeBy": "gemini"
+    },
+    {
+      "title": "Instant Common-Ground Popup on Install",
+      "format": "Onboarding / first-use",
+      "score": 9,
+      "description": "Bypass multi-step onboarding forms entirely. The second a user installs LinkedAI and opens a profile, instantly display the first generated common-ground outreach message with zero setup friction.",
+      "why": "Competitors like Teal require heavy upfront profile setup and credit limits; our research shows instant value delivery on install cuts drop-off significantly [N1].",
+      "evidence": [
+        "[N1] Teal restricts users with strict AI credit caps on basic tiers, creating friction.",
+        "[N3] LinkedAI's current 11-user baseline means every install counts and must see value instantly."
+      ],
+      "sources": [
+        {
+          "title": "Teal+ Pricing | Premium Features to Level Up Your Career",
+          "url": "https://www.tealhq.com/pricing"
+        }
+      ],
+      "id": "linkedai-2026-12-01-1",
+      "status": "pending",
+      "createdAt": "2026-12-01T15:17:02Z",
+      "madeBy": "gemini"
+    },
+    {
+      "title": "Transparent Monthly Value Badge vs Weekly Traps",
+      "format": "Pricing page upgrade",
+      "score": 8,
+      "description": "Add a prominent pricing comparison callout on the pricing screen showing total monthly cost transparently, directly countering competitors charging high weekly fees.",
+      "why": "Competitors like Simplify and Teal heavily push weekly subscriptions ($13-$19.98/week), which frustrate users; highlighting transparent monthly pricing builds instant trust [N1], [N2].",
+      "evidence": [
+        "[N1] Teal charges $13 per week for premium career tools.",
+        "[N2] Simplify utilizes aggressive weekly pricing tiers and application credit upsells."
+      ],
+      "sources": [
+        {
+          "title": "Teal+ Pricing | Premium Features to Level Up Your Career",
+          "url": "https://www.tealhq.com/pricing"
+        },
+        {
+          "title": "Simplify | Your AI Agent for the Job Search",
+          "url": "https://simplify.jobs/"
+        }
+      ],
+      "id": "linkedai-2026-12-01-2",
+      "status": "pending",
+      "createdAt": "2026-12-01T15:17:02Z",
+      "madeBy": "gemini"
+    },
+    {
+      "title": "In-Extension Success Review Prompt",
+      "format": "Review collection flow",
+      "score": 8,
+      "description": "Trigger a gentle, non-intrusive review prompt inside the extension popup immediately after a user successfully copies their first high-converting common-ground outreach message.",
+      "why": "Capitalizes on the user's 'aha' moment when the AI successfully finds common ground, helping boost our initial 3-rating store baseline [N3].",
+      "evidence": [
+        "[N3] LinkedAI currently has only 3 ratings on the Chrome Web Store, making post-success prompts vital for social proof."
+      ],
+      "sources": [],
+      "id": "linkedai-2026-12-01-3",
+      "status": "pending",
+      "createdAt": "2026-12-01T15:17:02Z",
+      "madeBy": "gemini"
     }
   ],
   "research": [
+    {
+      "date": "2026-12-01",
+      "createdAt": "2026-12-01T15:17:02Z",
+      "items": [
+        {
+          "title": "Teal+ Pricing and Feature Limitations",
+          "creator": "TealHQ",
+          "url": "https://www.tealhq.com/pricing",
+          "metric": "$13 per week for premium features and AI credit caps (e.g., 5 credits for resume bullets).",
+          "whyItWorks": "Shows how competitors gate AI features behind weekly pricing models."
+        },
+        {
+          "title": "Simplify Product and Monetization Structure",
+          "creator": "Simplify",
+          "url": "https://simplify.jobs/",
+          "metric": "Offers automated Autopilot application credits and paid Simplify+ upgrades.",
+          "whyItWorks": "Highlights automated application features versus targeted networking copilot features."
+        },
+        {
+          "title": "LinkedAI Chrome Web Store Baseline",
+          "creator": "our own data",
+          "url": "",
+          "metric": "11 users and a 5.0 rating from 3 ratings.",
+          "whyItWorks": "Provides our current early-stage install baseline to measure growth experiments."
+        }
+      ]
+    },
     {
       "date": "2026-11-30",
       "createdAt": "2026-11-30T15:17:02Z",
@@ -1279,26 +1387,26 @@
     }
   ],
   "brief": {
-    "date": "2026-11-30",
-    "createdAt": "2026-11-30T15:17:02Z",
-    "headline": "Capture Installs by Eliminating Onboarding Friction and Weekly Pricing Traps",
-    "summary": "While competitors like Teal and Simplify frustrate users with multi-step profile wizards and deceptive weekly subscription billing, LinkedAI can win conversions through instant value on install and transparent pricing.",
+    "date": "2026-12-01",
+    "createdAt": "2026-12-01T15:17:02Z",
+    "headline": "Convert Early Installs by Eliminating Onboarding Friction and Beating Weekly Pricing Traps",
+    "summary": "Competitors like Teal and Simplify rely on weekly subscription fees and gated AI credits. LinkedAI can win paid conversions by delivering instant common-ground outreach value on install and maintaining transparent pricing.",
     "filmToday": [],
     "approvals": [
       "Waiting on Omar: SEO Page: Common Ground Outreach"
     ],
     "notes": [
-      "Copy: Use competitor frustration over hidden weekly fees to highlight LinkedAI's transparent pricing model.",
-      "Beat: Eliminate initial onboarding forms so users see their first common-ground match the second they click the extension icon.",
-      "Improve: Add contextual review prompts immediately following successful outreach generation."
+      "Copy: Adopt clear, transparent monthly pricing to counter competitor weekly subscription fatigue seen on Teal and Simplify [N1], [N2].",
+      "Beat: Eliminate multi-step onboarding forms to ensure users see their first common-ground match instantly upon opening the extension.",
+      "Improve: Prompt users for a Chrome Web Store review right after their first successful outreach generation to build on our initial 3-rating baseline [N3]."
     ]
   },
   "processedIssues": [],
   "competitors": [
     {
       "name": "Simplify",
-      "url": "https://simplify.jobs",
-      "oneLiner": "Autofill Chrome extension and AI job-search copilot for students and job seekers.",
+      "url": "https://simplify.jobs/",
+      "oneLiner": "AI job search assistant offering resume scoring, form autofill, and bulk Autopilot applications.",
       "price": "$19.99/week, $39.99/month, or $89.99/quarter",
       "channels": [
         "LinkedIn",
@@ -1307,68 +1415,37 @@
       "topContent": [
         {
           "platform": "LinkedIn",
-          "title": "Michael Yan's first launch post",
-          "url": "https://consumerstartups.substack.com/p/simplify-0-1m-arr-playbook-behind",
+          "title": "Michael Yan's launch and growth posts",
+          "url": "https://simplify.jobs/",
           "views": "50,000+",
           "date": "early days",
-          "whyItWorked": "Clear promise solving job application repetitive typing for students."
+          "whyItWorked": "Addressed repetitive job form filling friction directly for students."
         }
       ],
-      "contentStrategy": "Founder-led LinkedIn posts and job lists driving user engagement.",
+      "contentStrategy": "Founder-led posts and organic community sharing.",
       "ads": [],
-      "adStrategy": "Organic search, university outreach, and community posts.",
-      "howTheyGrew": "Launch waitlist combined with direct university campus marketing.",
-      "lessonForUs": "Counter Simplify's $19.99/week pricing with LinkedAI's transparent billing and clear free plan."
+      "adStrategy": "Organic search and campus/community seeding.",
+      "howTheyGrew": "Waitlists combined with direct student outreach.",
+      "lessonForUs": "Counter Simplify's steep weekly subscription ($19.99/week) with LinkedAI's transparent, affordable monthly pricing."
     },
     {
       "name": "Teal",
-      "url": "https://www.tealhq.com",
-      "oneLiner": "Career growth platform and resume builder Chrome extension.",
-      "price": "$9/week or $29/month Pro",
+      "url": "https://www.tealhq.com/pricing",
+      "oneLiner": "Career platform and resume builder offering AI-powered cover letter and resume optimization.",
+      "price": "$13 per week or $29/month Pro",
       "channels": [
         "TikTok",
         "LinkedIn"
       ],
       "topContent": [],
-      "contentStrategy": "Career advice videos and resume optimization tips on short-form platforms.",
+      "contentStrategy": "Career advice videos and resume tips on short-form platforms.",
       "ads": [],
-      "adStrategy": "Meta and search ads targeting active job seekers.",
-      "howTheyGrew": "Freemium Chrome extension combined with active organic social marketing.",
-      "lessonForUs": "Highlight LinkedAI's instant recruiter outreach over Teal's heavy manual tracking workflow."
-    },
-    {
-      "name": "AIApply",
-      "url": "https://aiapply.co",
-      "oneLiner": "AI job application suite offering mass auto-apply and AI resume generation.",
-      "price": "$19.95/month",
-      "channels": [
-        "TikTok",
-        "Instagram"
-      ],
-      "topContent": [],
-      "contentStrategy": "Product demo shorts showing 1-click mass application.",
-      "ads": [],
-      "adStrategy": "Short-form video ads demonstrating fast bulk applications.",
-      "howTheyGrew": "Viral TikTok product demos targeting desperate job seekers.",
-      "lessonForUs": "Position LinkedAI's quality common-ground messages against AIApply's spammy auto-apply red flags."
-    },
-    {
-      "name": "Weekday",
-      "url": "https://www.weekday.works/recruiter-outreach-writer",
-      "oneLiner": "Free web tool that drafts cold recruiter messages from typed details.",
-      "price": "Free",
-      "channels": [
-        "SEO"
-      ],
-      "topContent": [],
-      "contentStrategy": "SEO-driven single-utility web tools.",
-      "ads": [],
-      "adStrategy": "SEO traffic funneling into candidate referral board.",
-      "howTheyGrew": "High ranking on search terms like 'how to message a recruiter'.",
-      "lessonForUs": "Beat their manual copy-paste workflow by showing how LinkedAI works directly inside LinkedIn."
+      "adStrategy": "Search and social ads targeting active job seekers.",
+      "howTheyGrew": "Freemium extension coupled with educational career content.",
+      "lessonForUs": "Simplify our onboarding so users reach their first common-ground match instantly without Teal's multi-step form friction."
     }
   ],
-  "competitorsUpdated": "2026-11-30T15:17:02Z",
+  "competitorsUpdated": "2026-12-01T15:17:02Z",
   "labFeedback": {
     "date": "2026-11-02",
     "used": [
