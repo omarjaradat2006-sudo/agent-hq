@@ -1,35 +1,37 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $6,284.89 since start · 51 trades · holding: OXY, TSLA, MU, AVGO, PLTR, SHOP, HLAL, SPUS",
+  "line": "Down $5,857.72 since start · 52 trades · holding: CVX, OXY, TSLA, AVGO, PLTR, SHOP, HLAL, SPUS",
   "rulesMode": "ultra",
-  "top": "Down $6,284.89 since start (-6.28%) · just holding SPY would be -2.38%",
+  "top": "Down $5,857.72 since start (-5.86%) · just holding SPY would be -2.32%",
   "up": false,
   "holding": [
-   "OXY: buy order sent, waiting to fill",
-   "TSLA: 1 shares worth $418.28, up $5.59 (trailing stop: sells if it falls 3% from its high)",
-   "MU: 1 shares worth $696.93, down $1.77 (trailing stop: sells if it falls 3% from its high)",
-   "AVGO: 24 shares worth $7,958.28, up $85.34 (trailing stop: sells if it falls 3% from its high)",
-   "PLTR: 57 shares worth $9,950.48, up $176.12 (trailing stop: sells if it falls 3% from its high)",
-   "SHOP: 45 shares worth $6,082.65, down $5.85 (trailing stop: sells if it falls 3% from its high)",
-   "HLAL: 274 shares worth $18,558.05, up $95.93 (sells at $95.69 or stops at $57.41)",
-   "SPUS: 318 shares worth $17,588.58, up $111.30 (sells at $82.48 or stops at $49.49)"
+   "CVX: 3 shares worth $644.28, up $2.52 (trailing stop: sells if it falls 3% from its high)",
+   "OXY: 160 shares worth $8,995.20, down $4.80 (trailing stop: sells if it falls 3% from its high)",
+   "TSLA: 1 shares worth $419.75, up $7.06 (trailing stop: sells if it falls 3% from its high)",
+   "AVGO: 24 shares worth $8,077.20, up $204.26 (trailing stop: sells if it falls 3% from its high)",
+   "PLTR: 57 shares worth $10,119.78, up $345.42 (trailing stop: sells if it falls 3% from its high)",
+   "SHOP: 45 shares worth $6,151.95, up $63.45 (trailing stop: sells if it falls 3% from its high)",
+   "HLAL: 274 shares worth $18,618.30, up $156.18 (sells at $95.69 or stops at $57.41)",
+   "SPUS: 318 shares worth $17,591.76, up $114.48 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
+   "Bought CVX after the news: Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns.",
    "Bought OXY after the news: Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East.",
+   "Sold MU (trailing stop hit (-0.9%)): lost $6.40.",
    "Sold AMZN (bad news: Amazon shares slip after announcing a $13 billion convertible senior notes offer): lost $41.65.",
-   "Scanned the news 40 times today: read 3879 headlines, found 110 that could move a stock or coin it's allowed to trade.",
-   "Passed on AVGO, OXY, PLTR, SHOP: already holding it.",
-   "Passed on AMD, CRWD, MDT, NVDA: already $70,242 invested (max 75% of $93,717).",
-   "Passed on CRWD, CVX, META: already $70,230 invested (max 75% of $93,705).",
-   "Passed on AMZN, CVX, XOM: already $70,224 invested (max 75% of $93,699).",
-   "Safety rules that stepped in: bad news exit (x1), stock entry window (x41), one position per asset (x10), cash only no margin (x1), max invested (x29)."
+   "Scanned the news 49 times today: read 4071 headlines, found 113 that could move a stock or coin it's allowed to trade.",
+   "Passed on AVGO, CVX, OXY, PLTR, SHOP: already holding it.",
+   "Passed on AEM, CRWD, CVX, MDT, NVDA: already $70,601 invested (max 75% of $94,076).",
+   "Passed on AMD, CRWD, MDT, NVDA, XOM: already $70,643 invested (max 75% of $94,118).",
+   "Passed on AEM, AMD, CRWD, NVDA, QCOM: already $70,334 invested (max 75% of $93,860).",
+   "Safety rules that stepped in: bad news exit (x1), stock entry window (x41), one position per asset (x107), cash only no margin (x3), max invested (x254), trailing stop (x1)."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-01T14:43:16Z"
+  "lastScan": "2026-12-01T15:31:04Z"
  },
  "hired": true,
- "updatedAt": "2026-12-01T14:43:32Z",
+ "updatedAt": "2026-12-01T15:31:19Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -37,8 +39,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 211 new headlines/posts, 2 market-moving stories",
-   "lastRun": "2026-12-01T14:38:11Z"
+   "doing": "Read 4 new headlines/posts, 0 market-moving stories",
+   "lastRun": "2026-12-01T15:31:06Z"
   },
   {
    "id": "analyst",
@@ -68,17 +70,17 @@
    "id": "risk",
    "name": "Risk Officer",
    "role": "Hard limits, stop-losses, kill switch",
-   "status": "ok",
-   "doing": "Trailing stop for TSLA placed on Alpaca: sells if it falls 3% from its high",
-   "lastRun": "2026-11-30T19:05:19Z"
+   "status": "working",
+   "doing": "Trailing stop for CVX placed on Alpaca: sells if it falls 3% from its high",
+   "lastRun": "2026-12-01T15:20:27Z"
   },
   {
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
    "status": "working",
-   "doing": "Order for SLB failed: not enough cash for one share",
-   "lastRun": "2026-12-01T14:43:25Z"
+   "doing": "Bought 3 CVX at $213.92 (stop $207.62, target $226.88)",
+   "lastRun": "2026-12-01T15:20:27Z"
   },
   {
    "id": "coins",
@@ -98,6 +100,96 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-01T15:31:06Z",
+   "agent": "News Scout",
+   "msg": "Read 4 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T15:25:50Z",
+   "agent": "News Scout",
+   "msg": "Read 52 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T15:20:30Z",
+   "agent": "News Scout",
+   "msg": "Read 6 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T15:20:27Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for CVX placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-12-01T15:20:27Z",
+   "agent": "Trader",
+   "msg": "Bought 3 CVX at $213.92 (stop $207.62, target $226.88)"
+  },
+  {
+   "t": "2026-12-01T15:15:20Z",
+   "agent": "Trader",
+   "msg": "Order for COP failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-12-01T15:15:20Z",
+   "agent": "Trader",
+   "msg": "Order for COP failed: not enough cash for one share"
+  },
+  {
+   "t": "2026-12-01T15:15:19Z",
+   "agent": "Trader",
+   "msg": "BUY CVX: Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten g | volume 1.6x normal, price +0.93% since the news | TradingAgents not used (ultra mode)"
+  },
+  {
+   "t": "2026-12-01T15:15:13Z",
+   "agent": "News Scout",
+   "msg": "Read 9 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T15:15:10Z",
+   "agent": "Trader",
+   "msg": "Closed MU: trailing stop hit (-0.9%), -0.92% ($-6.40)"
+  },
+  {
+   "t": "2026-12-01T15:09:54Z",
+   "agent": "News Scout",
+   "msg": "Read 58 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T15:04:33Z",
+   "agent": "News Scout",
+   "msg": "Read 8 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T14:59:16Z",
+   "agent": "News Scout",
+   "msg": "Read 2 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T14:53:58Z",
+   "agent": "News Scout",
+   "msg": "Read 49 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T14:48:37Z",
+   "agent": "News Scout",
+   "msg": "Read 4 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-01T14:48:34Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for OXY placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-12-01T14:48:34Z",
+   "agent": "Trader",
+   "msg": "Bought 160 OXY at $56.25 (stop $54.53, target $59.59)"
+  },
+  {
+   "t": "2026-12-01T14:43:34Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-01T14:43:25Z",
    "agent": "Trader",
@@ -757,118 +849,28 @@
    "t": "2026-11-30T18:03:55Z",
    "agent": "News Scout",
    "msg": "Read 25 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:58:50Z",
-   "agent": "News Scout",
-   "msg": "Read 1 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:53:45Z",
-   "agent": "News Scout",
-   "msg": "Read 41 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:43:34Z",
-   "agent": "News Scout",
-   "msg": "Read 12 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:38:29Z",
-   "agent": "News Scout",
-   "msg": "Read 37 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:33:20Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:28:15Z",
-   "agent": "News Scout",
-   "msg": "Read 4 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:23:10Z",
-   "agent": "News Scout",
-   "msg": "Read 47 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:18:00Z",
-   "agent": "News Scout",
-   "msg": "Read 6 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:12:56Z",
-   "agent": "News Scout",
-   "msg": "Read 9 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:07:51Z",
-   "agent": "News Scout",
-   "msg": "Read 78 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T17:02:42Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-11-30T17:02:39Z",
-   "agent": "News Scout",
-   "msg": "Read 25 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T16:57:34Z",
-   "agent": "News Scout",
-   "msg": "Read 6 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-11-30T16:57:30Z",
-   "agent": "Risk Officer",
-   "msg": "Trailing stop for NVDA placed on Alpaca: sells if it falls 3% from its high"
-  },
-  {
-   "t": "2026-11-30T16:57:30Z",
-   "agent": "Trader",
-   "msg": "Bought 61 NVDA at $150.31 (stop $145.79, target $159.32)"
-  },
-  {
-   "t": "2026-11-30T16:52:28Z",
-   "agent": "Trader",
-   "msg": "Order for AVGO failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-11-30T16:52:28Z",
-   "agent": "Trader",
-   "msg": "BUY NVDA: CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs dep | volume 0.4x normal, price +2.32% since the news | TradingAgents not used (ultra mode)"
-  },
-  {
-   "t": "2026-11-30T16:52:28Z",
-   "agent": "Trader",
-   "msg": "Closed CVX: bad news: Oil stocks face ongoing pressure as crude prices experience a significant monthl, +0.04% ($+3.44)"
   }
  ],
  "brief": {
   "date": "Tue Dec 1",
-  "createdAt": "2026-12-01T14:43:32Z",
-  "headline": "Paper account +$439 today (+0.47%), -6.28% total vs SPY -2.38% · 8 open",
-  "summary": "1 trade(s) closed today, 14/43 winners overall. TradingAgents checks used today: 0/5.",
+  "createdAt": "2026-12-01T15:31:19Z",
+  "headline": "Paper account +$866 today (+0.93%), -5.86% total vs SPY -2.32% · 8 open",
+  "summary": "2 trade(s) closed today, 14/44 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 93715.11,
-  "cash": 23475.06,
+  "equity": 94142.28,
+  "cash": 23525.6,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": 439.32,
-  "dayPct": 0.47,
-  "totalPnl": -6284.89,
-  "totalPct": -6.28,
-  "spyPct": -2.38,
-  "vsSpyPct": -3.91
+  "dayPnl": 866.49,
+  "dayPct": 0.93,
+  "totalPnl": -5857.72,
+  "totalPct": -5.86,
+  "spyPct": -2.32,
+  "vsSpyPct": -3.54
  },
  "status": {
   "killed": false,
@@ -876,7 +878,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-01T14:38:06Z",
+   "at": "2026-12-01T15:25:48Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -884,13 +886,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-01T14:38:06Z",
-    "tickers": 43,
+    "at": "2026-12-01T15:25:48Z",
+    "tickers": 14,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-01T14:38:07Z",
+    "at": "2026-12-01T15:25:49Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -904,17 +906,133 @@
  },
  "positions": [
   {
+   "id": "ahq-CVX-20261201151519",
+   "symbol": "CVX",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "cdf03fe7-0505-48fb-adba-24cb85eeec63",
+   "qty": 3,
+   "cost": 642.12,
+   "estPrice": 214.04,
+   "entryPrice": 213.92,
+   "stop": 207.62,
+   "target": null,
+   "openedAt": "2026-12-01T15:15:19Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns.",
+    "category": "war_escalation",
+    "sources": [
+     {
+      "publisher": "Al Jazeera",
+      "title": "Houthis attack Saudi gas station as fighting in Yemen displaces 370,000",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOWJ2WTVkMDdTRG1HMjEtUHA0cFpSYXp6Tkxjb2d6Mk5ocjN4UzZHMFdOc0JPZUcwLWVjeFFidnFzT0dmS1A1N2N2LTVUd2NoeHVrSVdzcUVhREtYaHNNWnZSRUpVbDJrYlp2bUNQWWhTUDFYQ0JNTGtxeG1oLVdEWXlSSUl2ak1RTTI5Wm42QXBac0ZnSW9ZYlBFTlBUaU1nUWhkUFk5VmV0aEF4X2U4dNIBtgFBVV95cUxQOTdkM1pkRWVrWDJHYTBJeGxidGdEMFQ5eExYMVl3WWJLY2otZXdXY0FmOVRzUUgwUlVMVjdsZHdDNEVyMm5mOU5lVkc2Y0ZzWVhIR0toWWpIdFR4TkJCZ2pMWTg5V2dHOTBuS0JaMmZYWlRQRjgtZ25VVTNESlZXSzRzN3FkN2NFRVZXMHlmdDNyQS1zZnpiVFM3Q2p6RUNpc2VIM2xCd3B6eTJoSkxQb1VaanZxUQ?oc=5"
+     },
+     {
+      "publisher": "Traders Union",
+      "title": "Strait of Hormuz attacks intensify as shipping risks rise and war threat persists",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPS2NweHBIM0s5cTVYVV9kd2JNS2gwYTl2WUJybzN0Q0Fqb0VkZXJzYnpyWHVSV1hpZi0xal9tQncwR2hGUGhDRVJpN1pmaVBZd2tYbHJ2cGRiYmgwYVpEbGc0UGktQXhWVWlhNzVUYjEtVks0Ymo4dHRfeTdQMGVKbTAyRXlXbXJkdTJkQUtVTU1DdTVTemdUZ1o3NHFWdw?oc=5"
+     },
+     {
+      "publisher": "Aaj English TV",
+      "title": "Saudi Arabia thwarts fresh Houthi missile, drone attacks",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVmtPUE9pNU5CU2hiNDR3TlZtbmIxR25TVjhlbHlEd09LMUZNb3hmOUhWRnVNdndEVEZ6VGRmcUhvM0s5NDQzNXl2S1k4aU5leUs4bDVzXzUzSHNhRlFkVzliVmJWVlV3dWdtU3o3dGlSSEdscERfbHdFMWMwMm8xM0VMZ3ZMdjhIWUdRSThHUTFJUlV6c3l6WtIBU0FVX3lxTE8zWVJJbVo3bkFZYWg0UmJzUDBRazFURzJ5SGpfMWRhck04TGx1TzNKV0xuMmhZek1rVUp1Wm9jenBrajY0dDhMZFd4eVBpWFVNSkE0?oc=5"
+     },
+     {
+      "publisher": "Arab News",
+      "title": "Houthi drone attack sparks fire at Saudi gas plant",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRGc0UHEwSjZfVEVTa1N1Y3J5NG1LcmZJOXkyWmo3XzlfRjZFUmxHdm9EQS1vd1paUjhTcU9LQ2xSMWpwMlFXUHJ1TmhoTVh0ZnRVSE1hS1FENjBydmNSOEZmcXFQNFowa1NDMXZCTkdjRWZlRTVXeENxQ0FGbUNqZTJNZnFZWUtYM3F0OFExdDRsUGtVRzZidlpzakU?oc=5"
+     },
+     {
+      "publisher": "Traders Union",
+      "title": "Saudi coalition intercepts Houthi missiles toward Riyadh as regional conflict lifts oil risk",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdm0xSzYwTzJDNk9HeHhDRmVnU2luLU5fR1dLVFJtdmtDUlM2by1LTjhWTzZiUnFxZHlSSUZCWnhmLXVGb2gyQjBpbWpFbTFad0tiSnVfNGxUWHhoTlp5dmQzQ2RUUUVFZ2NqcTFjYWlOUDBIQm9UYjhhQkpCTWQ3ZWdoYzM5Q25hczJHTzNtYnktTGdaRkhjRFhZYlIwQ0NMWHNfWGlR?oc=5"
+     },
+     {
+      "publisher": "FlipItMoney",
+      "title": "Brent crude hits $91 amid rising Houthi attacks linked to Iran",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNLWVqODZxVHZfNzJRZXQweE9TbzZSSVJzUUk0TFp2LUQ5R2VXbmxSVW96R0pYQ1VsR0pDR2x3aE13SlJLS2lHMWFFdXNpLXRDS2RZbnhkX3ZYWE1hdzdnTGRac0YwQWk2eDA0bVp5XzUtdFpBUVpyZkVySnJmWTFhQktqLU4wWTFNWWpudFZLOHNIdw?oc=5"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Escalating geopolitical conflict near Hormuz pushes oil and gas company stocks higher.",
+    "confidence": 0.85,
+    "confirmation": "volume 1.6x normal, price +0.93% since the news",
+    "rvol": 1.62,
+    "movePct": 0.93,
+    "publishers": [
+     "ABNA English",
+     "ASHARQ AL-AWSAT English",
+     "Aaj English TV",
+     "Al Jazeera",
+     "Anadolu Ajansı",
+     "Arab News",
+     "Arise News",
+     "AsiaOne.com",
+     "AzerNews",
+     "Bhaskar English",
+     "BigGo Finance",
+     "Breakingthenews.net",
+     "Construction World",
+     "Crude Oil Prices Today | OilPrice.com",
+     "Daily Mirror - Sri Lanka",
+     "Daily Observer",
+     "Demócrata",
+     "FXStreet",
+     "Finimize",
+     "FlipItMoney",
+     "France 24",
+     "Free Press Kashmir",
+     "Hindustan Times",
+     "Investing.com",
+     "Investing.com India",
+     "KLSE Screener",
+     "Latest news from Azerbaijan",
+     "MM News",
+     "Mehr News Agency",
+     "Moneycontrol.com",
+     "Moneyweb",
+     "NewsRadio 740 KTRH",
+     "Oil & Gas Middle East",
+     "People Daily",
+     "Quantum Commodity Intelligence",
+     "RTL Today",
+     "Rolling Out",
+     "Rudaw",
+     "The Straits Times",
+     "The Times of India",
+     "Traders Union",
+     "TradingPedia",
+     "WE News English",
+     "WSJ",
+     "Wisevoter",
+     "Yahoo",
+     "grafa.com",
+     "www.tokenpost.com",
+     "شفق نيوز",
+     "صحيفة سبق الإلكترونية",
+     "联合早报"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "f287be52-44ee-4cdb-bc77-e18c82193094",
+   "lastPrice": 214.745,
+   "unrealizedPct": 0.39
+  },
+  {
    "id": "ahq-OXY-20261201144324",
    "symbol": "OXY",
    "asset": "stock",
-   "status": "pending",
+   "status": "open",
    "entryOrderId": "673f01f5-1bbd-456e-90bc-70137f10a03c",
    "qty": 160,
    "cost": 8995.2,
    "estPrice": 56.22,
-   "entryPrice": 56.22,
+   "entryPrice": 56.25,
    "stop": 54.53,
-   "target": 59.59,
+   "target": null,
    "openedAt": "2026-12-01T14:43:24Z",
    "trail": 3.0,
    "news": {
@@ -1000,7 +1118,10 @@
     ],
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
-   }
+   },
+   "stopOrderId": "2d73a238-2f13-43ac-9b26-d51bda108366",
+   "lastPrice": 56.215,
+   "unrealizedPct": -0.06
   },
   {
    "id": "ahq-TSLA-20261130190014",
@@ -1040,49 +1161,8 @@
     "taSummary": ""
    },
    "stopOrderId": "87d27faa-47f3-4127-ba36-aa4fa7341f11",
-   "lastPrice": 416.36,
-   "unrealizedPct": 0.89
-  },
-  {
-   "id": "ahq-MU-20261130182429",
-   "symbol": "MU",
-   "asset": "stock",
-   "status": "open",
-   "entryOrderId": "dd79e628-e4be-4fc3-b5ca-b45b50f5a474",
-   "qty": 1,
-   "cost": 698.78,
-   "estPrice": 698.78,
-   "entryPrice": 698.7,
-   "stop": 677.82,
-   "target": null,
-   "openedAt": "2026-11-30T18:24:29Z",
-   "trail": 3.0,
-   "news": {
-    "summary": "Micron stock gains following a surge in South Korea that boosted memory chipmakers.",
-    "category": "contract",
-    "sources": [
-     {
-      "publisher": "Yahoo Finance",
-      "title": "Why Micron Stock Is Gaining Today",
-      "url": "https://www.fool.com/investing/2026/11/30/why-micron-stock-is-gaining-today/?.tsrc=rss"
-     }
-    ]
-   },
-   "reason": {
-    "triage": "Positive momentum and surge in memory chip demand",
-    "confidence": 0.75,
-    "confirmation": "volume 1.6x normal, price +0.04% since the news",
-    "rvol": 1.62,
-    "movePct": 0.04,
-    "publishers": [
-     "Yahoo Finance"
-    ],
-    "tradingAgents": "not used (ultra mode)",
-    "taSummary": ""
-   },
-   "stopOrderId": "687af534-a05d-4f57-88a6-67c6ddb23a4a",
-   "lastPrice": 696.7,
-   "unrealizedPct": -0.29
+   "lastPrice": 419.0885,
+   "unrealizedPct": 1.55
   },
   {
    "id": "ahq-AVGO-20261130181413",
@@ -1122,8 +1202,8 @@
     "taSummary": ""
    },
    "stopOrderId": "baf17e33-7dba-4ba7-9bb4-d08c2ef157fb",
-   "lastPrice": 331.29,
-   "unrealizedPct": 0.99
+   "lastPrice": 336.24,
+   "unrealizedPct": 2.5
   },
   {
    "id": "ahq-PLTR-20261130160614",
@@ -1181,8 +1261,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 174.595,
-   "unrealizedPct": 1.82
+   "lastPrice": 177.645,
+   "unrealizedPct": 3.6
   },
   {
    "id": "ahq-SHOP-20261130154540",
@@ -1222,8 +1302,8 @@
     "taSummary": ""
    },
    "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 135.47,
-   "unrealizedPct": 0.13
+   "lastPrice": 136.71,
+   "unrealizedPct": 1.04
   },
   {
    "id": "ahq-core-HLAL-20261130144415",
@@ -1251,8 +1331,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.7301,
-   "unrealizedPct": 0.52
+   "lastPrice": 67.95,
+   "unrealizedPct": 0.85
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -1280,8 +1360,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.28,
-   "unrealizedPct": 0.58
+   "lastPrice": 55.32,
+   "unrealizedPct": 0.66
   }
  ],
  "charts": {
@@ -1562,6 +1642,46 @@
     [
      "2026-12-01T14:40:00Z",
      93777.76
+    ],
+    [
+     "2026-12-01T14:45:00Z",
+     93894.83
+    ],
+    [
+     "2026-12-01T14:50:00Z",
+     94182.66
+    ],
+    [
+     "2026-12-01T14:55:00Z",
+     94263.16
+    ],
+    [
+     "2026-12-01T15:00:00Z",
+     94355.91
+    ],
+    [
+     "2026-12-01T15:05:00Z",
+     94152.91
+    ],
+    [
+     "2026-12-01T15:10:00Z",
+     94071.82
+    ],
+    [
+     "2026-12-01T15:15:00Z",
+     93917.16
+    ],
+    [
+     "2026-12-01T15:20:00Z",
+     94009.65
+    ],
+    [
+     "2026-12-01T15:25:00Z",
+     94040.95
+    ],
+    [
+     "2026-12-01T15:30:00Z",
+     94078.6
     ]
    ],
    "1W": [
@@ -2387,11 +2507,156 @@
     ],
     [
      "2026-12-01T14:30:00Z",
-     93674.0
+     93699.44
+    ],
+    [
+     "2026-12-01T14:45:00Z",
+     93894.83
+    ],
+    [
+     "2026-12-01T15:00:00Z",
+     94366.87
+    ],
+    [
+     "2026-12-01T15:15:00Z",
+     93917.16
+    ],
+    [
+     "2026-12-01T15:30:00Z",
+     94078.6
     ]
    ]
   },
   "holdings": {
+   "CVX": {
+    "bars": [
+     [
+      "2026-11-30T14:30:00Z",
+      214.655
+     ],
+     [
+      "2026-11-30T14:45:00Z",
+      214.28
+     ],
+     [
+      "2026-11-30T15:00:00Z",
+      213.48
+     ],
+     [
+      "2026-11-30T15:15:00Z",
+      213.06
+     ],
+     [
+      "2026-11-30T15:30:00Z",
+      213.125
+     ],
+     [
+      "2026-11-30T15:45:00Z",
+      213.42
+     ],
+     [
+      "2026-11-30T16:00:00Z",
+      213.27
+     ],
+     [
+      "2026-11-30T16:15:00Z",
+      213.605
+     ],
+     [
+      "2026-11-30T16:30:00Z",
+      213.385
+     ],
+     [
+      "2026-11-30T16:45:00Z",
+      213.13
+     ],
+     [
+      "2026-11-30T17:00:00Z",
+      213.345
+     ],
+     [
+      "2026-11-30T17:15:00Z",
+      213.54
+     ],
+     [
+      "2026-11-30T17:30:00Z",
+      213.445
+     ],
+     [
+      "2026-11-30T17:45:00Z",
+      213.38
+     ],
+     [
+      "2026-11-30T18:00:00Z",
+      213.325
+     ],
+     [
+      "2026-11-30T18:15:00Z",
+      213.32
+     ],
+     [
+      "2026-11-30T18:30:00Z",
+      213.15
+     ],
+     [
+      "2026-11-30T18:45:00Z",
+      213.4
+     ],
+     [
+      "2026-11-30T19:00:00Z",
+      213.515
+     ],
+     [
+      "2026-11-30T19:15:00Z",
+      212.93
+     ],
+     [
+      "2026-11-30T19:30:00Z",
+      212.395
+     ],
+     [
+      "2026-11-30T19:45:00Z",
+      212.91
+     ],
+     [
+      "2026-11-30T20:00:00Z",
+      213.34
+     ],
+     [
+      "2026-11-30T20:15:00Z",
+      213.575
+     ],
+     [
+      "2026-11-30T20:30:00Z",
+      213.365
+     ],
+     [
+      "2026-11-30T20:45:00Z",
+      212.075
+     ],
+     [
+      "2026-12-01T14:30:00Z",
+      215.15
+     ],
+     [
+      "2026-12-01T14:45:00Z",
+      213.69
+     ],
+     [
+      "2026-12-01T15:00:00Z",
+      214.04
+     ],
+     [
+      "2026-12-01T15:15:00Z",
+      214.65
+     ]
+    ],
+    "entry": 213.92,
+    "stop": 207.62,
+    "target": null,
+    "openedAt": "2026-12-01T15:15:19Z",
+    "qty": 3
+   },
    "OXY": {
     "bars": [
      [
@@ -2500,12 +2765,28 @@
      ],
      [
       "2026-12-01T14:30:00Z",
-      56.36
+      56.25
+     ],
+     [
+      "2026-12-01T14:45:00Z",
+      56.17
+     ],
+     [
+      "2026-12-01T15:00:00Z",
+      56.11
+     ],
+     [
+      "2026-12-01T15:15:00Z",
+      56.16
+     ],
+     [
+      "2026-12-01T15:30:00Z",
+      56.235
      ]
     ],
-    "entry": 56.22,
+    "entry": 56.25,
     "stop": 54.53,
-    "target": 59.59,
+    "target": null,
     "openedAt": "2026-12-01T14:43:24Z",
     "qty": 160
    },
@@ -2661,194 +2942,29 @@
      ],
      [
       "2026-12-01T14:30:00Z",
-      416.22
+      418.55
+     ],
+     [
+      "2026-12-01T14:45:00Z",
+      418.54
+     ],
+     [
+      "2026-12-01T15:00:00Z",
+      418.63
+     ],
+     [
+      "2026-12-01T15:15:00Z",
+      418.7
+     ],
+     [
+      "2026-12-01T15:30:00Z",
+      418.76
      ]
     ],
     "entry": 412.69,
     "stop": 400.25,
     "target": null,
     "openedAt": "2026-11-30T19:00:14Z",
-    "qty": 1
-   },
-   "MU": {
-    "bars": [
-     [
-      "2026-11-30T13:00:00Z",
-      678.4
-     ],
-     [
-      "2026-11-30T13:15:00Z",
-      675.11
-     ],
-     [
-      "2026-11-30T13:30:00Z",
-      673.1
-     ],
-     [
-      "2026-11-30T13:45:00Z",
-      673.18
-     ],
-     [
-      "2026-11-30T14:00:00Z",
-      668.2
-     ],
-     [
-      "2026-11-30T14:15:00Z",
-      677.18
-     ],
-     [
-      "2026-11-30T14:30:00Z",
-      687.5
-     ],
-     [
-      "2026-11-30T14:45:00Z",
-      687.67
-     ],
-     [
-      "2026-11-30T15:00:00Z",
-      687.09
-     ],
-     [
-      "2026-11-30T15:15:00Z",
-      682.63
-     ],
-     [
-      "2026-11-30T15:30:00Z",
-      686.52
-     ],
-     [
-      "2026-11-30T15:45:00Z",
-      686.48
-     ],
-     [
-      "2026-11-30T16:00:00Z",
-      692.005
-     ],
-     [
-      "2026-11-30T16:15:00Z",
-      686.79
-     ],
-     [
-      "2026-11-30T16:30:00Z",
-      688.88
-     ],
-     [
-      "2026-11-30T16:45:00Z",
-      692.58
-     ],
-     [
-      "2026-11-30T17:00:00Z",
-      697.29
-     ],
-     [
-      "2026-11-30T17:15:00Z",
-      698.03
-     ],
-     [
-      "2026-11-30T17:30:00Z",
-      698.22
-     ],
-     [
-      "2026-11-30T17:45:00Z",
-      702.38
-     ],
-     [
-      "2026-11-30T18:00:00Z",
-      698.24
-     ],
-     [
-      "2026-11-30T18:15:00Z",
-      697.625
-     ],
-     [
-      "2026-11-30T18:30:00Z",
-      698.53
-     ],
-     [
-      "2026-11-30T18:45:00Z",
-      696.29
-     ],
-     [
-      "2026-11-30T19:00:00Z",
-      700.195
-     ],
-     [
-      "2026-11-30T19:15:00Z",
-      700.43
-     ],
-     [
-      "2026-11-30T19:30:00Z",
-      702.405
-     ],
-     [
-      "2026-11-30T19:45:00Z",
-      697.84
-     ],
-     [
-      "2026-11-30T20:00:00Z",
-      696.73
-     ],
-     [
-      "2026-11-30T20:15:00Z",
-      695.995
-     ],
-     [
-      "2026-11-30T20:30:00Z",
-      698.0
-     ],
-     [
-      "2026-11-30T20:45:00Z",
-      690.34
-     ],
-     [
-      "2026-11-30T21:00:00Z",
-      688.37
-     ],
-     [
-      "2026-11-30T21:15:00Z",
-      689.78
-     ],
-     [
-      "2026-11-30T21:30:00Z",
-      689.18
-     ],
-     [
-      "2026-11-30T21:45:00Z",
-      688.79
-     ],
-     [
-      "2026-12-01T13:00:00Z",
-      705.9
-     ],
-     [
-      "2026-12-01T13:15:00Z",
-      703.94
-     ],
-     [
-      "2026-12-01T13:30:00Z",
-      701.37
-     ],
-     [
-      "2026-12-01T13:45:00Z",
-      699.95
-     ],
-     [
-      "2026-12-01T14:00:00Z",
-      698.78
-     ],
-     [
-      "2026-12-01T14:15:00Z",
-      708.91
-     ],
-     [
-      "2026-12-01T14:30:00Z",
-      696.515
-     ]
-    ],
-    "entry": 698.7,
-    "stop": 677.82,
-    "target": null,
-    "openedAt": "2026-11-30T18:24:29Z",
     "qty": 1
    },
    "AVGO": {
@@ -2983,7 +3099,23 @@
      ],
      [
       "2026-12-01T14:30:00Z",
-      331.35
+      333.15
+     ],
+     [
+      "2026-12-01T14:45:00Z",
+      337.15
+     ],
+     [
+      "2026-12-01T15:00:00Z",
+      334.18
+     ],
+     [
+      "2026-12-01T15:15:00Z",
+      335.91
+     ],
+     [
+      "2026-12-01T15:30:00Z",
+      336.25
      ]
     ],
     "entry": 328.039167,
@@ -3112,7 +3244,23 @@
      ],
      [
       "2026-12-01T14:30:00Z",
-      174.72
+      175.98
+     ],
+     [
+      "2026-12-01T14:45:00Z",
+      178.11
+     ],
+     [
+      "2026-12-01T15:00:00Z",
+      176.32
+     ],
+     [
+      "2026-12-01T15:15:00Z",
+      177.475
+     ],
+     [
+      "2026-12-01T15:30:00Z",
+      177.67
      ]
     ],
     "entry": 171.48,
@@ -3233,7 +3381,23 @@
      ],
      [
       "2026-12-01T14:30:00Z",
-      135.89
+      135.48
+     ],
+     [
+      "2026-12-01T14:45:00Z",
+      138.295
+     ],
+     [
+      "2026-12-01T15:00:00Z",
+      136.29
+     ],
+     [
+      "2026-12-01T15:15:00Z",
+      136.26
+     ],
+     [
+      "2026-12-01T15:30:00Z",
+      136.66
      ]
     ],
     "entry": 135.3,
@@ -3316,6 +3480,18 @@
      [
       "2026-12-01T14:30:00Z",
       55.32
+     ],
+     [
+      "2026-12-01T14:45:00Z",
+      55.38
+     ],
+     [
+      "2026-12-01T15:15:00Z",
+      55.27
+     ],
+     [
+      "2026-12-01T15:30:00Z",
+      55.31
      ]
     ],
     "entry": 54.96,
@@ -3645,7 +3821,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-01T14:35:23Z",
+  "updatedAt": "2026-12-01T15:05:23Z",
   "startedAt": "2026-11-25T21:57:13Z",
   "endsAt": "2026-12-02T21:57:13Z",
   "done": false,
@@ -5178,17 +5354,133 @@
  },
  "trades": [
   {
+   "id": "ahq-CVX-20261201151519",
+   "symbol": "CVX",
+   "asset": "stock",
+   "status": "open",
+   "entryOrderId": "cdf03fe7-0505-48fb-adba-24cb85eeec63",
+   "qty": 3,
+   "cost": 642.12,
+   "estPrice": 214.04,
+   "entryPrice": 213.92,
+   "stop": 207.62,
+   "target": null,
+   "openedAt": "2026-12-01T15:15:19Z",
+   "trail": 3.0,
+   "news": {
+    "summary": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns.",
+    "category": "war_escalation",
+    "sources": [
+     {
+      "publisher": "Al Jazeera",
+      "title": "Houthis attack Saudi gas station as fighting in Yemen displaces 370,000",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOWJ2WTVkMDdTRG1HMjEtUHA0cFpSYXp6Tkxjb2d6Mk5ocjN4UzZHMFdOc0JPZUcwLWVjeFFidnFzT0dmS1A1N2N2LTVUd2NoeHVrSVdzcUVhREtYaHNNWnZSRUpVbDJrYlp2bUNQWWhTUDFYQ0JNTGtxeG1oLVdEWXlSSUl2ak1RTTI5Wm42QXBac0ZnSW9ZYlBFTlBUaU1nUWhkUFk5VmV0aEF4X2U4dNIBtgFBVV95cUxQOTdkM1pkRWVrWDJHYTBJeGxidGdEMFQ5eExYMVl3WWJLY2otZXdXY0FmOVRzUUgwUlVMVjdsZHdDNEVyMm5mOU5lVkc2Y0ZzWVhIR0toWWpIdFR4TkJCZ2pMWTg5V2dHOTBuS0JaMmZYWlRQRjgtZ25VVTNESlZXSzRzN3FkN2NFRVZXMHlmdDNyQS1zZnpiVFM3Q2p6RUNpc2VIM2xCd3B6eTJoSkxQb1VaanZxUQ?oc=5"
+     },
+     {
+      "publisher": "Traders Union",
+      "title": "Strait of Hormuz attacks intensify as shipping risks rise and war threat persists",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPS2NweHBIM0s5cTVYVV9kd2JNS2gwYTl2WUJybzN0Q0Fqb0VkZXJzYnpyWHVSV1hpZi0xal9tQncwR2hGUGhDRVJpN1pmaVBZd2tYbHJ2cGRiYmgwYVpEbGc0UGktQXhWVWlhNzVUYjEtVks0Ymo4dHRfeTdQMGVKbTAyRXlXbXJkdTJkQUtVTU1DdTVTemdUZ1o3NHFWdw?oc=5"
+     },
+     {
+      "publisher": "Aaj English TV",
+      "title": "Saudi Arabia thwarts fresh Houthi missile, drone attacks",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVmtPUE9pNU5CU2hiNDR3TlZtbmIxR25TVjhlbHlEd09LMUZNb3hmOUhWRnVNdndEVEZ6VGRmcUhvM0s5NDQzNXl2S1k4aU5leUs4bDVzXzUzSHNhRlFkVzliVmJWVlV3dWdtU3o3dGlSSEdscERfbHdFMWMwMm8xM0VMZ3ZMdjhIWUdRSThHUTFJUlV6c3l6WtIBU0FVX3lxTE8zWVJJbVo3bkFZYWg0UmJzUDBRazFURzJ5SGpfMWRhck04TGx1TzNKV0xuMmhZek1rVUp1Wm9jenBrajY0dDhMZFd4eVBpWFVNSkE0?oc=5"
+     },
+     {
+      "publisher": "Arab News",
+      "title": "Houthi drone attack sparks fire at Saudi gas plant",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRGc0UHEwSjZfVEVTa1N1Y3J5NG1LcmZJOXkyWmo3XzlfRjZFUmxHdm9EQS1vd1paUjhTcU9LQ2xSMWpwMlFXUHJ1TmhoTVh0ZnRVSE1hS1FENjBydmNSOEZmcXFQNFowa1NDMXZCTkdjRWZlRTVXeENxQ0FGbUNqZTJNZnFZWUtYM3F0OFExdDRsUGtVRzZidlpzakU?oc=5"
+     },
+     {
+      "publisher": "Traders Union",
+      "title": "Saudi coalition intercepts Houthi missiles toward Riyadh as regional conflict lifts oil risk",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdm0xSzYwTzJDNk9HeHhDRmVnU2luLU5fR1dLVFJtdmtDUlM2by1LTjhWTzZiUnFxZHlSSUZCWnhmLXVGb2gyQjBpbWpFbTFad0tiSnVfNGxUWHhoTlp5dmQzQ2RUUUVFZ2NqcTFjYWlOUDBIQm9UYjhhQkpCTWQ3ZWdoYzM5Q25hczJHTzNtYnktTGdaRkhjRFhZYlIwQ0NMWHNfWGlR?oc=5"
+     },
+     {
+      "publisher": "FlipItMoney",
+      "title": "Brent crude hits $91 amid rising Houthi attacks linked to Iran",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNLWVqODZxVHZfNzJRZXQweE9TbzZSSVJzUUk0TFp2LUQ5R2VXbmxSVW96R0pYQ1VsR0pDR2x3aE13SlJLS2lHMWFFdXNpLXRDS2RZbnhkX3ZYWE1hdzdnTGRac0YwQWk2eDA0bVp5XzUtdFpBUVpyZkVySnJmWTFhQktqLU4wWTFNWWpudFZLOHNIdw?oc=5"
+     }
+    ]
+   },
+   "reason": {
+    "triage": "Escalating geopolitical conflict near Hormuz pushes oil and gas company stocks higher.",
+    "confidence": 0.85,
+    "confirmation": "volume 1.6x normal, price +0.93% since the news",
+    "rvol": 1.62,
+    "movePct": 0.93,
+    "publishers": [
+     "ABNA English",
+     "ASHARQ AL-AWSAT English",
+     "Aaj English TV",
+     "Al Jazeera",
+     "Anadolu Ajansı",
+     "Arab News",
+     "Arise News",
+     "AsiaOne.com",
+     "AzerNews",
+     "Bhaskar English",
+     "BigGo Finance",
+     "Breakingthenews.net",
+     "Construction World",
+     "Crude Oil Prices Today | OilPrice.com",
+     "Daily Mirror - Sri Lanka",
+     "Daily Observer",
+     "Demócrata",
+     "FXStreet",
+     "Finimize",
+     "FlipItMoney",
+     "France 24",
+     "Free Press Kashmir",
+     "Hindustan Times",
+     "Investing.com",
+     "Investing.com India",
+     "KLSE Screener",
+     "Latest news from Azerbaijan",
+     "MM News",
+     "Mehr News Agency",
+     "Moneycontrol.com",
+     "Moneyweb",
+     "NewsRadio 740 KTRH",
+     "Oil & Gas Middle East",
+     "People Daily",
+     "Quantum Commodity Intelligence",
+     "RTL Today",
+     "Rolling Out",
+     "Rudaw",
+     "The Straits Times",
+     "The Times of India",
+     "Traders Union",
+     "TradingPedia",
+     "WE News English",
+     "WSJ",
+     "Wisevoter",
+     "Yahoo",
+     "grafa.com",
+     "www.tokenpost.com",
+     "شفق نيوز",
+     "صحيفة سبق الإلكترونية",
+     "联合早报"
+    ],
+    "tradingAgents": "not used (ultra mode)",
+    "taSummary": ""
+   },
+   "stopOrderId": "f287be52-44ee-4cdb-bc77-e18c82193094",
+   "lastPrice": 214.745,
+   "unrealizedPct": 0.39
+  },
+  {
    "id": "ahq-OXY-20261201144324",
    "symbol": "OXY",
    "asset": "stock",
-   "status": "pending",
+   "status": "open",
    "entryOrderId": "673f01f5-1bbd-456e-90bc-70137f10a03c",
    "qty": 160,
    "cost": 8995.2,
    "estPrice": 56.22,
-   "entryPrice": 56.22,
+   "entryPrice": 56.25,
    "stop": 54.53,
-   "target": 59.59,
+   "target": null,
    "openedAt": "2026-12-01T14:43:24Z",
    "trail": 3.0,
    "news": {
@@ -5274,7 +5566,10 @@
     ],
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
-   }
+   },
+   "stopOrderId": "2d73a238-2f13-43ac-9b26-d51bda108366",
+   "lastPrice": 56.215,
+   "unrealizedPct": -0.06
   },
   {
    "id": "ahq-TSLA-20261130190014",
@@ -5314,14 +5609,14 @@
     "taSummary": ""
    },
    "stopOrderId": "87d27faa-47f3-4127-ba36-aa4fa7341f11",
-   "lastPrice": 416.36,
-   "unrealizedPct": 0.89
+   "lastPrice": 419.0885,
+   "unrealizedPct": 1.55
   },
   {
    "id": "ahq-MU-20261130182429",
    "symbol": "MU",
    "asset": "stock",
-   "status": "open",
+   "status": "closed",
    "entryOrderId": "dd79e628-e4be-4fc3-b5ca-b45b50f5a474",
    "qty": 1,
    "cost": 698.78,
@@ -5355,8 +5650,13 @@
     "taSummary": ""
    },
    "stopOrderId": "687af534-a05d-4f57-88a6-67c6ddb23a4a",
-   "lastPrice": 696.7,
-   "unrealizedPct": -0.29
+   "lastPrice": 694.73,
+   "unrealizedPct": -0.57,
+   "closedAt": "2026-12-01T15:15:10Z",
+   "exitPrice": 692.3,
+   "exitReason": "trailing stop hit (-0.9%)",
+   "pnl": -6.4,
+   "pnlPct": -0.92
   },
   {
    "id": "ahq-AVGO-20261130181413",
@@ -5396,8 +5696,8 @@
     "taSummary": ""
    },
    "stopOrderId": "baf17e33-7dba-4ba7-9bb4-d08c2ef157fb",
-   "lastPrice": 331.29,
-   "unrealizedPct": 0.99
+   "lastPrice": 336.24,
+   "unrealizedPct": 2.5
   },
   {
    "id": "ahq-NVDA-20261130165228",
@@ -5507,8 +5807,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 174.595,
-   "unrealizedPct": 1.82
+   "lastPrice": 177.645,
+   "unrealizedPct": 3.6
   },
   {
    "id": "ahq-AMZN-20261130154540",
@@ -5595,8 +5895,8 @@
     "taSummary": ""
    },
    "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 135.47,
-   "unrealizedPct": 0.13
+   "lastPrice": 136.71,
+   "unrealizedPct": 1.04
   },
   {
    "id": "ahq-CVX-20261130154035",
@@ -5671,8 +5971,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.7301,
-   "unrealizedPct": 0.52
+   "lastPrice": 67.95,
+   "unrealizedPct": 0.85
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -5700,8 +6000,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.28,
-   "unrealizedPct": 0.58
+   "lastPrice": 55.32,
+   "unrealizedPct": 0.66
   },
   {
    "id": "ahq-XOM-20261127144557",
@@ -7903,437 +8203,427 @@
  ],
  "decisions": [
   {
-   "t": "2026-12-01T14:43:30Z",
-   "symbol": "MDT",
-   "outcome": "waiting",
-   "why": "already $70,238 invested (max 75% of $93,713)",
-   "event": "Medtronic has received FDA approval for its Symplicity Spyral+ renal denervation catheter."
-  },
-  {
-   "t": "2026-12-01T14:43:30Z",
-   "symbol": "MDT",
-   "outcome": "waiting",
-   "why": "already $70,242 invested (max 75% of $93,717)",
-   "event": "Medtronic has received FDA approval for its Symplicity Spyral hypertension catheter."
-  },
-  {
-   "t": "2026-12-01T14:43:30Z",
+   "t": "2026-12-01T15:31:17Z",
    "symbol": "NVDA",
    "outcome": "waiting",
-   "why": "already $70,242 invested (max 75% of $93,717)",
+   "why": "already $70,618 invested (max 75% of $94,143)",
    "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
   },
   {
-   "t": "2026-12-01T14:43:29Z",
-   "symbol": "AMD",
-   "outcome": "waiting",
-   "why": "already $70,242 invested (max 75% of $93,717)",
-   "event": "AMD reported strong Q3 revenue growth and beat Q4 sales guidance estimates."
-  },
-  {
-   "t": "2026-12-01T14:43:29Z",
+   "t": "2026-12-01T15:31:17Z",
    "symbol": "CRWD",
    "outcome": "waiting",
-   "why": "already $70,242 invested (max 75% of $93,717)",
+   "why": "already $70,618 invested (max 75% of $94,143)",
    "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
   },
   {
-   "t": "2026-12-01T14:43:29Z",
-   "symbol": "AVGO",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
-  },
-  {
-   "t": "2026-12-01T14:43:29Z",
+   "t": "2026-12-01T15:31:17Z",
    "symbol": "CRWD",
    "outcome": "waiting",
-   "why": "already $70,230 invested (max 75% of $93,705)",
+   "why": "already $70,619 invested (max 75% of $94,144)",
    "event": "CrowdStrike surpasses $5 billion in cumulative AWS Marketplace sales, adding $3 billion in under two years."
   },
   {
-   "t": "2026-12-01T14:43:29Z",
+   "t": "2026-12-01T15:31:17Z",
    "symbol": "AEM",
    "outcome": "waiting",
-   "why": "already $70,227 invested (max 75% of $93,702)",
+   "why": "already $70,620 invested (max 75% of $94,145)",
    "event": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East."
   },
   {
-   "t": "2026-12-01T14:43:29Z",
-   "symbol": "QCOM",
-   "outcome": "waiting",
-   "why": "already $70,227 invested (max 75% of $93,702)",
-   "event": "Qualcomm ties $65 million in executive pay to demanding stock price targets tied to its automotive and data center bets."
-  },
-  {
-   "t": "2026-12-01T14:43:28Z",
+   "t": "2026-12-01T15:31:17Z",
    "symbol": "AVGO",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Broadcom replaces Nvidia as Morgan Stanley's top chip pick with a 61.7% upside target."
+   "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
   },
   {
-   "t": "2026-12-01T14:43:28Z",
+   "t": "2026-12-01T15:31:16Z",
    "symbol": "META",
    "outcome": "waiting",
-   "why": "already $70,230 invested (max 75% of $93,705)",
+   "why": "already $70,617 invested (max 75% of $94,143)",
    "event": "Scotiabank upgrades Meta Platforms to buy with an increased price target of $750."
   },
   {
-   "t": "2026-12-01T14:43:28Z",
-   "symbol": "CVX",
+   "t": "2026-12-01T15:31:16Z",
+   "symbol": "AMD",
    "outcome": "waiting",
-   "why": "already $70,230 invested (max 75% of $93,705)",
-   "event": "Crude oil steadies as it heads for its first monthly decline since June amid steady supplies and rising Middle East export volumes."
+   "why": "already $70,615 invested (max 75% of $94,141)",
+   "event": "AMD reported strong Q3 revenue growth and beat Q4 sales guidance estimates."
   },
   {
-   "t": "2026-12-01T14:43:27Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already $70,226 invested (max 75% of $93,701)",
-   "event": "An oil tanker was targeted in a drone attack in the Strait of Hormuz, heightening Middle East supply disruption risks and oil conflict escalation."
-  },
-  {
-   "t": "2026-12-01T14:43:27Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already $70,224 invested (max 75% of $93,699)",
-   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
-  },
-  {
-   "t": "2026-12-01T14:43:27Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $70,223 invested (max 75% of $93,698)",
-   "event": "A Houthi drone attack sparked a fire at a Saudi gas plant in Khamis Mushait, heightening regional geopolitical risks and oil supply disruption concerns."
-  },
-  {
-   "t": "2026-12-01T14:43:27Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $70,225 invested (max 75% of $93,700)",
-   "event": "Crude oil steadies as it heads for its first monthly decline since June amid steady supplies and rising Middle East export volumes."
-  },
-  {
-   "t": "2026-12-01T14:43:26Z",
+   "t": "2026-12-01T15:31:16Z",
    "symbol": "SHOP",
    "outcome": "waiting",
    "why": "already holding it",
    "event": "Shopify reported merchants generated $18.1 billion in global sales over Black Friday-Cyber Monday, a 24% year-over-year increase."
   },
   {
-   "t": "2026-12-01T14:43:26Z",
+   "t": "2026-12-01T15:31:16Z",
+   "symbol": "AVGO",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Broadcom replaces Nvidia as Morgan Stanley's top chip pick with a 61.7% upside target."
+  },
+  {
+   "t": "2026-12-01T15:31:16Z",
+   "symbol": "QCOM",
+   "outcome": "waiting",
+   "why": "already $70,609 invested (max 75% of $94,134)",
+   "event": "Qualcomm ties $65 million in executive pay to demanding stock price targets tied to its automotive and data center bets."
+  },
+  {
+   "t": "2026-12-01T15:31:15Z",
    "symbol": "AMZN",
    "outcome": "waiting",
-   "why": "already $70,224 invested (max 75% of $93,699)",
+   "why": "already $70,609 invested (max 75% of $94,134)",
    "event": "Amazon launches AI-powered productivity apps to challenge Microsoft in office software."
   },
   {
-   "t": "2026-12-01T14:43:26Z",
-   "symbol": "XOM",
+   "t": "2026-12-01T15:31:15Z",
+   "symbol": "MDT",
    "outcome": "waiting",
-   "why": "already $70,224 invested (max 75% of $93,699)",
-   "event": "An oil tanker was targeted in a drone attack in the Strait of Hormuz, heightening Middle East supply disruption risks and oil conflict escalation."
+   "why": "already $70,610 invested (max 75% of $94,136)",
+   "event": "Medtronic has received FDA approval for its Symplicity Spyral+ renal denervation catheter."
   },
   {
-   "t": "2026-12-01T14:43:26Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $70,226 invested (max 75% of $93,701)",
-   "event": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East."
-  },
-  {
-   "t": "2026-12-01T14:43:26Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $70,113 invested (max 75% of $93,701)",
-   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
-  },
-  {
-   "t": "2026-12-01T14:43:25Z",
+   "t": "2026-12-01T15:31:15Z",
    "symbol": "PLTR",
    "outcome": "waiting",
    "why": "already holding it",
+   "event": "Palantir announced a multi-year partnership with FIS to transform pharmaceutical manufacturing with AI-powered intelligence."
+  },
+  {
+   "t": "2026-12-01T15:31:15Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
+  },
+  {
+   "t": "2026-12-01T15:31:15Z",
+   "symbol": "MDT",
+   "outcome": "waiting",
+   "why": "already $70,611 invested (max 75% of $94,136)",
+   "event": "Medtronic has received FDA approval for its Symplicity Spyral hypertension catheter."
+  },
+  {
+   "t": "2026-12-01T15:31:14Z",
+   "symbol": "CVX",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Crude oil steadies as it heads for its first monthly decline since June amid steady supplies and rising Middle East export volumes."
+  },
+  {
+   "t": "2026-12-01T15:31:14Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "An oil tanker was targeted in a drone attack in the Strait of Hormuz while regional conflict concerns push oil prices up more than 3%."
+  },
+  {
+   "t": "2026-12-01T15:31:14Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,616 invested (max 75% of $94,141)",
    "event": "Iran warned that any points used for attacks against it will be treated as legitimate targets, maintaining regional geopolitical risk."
   },
   {
-   "t": "2026-12-01T14:43:25Z",
-   "symbol": "PANW",
+   "t": "2026-12-01T15:31:13Z",
+   "symbol": "XOM",
    "outcome": "waiting",
-   "why": "already $70,134 invested (max 75% of $93,722)",
-   "event": "Palo Alto Networks collaborates with NVIDIA to accelerate AI agent security using the new Groq 3 LPX platform."
+   "why": "already $70,617 invested (max 75% of $94,142)",
+   "event": "Crude oil steadies as it heads for its first monthly decline since June amid steady supplies and rising Middle East export volumes."
   },
   {
-   "t": "2026-12-01T14:43:25Z",
-   "symbol": "COP",
-   "outcome": "waiting",
-   "why": "already $70,139 invested (max 75% of $93,727)",
-   "event": "An oil tanker was targeted in a drone attack in the Strait of Hormuz, heightening Middle East supply disruption risks and oil conflict escalation."
-  },
-  {
-   "t": "2026-12-01T14:43:25Z",
-   "symbol": "COP",
-   "outcome": "waiting",
-   "why": "already $70,140 invested (max 75% of $93,728)",
-   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
-  },
-  {
-   "t": "2026-12-01T14:43:25Z",
-   "symbol": "SLB",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
-  },
-  {
-   "t": "2026-12-01T14:43:24Z",
-   "symbol": "PLTR",
+   "t": "2026-12-01T15:31:13Z",
+   "symbol": "CVX",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Bernstein initiates coverage of Palantir Technologies with an outperform rating and $274 price target."
-  },
-  {
-   "t": "2026-12-01T14:43:24Z",
-   "symbol": "OXY",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
-  },
-  {
-   "t": "2026-12-01T14:43:24Z",
-   "symbol": "OXY",
-   "outcome": "bought",
-   "why": "volume 2.5x normal, price +2.25% since the news; TradingAgents: not used (ultra mode)",
    "event": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East."
   },
   {
-   "t": "2026-11-30T19:00:15Z",
-   "symbol": "AMZN",
+   "t": "2026-12-01T15:31:12Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,613 invested (max 75% of $94,139)",
+   "event": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East."
+  },
+  {
+   "t": "2026-12-01T15:31:12Z",
+   "symbol": "PANW",
+   "outcome": "waiting",
+   "why": "already $70,613 invested (max 75% of $94,139)",
+   "event": "Palo Alto Networks collaborates with NVIDIA to accelerate AI agent security using the new Groq 3 LPX platform."
+  },
+  {
+   "t": "2026-12-01T15:31:12Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,613 invested (max 75% of $94,139)",
+   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
+  },
+  {
+   "t": "2026-12-01T15:26:01Z",
+   "symbol": "NVDA",
+   "outcome": "waiting",
+   "why": "already $70,576 invested (max 75% of $94,101)",
+   "event": "Palo Alto Networks collaborates with NVIDIA to accelerate AI agent security using the new Groq 3 LPX platform."
+  },
+  {
+   "t": "2026-12-01T15:26:01Z",
+   "symbol": "CRWD",
+   "outcome": "waiting",
+   "why": "already $70,577 invested (max 75% of $94,102)",
+   "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
+  },
+  {
+   "t": "2026-12-01T15:26:00Z",
+   "symbol": "NVDA",
+   "outcome": "waiting",
+   "why": "already $70,577 invested (max 75% of $94,102)",
+   "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
+  },
+  {
+   "t": "2026-12-01T15:26:00Z",
+   "symbol": "CRWD",
+   "outcome": "waiting",
+   "why": "already $70,577 invested (max 75% of $94,102)",
+   "event": "CrowdStrike surpasses $5 billion in cumulative AWS Marketplace sales, adding $3 billion in under two years."
+  },
+  {
+   "t": "2026-12-01T15:26:00Z",
+   "symbol": "AEM",
+   "outcome": "waiting",
+   "why": "already $70,575 invested (max 75% of $94,101)",
+   "event": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East."
+  },
+  {
+   "t": "2026-12-01T15:26:00Z",
+   "symbol": "AVGO",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Amazon launches AI-native productivity apps to challenge Microsoft in office software."
+   "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
   },
   {
-   "t": "2026-11-30T19:00:14Z",
-   "symbol": "TSLA",
-   "outcome": "bought",
-   "why": "volume 1.7x normal, price -0.37% since the news; TradingAgents: not used (ultra mode)",
-   "event": "Reports indicate that a potential merger between Tesla and SpaceX is moving closer, creating a massive combined entity."
-  },
-  {
-   "t": "2026-11-30T18:24:29Z",
-   "symbol": "AMZN",
+   "t": "2026-12-01T15:26:00Z",
+   "symbol": "AMD",
    "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Amazon launches AI-native productivity apps to challenge Microsoft in office software."
+   "why": "already $70,576 invested (max 75% of $94,102)",
+   "event": "AMD reported strong Q3 revenue growth and beat Q4 sales guidance estimates."
   },
   {
-   "t": "2026-11-30T18:24:29Z",
-   "symbol": "MU",
-   "outcome": "bought",
-   "why": "volume 1.6x normal, price +0.04% since the news; TradingAgents: not used (ultra mode)",
-   "event": "Micron stock gains following a surge in South Korea that boosted memory chipmakers."
-  },
-  {
-   "t": "2026-11-30T18:19:20Z",
-   "symbol": "AMZN",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Amazon launches AI-native productivity apps to challenge Microsoft in office software."
-  },
-  {
-   "t": "2026-11-30T18:14:13Z",
-   "symbol": "AVGO",
-   "outcome": "bought",
-   "why": "volume 0.3x normal, price +0.01% since the news; TradingAgents: not used (ultra mode)",
-   "event": "Broadcom was named Morgan Stanley's top semiconductor pick, replacing NVIDIA."
-  },
-  {
-   "t": "2026-11-30T18:03:55Z",
-   "symbol": "AMZN",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Amazon launches AI-native productivity apps to challenge Microsoft in office software."
-  },
-  {
-   "t": "2026-11-30T16:52:28Z",
-   "symbol": "AVGO",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Broadcom shares rose 4% after Morgan Stanley named it their top semiconductor pick, replacing NVIDIA."
-  },
-  {
-   "t": "2026-11-30T16:52:28Z",
-   "symbol": "NVDA",
-   "outcome": "bought",
-   "why": "volume 0.4x normal, price +2.32% since the news; TradingAgents: not used (ultra mode)",
-   "event": "CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs deployed under Meta's contract, providing a hardware and infrastructure tailwind."
-  },
-  {
-   "t": "2026-11-30T16:47:17Z",
-   "symbol": "AVGO",
-   "outcome": "waiting",
-   "why": "already $69,865 invested (max 75% of $93,224)",
-   "event": "Broadcom shares rose 4% after Morgan Stanley named it their top semiconductor pick, replacing NVIDIA."
-  },
-  {
-   "t": "2026-11-30T16:47:17Z",
-   "symbol": "NVDA",
-   "outcome": "waiting",
-   "why": "already $69,865 invested (max 75% of $93,224)",
-   "event": "CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs deployed under Meta's contract, providing a hardware and infrastructure tailwind."
-  },
-  {
-   "t": "2026-11-30T16:42:12Z",
-   "symbol": "NVDA",
-   "outcome": "waiting",
-   "why": "already $69,928 invested (max 75% of $93,286)",
-   "event": "CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs deployed under Meta's contract, providing a hardware and infrastructure tailwind."
-  },
-  {
-   "t": "2026-11-30T16:42:12Z",
-   "symbol": "AVGO",
-   "outcome": "waiting",
-   "why": "already $69,931 invested (max 75% of $93,289)",
-   "event": "Broadcom shares rose 4% after Morgan Stanley named it their top semiconductor pick, replacing NVIDIA."
-  },
-  {
-   "t": "2026-11-30T16:37:07Z",
-   "symbol": "NVDA",
-   "outcome": "waiting",
-   "why": "already $69,964 invested (max 75% of $93,322)",
-   "event": "CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs deployed under Meta's contract, providing a hardware and infrastructure tailwind."
-  },
-  {
-   "t": "2026-11-30T16:37:06Z",
-   "symbol": "AVGO",
-   "outcome": "waiting",
-   "why": "already $69,962 invested (max 75% of $93,321)",
-   "event": "Broadcom shares rose 4% after Morgan Stanley named it their top semiconductor pick, replacing NVIDIA."
-  },
-  {
-   "t": "2026-11-30T16:31:53Z",
-   "symbol": "NVDA",
-   "outcome": "waiting",
-   "why": "already $69,970 invested (max 75% of $93,328)",
-   "event": "CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs deployed under Meta's contract, providing a hardware and infrastructure tailwind."
-  },
-  {
-   "t": "2026-11-30T16:31:53Z",
-   "symbol": "AVGO",
-   "outcome": "waiting",
-   "why": "already $69,970 invested (max 75% of $93,328)",
-   "event": "Broadcom shares rose 4% after Morgan Stanley named it their top semiconductor pick, replacing NVIDIA."
-  },
-  {
-   "t": "2026-11-30T16:26:48Z",
-   "symbol": "NVDA",
-   "outcome": "waiting",
-   "why": "already $70,042 invested (max 75% of $93,401)",
-   "event": "CoreWeave is financing $4.3 billion in infrastructure via a loan backed by Nvidia GPUs deployed under Meta's contract, providing a hardware and infrastructure tailwind."
-  },
-  {
-   "t": "2026-11-30T16:06:14Z",
-   "symbol": "PLTR",
-   "outcome": "bought",
-   "why": "volume 0.2x normal, price -0.31% since the news; TradingAgents: not used (ultra mode)",
-   "event": "Ongoing geopolitical tensions and regional conflicts involving energy infrastructure maintain upward pressure on oil supply and defense stocks."
-  },
-  {
-   "t": "2026-11-30T15:45:40Z",
-   "symbol": "AMZN",
-   "outcome": "bought",
-   "why": "volume 0.4x normal, price -0.01% since the news; TradingAgents: not used (ultra mode)",
-   "event": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator."
-  },
-  {
-   "t": "2026-11-30T15:45:40Z",
+   "t": "2026-12-01T15:25:59Z",
    "symbol": "SHOP",
-   "outcome": "bought",
-   "why": "volume 0.9x normal, price -0.23% since the news; TradingAgents: not used (ultra mode)",
-   "event": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator."
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Shopify reported merchants generated $18.1 billion in global sales over Black Friday-Cyber Monday, a 24% year-over-year increase."
   },
   {
-   "t": "2026-11-30T15:40:35Z",
-   "symbol": "CVX",
-   "outcome": "bought",
-   "why": "volume 0.4x normal, price -0.00% since the news; TradingAgents: not used (ultra mode)",
-   "event": "Chevron has commenced drilling the Nabba-1X well offshore Namibia, marking a significant step in its regional exploration push."
+   "t": "2026-12-01T15:25:59Z",
+   "symbol": "QCOM",
+   "outcome": "waiting",
+   "why": "already $70,576 invested (max 75% of $94,102)",
+   "event": "Qualcomm ties $65 million in executive pay to demanding stock price targets tied to its automotive and data center bets."
   },
   {
-   "t": "2026-11-30T14:44:28Z",
-   "symbol": "OXY",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "OPEC+ fails to agree on 2027 oil output policy as exports remain stable and oil heads toward its first monthly loss in five months."
+   "t": "2026-12-01T15:25:59Z",
+   "symbol": "AVGO",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Broadcom replaces Nvidia as Morgan Stanley's top chip pick with a 61.7% upside target."
   },
   {
-   "t": "2026-11-30T14:44:26Z",
-   "symbol": "PLTR",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Ongoing Middle East tensions and attacks on energy facilities keep oil markets volatile and supported."
-  },
-  {
-   "t": "2026-11-30T14:44:24Z",
-   "symbol": "CVX",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Reports of additional oil tanker explosions near the Strait of Hormuz and OPEC+ production disputes reinforce geopolitical risks and energy supply concerns."
-  },
-  {
-   "t": "2026-11-30T14:44:24Z",
-   "symbol": "SMCI",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Super Micro Computer posts a 6.4% net margin beat."
-  },
-  {
-   "t": "2026-11-30T14:44:24Z",
-   "symbol": "AMZN",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Amazon is actively testing its own Trainium AI chips to compete with Nvidia in data centers."
-  },
-  {
-   "t": "2026-11-30T14:44:23Z",
-   "symbol": "AAPL",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "China-US trade progress eases tariff-related tensions."
-  },
-  {
-   "t": "2026-11-30T14:44:23Z",
-   "symbol": "TSLA",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "CLSA upgraded Tesla to Outperform with a $520 price target, citing potential upside from a SpaceX merger."
-  },
-  {
-   "t": "2026-11-30T14:44:23Z",
+   "t": "2026-12-01T15:25:59Z",
    "symbol": "META",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "CoreWeave is financing $4.3 billion in infrastructure to support a major computing contract with Meta, providing a strong infrastructure tailwind."
+   "outcome": "waiting",
+   "why": "already $70,579 invested (max 75% of $94,104)",
+   "event": "Scotiabank upgrades Meta Platforms to buy with an increased price target of $750."
   },
   {
-   "t": "2026-11-30T14:44:23Z",
-   "symbol": "MU",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Analyst reports note that AI memory demand could consume a third of DRAM wafer capacity next year, providing a strong tailwind for memory chip makers."
+   "t": "2026-12-01T15:25:59Z",
+   "symbol": "MDT",
+   "outcome": "waiting",
+   "why": "already $70,584 invested (max 75% of $94,109)",
+   "event": "Medtronic has received FDA approval for its Symplicity Spyral+ renal denervation catheter."
+  },
+  {
+   "t": "2026-12-01T15:25:58Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,582 invested (max 75% of $94,108)",
+   "event": "Iran warned that any points used for attacks against it will be treated as legitimate targets, maintaining regional geopolitical risk."
+  },
+  {
+   "t": "2026-12-01T15:25:58Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "An oil tanker was targeted in a drone attack in the Strait of Hormuz while regional conflict concerns push oil prices up more than 3%."
+  },
+  {
+   "t": "2026-12-01T15:25:58Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,579 invested (max 75% of $94,105)",
+   "event": "Crude oil steadies as it heads for its first monthly decline since June amid steady supplies and rising Middle East export volumes."
+  },
+  {
+   "t": "2026-12-01T15:25:57Z",
+   "symbol": "AMZN",
+   "outcome": "waiting",
+   "why": "already $70,581 invested (max 75% of $94,106)",
+   "event": "Amazon launches AI-powered productivity apps to challenge Microsoft in office software."
+  },
+  {
+   "t": "2026-12-01T15:25:57Z",
+   "symbol": "MDT",
+   "outcome": "waiting",
+   "why": "already $70,581 invested (max 75% of $94,106)",
+   "event": "Medtronic has received FDA approval for its Symplicity Spyral hypertension catheter."
+  },
+  {
+   "t": "2026-12-01T15:25:57Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,581 invested (max 75% of $94,106)",
+   "event": "An attempted drone attack targeted a gas facility in Khamis Mushait, heightening Middle East supply disruption risks."
+  },
+  {
+   "t": "2026-12-01T15:25:57Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,578 invested (max 75% of $94,103)",
+   "event": "Brent crude rises nearly 4% amid continued Middle East geopolitical escalation and supply disruption concerns."
+  },
+  {
+   "t": "2026-12-01T15:25:57Z",
+   "symbol": "PLTR",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Palantir announced a multi-year partnership with FIS to transform pharmaceutical manufacturing with AI-powered intelligence."
+  },
+  {
+   "t": "2026-12-01T15:25:56Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,578 invested (max 75% of $94,103)",
+   "event": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East."
+  },
+  {
+   "t": "2026-12-01T15:25:56Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,574 invested (max 75% of $94,099)",
+   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
+  },
+  {
+   "t": "2026-12-01T15:25:56Z",
+   "symbol": "CVX",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Crude oil steadies as it heads for its first monthly decline since June amid steady supplies and rising Middle East export volumes."
+  },
+  {
+   "t": "2026-12-01T15:25:56Z",
+   "symbol": "PANW",
+   "outcome": "waiting",
+   "why": "already $70,573 invested (max 75% of $94,099)",
+   "event": "Palo Alto Networks collaborates with NVIDIA to accelerate AI agent security using the new Groq 3 LPX platform."
+  },
+  {
+   "t": "2026-12-01T15:25:55Z",
+   "symbol": "CVX",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East."
+  },
+  {
+   "t": "2026-12-01T15:20:42Z",
+   "symbol": "CRWD",
+   "outcome": "waiting",
+   "why": "already $70,453 invested (max 75% of $93,979)",
+   "event": "CrowdStrike surpasses $5 billion in cumulative AWS Marketplace sales, adding $3 billion in under two years."
+  },
+  {
+   "t": "2026-12-01T15:20:41Z",
+   "symbol": "AEM",
+   "outcome": "waiting",
+   "why": "already $70,453 invested (max 75% of $93,979)",
+   "event": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East."
+  },
+  {
+   "t": "2026-12-01T15:20:41Z",
+   "symbol": "NVDA",
+   "outcome": "waiting",
+   "why": "already $70,453 invested (max 75% of $93,979)",
+   "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
+  },
+  {
+   "t": "2026-12-01T15:20:41Z",
+   "symbol": "AMD",
+   "outcome": "waiting",
+   "why": "already $70,452 invested (max 75% of $93,977)",
+   "event": "AMD reported strong Q3 revenue growth and beat Q4 sales guidance estimates."
+  },
+  {
+   "t": "2026-12-01T15:20:41Z",
+   "symbol": "SHOP",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Shopify reported merchants generated $18.1 billion in global sales over Black Friday-Cyber Monday, a 24% year-over-year increase."
+  },
+  {
+   "t": "2026-12-01T15:20:41Z",
+   "symbol": "AVGO",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "CrowdStrike announced an expanded collaboration with NVIDIA to bring high-performance AI inference and Falcon Guardian's AI Kill Switch to OpenShell."
+  },
+  {
+   "t": "2026-12-01T15:20:40Z",
+   "symbol": "QCOM",
+   "outcome": "waiting",
+   "why": "already $70,449 invested (max 75% of $93,975)",
+   "event": "Qualcomm ties $65 million in executive pay to demanding stock price targets tied to its automotive and data center bets."
+  },
+  {
+   "t": "2026-12-01T15:20:40Z",
+   "symbol": "MDT",
+   "outcome": "waiting",
+   "why": "already $70,452 invested (max 75% of $93,978)",
+   "event": "Medtronic has received FDA approval for its Symplicity Spyral+ renal denervation catheter."
+  },
+  {
+   "t": "2026-12-01T15:20:40Z",
+   "symbol": "AVGO",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Broadcom replaces Nvidia as Morgan Stanley's top chip pick with a 61.7% upside target."
+  },
+  {
+   "t": "2026-12-01T15:20:40Z",
+   "symbol": "MDT",
+   "outcome": "waiting",
+   "why": "already $70,452 invested (max 75% of $93,978)",
+   "event": "Medtronic has received FDA approval for its Symplicity Spyral hypertension catheter."
+  },
+  {
+   "t": "2026-12-01T15:20:39Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Escalating Houthi attacks on the Saudi border and regional conflict continue to heighten geopolitical risk and oil supply disruption concerns."
+  },
+  {
+   "t": "2026-12-01T15:20:39Z",
+   "symbol": "META",
+   "outcome": "waiting",
+   "why": "already $70,454 invested (max 75% of $93,979)",
+   "event": "Scotiabank upgrades Meta Platforms to buy with an increased price target of $750."
   }
  ],
  "equity": [
-  {
-   "t": "2026-11-22T23:42:29Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
-  {
-   "t": "2026-11-23T00:12:50Z",
-   "equity": 97402.6,
-   "spy": 693.89
-  },
   {
    "t": "2026-11-23T00:43:02Z",
    "equity": 97402.6,
@@ -10323,6 +10613,16 @@
    "t": "2026-12-01T14:22:57Z",
    "equity": 93673.23,
    "spy": 734.84
+  },
+  {
+   "t": "2026-12-01T14:54:11Z",
+   "equity": 94180.4,
+   "spy": 737.19
+  },
+  {
+   "t": "2026-12-01T15:26:01Z",
+   "equity": 94095.03,
+   "spy": 735.24
   }
  ],
  "watch": [],
@@ -10333,6 +10633,197 @@
   "avgPct": null
  },
  "events": [
+  {
+   "summary": "Palantir announced a multi-year partnership with FIS to transform pharmaceutical manufacturing with AI-powered intelligence.",
+   "category": "contract",
+   "firstSeen": "2026-12-01T15:08:00Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.85,
+     "why": "Major multi-year enterprise AI partnership announced for Palantir."
+    }
+   },
+   "sources": [
+    {
+     "id": "81e4f0a723e9ac60",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Palantir and FIS Transform Pharmaceutical Manufacturing with AI-Powered Intelligence",
+     "url": "https://finance.yahoo.com/healthcare/articles/palantir-fis-transform-pharmaceutical-manufacturing-150800672.html?.tsrc=rss",
+     "time": "2026-12-01T15:08:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Brent crude rises nearly 4% amid continued Middle East geopolitical escalation and supply disruption concerns.",
+   "category": "war_escalation",
+   "firstSeen": "2026-12-01T09:47:53Z",
+   "publishers": [
+    "Arbiterz",
+    "Business Recorder",
+    "Deccan Herald",
+    "Dunya News",
+    "GuruFocus",
+    "Investify",
+    "Kuwait Times",
+    "News of Bahrain",
+    "Roya News",
+    "The National",
+    "Trend News Agency",
+    "Vietnam.vn",
+    "XTB.com",
+    "en.bd-pratidin.com",
+    "https://www.engine.online/",
+    "www.trend.az",
+    "سانا",
+    "وكالة سبأ"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Supply disruption in the Strait of Hormuz drives oil prices higher."
+    },
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Supply disruption in the Strait of Hormuz drives oil prices higher."
+    },
+    "COP": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Geopolitical escalation in the Middle East drives energy prices up."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Supply disruption in the Strait of Hormuz drives oil prices higher."
+    }
+   },
+   "sources": [
+    {
+     "id": "79cc6a84f5108dbe",
+     "publisher": "Kuwait Times",
+     "kind": "news",
+     "title": "Muslim World League condemns Houthi attack on Khamis Mushait gas station",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQX05vTlVDeHZ2MDFld1hxZGhFWnBMZkRwd1Q3QmM2am1zVDJTR1RJS2EtcEZqNThDZ0hRNnp5X0RZelRLaEJJd3hIdkFSY3A3a0s2V3htcTE0V0JLaXVOZmZOQlNEU2ZqVVRCQ1RlZW1FT0lxem93UWtXRkN1OUFIXzI4amtQNFlGblM2ekZ5RjNVLU9MTk1qOV9jT0dBcTZfUmVYZEpRM3U4NkN5WE5naWVrekJHWEdu0gG8AUFVX3lxTE5iRXNqTXRVWHFFNGRzNHhJcWJLRERSMUpuU1d3NlJ0VmFOb252MkhiS204X1ptZ1lNQ2RmdF9PZ3FNaXhiZFI3aHhBM0tBVFlBQnU1SUxaemFkbjlwUUZmZThjRXhpNTJiY1R4dTRESGlBbWZQNGgtWGZRYk1Odm9JSVY3MmFPaEtSbUpsLVh4UVg3ZGdQdzJNZWVnaWxWQmo5V0lfUUVpMm5yUVFjMnlyWDlmYmJwc2paRk1N?oc=5",
+     "time": "2026-12-01T09:47:53Z"
+    },
+    {
+     "id": "ecf405080d1db3f8",
+     "publisher": "en.bd-pratidin.com",
+     "kind": "news",
+     "title": "Two oil tankers rocked by explosions near Khasab - en.bd-pratidin.com",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyRlNOckt4UlZpd2dRSmdiaS1rb2c1bGw1UDFaMm5yMzNucHhNZ3BMcXlaSGpmdHNSb1ViWnhrenJDV09PclF1SHFrQldyRFlVZlVXNGZ0VVA2b0VrdnFZUktsbC1VWHNh?oc=5",
+     "time": "2026-12-01T10:00:57Z"
+    },
+    {
+     "id": "c5cf952372312999",
+     "publisher": "سانا",
+     "kind": "news",
+     "title": "Oil prices rise more than $1 a barrel as Hormuz tensions escalate",
+     "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1JQ3lQR0pFVWhZNllnUTdQM295REdSSG9mQzhFMUFKdFZBMlNCRWQ2dDhxdlNaTDBiMmtvVEtpNjVlUTlPR3ozV25tZ08?oc=5",
+     "time": "2026-12-01T09:58:34Z"
+    },
+    {
+     "id": "c3939359fc096594",
+     "publisher": "https://www.engine.online/",
+     "kind": "news",
+     "title": "Middle East war: More commercial vessels get hit by missiles",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNT3g4ZnBKTDhFZEpzWlBhalByRmNmTmdFaWx4VmQwTFV0cVQzZ1hrcHJQX3pXcm9uMGZwX3FBT0I4eTBWLXdibHBiVVFwdzJ1TTUtOVlFLXM4QXJWbzlxZHFlWkE3dWdJemdyd3NCV19sQkVmbEc2OS1zTEtBci1CNkU1X0ptR21Zbm1uMW0yMGRLaU9LT0xFSVFrUQ?oc=5",
+     "time": "2026-12-01T10:16:46Z"
+    },
+    {
+     "id": "f8b84c6f24387fa7",
+     "publisher": "Dunya News",
+     "kind": "news",
+     "title": "Houthi missile and drone attacks on Saudi Arabia foiled: Saudi-led Coalition",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNdWJNbXdWWjZmcXNFaTQ2ZEJhOF9GOFhaQkI4Q05xX3BLN24wU2hOU2hUdkp3SVNtTlpRSzdRam9DWHZKTktpNjQxMlZrbWNtSEx4aWlzaDJGZ3VyaWk2QTdqMF8xbmt3SlFjSHRfX0hCOTJrT3l2QktmcUtSam9JTE1Od3dHajh4UnJMTUU0dGt2ekpCRnR5LV91WFNUTWtabzdfcFhjODfSAVZBVV95cUxQUnhQTmd0QURkUGhQMklpRmJvQTgtZDJpUG5DOFRhQlRWV1E2NUlLMTAtUWhUN0pVU3BIOWpTQkNVRUVhRGg4ZS00czZqZURXaUpuaDBTQQ?oc=5",
+     "time": "2026-12-01T10:16:37Z"
+    }
+   ]
+  },
+  {
+   "summary": "An oil tanker was targeted in a drone attack in the Strait of Hormuz while regional conflict concerns push oil prices up more than 3%.",
+   "category": "oil_supply",
+   "firstSeen": "2026-12-01T13:24:12Z",
+   "publishers": [
+    "BNN Bloomberg",
+    "Big News Network.com",
+    "Coinpaper",
+    "GV Wire",
+    "Livemint",
+    "Mid-Day",
+    "The New Indian Express",
+    "TradingPedia",
+    "bloomingbit",
+    "theopenpress.in",
+    "tippinsights"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Oil supply risks and jumping crude prices benefit major oil companies."
+    },
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Rising oil prices from Middle East supply risks push oil producers higher."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Strait of Hormuz tanker attack and Middle East supply disruption drive oil prices higher."
+    }
+   },
+   "sources": [
+    {
+     "id": "2f174a8704a7d329",
+     "publisher": "BNN Bloomberg",
+     "kind": "news",
+     "title": "Oil rises 1% as Mideast disruptions counter supply glut concern",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjNuMmNCWGJEV2NBWUVDS0drMWF3R2FLejAtVmlfcDlDdmRpcDhJYTRkX203VzhXRjhnQ1dTTkN6TUJ5aWVKMlN0X1cxLXZTb0xfRGxqTWxDMzFLWk1aT1BIak1mbUZNRU5VdGV0Yk5sZUc5ejRHSmg1cXZSN01XRUd4clZUcHIxRE1uM1VXVjMteERqdUNhOWphbFQ4SmZqM0dRTXk5RFBDZzJwSlVwYW1YRFo?oc=5",
+     "time": "2026-12-01T13:26:23Z"
+    },
+    {
+     "id": "d47d0d6a265a5f90",
+     "publisher": "TradingPedia",
+     "kind": "news",
+     "title": "Oil Climbs as Hormuz Risks Test Supply Outlook",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZENueXhsb254azJsTlVuSDc1VHNUYllVQ2ticC0tbWZiN1JkREgyTVgxSWUwUWMyY2Q1V2RaUnplWTFKbU5PQ1NvNFR0dXpiOVd3Z0JwYTc1VGVhTi0wZ29ZdExpdzdjWkhEbmR5U0pQdWNaV2pmdmdESHVEcFdJQ2ZWWGYwcHVOc3RBNUQtZzY?oc=5",
+     "time": "2026-12-01T13:24:12Z"
+    },
+    {
+     "id": "dc10475192595c1f",
+     "publisher": "bloomingbit",
+     "kind": "news",
+     "title": "Brent Crude Jumps 3% Intraday, Tops $93 a Barrel",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54d3ltR0h3VkQ0MlVWU0tpOTdZM1dORGVicGtDVDU2ZVlwdzBoUmxtZXI2S01DNGlrekMtRTFBR05xVWs5M00wcjVzbWJZZVAwU05SXw?oc=5",
+     "time": "2026-12-01T13:39:15Z"
+    },
+    {
+     "id": "1fa049cf2ee12d71",
+     "publisher": "Livemint",
+     "kind": "news",
+     "title": "Brent rebounds above $91/barrel as West Asia tensions flare",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQbzU2RjhmZmNabGxBV0FxVGQ1QUc2VzAxV2ZBc3dyNmgwejBTbUE0RjJxNkhHX2RNQk51U0xza1VpSTBPc3pnb21femlEZXpZMllQRndHOFlFZlBQLTdxcXBPYzMzWWwwb3c4Xy1BZ2VCQmpKa3ZoUnVxTkVPeTBBMnVYdzRqZkd3emtieGpTT01FMzY4Q3JDVjEtSUJTN2lhMDJCUmc0cm5pZmxVUTIwa21hZE9CeFdha1FWR0RKWGRaSHdPN2hfUjJ5cm5SUkp3dGVaRGdKclJ0d1BKSEhhc3FlONIB6AFBVV95cUxOUWlmVV9NWWFQbjd6cmpROGlqek44WnpEa0Facks1WmxIVnhCQU82d2lqUG94TG1GazVPWGg5bVVMdGJhQkloRWNnb19fUEZ3cE1xaUFrNVRQY1hBYUdRZzZGdFZuTnlUb3ZCQXlHd2RCdXg3T0N4cHpNTG1fUzFUNldtajE2M0JyV0w5QUlqV3dfVVItMEI4MHFYWFRqNF9JNFhHdlN0WkMyVkRYajNTVWtNcjRtWnB0WU9PVC1NM1lrLXhFQUY1OE1UazlNdGo4U2RkeEg4MXM0NExLWDJVSGtEUE92eFR0?oc=5",
+     "time": "2026-12-01T13:37:53Z"
+    },
+    {
+     "id": "f94664e72bbcb3b6",
+     "publisher": "tippinsights",
+     "kind": "news",
+     "title": "Iran Says Three Oil Tankers Hit Naval Mines Near Strait Of Hormuz",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTWlPTjRoRHZ6QWpWYTlXSmxQMUYyMEN4UUNhdVl5SlR4LVZYUVIxUHdTSU1kMHI5X2FCaEZkSEk3ZnhFMGlYOHlHVGpWcTU2U25tRUU5UlZBcDNkNVNhcEJLZElONDV6a1JpYkI3aHlQWlp6WkxRdF85azJhb1N4blBfVGRpQnM0bHZ1dENXY2M1WGJDQnc?oc=5",
+     "time": "2026-12-01T13:58:30Z"
+    }
+   ]
+  },
   {
    "summary": "Brent crude rises nearly 4% following a drone attack and regional supply concerns in the Middle East.",
    "category": "war_escalation",
@@ -10721,76 +11212,6 @@
    ]
   },
   {
-   "summary": "An oil tanker was targeted in a drone attack in the Strait of Hormuz, heightening Middle East supply disruption risks and oil conflict escalation.",
-   "category": "oil_supply",
-   "firstSeen": "2026-12-01T13:24:12Z",
-   "publishers": [
-    "BNN Bloomberg",
-    "Big News Network.com",
-    "Coinpaper",
-    "Livemint",
-    "Mid-Day",
-    "TradingPedia",
-    "bloomingbit",
-    "theopenpress.in",
-    "tippinsights"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Oil supply risks and jumping crude prices benefit major oil companies."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Rising oil prices from Middle East supply risks push oil producers higher."
-    }
-   },
-   "sources": [
-    {
-     "id": "2f174a8704a7d329",
-     "publisher": "BNN Bloomberg",
-     "kind": "news",
-     "title": "Oil rises 1% as Mideast disruptions counter supply glut concern",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQjNuMmNCWGJEV2NBWUVDS0drMWF3R2FLejAtVmlfcDlDdmRpcDhJYTRkX203VzhXRjhnQ1dTTkN6TUJ5aWVKMlN0X1cxLXZTb0xfRGxqTWxDMzFLWk1aT1BIak1mbUZNRU5VdGV0Yk5sZUc5ejRHSmg1cXZSN01XRUd4clZUcHIxRE1uM1VXVjMteERqdUNhOWphbFQ4SmZqM0dRTXk5RFBDZzJwSlVwYW1YRFo?oc=5",
-     "time": "2026-12-01T13:26:23Z"
-    },
-    {
-     "id": "d47d0d6a265a5f90",
-     "publisher": "TradingPedia",
-     "kind": "news",
-     "title": "Oil Climbs as Hormuz Risks Test Supply Outlook",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZENueXhsb254azJsTlVuSDc1VHNUYllVQ2ticC0tbWZiN1JkREgyTVgxSWUwUWMyY2Q1V2RaUnplWTFKbU5PQ1NvNFR0dXpiOVd3Z0JwYTc1VGVhTi0wZ29ZdExpdzdjWkhEbmR5U0pQdWNaV2pmdmdESHVEcFdJQ2ZWWGYwcHVOc3RBNUQtZzY?oc=5",
-     "time": "2026-12-01T13:24:12Z"
-    },
-    {
-     "id": "dc10475192595c1f",
-     "publisher": "bloomingbit",
-     "kind": "news",
-     "title": "Brent Crude Jumps 3% Intraday, Tops $93 a Barrel",
-     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54d3ltR0h3VkQ0MlVWU0tpOTdZM1dORGVicGtDVDU2ZVlwdzBoUmxtZXI2S01DNGlrekMtRTFBR05xVWs5M00wcjVzbWJZZVAwU05SXw?oc=5",
-     "time": "2026-12-01T13:39:15Z"
-    },
-    {
-     "id": "1fa049cf2ee12d71",
-     "publisher": "Livemint",
-     "kind": "news",
-     "title": "Brent rebounds above $91/barrel as West Asia tensions flare",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQbzU2RjhmZmNabGxBV0FxVGQ1QUc2VzAxV2ZBc3dyNmgwejBTbUE0RjJxNkhHX2RNQk51U0xza1VpSTBPc3pnb21femlEZXpZMllQRndHOFlFZlBQLTdxcXBPYzMzWWwwb3c4Xy1BZ2VCQmpKa3ZoUnVxTkVPeTBBMnVYdzRqZkd3emtieGpTT01FMzY4Q3JDVjEtSUJTN2lhMDJCUmc0cm5pZmxVUTIwa21hZE9CeFdha1FWR0RKWGRaSHdPN2hfUjJ5cm5SUkp3dGVaRGdKclJ0d1BKSEhhc3FlONIB6AFBVV95cUxOUWlmVV9NWWFQbjd6cmpROGlqek44WnpEa0Facks1WmxIVnhCQU82d2lqUG94TG1GazVPWGg5bVVMdGJhQkloRWNnb19fUEZ3cE1xaUFrNVRQY1hBYUdRZzZGdFZuTnlUb3ZCQXlHd2RCdXg3T0N4cHpNTG1fUzFUNldtajE2M0JyV0w5QUlqV3dfVVItMEI4MHFYWFRqNF9JNFhHdlN0WkMyVkRYajNTVWtNcjRtWnB0WU9PVC1NM1lrLXhFQUY1OE1UazlNdGo4U2RkeEg4MXM0NExLWDJVSGtEUE92eFR0?oc=5",
-     "time": "2026-12-01T13:37:53Z"
-    },
-    {
-     "id": "f94664e72bbcb3b6",
-     "publisher": "tippinsights",
-     "kind": "news",
-     "title": "Iran Says Three Oil Tankers Hit Naval Mines Near Strait Of Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTWlPTjRoRHZ6QWpWYTlXSmxQMUYyMEN4UUNhdVl5SlR4LVZYUVIxUHdTSU1kMHI5X2FCaEZkSEk3ZnhFMGlYOHlHVGpWcTU2U25tRUU5UlZBcDNkNVNhcEJLZElONDV6a1JpYkI3aHlQWlp6WkxRdF85azJhb1N4blBfVGRpQnM0bHZ1dENXY2M1WGJDQnc?oc=5",
-     "time": "2026-12-01T13:58:30Z"
-    }
-   ]
-  },
-  {
    "summary": "CrowdStrike surpasses $5 billion in cumulative AWS Marketplace sales, adding $3 billion in under two years.",
    "category": "contract",
    "firstSeen": "2026-12-01T11:31:41Z",
@@ -10875,88 +11296,6 @@
      "title": "Broadcom Just Replaced NVIDIA as Morgan Stanley's Top Chip Pick—Here's Why",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNTlRBNnUtWHNzU0d6QTR1d0pXbmRPMTVBRENUTTd4MzRUWWxIOVNvekpDcl9qUzVNQVNrdzJVdUtxNm92Y2hvdFpRUFVPSW5xUVV2UHRvX3lqZ3h2R3VEakZ0UW5HckNscE80MUg2cUdfMG8tSHIzc1ZzMXltblhsZUcwWDRORWpKaS10OXFzdklkM3VWNGhLRXJPLXRaNy1yR3Izcjd4WGlvQTFD?oc=5",
      "time": "2026-12-01T14:05:39Z"
-    }
-   ]
-  },
-  {
-   "summary": "Bitcoin faces ongoing selling pressure and massive spot ETF outflows following record monthly declines.",
-   "category": "crypto_negative",
-   "firstSeen": "2026-12-01T13:05:49Z",
-   "publishers": [
-    "Altcoin Buzz",
-    "Benzinga",
-    "Bitcoin News",
-    "Crypto Briefing",
-    "Cryptonews.net",
-    "Finbold",
-    "Invezz"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.75,
-     "why": "Heavy ETF outflows and continued selling pressure weigh on Bitcoin prices."
-    }
-   },
-   "sources": [
-    {
-     "id": "e1cbc85788967fa2",
-     "publisher": "Invezz",
-     "kind": "news",
-     "title": "Bitcoin price on the brink: could December bring another brutal crash?",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPcnpmUlVLeVpFTnpVSHdEQ1VyXzEydV83Qk5kZzJNZ1J2anRDM0djLUpscFRTa3dvT09JakxMand1WndVUzZPcXFZTEFuYzJVNUlKSGlpWVl4N2JxZHJZVFlkSnJjTkstZVo4b3dkakZEMGpnVzlaTEpXS1N2c2FJb1g3Vl9OWmdzaUNrYXdXUUY3OHMySjFRRHlMSU1nMVBHU0Y1ZnlQTTl5V3c?oc=5",
-     "time": "2026-12-01T13:05:49Z"
-    },
-    {
-     "id": "45eebfaf9c13f7b1",
-     "publisher": "Altcoin Buzz",
-     "kind": "news",
-     "title": "Bitcoin Rebounds Above $61,000 After a 23% November Slide",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQVVhjM2hJSVFVVWxveW9vdW5lbFlrWVNLN0N6YWhJWE5PMU9sSXg0N0xxaHlhVlFHQ1I1SG5lQ2ZPTjBMd3ZIRkZrYzItNEFybE1MZDVZWkpwVUxXUW10Z3Z6RUt0Q09sM2MwNzEtb1RMdnRHa3lWV1lmT3Zqa2ROemp3T1FXd3RRREE?oc=5",
-     "time": "2026-12-01T13:35:18Z"
-    },
-    {
-     "id": "726d3dd292f36246",
-     "publisher": "Benzinga",
-     "kind": "news",
-     "title": "Why Anthony Pompliano Is 'Excited' About Bitcoin Plunging 23% in November",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVldGdWpqcjhzcjhtcGpIM3pvZXJIa3VCOXNISXV5UzR3aTN3b3RRamRydWl3YWlEZ2lTbjRQSTVoc25PYlhyOVUya3VaNGJYUTcyMnBpT1UwZ3ZpTGtTeWZtMVVGa2Q4anUxbDh6SkRQMnVoZTFDeWtXckp4NENKeXpnS1lQZVRCSDNHa3RudlRFaVZwNHhNZFJoNnRoNkZrZE45VlFkMFhXZXprdERRS0ZFUW5vRTVPM0xmUDZJQldGYUdIanlDVHd4MFA?oc=5",
-     "time": "2026-12-01T13:30:26Z"
-    },
-    {
-     "id": "de1a9cad15084a4b",
-     "publisher": "Cryptonews.net",
-     "kind": "news",
-     "title": "Bitcoin rebound on thin ice as corporate accumulation stalls, ETFs bleed",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE95TjNXV3huTjA5ZFllb21tWklwdzRucXdmaWh0UlBxTnJya2FvNDVPMUx0MFd3M0l3VS11Um1NeVI1X013Y1p0Tm15SHdyT3ZELW1JQ2g0bnM?oc=5",
-     "time": "2026-12-01T13:27:45Z"
-    },
-    {
-     "id": "4f17c89867c23817",
-     "publisher": "Finbold",
-     "kind": "news",
-     "title": "BlackRock drives record $6.2 billion Bitcoin ETF selloff",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZW82a1dHVFNZQ2VuX1NGSXJDcHZ4YTdZNjdPek5Nc3Ayalo0QmpycUt2M3l6eUgzZzBQTmNsRnVLUy1SeldPeFRFMXBuZXZqX2NUcEx5UFV5UTFEYnM0LXdnLTdZdEt1Tm5VMThWQTNWcG5ncndEbDl6WGRscXI5ZC1R?oc=5",
-     "time": "2026-12-01T13:26:32Z"
-    }
-   ]
-  },
-  {
-   "summary": "Rubrik shares slide 17% following slower ARR growth despite reporting an earnings beat.",
-   "category": "earnings_miss",
-   "firstSeen": "2026-12-01T13:31:00Z",
-   "publishers": [
-    "Proactive financial news"
-   ],
-   "assets": {},
-   "sources": [
-    {
-     "id": "ce89be7ad6264c20",
-     "publisher": "Proactive financial news",
-     "kind": "news",
-     "title": "Rubrik shares slide 17% as slower ARR growth overshadows earnings beat",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOUEpFUFF5WDlnWnU0MDYxWVpLR0tuUjF5bFhjWTk1d1RXbzRJWl9aanJqUnVVYUtUN0o0Mzl3WkxtNHJ6Y1NJcVpzWEY4YjNnYkJRN3FuTXJWdm9IWUYyNE1qS0RUR2tzQ0FFdjk4QThvb2tabTgxUXJBODZ6ZFU2dkhMdVhJYW9uNjZ3WkVsRW5RT200Qld1M28wTUR4dnZYQWIwZUFhb3NJSlBoV1NNX0FMRVpJa3VLcFFlSUdnQWtDYmdoMzF2VUYyc1FOWjF2UTRNQjYybw?oc=5",
-     "time": "2026-12-01T13:31:00Z"
     }
    ]
   }
