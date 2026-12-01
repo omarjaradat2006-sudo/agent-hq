@@ -6,7 +6,7 @@ per quota day (midnight Pacific = 3 AM Toronto) in ~/logs/gemini_usage.json. A m
 longer burns 12 refused calls walking the whole model list twice. `usage_today()` / `key_hash()` are used by
 agents/gemini/research.py to slow research down before a key hits its cap.
 """
-import io, json, os, re, time, hashlib, datetime, urllib.request, urllib.error
+import io, json, os, re, time, hashlib, datetime, urllib.request, urllib.error, urllib.parse
 from zoneinfo import ZoneInfo
 
 BASE = "https://generativelanguage.googleapis.com/v1beta"
@@ -189,9 +189,9 @@ def _generate_guarded(prompt, system=None, search=False, json_out=False, tempera
         body["tools"] = [{"google_search": {}}]
     if json_out and not search:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    if search and not order(lite, True) and order(lite):
-        print("Google Search quota is used up on this key today: answering without live search", flush=True)
-        return _generate_guarded(prompt, system, False, json_out, temperature, retries, gen_extra, lite)
+    if search and ((not order(lite, True) and order(lite)) or _search_off()):
+        print("Google Search is refused on this key today: using free web search instead", flush=True)
+        return _generate_free_search(prompt, system, json_out, temperature, retries, gen_extra, lite)
     last = None
     for rnd in range(retries):
         names = order(lite, search)
@@ -226,6 +226,10 @@ def _generate_guarded(prompt, system=None, search=False, json_out=False, tempera
                             f.write(line + "\n")
                     except OSError:
                         pass
+                if e.code == 429 and search:
+                    _search_off(mark=True)
+                    print("Google Search refused (429): switching to free web search", flush=True)
+                    return _generate_free_search(prompt, system, json_out, temperature, retries, gen_extra, lite)
                 print(f"Gemini {e.code} on {name}, trying next model", flush=True)
                 if e.code in (429, 503) and len(_model) > 1:  # out of quota / overloaded: stop trying it first this run
                     _model.remove(name); _model.append(name)
@@ -235,9 +239,10 @@ def _generate_guarded(prompt, system=None, search=False, json_out=False, tempera
                 last = f"{name}: {e}"
                 print("Gemini error on", name, "-", str(e)[:150], flush=True)
             time.sleep(4)
-        if search and not order(lite, True) and order(lite):
-            print("Google Search quota is used up on this key today: answering without live search", flush=True)
-            return _generate_guarded(prompt, system, False, json_out, temperature, retries, gen_extra, lite)
+        if search and order(lite):
+            _search_off(mark=True)
+            print("Google Search is refused on this key today: using free web search instead", flush=True)
+            return _generate_free_search(prompt, system, json_out, temperature, retries, gen_extra, lite)
         if not order(lite):
             raise QuotaOut(f"key #{key_hash()} is out of daily quota on every model until 3 AM Toronto. Last error: {last}")
         if rnd < retries - 1:
@@ -245,6 +250,120 @@ def _generate_guarded(prompt, system=None, search=False, json_out=False, tempera
             time.sleep(60)
     raise RuntimeError("All Gemini models failed. Last error: " + str(last))
 
+
+
+# ---- free web search fallback (Dec 1 2026) ----
+# Google Search grounding is refused on the free tier for our keys (every search call 429s, plain calls work).
+# When that happens we fetch live results ourselves (DuckDuckGo HTML, then Bing as backup: public pages, no key)
+# and hand them to Gemini in a normal call, so research keeps real, current sources instead of guessing.
+_SEARCH_OFF = os.path.expanduser("~/logs/search_off.json")
+
+
+def _search_off(mark=False):
+    try:
+        d = json.load(open(_SEARCH_OFF))
+    except Exception:
+        d = {}
+    day, kh = quota_day(), key_hash()
+    if mark:
+        d = {day: {**d.get(day, {}), kh: True}}
+        try:
+            json.dump(d, open(_SEARCH_OFF, "w"))
+        except OSError:
+            pass
+    return bool(d.get(day, {}).get(kh))
+
+
+def _http_get(url, timeout=20):
+    import html as _h
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+                                               "Accept-Language": "en-CA,en;q=0.9"})
+    return urllib.request.urlopen(req, timeout=timeout).read(600000).decode("utf-8", "ignore")
+
+
+def _strip(html):
+    import html as _h
+    t = re.sub(r"(?is)<(script|style|noscript|svg|head)[^>]*>.*?</\1>", " ", html)
+    t = re.sub(r"(?s)<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", _h.unescape(t)).strip()
+
+
+def web_search(query, n=6):
+    """Free web search: [(title, url, snippet)]. DuckDuckGo HTML first, Bing HTML as backup."""
+    import html as _h
+    q = urllib.parse.quote_plus(query)
+    out = []
+    try:
+        page = _http_get(f"https://html.duckduckgo.com/html/?q={q}")
+        for m in re.finditer(r'(?s)class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>.*?class="result__snippet"[^>]*>(.*?)</a>', page):
+            url = _h.unescape(m.group(1))
+            u = re.search(r"uddg=([^&]+)", url)
+            url = urllib.parse.unquote(u.group(1)) if u else url
+            if url.startswith("//"):
+                url = "https:" + url
+            if "duckduckgo.com/y.js" in url:      # ads
+                continue
+            out.append((_strip(m.group(2)), url, _strip(m.group(3))))
+            if len(out) >= n:
+                break
+    except Exception as e:
+        print("free search (duckduckgo) failed:", str(e)[:120], flush=True)
+    if not out:
+        try:
+            page = _http_get(f"https://www.bing.com/search?q={q}&setlang=en")
+            for m in re.finditer(r'(?s)<li class="b_algo".*?<h2[^>]*><a[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>.*?(?:<p[^>]*>(.*?)</p>|</li>)', page):
+                out.append((_strip(m.group(2)), _h.unescape(m.group(1)), _strip(m.group(3) or "")))
+                if len(out) >= n:
+                    break
+        except Exception as e:
+            print("free search (bing) failed:", str(e)[:120], flush=True)
+    return out
+
+
+def _free_search_context(prompt_text, lite):
+    """Write 3 search queries for this task (1 plain Gemini call), run them for free, read the top pages.
+    Returns (context_text, sources)."""
+    try:
+        t, _ = _generate_guarded("Write 3 short web search queries (3-7 words each) that would find current, real sources for "
+                                 "this task. Include the year if recency matters. Return JSON {\"queries\": [\"...\"]}.\n\nTASK:\n"
+                                 + prompt_text[:3000], None, False, True, 0.2, 2, None, True)
+        qs = [q for q in (parse_json(t) or {}).get("queries", []) if isinstance(q, str)][:3]
+    except Exception as e:
+        print("couldn't write search queries:", str(e)[:120], flush=True)
+        qs = []
+    if not qs:
+        qs = [" ".join(re.findall(r"[A-Za-z0-9$%.+#-]{3,}", prompt_text)[:8])]
+    seen, results = set(), []
+    for q in qs:
+        for r in web_search(q):
+            if r[1] not in seen:
+                seen.add(r[1]); results.append(r)
+        time.sleep(2)
+    lines = []
+    for i, (title, url, snip) in enumerate(results[:12]):
+        body = ""
+        if i < 4:   # read the top pages for substance (public pages only)
+            try:
+                body = _strip(_http_get(url, 15))[:1500]
+            except Exception:
+                pass
+        lines.append(f"[{i + 1}] {title}\nURL: {url}\nSnippet: {snip}" + (f"\nPage text: {body}" if body else ""))
+    print(f"free web search: {len(results)} results for {qs}", flush=True)
+    ctx = ("LIVE WEB RESULTS (fetched today from public search pages, because Google Search grounding is unavailable). "
+           "Use ONLY these for current facts, prices, odds, numbers, dates and links; cite their URLs. If they don't cover "
+           "something, say it's unknown instead of guessing.\n\n" + ("\n\n".join(lines) or "(no results found)"))
+    return ctx, [(t, u) for t, u, _ in results[:12]]
+
+
+def _generate_free_search(prompt, system, json_out, temperature, retries, gen_extra, lite):
+    if isinstance(prompt, list):
+        text = " ".join(p.get("text", "") for p in prompt if isinstance(p, dict))
+    else:
+        text = prompt
+    ctx, sources = _free_search_context(text, lite)
+    full = (prompt + [{"text": ctx}]) if isinstance(prompt, list) else (ctx + "\n\n----\n\n" + prompt)
+    out, _ = _generate_guarded(full, system, False, json_out, temperature, retries, gen_extra, lite)
+    return out, sources
 
 def guard_on():
     """The quota guard is only for the Agent HQ team jobs (they all set AGENT_JOB). Anything else that imports this

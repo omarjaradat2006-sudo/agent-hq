@@ -59,7 +59,9 @@ TEAMS = {
         tasks=[("hn", "AI side project revenue"), ("youtube", f"how I make money with AI {Y} real income"),
                ("hn", "Show HN AI tool paying customers"), ("youtube", "AI side hustle honest results month"),
                ("hn", "indie hacker AI SaaS MRR"), ("youtube", "AI automation agency small business clients"),
-               ("hn", "creator rewards program earnings"), ("youtube", "faceless channel AI earnings proof")]),
+               ("hn", "creator rewards program earnings"), ("youtube", "faceless channel AI earnings proof"),
+               ("web", f"make money with AI student Canada {Y} case study income"), ("web", f"Whop Content Rewards clipping earnings {Y}"),
+               ("web", f"AI automation agency first client small business {Y}"), ("web", f"sell AI tool Chrome extension revenue indie {Y}")]),
     "linkedai": dict(name="LinkedAI", key="GEMINI_API_KEY_LINKEDIN", deliver="Tue", budget=24, reserve=0, reserve_deliver=2,
         focus="getting installs and paid conversions for LinkedAI, a freemium Chrome extension for LinkedIn job seekers "
               "(outreach messages, tailored resume and cover letter): competitors, their pricing, complaints and marketing",
@@ -180,6 +182,12 @@ def youtube_ids(q):
         res = get_json("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(
             {"part": "snippet", "q": q, "type": "video", "maxResults": 8, "relevanceLanguage": "en", "key": yk}))
         ids = [it["id"]["videoId"] for it in res.get("items", []) if it.get("id", {}).get("videoId")]
+    if not ids:
+        for _, url, _ in G.web_search(q + " site:youtube.com", 10):
+            m = re.search(r"(?:v=|youtu\.be/|/shorts/)([A-Za-z0-9_-]{11})", url)
+            if m:
+                ids.append(m.group(1))
+        ids = list(dict.fromkeys(ids))
     return ids
 
 
@@ -233,7 +241,7 @@ def find_github(q, seen):
 
 def find_hn(q, seen):
     res = get_json("https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode(
-        {"query": q, "tags": "story", "numericFilters": f"created_at_i>{int(NOW.timestamp()) - 180 * 86400},points>20"}))
+        {"query": q, "tags": "story", "numericFilters": f"created_at_i>{int(NOW.timestamp()) - 365 * 86400},points>5"}))
     for h in res.get("hits", []):
         url = h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}"
         iid = item_id("hn", h["objectID"])
@@ -339,8 +347,26 @@ def own_stats(team, what):
     return {"kind": "stats", "id": iid, "url": "", "title": what, "text": text[:16000]}
 
 
+def find_web(q, seen):
+    """Free web search (DuckDuckGo/Bing public pages, no key, no Gemini call): first unseen result with real text."""
+    for title, url, snip in G.web_search(q, 8):
+        if re.search(r"(youtube\.com|tiktok\.com|instagram\.com|facebook\.com|x\.com|twitter\.com|reddit\.com)/", url):
+            continue   # these pages don't give readable text to a plain fetch
+        iid = item_id("web", url)
+        if iid in seen:
+            continue
+        try:
+            text, t2 = page_text(url, 7000)
+        except Exception:
+            continue
+        if len(text) < 400:
+            continue
+        return {"kind": "page", "id": iid, "url": url, "title": t2 or title or url, "text": text}
+    return None
+
+
 FINDERS = {"arxiv": find_arxiv, "youtube": find_youtube, "github": find_github, "hn": find_hn, "page": find_page,
-           "request": find_request}
+           "request": find_request, "web": find_web}
 
 
 # ---------------------------------------------------------------- quota guard
