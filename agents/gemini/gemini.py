@@ -341,7 +341,38 @@ def _engine_bing(q):
     return out
 
 
-ENGINES = [("duckduckgo-lite", _engine_ddg_lite), ("duckduckgo", _engine_ddg_html), ("mojeek", _engine_mojeek), ("bing", _engine_bing)]
+_TAVILY_USE = os.path.expanduser("~/logs/tavily_usage.json")
+
+
+def _engine_tavily(q):
+    """Tavily search API (free plan: 1,000 credits a month, no card; a basic search = 1 credit).
+    Capped at 30 searches a day and 950 a month so it never goes past the free plan."""
+    key = (os.environ.get("TAVILY_API_KEY") or "").strip()
+    if not key:
+        return []
+    try:
+        u = json.load(open(_TAVILY_USE))
+    except Exception:
+        u = {}
+    month, day = quota_day()[:7], quota_day()
+    if u.get("month") != month:
+        u = {"month": month, "used": 0, "days": {}}
+    if u["used"] >= 950 or u["days"].get(day, 0) >= 30:
+        print("Tavily: free-plan cap reached for today/this month, using the other engines", flush=True)
+        return []
+    body = json.dumps({"query": q, "search_depth": "basic", "max_results": 8}).encode()
+    req = urllib.request.Request("https://api.tavily.com/search", data=body,
+                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
+    r = json.load(urllib.request.urlopen(req, timeout=30))
+    u["used"] += 1; u["days"] = {day: u["days"].get(day, 0) + 1}
+    try:
+        json.dump(u, open(_TAVILY_USE, "w"))
+    except OSError:
+        pass
+    return [(x.get("title", ""), x.get("url", ""), (x.get("content") or "")[:400]) for x in r.get("results", [])]
+
+
+ENGINES = [("tavily", _engine_tavily), ("duckduckgo-lite", _engine_ddg_lite), ("duckduckgo", _engine_ddg_html), ("mojeek", _engine_mojeek), ("bing", _engine_bing)]
 
 
 def _relevant(q, results):
