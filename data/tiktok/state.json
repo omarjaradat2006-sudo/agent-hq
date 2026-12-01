@@ -1,43 +1,43 @@
 {
   "team": "tiktok",
   "hired": true,
-  "updatedAt": "2026-11-29T14:41:01Z",
+  "updatedAt": "2026-12-01T14:41:02Z",
   "agents": [
     {
       "id": "analyst",
       "name": "Analyst",
       "role": "Finds outlier videos",
       "status": "ok",
-      "doing": "Viral references: 5 verified videos · 6 Gemini calls over 6 small runs",
-      "lastRun": "2026-11-29T14:41:01Z",
-      "nextRun": "2026-11-30T14:41:00Z"
+      "doing": "No verified references today, so these are plain fallback scripts",
+      "lastRun": "2026-12-01T14:41:02Z",
+      "nextRun": "2026-12-02T14:41:00Z"
     },
     {
       "id": "strategist",
       "name": "Strategist",
       "role": "Picks what to film next",
       "status": "ok",
-      "doing": "Built today's scripts on 5 real viral videos (see Viral references)",
-      "lastRun": "2026-11-29T14:41:01Z",
-      "nextRun": "2026-11-30T14:41:00Z"
+      "doing": "No scripts today (Gemini unavailable)",
+      "lastRun": "2026-12-01T14:41:02Z",
+      "nextRun": "2026-12-02T14:41:00Z"
     },
     {
       "id": "copywriter",
       "name": "Copywriter",
       "role": "Hooks and full scripts",
-      "status": "ok",
-      "doing": "Wrote 5 scripts from viral references",
-      "lastRun": "2026-11-29T14:41:01Z",
-      "nextRun": "2026-11-30T14:41:00Z"
+      "status": "error",
+      "doing": "Couldn't write scripts today: key #cb52ef is out of daily quota on every model until 3 AM Toronto",
+      "lastRun": "2026-12-01T14:41:02Z",
+      "nextRun": "2026-12-02T14:41:00Z"
     },
     {
       "id": "reviewer",
       "name": "Performance Reviewer",
       "status": "ok",
-      "doing": "Viral references: 5 verified videos · 6 Gemini calls over 6 small runs",
+      "doing": "No verified references today, so these are plain fallback scripts",
       "role": "Explains why videos won or flopped",
-      "lastRun": "2026-11-29T14:41:01Z",
-      "nextRun": "2026-11-30T14:41:00Z"
+      "lastRun": "2026-12-01T14:41:02Z",
+      "nextRun": "2026-12-02T14:41:00Z"
     },
     {
       "id": "liaison",
@@ -60,12 +60,27 @@
     {
       "id": "scout",
       "status": "ok",
-      "doing": "5 verified videos · 6 Gemini calls over 6 small runs",
-      "lastRun": "2026-11-29T14:41:01Z",
-      "nextRun": "2026-11-30T14:41:00Z"
+      "doing": "0 verified videos · 11 Gemini calls over 6 small runs · fewer than 3 today: not enough videos could be checked and watched (see the server log)",
+      "lastRun": "2026-12-01T14:41:02Z",
+      "nextRun": "2026-12-02T14:41:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-01T14:41:02Z",
+      "agent": "Copywriter",
+      "msg": "Wrote 0 scripts: "
+    },
+    {
+      "t": "2026-12-01T14:41:02Z",
+      "agent": "Strategist",
+      "msg": "No scripts today (Gemini unavailable)"
+    },
+    {
+      "t": "2026-12-01T14:41:02Z",
+      "agent": "Reference Scout",
+      "msg": "0 verified videos · 11 Gemini calls over 6 small runs · fewer than 3 today: not enough videos could be checked and watched (see the server log)"
+    },
     {
       "t": "2026-11-29T14:41:01Z",
       "agent": "Copywriter",
@@ -550,21 +565,6 @@
       "t": "2026-10-27T13:57:05Z",
       "agent": "Analyst",
       "msg": "Biggest find: a fresh IFS survey says 61% of guys 18-29 feel they have little control over their lives. Perfect setup for Epictetus"
-    },
-    {
-      "t": "2026-10-27T13:56:41Z",
-      "agent": "Performance Reviewer",
-      "msg": "Views dropped from ~700 to ~250 since Oct 21; off-niche posts did 0.4x, faith/gratitude reflections led"
-    },
-    {
-      "t": "2026-10-27T13:44:38Z",
-      "agent": "Performance Reviewer",
-      "msg": "Started today's run"
-    },
-    {
-      "t": "2026-10-27T02:31:16Z",
-      "agent": "R&D Liaison",
-      "msg": "Joined to bring the R&D Lab's finds into this team"
     }
   ],
   "ideas": [
@@ -5227,483 +5227,489 @@
     "note": "Latest numbers: the hashtags-only post has 790 views and 87 likes, the Nov 4 discipline post 636, while topic-line posts sit at 229-369. Captions aren't the reach lever, but none of the last 10 asked a question and comments are 0-2, so each pack ends on one easy question."
   },
   "viralRefs": {
-    "date": "2026-11-29",
-    "createdAt": "2026-11-29T14:41:01Z",
-    "items": [
-      {
-        "platform": "youtube",
-        "id": "Ba0DYX8zdpA",
-        "url": "https://www.youtube.com/shorts/Ba0DYX8zdpA",
-        "creator": "Nidhi jain",
-        "creatorUrl": "https://www.youtube.com/channel/UCDeMXdIiSGihbf-5_ltpaTg",
-        "title": "Ai Sidehustle by Raj Shamani  #sidehustle #photography #realwaystomakemoneyfromhome #studentlife",
-        "views": 1258347,
-        "likes": 35444,
-        "comments": 805,
-        "shares": null,
-        "followers": 4140,
-        "seconds": 60,
-        "posted": "2026-10-26",
-        "outlier": 21.6,
-        "source": "YouTube Shorts search",
-        "viewsCheckedAt": "2026-11-28T18:47:56Z",
-        "key": "youtube_Ba0DYX8zdpA",
-        "linkCheckedAt": "2026-11-29T14:41:01Z",
-        "topic": "ai",
-        "breakdown": {
-          "hook": "Split screen of a podcast clip with the title 'The Easiest Way to Make Money with AI' claiming 'kisi ko tum 5,000 mai bechoge...' while creator sips her drink, immediately followed by her saying 'Raj Shamani said anyone can make money with this method, so let's check out if it's true or not.'",
-          "pacing": "Rapid-fire pacing with 5-6 cuts every 10 seconds, bouncing constantly between the podcast clip, talking head, and direct screen recordings.",
-          "onScreenText": "'The Easiest Way to Make Money with AI', 'BREAK THE CAGE', 'Best of Raj Shamani', plus full dynamic word-by-word subtitles throughout.",
-          "structure": "0-10s Hook and setup (guru clip + test premise); 11-26s Step 1 (searching Google Maps for businesses with reviews but no website); 27-46s Step 2 (scraping details into an AI website builder with a prompt); 47-55s Payoff (showing the polished final site); 56-60s CTA (comment for prompt).",
-          "framing": "Top half podcast video / bottom half creator holding a mini-mic, cutting to medium close-up talking to camera, then over-the-shoulder tablet and laptop screen captures under warm indoor lighting.",
-          "emotion": "Skeptical curiosity turning into practical proof and validation.",
-          "payoff": "The AI actually produces a clean, functional luxury salon website live on screen, delivering on the promise of testing the method.",
-          "watchedToEnd": "Viewers stay through the boring steps to see the final website reveal at 0:47 to find out if the guru advice actually worked.",
-          "shared": "Massive save and share potential because viewers want the specific prompt and workflow to execute the side hustle themselves.",
-          "stealThis": [
-            "Use the 'guru claim vs. real-life test' format to ground business advice in reality.",
-            "Show the exact friction points on a screen rather than talking about business theory abstractly."
-          ]
-        },
-        "yourVersion": {
-          "title": "Testing the AI website hustle for real",
-          "hookFamily": "Curiosity loop",
-          "length": 35,
-          "onScreen": "Does the Google Maps AI hustle actually work?",
-          "scenes": [
-            {
-              "label": "Hook",
-              "time": "0-3s",
-              "line": "Every business guru online says you can make 500 bucks building websites for local businesses using AI.",
-              "delivery": "lean in, flat and serious, talking directly to camera"
-            },
-            {
-              "label": "Context lean",
-              "time": "3-9s",
-              "line": "So last week I actually tested it. Went on Google Maps, searched barbers in Mississauga, and found three spots with hundreds of reviews and zero website.",
-              "delivery": "casual, conversational, counting on fingers"
-            },
-            {
-              "label": "Re-hook",
-              "time": "9-16s",
-              "line": "Making the site took six minutes with an AI builder. But here's the part nobody on TikTok ever tells you.",
-              "delivery": "slight pause, lower voice, lean closer"
-            },
-            {
-              "label": "Value",
-              "time": "16-25s",
-              "line": "When you walk in or call them, business owners don't care that it's made with AI. They care if it actually gets phones ringing. If you pitch tech, they hang up.",
-              "delivery": "matter-of-fact, calm reality check"
-            },
-            {
-              "label": "Payoff",
-              "time": "25-31s",
-              "line": "I only got one owner to listen when I stopped selling a website and showed him [fill in: a booking link that fixed his missed appointments].",
-              "delivery": "open hands, genuine takeaway"
-            },
-            {
-              "label": "Last line / loop",
-              "time": "31-35s",
-              "line": "The AI tool is the easy five percent. The other ninety-five is just learning how to talk to real people.",
-              "delivery": "calm smile, clean cutoff"
-            }
-          ],
-          "hooksToTest": [
-            "I tested that viral AI website hustle so you don't waste your weekend. (Curiosity loop)",
-            "If you're trying to sell AI websites to local shops, you're doing it backwards. (Call-out)",
-            "The hardest part of an AI side hustle isn't the AI. (Calm hard truth)"
-          ],
-          "captionLine": "The tool takes five minutes, learning how to talk to business owners takes months.",
-          "tags": [
-            "#fyppppppppppppppppppppppp",
-            "#viral",
-            "#fyp",
-            "#studenthustle",
-            "#aitools"
-          ],
-          "whyThisOne": "It hooks viewers on a viral business claim, proves Omar actually tried it locally, and delivers a grounded reality check instead of guru hype.",
-          "caption": "The tool takes five minutes, learning how to talk to business owners takes months. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
-          "script": "Every business guru online says you can make 500 bucks building websites for local businesses using AI.\n[pause]\nSo last week I actually tested it. Went on Google Maps, searched barbers in Mississauga, and found three spots with hundreds of reviews and zero website.\n[pause]\nMaking the site took six minutes with an AI builder. But here's the part nobody on TikTok ever tells you.\n[pause]\nWhen you walk in or call them, business owners don't care that it's made with AI. They care if it actually gets phones ringing. If you pitch tech, they hang up.\n[pause]\nI only got one owner to listen when I stopped selling a website and showed him [fill in: a booking link that fixed his missed appointments].\n[pause]\nThe AI tool is the easy five percent. The other ninety-five is just learning how to talk to real people.",
-          "formatted": "**VERSION A - Curiosity loop (~35s)**\n- **Why this one:** It hooks viewers on a viral business claim, proves Omar actually tried it locally, and delivers a grounded reality check instead of guru hype.\n- **On-screen text (first 3-5s):** Does the Google Maps AI hustle actually work?\n\n**Scene 1 - Hook (0-3s)**\n> Every business guru online says you can make 500 bucks building websites for local businesses using AI.\n\n*Delivery:* lean in, flat and serious, talking directly to camera\n\n[pause]\n\n**Scene 2 - Context lean (3-9s)**\n> So last week I actually tested it. Went on Google Maps, searched barbers in Mississauga, and found three spots with hundreds of reviews and zero website.\n\n*Delivery:* casual, conversational, counting on fingers\n\n[pause]\n\n**Scene 3 - Re-hook (9-16s)**\n> Making the site took six minutes with an AI builder. But here's the part nobody on TikTok ever tells you.\n\n*Delivery:* slight pause, lower voice, lean closer\n\n[pause]\n\n**Scene 4 - Value (16-25s)**\n> When you walk in or call them, business owners don't care that it's made with AI. They care if it actually gets phones ringing. If you pitch tech, they hang up.\n\n*Delivery:* matter-of-fact, calm reality check\n\n[pause]\n\n**Scene 5 - Payoff (25-31s)**\n> I only got one owner to listen when I stopped selling a website and showed him [fill in: a booking link that fixed his missed appointments].\n\n*Delivery:* open hands, genuine takeaway\n\n[pause]\n\n**Scene 6 - Last line / loop (31-35s)**\n> The AI tool is the easy five percent. The other ninety-five is just learning how to talk to real people.\n\n*Delivery:* calm smile, clean cutoff\n\n[pause]\n\n**Last line:** \"The AI tool is the easy five percent. The other ninety-five is just learning how to talk to real people.\"\n\n- **Hooks to test:**\n  - I tested that viral AI website hustle so you don't waste your weekend. (Curiosity loop)\n  - If you're trying to sell AI websites to local shops, you're doing it backwards. (Call-out)\n  - The hardest part of an AI side hustle isn't the AI. (Calm hard truth)\n- **Caption:** The tool takes five minutes, learning how to talk to business owners takes months. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral"
-        }
-      },
-      {
-        "platform": "youtube",
-        "id": "eWjWdigLR9U",
-        "url": "https://www.youtube.com/shorts/eWjWdigLR9U",
-        "creator": "DISCIPLINE = SUCCESS",
-        "creatorUrl": "https://www.youtube.com/channel/UCI0sjnol-uMOHOvPzIzsvZw",
-        "title": "Why do you Cry? #discipline #selfimprovement #motivation #football",
-        "views": 1377050,
-        "likes": 29568,
-        "comments": 292,
-        "shares": null,
-        "followers": 27400,
-        "seconds": 25,
-        "posted": "2026-11-02",
-        "outlier": 9.6,
-        "source": "YouTube Shorts search",
-        "viewsCheckedAt": "2026-11-28T18:47:56Z",
-        "key": "youtube_eWjWdigLR9U",
-        "linkCheckedAt": "2026-11-29T14:41:01Z",
-        "topic": "faith",
-        "breakdown": {
-          "hook": "Archival footage of Cristiano Ronaldo walking back in a vintage kit appears with the text 'Don't cry because you have no shoes' over somber piano music.",
-          "pacing": "Two distinct phases: a slow, melancholic opening with 2 cuts over 12 seconds, followed by an aggressive beat drop at 0:12 with fast-paced skill clips cut every 1.5 seconds.",
-          "onScreenText": "\"Don't cry because you have no shoes\" (0:00 - 0:12), then \"There are people with no legs\" (0:13 - 0:24).",
-          "structure": "0-12s setup presenting a relatable struggle through a somber quote; 12-24s abrupt perspective shift and beat drop showcasing elite skill to shatter self-pity.",
-          "framing": "Vintage-filtered 4:3 broadcast clips of Cristiano Ronaldo playing for Manchester United and Portugal, dark lighting, centered white captions, no talking head.",
-          "emotion": "Shifts abruptly from melancholy self-pity to explosive, relentless drive and perspective.",
-          "payoff": "Delivers a harsh reality check that reframes minor personal complaints into immediate gratitude and discipline.",
-          "watchedToEnd": "The slow melancholic setup holds attention until the 0:12 beat drop delivers the punchline of the quote.",
-          "shared": "Guys send it to friends or save it as a mental reset whenever they catch themselves complaining about minor inconveniences.",
-          "stealThis": [
-            "Use a stark two-part perspective contrast: state the minor complaint first, then deliver the grounding reality check.",
-            "Anchor modern mindset advice directly to the Islamic principle of looking at those who have less than you to protect gratitude."
-          ]
-        },
-        "yourVersion": {
-          "title": "Kill your self-pity in 20 seconds",
-          "hookFamily": "Calm hard truth",
-          "length": 25,
-          "onScreen": "The easiest way to kill gratitude.",
-          "scenes": [
-            {
-              "label": "Hook",
-              "time": "0-3s",
-              "line": "Most of our bad moods come from looking in the wrong direction.",
-              "delivery": "lean in close, calm and direct"
-            },
-            {
-              "label": "Context lean",
-              "time": "3-9s",
-              "line": "You scroll, see a guy your age with the car, the body, or the money, and instantly feel like you're losing.",
-              "delivery": "slight head shake, everyday tone"
-            },
-            {
-              "label": "Re-hook",
-              "time": "9-15s",
-              "line": "You're complaining you don't have new shoes while someone else doesn't have feet.",
-              "delivery": "drop the pitch, slow down, completely serious"
-            },
-            {
-              "label": "Value",
-              "time": "15-21s",
-              "line": "The Prophet ﷺ gave the exact rule for this: in worldly stuff, look at those who have less than you so you don't belittle what Allah gave you (Sahih Muslim 2963 [verify source]).",
-              "delivery": "matter-of-fact, sharing what works"
-            },
-            {
-              "label": "Payoff / loop",
-              "time": "21-25s",
-              "line": "Flip where you're looking, and the self-pity disappears completely.",
-              "delivery": "nod once, firm close"
-            }
-          ],
-          "hooksToTest": [
-            "You're not actually depressed, you're just looking at the wrong people. (Call-out)",
-            "There's a reason scrolling makes you feel broke even when you're fine. (Curiosity loop)",
-            "The fastest way to destroy your drive is complaining about what you lack. (Calm hard truth)"
-          ],
-          "captionLine": "Change where you look and the complaining stops.",
-          "tags": [
-            "#discipline",
-            "#gratitude"
-          ],
-          "whyThisOne": "Uses the same sharp perspective-check contrast as the viral video to shut down comparison and reset gratitude through a verified sunnah principle.",
-          "caption": "Change where you look and the complaining stops. #fyppppppppppppppppppppppp #viral #fyp #discipline #gratitude",
-          "script": "Most of our bad moods come from looking in the wrong direction.\n[pause]\nYou scroll, see a guy your age with the car, the body, or the money, and instantly feel like you're losing.\n[pause]\nYou're complaining you don't have new shoes while someone else doesn't have feet.\n[pause]\nThe Prophet ﷺ gave the exact rule for this: in worldly stuff, look at those who have less than you so you don't belittle what Allah gave you (Sahih Muslim 2963 [verify source]).\n[pause]\nFlip where you're looking, and the self-pity disappears completely.",
-          "formatted": "**VERSION B - Calm hard truth (~25s)**\n- **Why this one:** Uses the same sharp perspective-check contrast as the viral video to shut down comparison and reset gratitude through a verified sunnah principle.\n- **On-screen text (first 3-5s):** The easiest way to kill gratitude.\n\n**Scene 1 - Hook (0-3s)**\n> Most of our bad moods come from looking in the wrong direction.\n\n*Delivery:* lean in close, calm and direct\n\n[pause]\n\n**Scene 2 - Context lean (3-9s)**\n> You scroll, see a guy your age with the car, the body, or the money, and instantly feel like you're losing.\n\n*Delivery:* slight head shake, everyday tone\n\n[pause]\n\n**Scene 3 - Re-hook (9-15s)**\n> You're complaining you don't have new shoes while someone else doesn't have feet.\n\n*Delivery:* drop the pitch, slow down, completely serious\n\n[pause]\n\n**Scene 4 - Value (15-21s)**\n> The Prophet ﷺ gave the exact rule for this: in worldly stuff, look at those who have less than you so you don't belittle what Allah gave you (Sahih Muslim 2963 [verify source]).\n\n*Delivery:* matter-of-fact, sharing what works\n\n[pause]\n\n**Scene 5 - Payoff / loop (21-25s)**\n> Flip where you're looking, and the self-pity disappears completely.\n\n*Delivery:* nod once, firm close\n\n[pause]\n\n**Last line:** \"Flip where you're looking, and the self-pity disappears completely.\"\n\n- **Hooks to test:**\n  - You're not actually depressed, you're just looking at the wrong people. (Call-out)\n  - There's a reason scrolling makes you feel broke even when you're fine. (Curiosity loop)\n  - The fastest way to destroy your drive is complaining about what you lack. (Calm hard truth)\n- **Caption:** Change where you look and the complaining stops. #fyppppppppppppppppppppppp #viral #fyp #discipline #gratitude"
-        }
-      },
-      {
-        "platform": "youtube",
-        "id": "DIYWbGonMUg",
-        "url": "https://www.youtube.com/shorts/DIYWbGonMUg",
-        "creator": "Cntrykenny",
-        "creatorUrl": "https://www.youtube.com/channel/UCdMXvzKpe1vJuEgwFuL8PEQ",
-        "title": "5 hard truths about getting older… #life",
-        "views": 388557,
-        "likes": 12025,
-        "comments": 698,
-        "shares": null,
-        "followers": 1240,
-        "seconds": 94,
-        "posted": "2026-11-14",
-        "outlier": 63.1,
-        "source": "YouTube Shorts search",
-        "viewsCheckedAt": "2026-11-28T18:47:56Z",
-        "key": "youtube_DIYWbGonMUg",
-        "linkCheckedAt": "2026-11-29T14:41:01Z",
-        "topic": "self",
-        "breakdown": {
-          "hook": "In the first 2 seconds, an older man looks straight at the camera and asks, \"You know what nobody prepares you for about getting older?\" with red-and-black text reading \"5 hard truths about Getting older\". A scroller stops because an older person offering unvarnished life warnings commands instant authority.",
-          "pacing": "Deliberate, unhurried porch-talk delivery with zero jump cuts across 93 seconds. He counts on his fingers (one through five) with natural 1-second pauses between points to let heavy statements land.",
-          "onScreenText": "Persistent title: \"5 hard truths about Getting older\". Subtitles throughout transcription in white all-caps with subtle shadow at the lower chest level.",
-          "structure": "0:00-0:08 Hook and list setup; 0:09-0:19 Point 1 (circle shrinks to genuine people); 0:20-0:31 Point 2 (parents getting older); 0:32-0:43 Point 3 (body keeps score from stress); 0:44-0:55 Point 4 (giving up people-pleasing); 0:56-1:15 Point 5 (time beats money, yearning for missed loved ones); 1:16-1:30 Payoff reframe (aging is understanding what time is worth).",
-          "framing": "Chest-up medium shot standing outside at dusk, white pickup truck parked to his left and pine trees in the background. Natural twilight lighting, steady handheld eye-level camera.",
-          "emotion": "Solemn, wistful, and grounded. His southern drawl and quiet tone make the viewer feel like a younger family member being pulled aside for a serious wake-up call.",
-          "payoff": "The final takeaway reframes aging not as a depressing physical decline, but as the moment you finally grasp what time is actually worth.",
-          "watchedToEnd": "The escalation of emotional stakes keeps viewers hooked: it starts with friendship drama, moves to aging parents, and peaks around 1:00 with the longing for 'one more hug' from someone who passed.",
-          "shared": "People share and save because points 2 (parents aging) and 5 (missing lost family members) trigger intense nostalgia and guilt about how they spend their days.",
-          "stealThis": [
-            "Use physical finger counting (1 through 5) directly into the lens to anchor the viewer's progress without relying on fast editing.",
-            "Anchor a list of hard truths with one emotional gut punch in the middle (e.g., parents aging) so the video hits the heart instead of sounding like productivity bullet points."
-          ]
-        },
-        "yourVersion": {
-          "title": "4 truths nobody tells you about your twenties",
-          "hookFamily": "Calm hard truth",
-          "length": 38,
-          "onScreen": "things nobody warns guys our age about",
-          "scenes": [
-            {
-              "label": "Hook",
-              "time": "0-3s",
-              "line": "Nobody actually warns you what entering your twenties feels like.",
-              "delivery": "leaning in, direct eye contact, quiet and serious"
-            },
-            {
-              "label": "Context lean",
-              "time": "3-11s",
-              "line": "First thing is your group chat dies. You go from seeing twenty guys every weekend to realizing maybe two actually check in when they don't need a favor.",
-              "delivery": "calm, nodding slightly, matter-of-fact"
-            },
-            {
-              "label": "Tension / Gut punch",
-              "time": "11-20s",
-              "line": "Second, you look at your parents and suddenly notice the gray hair. The people who felt invincible your whole life are getting tired, and you realize they won't always be sitting in that living room.",
-              "delivery": "drop voice lower, sincere, slower pace"
-            },
-            {
-              "label": "Re-hook",
-              "time": "20-28s",
-              "line": "Third, you stop chasing everyone's validation. You could spend four years trying to make every cousin, friend, and classmate happy, and somebody still won't rate you.",
-              "delivery": "slight head shake, relaxed posture"
-            },
-            {
-              "label": "Payoff",
-              "time": "28-35s",
-              "line": "And four, time starts moving ridiculous fast. A wasted semester used to feel like nothing. Now you realize an hour you give away to mindless scrolling is an hour you never get back with your family.",
-              "delivery": "firm, clear, reflective"
-            },
-            {
-              "label": "Last line / loop",
-              "time": "35-38s",
-              "line": "Growing up isn't losing your youth. It's finally realizing what your days are worth.",
-              "delivery": "still, steady gaze, pause on the final word"
-            }
-          ],
-          "hooksToTest": [
-            "Nobody actually warns you what entering your twenties feels like. (Calm hard truth)",
-            "Here are three things nobody tells you about watching your parents get older. (Call-out)",
-            "I used to think growing up just meant paying your own bills. (Vulnerable admission)"
-          ],
-          "captionLine": "The part about your parents hits different every single year.",
-          "tags": [
-            "#fyppppppppppppppppppppppp",
-            "#viral",
-            "#fyp",
-            "#discipline",
-            "#mindset"
-          ],
-          "whyThisOne": "Adapts the viral aging reframe for a 20-year-old university student by contrasting group chat loneliness with the quiet realization that parents are getting older.",
-          "formatted": "**VERSION C - Calm hard truth (~38s)**\n- **Why this one:** Adapts the viral aging reframe for a 20-year-old university student by contrasting group chat loneliness with the quiet realization that parents are getting older.\n- **On-screen text (first 3-5s):** things nobody warns guys our age about\n\n**Scene 1 - Hook (0-3s)**\n> Nobody actually warns you what entering your twenties feels like.\n\n*Delivery:* leaning in, direct eye contact, quiet and serious\n\n[pause]\n\n**Scene 2 - Context lean (3-11s)**\n> First thing is your group chat dies. You go from seeing twenty guys every weekend to realizing maybe two actually check in when they don't need a favor.\n\n*Delivery:* calm, nodding slightly, matter-of-fact\n\n[pause]\n\n**Scene 3 - Tension / Gut punch (11-20s)**\n> Second, you look at your parents and suddenly notice the gray hair. The people who felt invincible your whole life are getting tired, and you realize they won't always be sitting in that living room.\n\n*Delivery:* drop voice lower, sincere, slower pace\n\n[pause]\n\n**Scene 4 - Re-hook (20-28s)**\n> Third, you stop chasing everyone's validation. You could spend four years trying to make every cousin, friend, and classmate happy, and somebody still won't rate you.\n\n*Delivery:* slight head shake, relaxed posture\n\n[pause]\n\n**Scene 5 - Payoff (28-35s)**\n> And four, time starts moving ridiculous fast. A wasted semester used to feel like nothing. Now you realize an hour you give away to mindless scrolling is an hour you never get back with your family.\n\n*Delivery:* firm, clear, reflective\n\n[pause]\n\n**Scene 6 - Last line / loop (35-38s)**\n> Growing up isn't losing your youth. It's finally realizing what your days are worth.\n\n*Delivery:* still, steady gaze, pause on the final word\n\n[pause]\n\n**Last line:** \"Growing up isn't losing your youth. It's finally realizing what your days are worth.\"\n\n- **Hooks to test:**\n  - Nobody actually warns you what entering your twenties feels like. (Calm hard truth)\n  - Here are three things nobody tells you about watching your parents get older. (Call-out)\n  - I used to think growing up just meant paying your own bills. (Vulnerable admission)\n- **Caption:** The part about your parents hits different every single year. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
-          "caption": "The part about your parents hits different every single year. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
-          "script": "Nobody actually warns you what entering your twenties feels like.\n[pause]\nFirst thing is your group chat dies. You go from seeing twenty guys every weekend to realizing maybe two actually check in when they don't need a favor.\n[pause]\nSecond, you look at your parents and suddenly notice the gray hair. The people who felt invincible your whole life are getting tired, and you realize they won't always be sitting in that living room.\n[pause]\nThird, you stop chasing everyone's validation. You could spend four years trying to make every cousin, friend, and classmate happy, and somebody still won't rate you.\n[pause]\nAnd four, time starts moving ridiculous fast. A wasted semester used to feel like nothing. Now you realize an hour you give away to mindless scrolling is an hour you never get back with your family.\n[pause]\nGrowing up isn't losing your youth. It's finally realizing what your days are worth."
-        }
-      },
-      {
-        "platform": "youtube",
-        "id": "KMOnqsfjPro",
-        "url": "https://www.youtube.com/shorts/KMOnqsfjPro",
-        "creator": "KINGSTOIC",
-        "creatorUrl": "https://www.youtube.com/channel/UCpz-hI8XUTHVB5qRizyT15A",
-        "title": "What Happens To Men When They Have Daughters (Science Explained) | Darby Saxbe",
-        "views": 967216,
-        "likes": null,
-        "comments": 2344,
-        "shares": null,
-        "followers": 94300,
-        "seconds": 69,
-        "posted": "2026-10-26",
-        "outlier": 12.8,
-        "source": "YouTube Shorts search",
-        "viewsCheckedAt": "2026-11-28T18:47:56Z",
-        "key": "youtube_KMOnqsfjPro",
-        "linkCheckedAt": "2026-11-29T14:41:01Z",
-        "topic": "self",
-        "breakdown": {
-          "hook": "Host opens immediately with a trending term: 'Daughter effect... is that real?' visual cutout over dark studio setting.",
-          "pacing": "Moderate podcast cadence, switching between host and guest. Continuous soft ambient background music. 2 camera cuts across 68 seconds.",
-          "onScreenText": "Dynamic synced captions throughout video: 'daughter effect yeah', 'is that real which say', 'fathers have daughters their behavior changes in unique ways...', logo watermark 'KNGSTOIC'.",
-          "structure": "0-4s Hook: Questioning if the viral 'daughter effect' concept is real science. 4-11s Definition: Host defines it as unique male behavioral change when having daughters. 11-29s Background: Researcher explains her lab's day-retreat research paper on paternal hormones. 29-50s Reveal: Data shows bigger testosterone drop, higher parenting stress, and less initial bonding for daughters vs sons. 50-68s Payoff: Conclusion that expecting fathers of girls need targeted mindset coaching and preparation.",
-          "framing": "Podcasting studio setup. Close-up framed interview angle, warm rim lighting against dark acoustic paneling, professional broadcast microphones.",
-          "emotion": "Curious and slightly subverted expectations—presents counter-intuitive scientific findings with a calm, analytical tone.",
-          "payoff": "Deconstructs a viral social media term with real psychological research on male hormone changes and parenting friction.",
-          "watchedToEnd": "The unexpected contrast between pop culture's wholesome view of the 'daughter effect' and the actual tough statistical realities shown in the study.",
-          "shared": "High engagement trigger for young men, parents, and couples arguing about father-daughter dynamics and testosterone research.",
-          "stealThis": [
-            "Bring up a viral trend or buzzword in the first 3 seconds, then test it against real data or practical reality.",
-            "Deliver a counter-intuitive truth mid-video to flip the viewer's assumptions and drive comments."
-          ]
-        },
-        "yourVersion": {
-          "title": "The Truth About Becoming Soft",
-          "hookFamily": "Debate line",
-          "length": 35,
-          "onScreen": "Does responsibility drop your testosterone?",
-          "scenes": [
-            {
-              "label": "Hook",
-              "time": "0-3s",
-              "line": "Everyone says taking on family responsibility makes a young guy soft.",
-              "delivery": "lean in, flat and serious"
-            },
-            {
-              "label": "Context lean",
-              "time": "3-9s",
-              "line": "I used to think being locked in meant keeping your head down, focusing strictly on your own gym numbers, money, and grind.",
-              "delivery": "relaxed tone, speaking with hand gesture"
-            },
-            {
-              "label": "Re-hook",
-              "time": "9-16s",
-              "line": "But here is the part nobody mentions when you actually start looking after people around you.",
-              "delivery": "slight nod, voice drops slightly"
-            },
-            {
-              "label": "Value",
-              "time": "16-24s",
-              "line": "Your hormones and your stress levels shift because your brain stops playing solo defense. You switch from competing to protecting [fill in: personal observation on family responsibility].",
-              "delivery": "direct eye contact, clear cadence"
-            },
-            {
-              "label": "Payoff",
-              "time": "24-30s",
-              "line": "It is not a loss of drive. It is just your mind realizing that real strength isn't sitting alone in a room.",
-              "delivery": "calm hard truth, earnest face"
-            },
-            {
-              "label": "Last line / loop",
-              "time": "30-35s",
-              "line": "So don't confuse stepping up for family with getting soft.",
-              "delivery": "slight smile, clean cut ending"
-            }
-          ],
-          "hooksToTest": [
-            "Everyone says taking on family responsibility makes a young guy soft. (Debate line)",
-            "I used to think caring for family was a distraction from self-improvement. (Vulnerable admission)",
-            "The science on what happens to men when they protect others will surprise you. (Curiosity loop)"
-          ],
-          "captionLine": "Stepping up isn't stepping down.",
-          "tags": [
-            "#fyppppppppppppppppppppppp",
-            "#viral",
-            "#fyp",
-            "#mindset",
-            "#discipline"
-          ],
-          "whyThisOne": "This script reframes the podcast's topic around male biological/psychological shifts when caring for others into a message tailored for Omar's audience of young men working on self-improvement.",
-          "formatted": "**VERSION D - Debate line (~35s)**\n- **Why this one:** This script reframes the podcast's topic around male biological/psychological shifts when caring for others into a message tailored for Omar's audience of young men working on self-improvement.\n- **On-screen text (first 3-5s):** Does responsibility drop your testosterone?\n\n**Scene 1 - Hook (0-3s)**\n> Everyone says taking on family responsibility makes a young guy soft.\n\n*Delivery:* lean in, flat and serious\n\n[pause]\n\n**Scene 2 - Context lean (3-9s)**\n> I used to think being locked in meant keeping your head down, focusing strictly on your own gym numbers, money, and grind.\n\n*Delivery:* relaxed tone, speaking with hand gesture\n\n[pause]\n\n**Scene 3 - Re-hook (9-16s)**\n> But here is the part nobody mentions when you actually start looking after people around you.\n\n*Delivery:* slight nod, voice drops slightly\n\n[pause]\n\n**Scene 4 - Value (16-24s)**\n> Your hormones and your stress levels shift because your brain stops playing solo defense. You switch from competing to protecting [fill in: personal observation on family responsibility].\n\n*Delivery:* direct eye contact, clear cadence\n\n[pause]\n\n**Scene 5 - Payoff (24-30s)**\n> It is not a loss of drive. It is just your mind realizing that real strength isn't sitting alone in a room.\n\n*Delivery:* calm hard truth, earnest face\n\n[pause]\n\n**Scene 6 - Last line / loop (30-35s)**\n> So don't confuse stepping up for family with getting soft.\n\n*Delivery:* slight smile, clean cut ending\n\n[pause]\n\n**Last line:** \"So don't confuse stepping up for family with getting soft.\"\n\n- **Hooks to test:**\n  - Everyone says taking on family responsibility makes a young guy soft. (Debate line)\n  - I used to think caring for family was a distraction from self-improvement. (Vulnerable admission)\n  - The science on what happens to men when they protect others will surprise you. (Curiosity loop)\n- **Caption:** Stepping up isn't stepping down. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
-          "caption": "Stepping up isn't stepping down. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
-          "script": "Everyone says taking on family responsibility makes a young guy soft.\n[pause]\nI used to think being locked in meant keeping your head down, focusing strictly on your own gym numbers, money, and grind.\n[pause]\nBut here is the part nobody mentions when you actually start looking after people around you.\n[pause]\nYour hormones and your stress levels shift because your brain stops playing solo defense. You switch from competing to protecting [fill in: personal observation on family responsibility].\n[pause]\nIt is not a loss of drive. It is just your mind realizing that real strength isn't sitting alone in a room.\n[pause]\nSo don't confuse stepping up for family with getting soft."
-        }
-      },
-      {
-        "platform": "youtube",
-        "id": "XWgulN6Tjl0",
-        "url": "https://www.youtube.com/shorts/XWgulN6Tjl0",
-        "creator": "MENTALSCHOOL ",
-        "creatorUrl": "https://www.youtube.com/channel/UCdsKoGks4d99caFGbbXr1tA",
-        "title": "GOGGINS' MENTALITY IS ABSOLUTELY CRAZY ☠️🔥 | 250000 FANS GOAL - FOLLOW 🙏",
-        "views": 1539374,
-        "likes": 11500,
-        "comments": 49,
-        "shares": null,
-        "followers": 184000,
-        "seconds": 21,
-        "posted": "2026-11-13",
-        "outlier": 5.4,
-        "source": "YouTube Shorts search",
-        "viewsCheckedAt": "2026-11-28T18:47:56Z",
-        "key": "youtube_XWgulN6Tjl0",
-        "linkCheckedAt": "2026-11-29T14:41:01Z",
-        "topic": "self",
-        "breakdown": {
-          "hook": "An animated David Goggins gets run over by a truck while running, losing his limbs with blood spilling everywhere, but keeps going.",
-          "pacing": "Fast 1-2 second animated beats showing ridiculous bodily damage, rapidly shifting at 0:13 to real high-energy workout clips.",
-          "onScreenText": "Goggins Mentality: (0:00-0:20), MENTAL SCHOOLL watermark (0:00-0:20), STAY HARD (0:12)",
-          "structure": "0-2s graphic cartoon accident hook; 2-9s animated escalation (doing pull-ups with one arm, taping arm back on, stitching leg while running); 10-12s running over the Grim Reaper while carrying a boat; 13-20s real-life David Goggins gym and workout video montage.",
-          "framing": "2D cartoon animation switching to raw vertical smartphone footage of real David Goggins posing in the gym and hype-cheering out of an SUV.",
-          "emotion": "Hyper-intense, absurdly aggressive, extreme discipline motivation.",
-          "payoff": "The ridiculous cartoon exaggeration transitions into real clips proving Goggins actually maintains an extremely intense physique and work ethic.",
-          "watchedToEnd": "Viewers stay through the animated gore to see how far the joke goes, which seamlessly seamlessly converts into real hype footage.",
-          "shared": "Shared by fitness enthusiasts and young guys tagging friends as a meme about ultimate mental toughness.",
-          "stealThis": [
-            "Use an exaggerated or surreal visual metaphor at the start to grab instant visual attention.",
-            "Transition an intense/hype concept directly into grounded, real-life execution."
-          ]
-        },
-        "yourVersion": {
-          "title": "The David Goggins Trap",
-          "hookFamily": "Calm hard truth",
-          "length": 28,
-          "onScreen": "You are not David Goggins.",
-          "scenes": [
-            {
-              "label": "Hook",
-              "time": "0-3s",
-              "line": "If you think discipline means running fifty miles on broken ankles like David Goggins, you're missing the point.",
-              "delivery": "lean in, flat and serious"
-            },
-            {
-              "label": "Context lean",
-              "time": "3-8s",
-              "line": "Most guys watch those intense edits, get super hyped, try to rewrite their entire life on Monday, and burn out by Wednesday.",
-              "delivery": "quick head shake, grounded tone"
-            },
-            {
-              "label": "Re-hook",
-              "time": "8-13s",
-              "line": "But here's the part nobody mentions about extreme mindsets.",
-              "delivery": "slight pause, direct eye contact"
-            },
-            {
-              "label": "Value",
-              "time": "13-20s",
-              "line": "Goggins built that capacity over decades. If we can't even get out of bed for Fajr on time or fix our sleeping schedule, chasing extreme pain won't save us.",
-              "delivery": "direct, practical advice as a peer"
-            },
-            {
-              "label": "Payoff",
-              "time": "20-28s",
-              "line": "Boring consistency on basic habits beats a crazy three-day grind every single time. Stop trying to run fifty miles on broken ankles.",
-              "delivery": "slight shrug, decisive tone"
-            }
-          ],
-          "hooksToTest": [
-            "The biggest mistake guys make when copying David Goggins. (Curiosity loop)",
-            "Stop trying to be an extreme hero when you can't even wake up on time. (Call-out)",
-            "I used to think discipline meant suffering as hard as humanly possible. (Vulnerable admission)"
-          ],
-          "captionLine": "Extreme hype is easy. Showing up every day is the real test.",
-          "tags": [
-            "#fyppppppppppppppppppppppp",
-            "#viral",
-            "#fyp",
-            "#selfimprovement",
-            "#discipline"
-          ],
-          "whyThisOne": "It taps into the popularity of extreme discipline content while delivering a practical, realistic message tailored for Omar's sit-down format.",
-          "caption": "Extreme hype is easy. Showing up every day is the real test. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
-          "script": "If you think discipline means running fifty miles on broken ankles like David Goggins, you're missing the point.\n[pause]\nMost guys watch those intense edits, get super hyped, try to rewrite their entire life on Monday, and burn out by Wednesday.\n[pause]\nBut here's the part nobody mentions about extreme mindsets.\n[pause]\nGoggins built that capacity over decades. If we can't even get out of bed for Fajr on time or fix our sleeping schedule, chasing extreme pain won't save us.\n[pause]\nBoring consistency on basic habits beats a crazy three-day grind every single time. Stop trying to run fifty miles on broken ankles.",
-          "formatted": "**VERSION E - Calm hard truth (~28s)**\n- **Why this one:** It taps into the popularity of extreme discipline content while delivering a practical, realistic message tailored for Omar's sit-down format.\n- **On-screen text (first 3-5s):** You are not David Goggins.\n\n**Scene 1 - Hook (0-3s)**\n> If you think discipline means running fifty miles on broken ankles like David Goggins, you're missing the point.\n\n*Delivery:* lean in, flat and serious\n\n[pause]\n\n**Scene 2 - Context lean (3-8s)**\n> Most guys watch those intense edits, get super hyped, try to rewrite their entire life on Monday, and burn out by Wednesday.\n\n*Delivery:* quick head shake, grounded tone\n\n[pause]\n\n**Scene 3 - Re-hook (8-13s)**\n> But here's the part nobody mentions about extreme mindsets.\n\n*Delivery:* slight pause, direct eye contact\n\n[pause]\n\n**Scene 4 - Value (13-20s)**\n> Goggins built that capacity over decades. If we can't even get out of bed for Fajr on time or fix our sleeping schedule, chasing extreme pain won't save us.\n\n*Delivery:* direct, practical advice as a peer\n\n[pause]\n\n**Scene 5 - Payoff (20-28s)**\n> Boring consistency on basic habits beats a crazy three-day grind every single time. Stop trying to run fifty miles on broken ankles.\n\n*Delivery:* slight shrug, decisive tone\n\n[pause]\n\n**Last line:** \"Boring consistency on basic habits beats a crazy three-day grind every single time. Stop trying to run fifty miles on broken ankles.\"\n\n- **Hooks to test:**\n  - The biggest mistake guys make when copying David Goggins. (Curiosity loop)\n  - Stop trying to be an extreme hero when you can't even wake up on time. (Call-out)\n  - I used to think discipline meant suffering as hard as humanly possible. (Vulnerable admission)\n- **Caption:** Extreme hype is easy. Showing up every day is the real test. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral"
-        }
-      }
-    ],
-    "note": "5 verified videos · 6 Gemini calls over 6 small runs"
+    "date": "2026-12-01",
+    "createdAt": "2026-12-01T14:41:02Z",
+    "items": [],
+    "note": "0 verified videos · 11 Gemini calls over 6 small runs · fewer than 3 today: not enough videos could be checked and watched (see the server log)"
   },
   "pastViralRefs": [
+    {
+      "date": "2026-11-29",
+      "createdAt": "2026-11-29T14:41:01Z",
+      "items": [
+        {
+          "platform": "youtube",
+          "id": "Ba0DYX8zdpA",
+          "url": "https://www.youtube.com/shorts/Ba0DYX8zdpA",
+          "creator": "Nidhi jain",
+          "creatorUrl": "https://www.youtube.com/channel/UCDeMXdIiSGihbf-5_ltpaTg",
+          "title": "Ai Sidehustle by Raj Shamani  #sidehustle #photography #realwaystomakemoneyfromhome #studentlife",
+          "views": 1258347,
+          "likes": 35444,
+          "comments": 805,
+          "shares": null,
+          "followers": 4140,
+          "seconds": 60,
+          "posted": "2026-10-26",
+          "outlier": 21.6,
+          "source": "YouTube Shorts search",
+          "viewsCheckedAt": "2026-11-28T18:47:56Z",
+          "key": "youtube_Ba0DYX8zdpA",
+          "linkCheckedAt": "2026-11-29T14:41:01Z",
+          "topic": "ai",
+          "breakdown": {
+            "hook": "Split screen of a podcast clip with the title 'The Easiest Way to Make Money with AI' claiming 'kisi ko tum 5,000 mai bechoge...' while creator sips her drink, immediately followed by her saying 'Raj Shamani said anyone can make money with this method, so let's check out if it's true or not.'",
+            "pacing": "Rapid-fire pacing with 5-6 cuts every 10 seconds, bouncing constantly between the podcast clip, talking head, and direct screen recordings.",
+            "onScreenText": "'The Easiest Way to Make Money with AI', 'BREAK THE CAGE', 'Best of Raj Shamani', plus full dynamic word-by-word subtitles throughout.",
+            "structure": "0-10s Hook and setup (guru clip + test premise); 11-26s Step 1 (searching Google Maps for businesses with reviews but no website); 27-46s Step 2 (scraping details into an AI website builder with a prompt); 47-55s Payoff (showing the polished final site); 56-60s CTA (comment for prompt).",
+            "framing": "Top half podcast video / bottom half creator holding a mini-mic, cutting to medium close-up talking to camera, then over-the-shoulder tablet and laptop screen captures under warm indoor lighting.",
+            "emotion": "Skeptical curiosity turning into practical proof and validation.",
+            "payoff": "The AI actually produces a clean, functional luxury salon website live on screen, delivering on the promise of testing the method.",
+            "watchedToEnd": "Viewers stay through the boring steps to see the final website reveal at 0:47 to find out if the guru advice actually worked.",
+            "shared": "Massive save and share potential because viewers want the specific prompt and workflow to execute the side hustle themselves.",
+            "stealThis": [
+              "Use the 'guru claim vs. real-life test' format to ground business advice in reality.",
+              "Show the exact friction points on a screen rather than talking about business theory abstractly."
+            ]
+          },
+          "yourVersion": {
+            "title": "Testing the AI website hustle for real",
+            "hookFamily": "Curiosity loop",
+            "length": 35,
+            "onScreen": "Does the Google Maps AI hustle actually work?",
+            "scenes": [
+              {
+                "label": "Hook",
+                "time": "0-3s",
+                "line": "Every business guru online says you can make 500 bucks building websites for local businesses using AI.",
+                "delivery": "lean in, flat and serious, talking directly to camera"
+              },
+              {
+                "label": "Context lean",
+                "time": "3-9s",
+                "line": "So last week I actually tested it. Went on Google Maps, searched barbers in Mississauga, and found three spots with hundreds of reviews and zero website.",
+                "delivery": "casual, conversational, counting on fingers"
+              },
+              {
+                "label": "Re-hook",
+                "time": "9-16s",
+                "line": "Making the site took six minutes with an AI builder. But here's the part nobody on TikTok ever tells you.",
+                "delivery": "slight pause, lower voice, lean closer"
+              },
+              {
+                "label": "Value",
+                "time": "16-25s",
+                "line": "When you walk in or call them, business owners don't care that it's made with AI. They care if it actually gets phones ringing. If you pitch tech, they hang up.",
+                "delivery": "matter-of-fact, calm reality check"
+              },
+              {
+                "label": "Payoff",
+                "time": "25-31s",
+                "line": "I only got one owner to listen when I stopped selling a website and showed him [fill in: a booking link that fixed his missed appointments].",
+                "delivery": "open hands, genuine takeaway"
+              },
+              {
+                "label": "Last line / loop",
+                "time": "31-35s",
+                "line": "The AI tool is the easy five percent. The other ninety-five is just learning how to talk to real people.",
+                "delivery": "calm smile, clean cutoff"
+              }
+            ],
+            "hooksToTest": [
+              "I tested that viral AI website hustle so you don't waste your weekend. (Curiosity loop)",
+              "If you're trying to sell AI websites to local shops, you're doing it backwards. (Call-out)",
+              "The hardest part of an AI side hustle isn't the AI. (Calm hard truth)"
+            ],
+            "captionLine": "The tool takes five minutes, learning how to talk to business owners takes months.",
+            "tags": [
+              "#fyppppppppppppppppppppppp",
+              "#viral",
+              "#fyp",
+              "#studenthustle",
+              "#aitools"
+            ],
+            "whyThisOne": "It hooks viewers on a viral business claim, proves Omar actually tried it locally, and delivers a grounded reality check instead of guru hype.",
+            "caption": "The tool takes five minutes, learning how to talk to business owners takes months. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
+            "script": "Every business guru online says you can make 500 bucks building websites for local businesses using AI.\n[pause]\nSo last week I actually tested it. Went on Google Maps, searched barbers in Mississauga, and found three spots with hundreds of reviews and zero website.\n[pause]\nMaking the site took six minutes with an AI builder. But here's the part nobody on TikTok ever tells you.\n[pause]\nWhen you walk in or call them, business owners don't care that it's made with AI. They care if it actually gets phones ringing. If you pitch tech, they hang up.\n[pause]\nI only got one owner to listen when I stopped selling a website and showed him [fill in: a booking link that fixed his missed appointments].\n[pause]\nThe AI tool is the easy five percent. The other ninety-five is just learning how to talk to real people.",
+            "formatted": "**VERSION A - Curiosity loop (~35s)**\n- **Why this one:** It hooks viewers on a viral business claim, proves Omar actually tried it locally, and delivers a grounded reality check instead of guru hype.\n- **On-screen text (first 3-5s):** Does the Google Maps AI hustle actually work?\n\n**Scene 1 - Hook (0-3s)**\n> Every business guru online says you can make 500 bucks building websites for local businesses using AI.\n\n*Delivery:* lean in, flat and serious, talking directly to camera\n\n[pause]\n\n**Scene 2 - Context lean (3-9s)**\n> So last week I actually tested it. Went on Google Maps, searched barbers in Mississauga, and found three spots with hundreds of reviews and zero website.\n\n*Delivery:* casual, conversational, counting on fingers\n\n[pause]\n\n**Scene 3 - Re-hook (9-16s)**\n> Making the site took six minutes with an AI builder. But here's the part nobody on TikTok ever tells you.\n\n*Delivery:* slight pause, lower voice, lean closer\n\n[pause]\n\n**Scene 4 - Value (16-25s)**\n> When you walk in or call them, business owners don't care that it's made with AI. They care if it actually gets phones ringing. If you pitch tech, they hang up.\n\n*Delivery:* matter-of-fact, calm reality check\n\n[pause]\n\n**Scene 5 - Payoff (25-31s)**\n> I only got one owner to listen when I stopped selling a website and showed him [fill in: a booking link that fixed his missed appointments].\n\n*Delivery:* open hands, genuine takeaway\n\n[pause]\n\n**Scene 6 - Last line / loop (31-35s)**\n> The AI tool is the easy five percent. The other ninety-five is just learning how to talk to real people.\n\n*Delivery:* calm smile, clean cutoff\n\n[pause]\n\n**Last line:** \"The AI tool is the easy five percent. The other ninety-five is just learning how to talk to real people.\"\n\n- **Hooks to test:**\n  - I tested that viral AI website hustle so you don't waste your weekend. (Curiosity loop)\n  - If you're trying to sell AI websites to local shops, you're doing it backwards. (Call-out)\n  - The hardest part of an AI side hustle isn't the AI. (Calm hard truth)\n- **Caption:** The tool takes five minutes, learning how to talk to business owners takes months. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral"
+          }
+        },
+        {
+          "platform": "youtube",
+          "id": "eWjWdigLR9U",
+          "url": "https://www.youtube.com/shorts/eWjWdigLR9U",
+          "creator": "DISCIPLINE = SUCCESS",
+          "creatorUrl": "https://www.youtube.com/channel/UCI0sjnol-uMOHOvPzIzsvZw",
+          "title": "Why do you Cry? #discipline #selfimprovement #motivation #football",
+          "views": 1377050,
+          "likes": 29568,
+          "comments": 292,
+          "shares": null,
+          "followers": 27400,
+          "seconds": 25,
+          "posted": "2026-11-02",
+          "outlier": 9.6,
+          "source": "YouTube Shorts search",
+          "viewsCheckedAt": "2026-11-28T18:47:56Z",
+          "key": "youtube_eWjWdigLR9U",
+          "linkCheckedAt": "2026-11-29T14:41:01Z",
+          "topic": "faith",
+          "breakdown": {
+            "hook": "Archival footage of Cristiano Ronaldo walking back in a vintage kit appears with the text 'Don't cry because you have no shoes' over somber piano music.",
+            "pacing": "Two distinct phases: a slow, melancholic opening with 2 cuts over 12 seconds, followed by an aggressive beat drop at 0:12 with fast-paced skill clips cut every 1.5 seconds.",
+            "onScreenText": "\"Don't cry because you have no shoes\" (0:00 - 0:12), then \"There are people with no legs\" (0:13 - 0:24).",
+            "structure": "0-12s setup presenting a relatable struggle through a somber quote; 12-24s abrupt perspective shift and beat drop showcasing elite skill to shatter self-pity.",
+            "framing": "Vintage-filtered 4:3 broadcast clips of Cristiano Ronaldo playing for Manchester United and Portugal, dark lighting, centered white captions, no talking head.",
+            "emotion": "Shifts abruptly from melancholy self-pity to explosive, relentless drive and perspective.",
+            "payoff": "Delivers a harsh reality check that reframes minor personal complaints into immediate gratitude and discipline.",
+            "watchedToEnd": "The slow melancholic setup holds attention until the 0:12 beat drop delivers the punchline of the quote.",
+            "shared": "Guys send it to friends or save it as a mental reset whenever they catch themselves complaining about minor inconveniences.",
+            "stealThis": [
+              "Use a stark two-part perspective contrast: state the minor complaint first, then deliver the grounding reality check.",
+              "Anchor modern mindset advice directly to the Islamic principle of looking at those who have less than you to protect gratitude."
+            ]
+          },
+          "yourVersion": {
+            "title": "Kill your self-pity in 20 seconds",
+            "hookFamily": "Calm hard truth",
+            "length": 25,
+            "onScreen": "The easiest way to kill gratitude.",
+            "scenes": [
+              {
+                "label": "Hook",
+                "time": "0-3s",
+                "line": "Most of our bad moods come from looking in the wrong direction.",
+                "delivery": "lean in close, calm and direct"
+              },
+              {
+                "label": "Context lean",
+                "time": "3-9s",
+                "line": "You scroll, see a guy your age with the car, the body, or the money, and instantly feel like you're losing.",
+                "delivery": "slight head shake, everyday tone"
+              },
+              {
+                "label": "Re-hook",
+                "time": "9-15s",
+                "line": "You're complaining you don't have new shoes while someone else doesn't have feet.",
+                "delivery": "drop the pitch, slow down, completely serious"
+              },
+              {
+                "label": "Value",
+                "time": "15-21s",
+                "line": "The Prophet ﷺ gave the exact rule for this: in worldly stuff, look at those who have less than you so you don't belittle what Allah gave you (Sahih Muslim 2963 [verify source]).",
+                "delivery": "matter-of-fact, sharing what works"
+              },
+              {
+                "label": "Payoff / loop",
+                "time": "21-25s",
+                "line": "Flip where you're looking, and the self-pity disappears completely.",
+                "delivery": "nod once, firm close"
+              }
+            ],
+            "hooksToTest": [
+              "You're not actually depressed, you're just looking at the wrong people. (Call-out)",
+              "There's a reason scrolling makes you feel broke even when you're fine. (Curiosity loop)",
+              "The fastest way to destroy your drive is complaining about what you lack. (Calm hard truth)"
+            ],
+            "captionLine": "Change where you look and the complaining stops.",
+            "tags": [
+              "#discipline",
+              "#gratitude"
+            ],
+            "whyThisOne": "Uses the same sharp perspective-check contrast as the viral video to shut down comparison and reset gratitude through a verified sunnah principle.",
+            "caption": "Change where you look and the complaining stops. #fyppppppppppppppppppppppp #viral #fyp #discipline #gratitude",
+            "script": "Most of our bad moods come from looking in the wrong direction.\n[pause]\nYou scroll, see a guy your age with the car, the body, or the money, and instantly feel like you're losing.\n[pause]\nYou're complaining you don't have new shoes while someone else doesn't have feet.\n[pause]\nThe Prophet ﷺ gave the exact rule for this: in worldly stuff, look at those who have less than you so you don't belittle what Allah gave you (Sahih Muslim 2963 [verify source]).\n[pause]\nFlip where you're looking, and the self-pity disappears completely.",
+            "formatted": "**VERSION B - Calm hard truth (~25s)**\n- **Why this one:** Uses the same sharp perspective-check contrast as the viral video to shut down comparison and reset gratitude through a verified sunnah principle.\n- **On-screen text (first 3-5s):** The easiest way to kill gratitude.\n\n**Scene 1 - Hook (0-3s)**\n> Most of our bad moods come from looking in the wrong direction.\n\n*Delivery:* lean in close, calm and direct\n\n[pause]\n\n**Scene 2 - Context lean (3-9s)**\n> You scroll, see a guy your age with the car, the body, or the money, and instantly feel like you're losing.\n\n*Delivery:* slight head shake, everyday tone\n\n[pause]\n\n**Scene 3 - Re-hook (9-15s)**\n> You're complaining you don't have new shoes while someone else doesn't have feet.\n\n*Delivery:* drop the pitch, slow down, completely serious\n\n[pause]\n\n**Scene 4 - Value (15-21s)**\n> The Prophet ﷺ gave the exact rule for this: in worldly stuff, look at those who have less than you so you don't belittle what Allah gave you (Sahih Muslim 2963 [verify source]).\n\n*Delivery:* matter-of-fact, sharing what works\n\n[pause]\n\n**Scene 5 - Payoff / loop (21-25s)**\n> Flip where you're looking, and the self-pity disappears completely.\n\n*Delivery:* nod once, firm close\n\n[pause]\n\n**Last line:** \"Flip where you're looking, and the self-pity disappears completely.\"\n\n- **Hooks to test:**\n  - You're not actually depressed, you're just looking at the wrong people. (Call-out)\n  - There's a reason scrolling makes you feel broke even when you're fine. (Curiosity loop)\n  - The fastest way to destroy your drive is complaining about what you lack. (Calm hard truth)\n- **Caption:** Change where you look and the complaining stops. #fyppppppppppppppppppppppp #viral #fyp #discipline #gratitude"
+          }
+        },
+        {
+          "platform": "youtube",
+          "id": "DIYWbGonMUg",
+          "url": "https://www.youtube.com/shorts/DIYWbGonMUg",
+          "creator": "Cntrykenny",
+          "creatorUrl": "https://www.youtube.com/channel/UCdMXvzKpe1vJuEgwFuL8PEQ",
+          "title": "5 hard truths about getting older… #life",
+          "views": 388557,
+          "likes": 12025,
+          "comments": 698,
+          "shares": null,
+          "followers": 1240,
+          "seconds": 94,
+          "posted": "2026-11-14",
+          "outlier": 63.1,
+          "source": "YouTube Shorts search",
+          "viewsCheckedAt": "2026-11-28T18:47:56Z",
+          "key": "youtube_DIYWbGonMUg",
+          "linkCheckedAt": "2026-11-29T14:41:01Z",
+          "topic": "self",
+          "breakdown": {
+            "hook": "In the first 2 seconds, an older man looks straight at the camera and asks, \"You know what nobody prepares you for about getting older?\" with red-and-black text reading \"5 hard truths about Getting older\". A scroller stops because an older person offering unvarnished life warnings commands instant authority.",
+            "pacing": "Deliberate, unhurried porch-talk delivery with zero jump cuts across 93 seconds. He counts on his fingers (one through five) with natural 1-second pauses between points to let heavy statements land.",
+            "onScreenText": "Persistent title: \"5 hard truths about Getting older\". Subtitles throughout transcription in white all-caps with subtle shadow at the lower chest level.",
+            "structure": "0:00-0:08 Hook and list setup; 0:09-0:19 Point 1 (circle shrinks to genuine people); 0:20-0:31 Point 2 (parents getting older); 0:32-0:43 Point 3 (body keeps score from stress); 0:44-0:55 Point 4 (giving up people-pleasing); 0:56-1:15 Point 5 (time beats money, yearning for missed loved ones); 1:16-1:30 Payoff reframe (aging is understanding what time is worth).",
+            "framing": "Chest-up medium shot standing outside at dusk, white pickup truck parked to his left and pine trees in the background. Natural twilight lighting, steady handheld eye-level camera.",
+            "emotion": "Solemn, wistful, and grounded. His southern drawl and quiet tone make the viewer feel like a younger family member being pulled aside for a serious wake-up call.",
+            "payoff": "The final takeaway reframes aging not as a depressing physical decline, but as the moment you finally grasp what time is actually worth.",
+            "watchedToEnd": "The escalation of emotional stakes keeps viewers hooked: it starts with friendship drama, moves to aging parents, and peaks around 1:00 with the longing for 'one more hug' from someone who passed.",
+            "shared": "People share and save because points 2 (parents aging) and 5 (missing lost family members) trigger intense nostalgia and guilt about how they spend their days.",
+            "stealThis": [
+              "Use physical finger counting (1 through 5) directly into the lens to anchor the viewer's progress without relying on fast editing.",
+              "Anchor a list of hard truths with one emotional gut punch in the middle (e.g., parents aging) so the video hits the heart instead of sounding like productivity bullet points."
+            ]
+          },
+          "yourVersion": {
+            "title": "4 truths nobody tells you about your twenties",
+            "hookFamily": "Calm hard truth",
+            "length": 38,
+            "onScreen": "things nobody warns guys our age about",
+            "scenes": [
+              {
+                "label": "Hook",
+                "time": "0-3s",
+                "line": "Nobody actually warns you what entering your twenties feels like.",
+                "delivery": "leaning in, direct eye contact, quiet and serious"
+              },
+              {
+                "label": "Context lean",
+                "time": "3-11s",
+                "line": "First thing is your group chat dies. You go from seeing twenty guys every weekend to realizing maybe two actually check in when they don't need a favor.",
+                "delivery": "calm, nodding slightly, matter-of-fact"
+              },
+              {
+                "label": "Tension / Gut punch",
+                "time": "11-20s",
+                "line": "Second, you look at your parents and suddenly notice the gray hair. The people who felt invincible your whole life are getting tired, and you realize they won't always be sitting in that living room.",
+                "delivery": "drop voice lower, sincere, slower pace"
+              },
+              {
+                "label": "Re-hook",
+                "time": "20-28s",
+                "line": "Third, you stop chasing everyone's validation. You could spend four years trying to make every cousin, friend, and classmate happy, and somebody still won't rate you.",
+                "delivery": "slight head shake, relaxed posture"
+              },
+              {
+                "label": "Payoff",
+                "time": "28-35s",
+                "line": "And four, time starts moving ridiculous fast. A wasted semester used to feel like nothing. Now you realize an hour you give away to mindless scrolling is an hour you never get back with your family.",
+                "delivery": "firm, clear, reflective"
+              },
+              {
+                "label": "Last line / loop",
+                "time": "35-38s",
+                "line": "Growing up isn't losing your youth. It's finally realizing what your days are worth.",
+                "delivery": "still, steady gaze, pause on the final word"
+              }
+            ],
+            "hooksToTest": [
+              "Nobody actually warns you what entering your twenties feels like. (Calm hard truth)",
+              "Here are three things nobody tells you about watching your parents get older. (Call-out)",
+              "I used to think growing up just meant paying your own bills. (Vulnerable admission)"
+            ],
+            "captionLine": "The part about your parents hits different every single year.",
+            "tags": [
+              "#fyppppppppppppppppppppppp",
+              "#viral",
+              "#fyp",
+              "#discipline",
+              "#mindset"
+            ],
+            "whyThisOne": "Adapts the viral aging reframe for a 20-year-old university student by contrasting group chat loneliness with the quiet realization that parents are getting older.",
+            "formatted": "**VERSION C - Calm hard truth (~38s)**\n- **Why this one:** Adapts the viral aging reframe for a 20-year-old university student by contrasting group chat loneliness with the quiet realization that parents are getting older.\n- **On-screen text (first 3-5s):** things nobody warns guys our age about\n\n**Scene 1 - Hook (0-3s)**\n> Nobody actually warns you what entering your twenties feels like.\n\n*Delivery:* leaning in, direct eye contact, quiet and serious\n\n[pause]\n\n**Scene 2 - Context lean (3-11s)**\n> First thing is your group chat dies. You go from seeing twenty guys every weekend to realizing maybe two actually check in when they don't need a favor.\n\n*Delivery:* calm, nodding slightly, matter-of-fact\n\n[pause]\n\n**Scene 3 - Tension / Gut punch (11-20s)**\n> Second, you look at your parents and suddenly notice the gray hair. The people who felt invincible your whole life are getting tired, and you realize they won't always be sitting in that living room.\n\n*Delivery:* drop voice lower, sincere, slower pace\n\n[pause]\n\n**Scene 4 - Re-hook (20-28s)**\n> Third, you stop chasing everyone's validation. You could spend four years trying to make every cousin, friend, and classmate happy, and somebody still won't rate you.\n\n*Delivery:* slight head shake, relaxed posture\n\n[pause]\n\n**Scene 5 - Payoff (28-35s)**\n> And four, time starts moving ridiculous fast. A wasted semester used to feel like nothing. Now you realize an hour you give away to mindless scrolling is an hour you never get back with your family.\n\n*Delivery:* firm, clear, reflective\n\n[pause]\n\n**Scene 6 - Last line / loop (35-38s)**\n> Growing up isn't losing your youth. It's finally realizing what your days are worth.\n\n*Delivery:* still, steady gaze, pause on the final word\n\n[pause]\n\n**Last line:** \"Growing up isn't losing your youth. It's finally realizing what your days are worth.\"\n\n- **Hooks to test:**\n  - Nobody actually warns you what entering your twenties feels like. (Calm hard truth)\n  - Here are three things nobody tells you about watching your parents get older. (Call-out)\n  - I used to think growing up just meant paying your own bills. (Vulnerable admission)\n- **Caption:** The part about your parents hits different every single year. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
+            "caption": "The part about your parents hits different every single year. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
+            "script": "Nobody actually warns you what entering your twenties feels like.\n[pause]\nFirst thing is your group chat dies. You go from seeing twenty guys every weekend to realizing maybe two actually check in when they don't need a favor.\n[pause]\nSecond, you look at your parents and suddenly notice the gray hair. The people who felt invincible your whole life are getting tired, and you realize they won't always be sitting in that living room.\n[pause]\nThird, you stop chasing everyone's validation. You could spend four years trying to make every cousin, friend, and classmate happy, and somebody still won't rate you.\n[pause]\nAnd four, time starts moving ridiculous fast. A wasted semester used to feel like nothing. Now you realize an hour you give away to mindless scrolling is an hour you never get back with your family.\n[pause]\nGrowing up isn't losing your youth. It's finally realizing what your days are worth."
+          }
+        },
+        {
+          "platform": "youtube",
+          "id": "KMOnqsfjPro",
+          "url": "https://www.youtube.com/shorts/KMOnqsfjPro",
+          "creator": "KINGSTOIC",
+          "creatorUrl": "https://www.youtube.com/channel/UCpz-hI8XUTHVB5qRizyT15A",
+          "title": "What Happens To Men When They Have Daughters (Science Explained) | Darby Saxbe",
+          "views": 967216,
+          "likes": null,
+          "comments": 2344,
+          "shares": null,
+          "followers": 94300,
+          "seconds": 69,
+          "posted": "2026-10-26",
+          "outlier": 12.8,
+          "source": "YouTube Shorts search",
+          "viewsCheckedAt": "2026-11-28T18:47:56Z",
+          "key": "youtube_KMOnqsfjPro",
+          "linkCheckedAt": "2026-11-29T14:41:01Z",
+          "topic": "self",
+          "breakdown": {
+            "hook": "Host opens immediately with a trending term: 'Daughter effect... is that real?' visual cutout over dark studio setting.",
+            "pacing": "Moderate podcast cadence, switching between host and guest. Continuous soft ambient background music. 2 camera cuts across 68 seconds.",
+            "onScreenText": "Dynamic synced captions throughout video: 'daughter effect yeah', 'is that real which say', 'fathers have daughters their behavior changes in unique ways...', logo watermark 'KNGSTOIC'.",
+            "structure": "0-4s Hook: Questioning if the viral 'daughter effect' concept is real science. 4-11s Definition: Host defines it as unique male behavioral change when having daughters. 11-29s Background: Researcher explains her lab's day-retreat research paper on paternal hormones. 29-50s Reveal: Data shows bigger testosterone drop, higher parenting stress, and less initial bonding for daughters vs sons. 50-68s Payoff: Conclusion that expecting fathers of girls need targeted mindset coaching and preparation.",
+            "framing": "Podcasting studio setup. Close-up framed interview angle, warm rim lighting against dark acoustic paneling, professional broadcast microphones.",
+            "emotion": "Curious and slightly subverted expectations—presents counter-intuitive scientific findings with a calm, analytical tone.",
+            "payoff": "Deconstructs a viral social media term with real psychological research on male hormone changes and parenting friction.",
+            "watchedToEnd": "The unexpected contrast between pop culture's wholesome view of the 'daughter effect' and the actual tough statistical realities shown in the study.",
+            "shared": "High engagement trigger for young men, parents, and couples arguing about father-daughter dynamics and testosterone research.",
+            "stealThis": [
+              "Bring up a viral trend or buzzword in the first 3 seconds, then test it against real data or practical reality.",
+              "Deliver a counter-intuitive truth mid-video to flip the viewer's assumptions and drive comments."
+            ]
+          },
+          "yourVersion": {
+            "title": "The Truth About Becoming Soft",
+            "hookFamily": "Debate line",
+            "length": 35,
+            "onScreen": "Does responsibility drop your testosterone?",
+            "scenes": [
+              {
+                "label": "Hook",
+                "time": "0-3s",
+                "line": "Everyone says taking on family responsibility makes a young guy soft.",
+                "delivery": "lean in, flat and serious"
+              },
+              {
+                "label": "Context lean",
+                "time": "3-9s",
+                "line": "I used to think being locked in meant keeping your head down, focusing strictly on your own gym numbers, money, and grind.",
+                "delivery": "relaxed tone, speaking with hand gesture"
+              },
+              {
+                "label": "Re-hook",
+                "time": "9-16s",
+                "line": "But here is the part nobody mentions when you actually start looking after people around you.",
+                "delivery": "slight nod, voice drops slightly"
+              },
+              {
+                "label": "Value",
+                "time": "16-24s",
+                "line": "Your hormones and your stress levels shift because your brain stops playing solo defense. You switch from competing to protecting [fill in: personal observation on family responsibility].",
+                "delivery": "direct eye contact, clear cadence"
+              },
+              {
+                "label": "Payoff",
+                "time": "24-30s",
+                "line": "It is not a loss of drive. It is just your mind realizing that real strength isn't sitting alone in a room.",
+                "delivery": "calm hard truth, earnest face"
+              },
+              {
+                "label": "Last line / loop",
+                "time": "30-35s",
+                "line": "So don't confuse stepping up for family with getting soft.",
+                "delivery": "slight smile, clean cut ending"
+              }
+            ],
+            "hooksToTest": [
+              "Everyone says taking on family responsibility makes a young guy soft. (Debate line)",
+              "I used to think caring for family was a distraction from self-improvement. (Vulnerable admission)",
+              "The science on what happens to men when they protect others will surprise you. (Curiosity loop)"
+            ],
+            "captionLine": "Stepping up isn't stepping down.",
+            "tags": [
+              "#fyppppppppppppppppppppppp",
+              "#viral",
+              "#fyp",
+              "#mindset",
+              "#discipline"
+            ],
+            "whyThisOne": "This script reframes the podcast's topic around male biological/psychological shifts when caring for others into a message tailored for Omar's audience of young men working on self-improvement.",
+            "formatted": "**VERSION D - Debate line (~35s)**\n- **Why this one:** This script reframes the podcast's topic around male biological/psychological shifts when caring for others into a message tailored for Omar's audience of young men working on self-improvement.\n- **On-screen text (first 3-5s):** Does responsibility drop your testosterone?\n\n**Scene 1 - Hook (0-3s)**\n> Everyone says taking on family responsibility makes a young guy soft.\n\n*Delivery:* lean in, flat and serious\n\n[pause]\n\n**Scene 2 - Context lean (3-9s)**\n> I used to think being locked in meant keeping your head down, focusing strictly on your own gym numbers, money, and grind.\n\n*Delivery:* relaxed tone, speaking with hand gesture\n\n[pause]\n\n**Scene 3 - Re-hook (9-16s)**\n> But here is the part nobody mentions when you actually start looking after people around you.\n\n*Delivery:* slight nod, voice drops slightly\n\n[pause]\n\n**Scene 4 - Value (16-24s)**\n> Your hormones and your stress levels shift because your brain stops playing solo defense. You switch from competing to protecting [fill in: personal observation on family responsibility].\n\n*Delivery:* direct eye contact, clear cadence\n\n[pause]\n\n**Scene 5 - Payoff (24-30s)**\n> It is not a loss of drive. It is just your mind realizing that real strength isn't sitting alone in a room.\n\n*Delivery:* calm hard truth, earnest face\n\n[pause]\n\n**Scene 6 - Last line / loop (30-35s)**\n> So don't confuse stepping up for family with getting soft.\n\n*Delivery:* slight smile, clean cut ending\n\n[pause]\n\n**Last line:** \"So don't confuse stepping up for family with getting soft.\"\n\n- **Hooks to test:**\n  - Everyone says taking on family responsibility makes a young guy soft. (Debate line)\n  - I used to think caring for family was a distraction from self-improvement. (Vulnerable admission)\n  - The science on what happens to men when they protect others will surprise you. (Curiosity loop)\n- **Caption:** Stepping up isn't stepping down. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
+            "caption": "Stepping up isn't stepping down. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
+            "script": "Everyone says taking on family responsibility makes a young guy soft.\n[pause]\nI used to think being locked in meant keeping your head down, focusing strictly on your own gym numbers, money, and grind.\n[pause]\nBut here is the part nobody mentions when you actually start looking after people around you.\n[pause]\nYour hormones and your stress levels shift because your brain stops playing solo defense. You switch from competing to protecting [fill in: personal observation on family responsibility].\n[pause]\nIt is not a loss of drive. It is just your mind realizing that real strength isn't sitting alone in a room.\n[pause]\nSo don't confuse stepping up for family with getting soft."
+          }
+        },
+        {
+          "platform": "youtube",
+          "id": "XWgulN6Tjl0",
+          "url": "https://www.youtube.com/shorts/XWgulN6Tjl0",
+          "creator": "MENTALSCHOOL ",
+          "creatorUrl": "https://www.youtube.com/channel/UCdsKoGks4d99caFGbbXr1tA",
+          "title": "GOGGINS' MENTALITY IS ABSOLUTELY CRAZY ☠️🔥 | 250000 FANS GOAL - FOLLOW 🙏",
+          "views": 1539374,
+          "likes": 11500,
+          "comments": 49,
+          "shares": null,
+          "followers": 184000,
+          "seconds": 21,
+          "posted": "2026-11-13",
+          "outlier": 5.4,
+          "source": "YouTube Shorts search",
+          "viewsCheckedAt": "2026-11-28T18:47:56Z",
+          "key": "youtube_XWgulN6Tjl0",
+          "linkCheckedAt": "2026-11-29T14:41:01Z",
+          "topic": "self",
+          "breakdown": {
+            "hook": "An animated David Goggins gets run over by a truck while running, losing his limbs with blood spilling everywhere, but keeps going.",
+            "pacing": "Fast 1-2 second animated beats showing ridiculous bodily damage, rapidly shifting at 0:13 to real high-energy workout clips.",
+            "onScreenText": "Goggins Mentality: (0:00-0:20), MENTAL SCHOOLL watermark (0:00-0:20), STAY HARD (0:12)",
+            "structure": "0-2s graphic cartoon accident hook; 2-9s animated escalation (doing pull-ups with one arm, taping arm back on, stitching leg while running); 10-12s running over the Grim Reaper while carrying a boat; 13-20s real-life David Goggins gym and workout video montage.",
+            "framing": "2D cartoon animation switching to raw vertical smartphone footage of real David Goggins posing in the gym and hype-cheering out of an SUV.",
+            "emotion": "Hyper-intense, absurdly aggressive, extreme discipline motivation.",
+            "payoff": "The ridiculous cartoon exaggeration transitions into real clips proving Goggins actually maintains an extremely intense physique and work ethic.",
+            "watchedToEnd": "Viewers stay through the animated gore to see how far the joke goes, which seamlessly seamlessly converts into real hype footage.",
+            "shared": "Shared by fitness enthusiasts and young guys tagging friends as a meme about ultimate mental toughness.",
+            "stealThis": [
+              "Use an exaggerated or surreal visual metaphor at the start to grab instant visual attention.",
+              "Transition an intense/hype concept directly into grounded, real-life execution."
+            ]
+          },
+          "yourVersion": {
+            "title": "The David Goggins Trap",
+            "hookFamily": "Calm hard truth",
+            "length": 28,
+            "onScreen": "You are not David Goggins.",
+            "scenes": [
+              {
+                "label": "Hook",
+                "time": "0-3s",
+                "line": "If you think discipline means running fifty miles on broken ankles like David Goggins, you're missing the point.",
+                "delivery": "lean in, flat and serious"
+              },
+              {
+                "label": "Context lean",
+                "time": "3-8s",
+                "line": "Most guys watch those intense edits, get super hyped, try to rewrite their entire life on Monday, and burn out by Wednesday.",
+                "delivery": "quick head shake, grounded tone"
+              },
+              {
+                "label": "Re-hook",
+                "time": "8-13s",
+                "line": "But here's the part nobody mentions about extreme mindsets.",
+                "delivery": "slight pause, direct eye contact"
+              },
+              {
+                "label": "Value",
+                "time": "13-20s",
+                "line": "Goggins built that capacity over decades. If we can't even get out of bed for Fajr on time or fix our sleeping schedule, chasing extreme pain won't save us.",
+                "delivery": "direct, practical advice as a peer"
+              },
+              {
+                "label": "Payoff",
+                "time": "20-28s",
+                "line": "Boring consistency on basic habits beats a crazy three-day grind every single time. Stop trying to run fifty miles on broken ankles.",
+                "delivery": "slight shrug, decisive tone"
+              }
+            ],
+            "hooksToTest": [
+              "The biggest mistake guys make when copying David Goggins. (Curiosity loop)",
+              "Stop trying to be an extreme hero when you can't even wake up on time. (Call-out)",
+              "I used to think discipline meant suffering as hard as humanly possible. (Vulnerable admission)"
+            ],
+            "captionLine": "Extreme hype is easy. Showing up every day is the real test.",
+            "tags": [
+              "#fyppppppppppppppppppppppp",
+              "#viral",
+              "#fyp",
+              "#selfimprovement",
+              "#discipline"
+            ],
+            "whyThisOne": "It taps into the popularity of extreme discipline content while delivering a practical, realistic message tailored for Omar's sit-down format.",
+            "caption": "Extreme hype is easy. Showing up every day is the real test. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral",
+            "script": "If you think discipline means running fifty miles on broken ankles like David Goggins, you're missing the point.\n[pause]\nMost guys watch those intense edits, get super hyped, try to rewrite their entire life on Monday, and burn out by Wednesday.\n[pause]\nBut here's the part nobody mentions about extreme mindsets.\n[pause]\nGoggins built that capacity over decades. If we can't even get out of bed for Fajr on time or fix our sleeping schedule, chasing extreme pain won't save us.\n[pause]\nBoring consistency on basic habits beats a crazy three-day grind every single time. Stop trying to run fifty miles on broken ankles.",
+            "formatted": "**VERSION E - Calm hard truth (~28s)**\n- **Why this one:** It taps into the popularity of extreme discipline content while delivering a practical, realistic message tailored for Omar's sit-down format.\n- **On-screen text (first 3-5s):** You are not David Goggins.\n\n**Scene 1 - Hook (0-3s)**\n> If you think discipline means running fifty miles on broken ankles like David Goggins, you're missing the point.\n\n*Delivery:* lean in, flat and serious\n\n[pause]\n\n**Scene 2 - Context lean (3-8s)**\n> Most guys watch those intense edits, get super hyped, try to rewrite their entire life on Monday, and burn out by Wednesday.\n\n*Delivery:* quick head shake, grounded tone\n\n[pause]\n\n**Scene 3 - Re-hook (8-13s)**\n> But here's the part nobody mentions about extreme mindsets.\n\n*Delivery:* slight pause, direct eye contact\n\n[pause]\n\n**Scene 4 - Value (13-20s)**\n> Goggins built that capacity over decades. If we can't even get out of bed for Fajr on time or fix our sleeping schedule, chasing extreme pain won't save us.\n\n*Delivery:* direct, practical advice as a peer\n\n[pause]\n\n**Scene 5 - Payoff (20-28s)**\n> Boring consistency on basic habits beats a crazy three-day grind every single time. Stop trying to run fifty miles on broken ankles.\n\n*Delivery:* slight shrug, decisive tone\n\n[pause]\n\n**Last line:** \"Boring consistency on basic habits beats a crazy three-day grind every single time. Stop trying to run fifty miles on broken ankles.\"\n\n- **Hooks to test:**\n  - The biggest mistake guys make when copying David Goggins. (Curiosity loop)\n  - Stop trying to be an extreme hero when you can't even wake up on time. (Call-out)\n  - I used to think discipline meant suffering as hard as humanly possible. (Vulnerable admission)\n- **Caption:** Extreme hype is easy. Showing up every day is the real test. #fyppppppppppppppppppppppp #viral #fyp #fyppppppppppppppppppppppp #viral"
+          }
+        }
+      ],
+      "note": "5 verified videos · 6 Gemini calls over 6 small runs"
+    },
     {
       "date": "2026-11-28",
       "createdAt": "2026-11-28T14:41:02Z",
@@ -6184,5 +6190,64 @@
       ],
       "note": "5 verified videos · 7 Gemini calls over 6 small runs"
     }
-  ]
+  ],
+  "refCreatorsLearned": {
+    "good": [],
+    "bad": [
+      {
+        "creator": " Straight to Allah ",
+        "channelId": "UCK82c91z_mx2uLi1lN38dPQ",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/channel/UCK82c91z_mx2uLi1lN38dPQ",
+        "why": "not filmed like Omar: Cinematic B-roll montage of wudu and congregational prayer with Quran recitation audio, not a person speaking direct to camera in English.",
+        "at": "2026-11-30T08:52:02Z",
+        "key": "UCK82c91z_mx2uLi1lN38dPQ"
+      },
+      {
+        "creator": "Eraldo Shtylla",
+        "channelId": "UCFmxhW5x5tD1Nl9OSF-VY2w",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/channel/UCFmxhW5x5tD1Nl9OSF-VY2w",
+        "why": "not filmed like Omar: This is a montage-style vlog with fast cuts, background music, and text overlays, not a single-take sit-down talking-head video.",
+        "at": "2026-11-30T09:52:01Z",
+        "key": "UCFmxhW5x5tD1Nl9OSF-VY2w"
+      },
+      {
+        "creator": "SabrAi",
+        "channelId": "UCLPR8JSnHAOnR2hp3jSLUKA",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/channel/UCLPR8JSnHAOnR2hp3jSLUKA",
+        "why": "not filmed like Omar: The video is an animated stick-figure skit, not a person talking to the camera.",
+        "at": "2026-11-30T09:52:01Z",
+        "key": "UCLPR8JSnHAOnR2hp3jSLUKA"
+      },
+      {
+        "creator": "YOUCAN",
+        "channelId": "UCHf6Z_u8AGlP2X8Ul5mmw8w",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/channel/UCHf6Z_u8AGlP2X8Ul5mmw8w",
+        "why": "not filmed like Omar: this is a sitcom clip with actors, not a creator talking to the camera",
+        "at": "2026-11-30T10:52:02Z",
+        "key": "UCHf6Z_u8AGlP2X8Ul5mmw8w"
+      },
+      {
+        "creator": "WiseBlox",
+        "channelId": "UCaF9z1HrfC3B2V7TAT8Rl6w",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/channel/UCaF9z1HrfC3B2V7TAT8Rl6w",
+        "why": "not filmed like Omar: animated explainer video with voiceover, not a person talking to camera",
+        "at": "2026-11-30T10:52:02Z",
+        "key": "UCaF9z1HrfC3B2V7TAT8Rl6w"
+      },
+      {
+        "creator": "Sabeel Al-Khair",
+        "channelId": "UCk28XxtNcOegy4oRE81e6CQ",
+        "platform": "youtube",
+        "url": "https://www.youtube.com/channel/UCk28XxtNcOegy4oRE81e6CQ",
+        "why": "not filmed like Omar: The video is an animated story with nasheed and adhan audio, not a person talking to the camera.",
+        "at": "2026-11-30T11:52:02Z",
+        "key": "UCk28XxtNcOegy4oRE81e6CQ"
+      }
+    ]
+  }
 }
