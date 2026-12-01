@@ -288,36 +288,85 @@ def _strip(html):
     return re.sub(r"\s+", " ", _h.unescape(t)).strip()
 
 
-def web_search(query, n=6):
-    """Free web search: [(title, url, snippet)]. DuckDuckGo HTML first, Bing HTML as backup."""
+def _engine_ddg_lite(q):
     import html as _h
-    q = urllib.parse.quote_plus(query)
+    page = _http_get("https://lite.duckduckgo.com/lite/?q=" + urllib.parse.quote_plus(q))
     out = []
-    try:
-        page = _http_get(f"https://html.duckduckgo.com/html/?q={q}")
-        for m in re.finditer(r'(?s)class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>.*?class="result__snippet"[^>]*>(.*?)</a>', page):
-            url = _h.unescape(m.group(1))
-            u = re.search(r"uddg=([^&]+)", url)
-            url = urllib.parse.unquote(u.group(1)) if u else url
-            if url.startswith("//"):
-                url = "https:" + url
-            if "duckduckgo.com/y.js" in url:      # ads
-                continue
-            out.append((_strip(m.group(2)), url, _strip(m.group(3))))
-            if len(out) >= n:
-                break
-    except Exception as e:
-        print("free search (duckduckgo) failed:", str(e)[:120], flush=True)
-    if not out:
-        try:
-            page = _http_get(f"https://www.bing.com/search?q={q}&setlang=en")
-            for m in re.finditer(r'(?s)<li class="b_algo".*?<h2[^>]*><a[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>.*?(?:<p[^>]*>(.*?)</p>|</li>)', page):
-                out.append((_strip(m.group(2)), _h.unescape(m.group(1)), _strip(m.group(3) or "")))
-                if len(out) >= n:
-                    break
-        except Exception as e:
-            print("free search (bing) failed:", str(e)[:120], flush=True)
+    for m in re.finditer(r"(?s)<a[^>]+href=\"([^\"]+)\"[^>]*class=['\"]result-link['\"][^>]*>(.*?)</a>|<a[^>]+class=['\"]result-link['\"][^>]+href=\"([^\"]+)\"[^>]*>(.*?)</a>", page):
+        url = _h.unescape(m.group(1) or m.group(3)); title = _strip(m.group(2) or m.group(4))
+        u = re.search(r"uddg=([^&]+)", url)
+        url = urllib.parse.unquote(u.group(1)) if u else ("https:" + url if url.startswith("//") else url)
+        tail = page[m.end():m.end() + 1500]
+        sn = re.search(r"(?s)class=['\"]result-snippet['\"][^>]*>(.*?)</td>", tail)
+        out.append((title, url, _strip(sn.group(1)) if sn else ""))
     return out
+
+
+def _engine_ddg_html(q):
+    import html as _h
+    page = _http_get("https://html.duckduckgo.com/html/?q=" + urllib.parse.quote_plus(q))
+    out = []
+    for m in re.finditer(r'(?s)class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>.*?class="result__snippet"[^>]*>(.*?)</a>', page):
+        url = _h.unescape(m.group(1)); u = re.search(r"uddg=([^&]+)", url)
+        url = urllib.parse.unquote(u.group(1)) if u else ("https:" + url if url.startswith("//") else url)
+        out.append((_strip(m.group(2)), url, _strip(m.group(3))))
+    return out
+
+
+def _engine_mojeek(q):
+    import html as _h
+    page = _http_get("https://www.mojeek.com/search?q=" + urllib.parse.quote_plus(q))
+    out = []
+    for m in re.finditer(r'(?s)<li[^>]*>\s*<a[^>]+class="ob"[^>]+href="(https?://[^"]+)".*?<h2>\s*<a[^>]+>(.*?)</a>.*?<p class="s">(.*?)</p>', page):
+        out.append((_strip(m.group(2)), _h.unescape(m.group(1)), _strip(m.group(3))))
+    if not out:   # layout fallback: any title link + following snippet
+        for m in re.finditer(r'(?s)<a[^>]+class="title"[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>.*?<p class="s">(.*?)</p>', page):
+            out.append((_strip(m.group(2)), _h.unescape(m.group(1)), _strip(m.group(3))))
+    return out
+
+
+def _engine_bing(q):
+    import html as _h, base64
+    page = _http_get(f"https://www.bing.com/search?q={urllib.parse.quote_plus(q)}&setlang=en&cc=CA")
+    out = []
+    for m in re.finditer(r'(?s)<li class="b_algo".*?<h2[^>]*><a[^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>.*?(?:<p[^>]*>(.*?)</p>|</li>)', page):
+        url = _h.unescape(m.group(1))
+        u = re.search(r"[?&]u=a1([A-Za-z0-9_-]+)", url)   # bing.com/ck/a?...&u=a1<base64 url>
+        if u:
+            try:
+                b = u.group(1); url = base64.urlsafe_b64decode(b + "=" * (-len(b) % 4)).decode("utf-8", "ignore")
+            except Exception:
+                pass
+        out.append((_strip(m.group(2)), url, _strip(m.group(3) or "")))
+    return out
+
+
+ENGINES = [("duckduckgo-lite", _engine_ddg_lite), ("duckduckgo", _engine_ddg_html), ("mojeek", _engine_mojeek), ("bing", _engine_bing)]
+
+
+def _relevant(q, results):
+    """Drop results that share no real word with the query (blocked engines return random pages)."""
+    words = {w for w in re.findall(r"[a-z0-9]{4,}", q.lower()) if w not in {"site", "with", "best", "from", "that", "this", "your", "2026", "2025"}}
+    if not words:
+        return results
+    return [r for r in results if words & set(re.findall(r"[a-z0-9]{4,}", (r[0] + " " + r[2] + " " + r[1]).lower()))]
+
+
+def web_search(query, n=6, debug=False):
+    """Free web search: [(title, url, snippet)]. Tries each public engine until one gives RELEVANT results."""
+    for name, fn in ENGINES:
+        try:
+            raw = fn(query)
+        except Exception as e:
+            raw = []
+            if debug:
+                print(f"  {name}: error {str(e)[:100]}")
+        good = [r for r in _relevant(query, raw) if r[1].startswith("http") and "duckduckgo.com/y.js" not in r[1]]
+        if debug:
+            print(f"  {name}: {len(raw)} raw, {len(good)} relevant")
+        if good:
+            return good[:n]
+    return []
 
 
 def _free_search_context(prompt_text, lite):
