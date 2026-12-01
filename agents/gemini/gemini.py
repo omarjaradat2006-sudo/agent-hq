@@ -65,6 +65,8 @@ def record(ok, model=None, kind=None, key=None):
             s["refused"] += 1
             if kind == "day" and model and model not in s["doneModels"]:
                 s["doneModels"].append(model)
+            if kind == "search_day" and model and model not in s.setdefault("doneSearch", []):
+                s["doneSearch"].append(model)
             if kind == "minute":
                 s["minuteHits"] += 1
         s["last"] = time.strftime("%H:%M")
@@ -113,7 +115,10 @@ def _req_guarded(method, path, body=None, timeout=180):
     except urllib.error.HTTPError as e:
         raw = e.read()
         if counted and e.code == 429:
-            record(False, path.split("/")[-1].split(":")[0], classify_429(raw.decode(errors="ignore")))
+            kind = classify_429(raw.decode(errors="ignore"))
+            if kind == "day" and body and body.get("tools"):
+                kind = "search_day"          # Google Search grounding has its own, smaller quota: plain calls still work
+            record(False, path.split("/")[-1].split(":")[0], kind)
         # hand the body back to the caller (it reads e.read() for the error message)
         raise urllib.error.HTTPError(e.url, e.code, e.msg, e.hdrs, io.BytesIO(raw))
     if counted:
@@ -160,13 +165,14 @@ def model():
     return models()[0]
 
 
-def order(lite=False):
+def order(lite=False, search=False):
     """Model order for this call: research chunks (lite=True) use Flash-Lite first, which has far more free daily
     quota than Flash; big jobs use Flash first. Models already out of daily quota on this key today are skipped."""
     ms = list(models())
     if lite or os.environ.get("GEMINI_PREFER_LITE") == "1":
         ms = [m for m in ms if "lite" in m] + [m for m in ms if "lite" not in m]
-    done = set(usage_today().get("doneModels", []))
+    u = usage_today()
+    done = set(u.get("doneModels", [])) | (set(u.get("doneSearch", [])) if search else set())
     return [m for m in ms if m not in done]
 
 
@@ -183,13 +189,16 @@ def _generate_guarded(prompt, system=None, search=False, json_out=False, tempera
         body["tools"] = [{"google_search": {}}]
     if json_out and not search:
         body["generationConfig"]["responseMimeType"] = "application/json"
+    if search and not order(lite, True) and order(lite):
+        print("Google Search quota is used up on this key today: answering without live search", flush=True)
+        return _generate_guarded(prompt, system, False, json_out, temperature, retries, gen_extra, lite)
     last = None
     for rnd in range(retries):
-        names = order(lite)
+        names = order(lite, search)
         if not names:
             raise QuotaOut(f"key #{key_hash()} is out of daily quota on every model until 3 AM Toronto")
         for name in names:
-            if name in usage_today().get("doneModels", []):
+            if name not in order(lite, search):
                 continue
             try:
                 r = _req("POST", f"models/{name}:generateContent", body)
@@ -226,6 +235,9 @@ def _generate_guarded(prompt, system=None, search=False, json_out=False, tempera
                 last = f"{name}: {e}"
                 print("Gemini error on", name, "-", str(e)[:150], flush=True)
             time.sleep(4)
+        if search and not order(lite, True) and order(lite):
+            print("Google Search quota is used up on this key today: answering without live search", flush=True)
+            return _generate_guarded(prompt, system, False, json_out, temperature, retries, gen_extra, lite)
         if not order(lite):
             raise QuotaOut(f"key #{key_hash()} is out of daily quota on every model until 3 AM Toronto. Last error: {last}")
         if rnd < retries - 1:
