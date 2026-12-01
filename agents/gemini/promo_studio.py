@@ -216,19 +216,48 @@ def chunk():
     social_today = sum(1 for c in today_runs if c.startswith("social/"))
     st = load(os.path.join(RES, "style.json"))
     if not st or age_days(st) > 6:
-        if chunk_style():
-            return
+        try:
+            if chunk_style():
+                return
+        except Exception as e:
+            print("style step failed:", str(e)[:160], flush=True)
     watched = {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(RES, "watched", "*.json"))}
     todo = [v for v in candidates() if v["id"] not in watched]
     todo.sort(key=lambda v: ((v.get("outlier") or 0) >= 3, v.get("views") or 0), reverse=True)
     due_social = [(k, d) for k, d in ANGLES if age_days(load(os.path.join(RES, "social", f"{k}.json"), {}) or {}) > 14]
-    if due_social and social_today == 0:
-        return chunk_social(*due_social[0])
+    # Gemini web search has its own (small) free quota. If it's refused, note it for today and do a
+    # non-search job instead (watching a video), so a search quota problem never stops the research.
+    blocked = load(os.path.join(RES, "search_blocked.json"), {}).get("day") == NOW.strftime("%F")
+
+    def try_social():
+        try:
+            return chunk_social(*due_social[0])
+        except Exception as e:
+            print(f"web search refused ({str(e)[:140]}); skipping search for the rest of today", flush=True)
+            save("search_blocked.json", {"day": NOW.strftime("%F"), "error": str(e)[:300]})
+            return None
+
+    def try_watch():
+        for v in todo[:3]:   # one broken video (private, region-locked) must not block the queue
+            try:
+                return chunk_watch(v)
+            except Exception as e:
+                print(f"couldn't watch {v.get('id')}: {str(e)[:140]}", flush=True)
+                if "429" in str(e):
+                    return None   # out of quota: stop for this hour
+                save(f"watched/{v['id']}.json", {"id": v["id"], "failed": str(e)[:200], "collectedAt": NOW.isoformat()})
+        return None
+
+    if due_social and social_today == 0 and not blocked:
+        if try_social() is not None:
+            return
     if todo:
-        return chunk_watch(todo[0])
-    if due_social and social_today < 2:
-        return chunk_social(*due_social[0])
-    print("nothing due: all research is fresh. No Gemini call made.")
+        if try_watch() is not None:
+            return
+    if due_social and social_today < 2 and not blocked:
+        if try_social() is not None:
+            return
+    print("nothing done this chunk (all fresh, or Gemini quota refused). Next chunk tries again.")
 
 
 # ---------------- build: put the research together ----------------
