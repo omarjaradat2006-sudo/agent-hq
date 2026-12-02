@@ -1,7 +1,7 @@
 """Meme / celebrity coins: WATCH MODE ONLY. Never traded, not even on paper.
 
 When the news desk spots a meme-coin story it logs a pretend entry at the current price and then
-follows it with the same rules a real trade would have (-3% stop, +6% target, 48h max) so Omar can
+follows it with the same rules a real trade would have (same stop, target and time limit as the bot) so Omar can
 review a week of "what would have happened".
 """
 from datetime import timedelta
@@ -75,11 +75,11 @@ def update(state, events):
         age = now - parse_time(x["openedAt"])
         reason = None
         if x["low"] <= stop:
-            reason, exitp = "stop-loss -3%", stop
+            reason, exitp = C.stop_label(), stop
         elif x["high"] >= target:
-            reason, exitp = "target +6%", target
+            reason, exitp = C.target_label(), target
         elif age >= timedelta(hours=C.RISK["crypto_max_hold_hours"]):
-            reason, exitp = "48h limit", p
+            reason, exitp = C.crypto_limit_label(), p
         if reason:
             x.update({"status": "closed", "closedAt": iso(now), "exit": exitp, "exitReason": reason,
                       "pnlPct": round((exitp - x["entry"]) / x["entry"] * 100, 2),

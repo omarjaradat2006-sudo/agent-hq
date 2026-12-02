@@ -1213,7 +1213,7 @@ Server breakdown (Gemini watched it with sound):
     if (lb) {
       const c4 = el("div", "card"), n = lb.counts || {};
       const left = lb.done ? "finished" : "ends " + new Date(lb.endsAt).toLocaleDateString([], { month: "short", day: "numeric" });
-      c4.append(el("div", "label", `Research Lab · ${left} · updated ${ago(lb.updatedAt)}`));
+      c4.append(el("div", "label", `Research Lab · week ${lb.week || 1}${lb.focus && lb.focus !== "general" ? " (" + lb.focus + ")" : ""} · ${left} · updated ${ago(lb.updatedAt)}`));
       c4.append(el("div", null, `Studied ${n.videos || 0} videos, ${n.written || 0} trader methods and ${n.papers || 0} research papers: ${n.lessons || 0} lessons. Tested ${n.rulesTested || 0} of ${n.rules || 0} rules on 3 years of prices: ${n.passed || 0} passed, ${n.promising || 0} promising.`));
       if ((lb.consensus || []).length) {
         c4.append(el("div", "small", "What the most people agree on:"));
@@ -1229,7 +1229,7 @@ Server breakdown (Gemini watched it with sound):
       if (top.length) {
         c4.append(el("div", "small", "Rules tested so far (best first):"));
         const ul = el("ul"); ul.style.margin = "4px 0 8px";
-        top.forEach(r => { const f = r.full || {}; ul.append(el("li", null, `[${r.status}] ${r.name} (from ${r.from || "?"}): ${pct(f.returnPct)}, worst drop ${f.maxDrawdownPct}% vs SPY ${pct(f.spyReturnPct)} / ${f.spyMaxDrawdownPct}%${r.robustness != null ? `, holds up under changes ${Math.round(r.robustness * 100)}%` : ""}`)); });
+        top.forEach(r => { const f = r.full || {}; ul.append(el("li", null, `[${r.status}] ${r.name} (from ${r.from || "?"}): ${pct(f.returnPct)}, worst drop ${f.maxDrawdownPct}% vs ${f.bench || "SPY"} ${pct(f.spyReturnPct)} / ${f.spyMaxDrawdownPct}%${r.robustness != null ? `, holds up under changes ${Math.round(r.robustness * 100)}%` : ""}`)); });
         c4.append(ul);
       }
       if (lb.reportUrl) { const a = el("a", null, "Read the full report"); a.href = "https://github.com/" + CFG.repo + "/blob/main/" + lb.reportUrl; a.target = "_blank"; c4.append(a); }

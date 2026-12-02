@@ -18,6 +18,10 @@ def tmpdirs(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "LEDGER", tmp_path / "data" / "ledger.json"); monkeypatch.setattr(B, "STATE", tmp_path / "local" / "state.json")
     monkeypatch.setattr(B, "DATA", tmp_path / "data"); monkeypatch.setattr(R, "DATA", tmp_path / "data")
     monkeypatch.setattr(H, "UNIVERSE_FILE", tmp_path / "data" / "universe.json")
+    import trading_bot.study as S
+    monkeypatch.setattr(S, "STUDY_FILE", tmp_path / "data" / "study.json")      # never read the real study
+    # older tests are about news trades alone: no core / trend money held back unless a test turns them on
+    monkeypatch.setenv("CORE_PCT", "0"); monkeypatch.setenv("TREND_PCT", "0")
     yield tmp_path
 
 
@@ -140,7 +144,7 @@ def test_full_cycle_buys_with_bracket(monkeypatch):
     kind, sym, qty, stop, target = fake.placed[0]
     assert (kind, sym) == ("bracket", "XOM")
     assert qty == int(5000 // 101)                      # 5% of 100k, whole shares
-    assert stop == pytest.approx(101 * 0.97, abs=0.01) and target == pytest.approx(101 * 1.06, abs=0.01)
+    assert stop == pytest.approx(101 * 0.92, abs=0.01) and target == pytest.approx(101 * 1.20, abs=0.01)   # -8% / +20%
     t = b.ledger["trades"][0]
     assert t["news"]["sources"] and t["reason"]["tradingAgents"] == "Buy"
     assert "Reuters" in t["reason"]["publishers"]
@@ -231,7 +235,7 @@ def test_crypto_buy_then_server_side_stop(monkeypatch):
     fake.pos = [{"symbol": "BTCUSD", "qty": "49", "qty_available": "49", "current_price": "101", "unrealized_plpc": "0"}]
     b2 = B.Bot(); b2.reconcile(fake.positions())
     stop = [p for p in fake.placed if p[0] == "stop"][0]
-    assert stop[3] == pytest.approx(101 * 0.97, abs=0.01)
+    assert stop[3] == pytest.approx(101 * 0.92, abs=0.01)
 
 
 def test_stock_stop_hit_is_recorded(monkeypatch):
@@ -268,14 +272,14 @@ def test_meme_coins_never_traded(monkeypatch):
 
 def test_watch_mode(monkeypatch):
     from trading_bot import watch
-    prices = iter([1.0, 1.07])
+    prices = iter([1.0, 1.21])
     monkeypatch.setattr(watch, "_cg_id", lambda t, n, c: "dogecoin")
     monkeypatch.setattr(watch, "_prices", lambda ids: {"dogecoin": next(prices)})
     s = {}
     ev = {"k": {"key": "k", "summary": "Celebrity pumps DOGE", "memes": [{"ticker": "DOGE", "direction": "up"}]}}
     watch.update(s, ev); watch.update(s, ev)
     w = s["watch"][0]
-    assert w["status"] == "closed" and w["exitReason"] == "target +6%" and w["pnlPct"] == 6.0
+    assert w["status"] == "closed" and w["exitReason"] == "target +20%" and w["pnlPct"] == 20.0
 
 
 def test_halal_screen_rules():
@@ -317,9 +321,9 @@ def test_paper_only_guard():
 def test_backtest_exit_logic():
     from trading_bot.backtest import exit_for, stats
     t0 = NOW - timedelta(days=2)
-    bars = [{"t": T(t0 + timedelta(minutes=5 * i)), "o": 100, "h": 100.5 + i * 0.5, "l": 99.5, "c": 100} for i in range(20)]
+    bars = [{"t": T(t0 + timedelta(minutes=5 * i)), "o": 100, "h": 100.5 + i * 1.0, "l": 99.5, "c": 100} for i in range(30)]
     ex = exit_for({"t": T(t0), "symbol": "BTC/USD", "entry": 100.0}, bars, [])
-    assert ex["exitReason"] == "target +6%" and ex["exit"] == pytest.approx(106)
+    assert ex["exitReason"] == "target +20%" and ex["exit"] == pytest.approx(120)
     s = stats([{"pnl": 300, "pnlPct": 6, "exitT": T(NOW), "exitReason": "target +6%"}])
     assert s["winRate"] == 100 and s["totalPct"] == 0.3
 
@@ -508,7 +512,7 @@ def test_rule_modes_only_change_entry_filters(monkeypatch):
         R = C.confirm_rules()
         assert R["mode"] == m and R["max_move_pct"] == 0.03
     assert C.confirm_rules("loose")["min_rvol"] == 1.2 and C.confirm_rules("strict")["min_rvol"] == 1.5
-    assert C.RISK["stop_loss_pct"] == 0.03 and C.RISK["daily_loss_halt_pct"] == 0.03 and C.RISK["total_loss_kill_pct"] == 0.10
+    assert C.RISK["stop_loss_pct"] == 0.08 and C.RISK["daily_loss_halt_pct"] == 0.03 and C.RISK["total_loss_kill_pct"] == 0.10
     S, L, A = (C.confirm_rules(m) for m in ("strict", "loose", "any"))
     one_bz, one_247, one_x = {"Benzinga"}, {"24/7 Wall St."}, {"X"}
     assert not C.sources_ok(one_bz, one_bz, S)[0]
@@ -589,7 +593,7 @@ def test_aggressive_carries_overnight_news_to_next_morning():
     assert not M.carry_ok(night, datetime(2026, 11, 11, 14, 0, tzinfo=ny))
     assert not M.carry_ok(datetime(2026, 11, 11, 10, 0, tzinfo=ny), datetime(2026, 11, 11, 10, 30, tzinfo=ny))
     R = C.confirm_rules("aggressive")
-    assert R["min_rvol"] == 0.0 and R["carry_overnight"] and C.RISK["stop_loss_pct"] == 0.03
+    assert R["min_rvol"] == 0.0 and R["carry_overnight"] and C.RISK["stop_loss_pct"] == 0.08
 
 
 def test_aggressive_ignores_volume_but_still_needs_price_move():
@@ -617,7 +621,7 @@ def test_ultra_buys_on_news_even_if_price_dips_but_keeps_risk_limits(monkeypatch
     U = C.confirm_rules("ultra")
     assert M.confirm(None, "XOM", "up", T(news_at), now=NOW, bars=bars, rules=U)["passed"]
     assert not M.confirm(None, "XOM", "up", T(news_at), now=NOW, bars=bars, rules=C.confirm_rules("aggressive"))["passed"]
-    assert U["skip_deep"] and C.RISK["stop_loss_pct"] == 0.03 and C.RISK["total_loss_kill_pct"] == 0.10
+    assert U["skip_deep"] and C.RISK["stop_loss_pct"] == 0.08 and C.RISK["total_loss_kill_pct"] == 0.10
 
 
 def test_ultra_mode_buys_without_tradingagents(monkeypatch, tmpdirs):
@@ -696,7 +700,7 @@ def test_coach_learns_inside_safe_limits(monkeypatch, tmpdirs):
         r = CO.run(A(), {"trades": losers}, now=NOW)
     assert r["knobs"]["aggression"] >= 0.5 and r["knobs"]["min_confidence"] <= 0.8
     assert C.confirm_rules("ultra")["min_confidence"] == r["knobs"]["min_confidence"]
-    assert C.RISK["stop_loss_pct"] == 0.03 and C.RISK["total_loss_kill_pct"] == 0.10   # Omar's limits untouched
+    assert C.RISK["stop_loss_pct"] == 0.08 and C.RISK["total_loss_kill_pct"] == 0.10   # Omar's limits untouched
     CO.reset()
     assert C.coach()["knobs"] == CO.DEFAULTS
 
@@ -812,7 +816,7 @@ def test_core_holding_rides_the_market(monkeypatch, tmpdirs):
     acct = {"equity": "100000", "last_equity": "100000", "cash": "100000"}
     b.core_buys(acct, {"is_open": True})
     assert sorted(p[0] for p in plain) == ["HLAL", "SPUS"]
-    assert sum(q * 50 for _, q in plain) == pytest.approx(25000, abs=100)     # 50% of the 50% budget
+    assert sum(q * 50 for _, q in plain) == pytest.approx(15000, abs=100)     # default 30% of the 50% budget
     assert all(t["strategy"] == "core" for t in b.ledger["trades"])
     b.core_buys(acct, {"is_open": True})
     assert len(plain) == 2                                                    # once a day
@@ -949,7 +953,7 @@ def test_study_backtest_follows_trend_and_goes_to_cash():
     assert r["spyReturnPct"] > 0
 
 
-def test_trend_sleeve_buys_picks_with_wide_trailing_stop(monkeypatch, tmpdirs):
+def test_trend_sleeve_runs_oneil_rule_with_bracket(monkeypatch, tmpdirs):
     fake = FakeAlpaca()
     B = wire(monkeypatch, fake, [])
     import trading_bot.risk as RK
@@ -958,30 +962,65 @@ def test_trend_sleeve_buys_picks_with_wide_trailing_stop(monkeypatch, tmpdirs):
     monkeypatch.setattr(fake, "latest_price", lambda s: 50.0)
     monkeypatch.setenv("INVEST_PCT", "50"); monkeypatch.setenv("CORE_PCT", "0")
     today = util.now_et().date().isoformat()
-    card = lambda s, up=True, px=60: {"symbol": s, "crypto": False, "uptrend": up, "score": 1.0, "price": px, "ma50": 55, "r6": 20}
-    st = {"date": today, "regime": {"stocks": True, "coins": False},
-          "picks": {"stocks": ["NVDA", "AVGO"], "coins": ["BTC/USD"]}, "ranked": [card("NVDA"), card("AVGO")]}
+    card = lambda s, px=60: {"symbol": s, "crypto": False, "uptrend": True, "oneil": True, "score": 1.0, "price": px, "ma50": 55, "r6": 20}
+    st = {"date": today, "regime": {"stocks": True, "coins": True},
+          "picks": {"stocks": ["NVDA", "AVGO"], "coins": []}, "ranked": [card("NVDA"), card("AVGO")]}
     util.write_json(S.STUDY_FILE, st)
     b = B.Bot(); b.universe = {"stocks": {"NVDA": {}, "AVGO": {}}, "crypto": {"BTC/USD": {}}}
     acct = {"equity": "100000", "last_equity": "100000", "cash": "100000"}
     monkeypatch.setenv("TREND_PCT", "0")
     b.trend_sleeve(acct, {"is_open": True})
-    assert fake.placed == []                                   # off by default
-    assert b.reserved(acct) == 0
-    monkeypatch.setenv("TREND_PCT", "35")
-    assert b.reserved(acct) == pytest.approx(2 * 50000 * 0.35 / 7)   # two unfilled stock picks held back from news trades
+    assert fake.placed == [] and b.reserved(acct) == 0                    # tb trend 0 = off
+    monkeypatch.setenv("TREND_PCT", "50")
+    slot = 50000 * 0.5 / 10                                                # 10 O'Neil slots
+    assert b.reserved(acct) == pytest.approx(2 * slot)                     # news trades leave the picks' money alone
     b.trend_sleeve(acct, {"is_open": True})
-    bought = sorted(p[1] for p in fake.placed if p[0] == "market")
-    assert bought == ["AVGO", "NVDA"]                          # coins skipped: BTC under its 50-day
+    br = sorted((p[1], p[3], p[4]) for p in fake.placed if p[0] == "bracket")
+    assert [x[0] for x in br] == ["AVGO", "NVDA"]
+    assert all(x[1] == pytest.approx(46.0) and x[2] == pytest.approx(60.0) for x in br)   # -8% stop / +20% target
     tr = [t for t in b.ledger["trades"] if t["strategy"] == "trend"]
-    assert all(t["trail"] == C.TREND["trail_pct"] for t in tr)
-    assert sum(t["cost"] for t in tr) == pytest.approx(2 * 50000 * 0.35 / 7, abs=100)
-    # next day: NVDA's trend broke -> sold
+    assert all(t["trail"] is None for t in tr) and sum(t["cost"] for t in tr) == pytest.approx(2 * slot, abs=100)
+    # the next day nothing is sold by the study: only the bracket (stop / target) decides
     for t in tr: t["status"] = "open"
-    st["date"] = today; st["ranked"] = [card("NVDA", up=False, px=50), card("AVGO")]
+    st["ranked"] = [card("NVDA", px=40), card("AVGO")]; st["picks"]["stocks"] = ["AVGO"]
     util.write_json(S.STUDY_FILE, st)
     closed = []
-    monkeypatch.setattr(b, "close", lambda t, why: closed.append((t["symbol"], why)))
+    monkeypatch.setattr(b, "close", lambda t, why: closed.append(t["symbol"]))
     b.s["trendDate"] = None
     b.trend_sleeve(acct, {"is_open": True})
-    assert closed and closed[0][0] == "NVDA" and "50-day" in closed[0][1]
+    assert closed == []
+    # falling market: no new picks are bought
+    st["regime"]["stocks"] = False; st["picks"]["stocks"] = ["MSFT"]; util.write_json(S.STUDY_FILE, st)
+    b.s["trendDate"] = None; n = len(fake.placed)
+    b.trend_sleeve(acct, {"is_open": True})
+    assert len(fake.placed) == n
+
+
+def test_market_wide_headlines_dont_sell_and_core_is_never_sold_on_news(monkeypatch):
+    fake = FakeAlpaca()
+    B = wire(monkeypatch, fake, [{"symbol": "XOM", "direction": "up", "confidence": 0.8, "why": "x"}])
+    b = B.Bot(); b.cycle()
+    b.ledger["trades"][0]["openedAt"] = T(NOW - timedelta(hours=2))
+    fed = {"key": "fed", "summary": "Odds of a December Fed rate cut fall", "category": "central_bank_hawkish", "firstSeen": T(NOW),
+           "items": [{"id": "1", "publisher": "Reuters", "kind": "news", "title": "", "url": ""}], "memes": [],
+           "assets": {s: {"direction": "down", "confidence": 0.9, "why": ""} for s in ("XOM", "SPY", "QQQ", "HLAL")}}
+    b.s["events"]["fed"] = fed
+    fake.pos = [{"symbol": "XOM", "qty": "49", "current_price": "101", "unrealized_plpc": "0"}]
+    b.reconcile(fake.positions()); b.bad_news_exits()
+    assert ("sell", "XOM") not in fake.placed                     # a Fed headline is not news about XOM
+    b.ledger["trades"][0]["strategy"] = "core"
+    b.s["events"]["fed"] = {**fed, "key": "x", "category": "company_bad_news", "assets": {"XOM": fed["assets"]["XOM"]}}
+    b.bad_news_exits()
+    assert ("sell", "XOM") not in fake.placed                     # core / dip / trend never sell on headlines
+
+
+def test_falling_market_blocks_new_news_buys(monkeypatch, tmpdirs):
+    from trading_bot import study as S
+    monkeypatch.setenv("PER_TRADE_PCT", "5")
+    fake = FakeAlpaca()
+    B = wire(monkeypatch, fake, [{"symbol": "XOM", "direction": "up", "confidence": 0.9, "why": "big contract"}])
+    util.write_json(S.STUDY_FILE, {"date": "x", "regime": {"stocks": False, "coins": True}})
+    b = B.Bot(); b.s["studyDate"] = util.now_et().date().isoformat()     # keep this study (don't rebuild it)
+    b.cycle()
+    assert not [p for p in fake.placed if p[0] in ("bracket", "market")]
+    assert any("downtrend" in (d.get("why") or "") for d in b.ledger["decisions"])

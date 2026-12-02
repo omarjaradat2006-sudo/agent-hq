@@ -79,9 +79,31 @@ CURRICULUM = [
     ("topic", "overnight returns intraday returns", "paper"), ("topic", "moving average trading rules profitability", "paper"),
 ]
 
+# Week 2 (from Dec 2 2026): crypto focus, as Omar asked. Long only, spot coins only (no futures, leverage or shorting).
+CRYPTO_CURRICULUM = [
+    ("person", "TJR Trades smart money concepts liquidity", "crypto"), ("person", "ICT Inner Circle Trader concepts", "crypto"),
+    ("person", "Benjamin Cowen bitcoin risk metric cycles", "crypto"), ("person", "Rekt Capital bitcoin halving cycle", "crypto"),
+    ("person", "Bob Loukas bitcoin four year cycle", "crypto"), ("person", "Peter Brandt bitcoin chart patterns", "crypto"),
+    ("person", "Michael Saylor bitcoin strategy", "crypto"), ("person", "Raoul Pal crypto liquidity everything code", "crypto"),
+    ("person", "Arthur Hayes crypto liquidity cycles", "crypto"), ("person", "Willy Woo bitcoin on-chain analysis", "crypto"),
+    ("person", "Coin Bureau crypto investing strategy", "crypto"), ("person", "Daan Crypto Trades bitcoin", "crypto"),
+    ("person", "Credible Crypto bitcoin analysis", "crypto"), ("person", "Scott Melker crypto trading", "crypto"),
+    ("person", "Pentoshi crypto swing trading", "crypto"), ("person", "Tone Vays bitcoin trading", "crypto"),
+    ("person", "Mark Moss bitcoin cycles", "crypto"), ("person", "Crypto Banter crypto trading strategy", "crypto"),
+    ("person", "Altcoin Daily crypto", "crypto"), ("person", "Kaleo crypto trading", "crypto"),
+    ("person", "crypto trend following moving average strategy bitcoin", "crypto"),
+    ("person", "bitcoin 200 week moving average strategy", "crypto"), ("person", "altcoin season bitcoin dominance strategy", "crypto"),
+    ("person", "crypto dollar cost averaging vs lump sum", "crypto"), ("person", "crypto position sizing risk management", "crypto"),
+    ("topic", "cryptocurrency momentum", "paper"), ("topic", "bitcoin trend following", "paper"),
+    ("topic", "cryptocurrency time series momentum", "paper"), ("topic", "bitcoin halving price", "paper"),
+    ("topic", "cryptocurrency technical trading rules", "paper"), ("topic", "crypto weekend effect returns", "paper"),
+    ("topic", "cryptocurrency volatility managed portfolio", "paper"), ("topic", "bitcoin moving average trading rule", "paper"),
+]
+FOCUS = {"general": CURRICULUM, "crypto": CRYPTO_CURRICULUM}
+
 RULE_SPEC = """When a lesson is an exact, testable trading rule, also give "rule" in this format (otherwise null):
 {"name": short name, "universe": "stocks"|"crypto"|"both", "max_positions": 1-20,
- "regime": "none"|"spy_above_200"|"spy_above_50",
+ "regime": "none"|"spy_above_200"|"spy_above_50"|"btc_above_200"|"btc_above_50",
  "entry": [conditions, ALL must be true at the daily close],
  "rank": "momentum_126"|"momentum_63"|"momentum_252"|"rsi_low"|"volume_surge",
  "exit": {"stop_pct": n|null, "trail_pct": n|null, "atr_stop": multiple of 14-day ATR|null, "target_pct": n|null,
@@ -93,7 +115,9 @@ Conditions (use only these, numbers are yours to fill):
  {"f":"rsi_below","n":2,"value":10} {"f":"rsi_above","n":14,"value":60} {"f":"pullback_to_sma","n":20,"within_pct":2}
  {"f":"volume_surge","days":50,"mult":1.5} {"f":"gap_up","pct":3} {"f":"down_days","n":3}
  {"f":"volatility_contraction","short":10,"long":50,"ratio":0.6} {"f":"top_momentum","days":126,"top":10}
-Daily prices only (no intraday, no fundamentals, no news). Long only: never shorting, leverage or options."""
+Daily prices only (no intraday, no fundamentals, no news). Long only: never shorting, leverage, futures or options.
+Coins available: BTC, ETH, SOL and a few other large halal-approved coins (universe "crypto"); crypto rules are judged
+against just holding Bitcoin, on a 7-day calendar (use days, not trading days)."""
 
 EXTRACT_SYSTEM = f"""You are the research analyst of a halal, long-only trading lab. You study what successful traders,
 investors and researchers teach, without hype. Pull out every concrete lesson. Separate what the person CLAIMS from what
@@ -408,10 +432,15 @@ def post_mortem(a, ledger):
 
 
 # ---------------------------------------------------------------- the run loop
-def fresh_state(days):
-    return {"startedAt": iso(), "endsAt": iso(now_utc() + timedelta(days=days)), "days": days,
-            "queue": [{"kind": k, "about": about, "tag": tag} for k, about, tag in CURRICULUM],
-            "pendingSources": [], "doneSources": [], "failedSources": [], "lessons": [], "rules": {},
+def fresh_state(days, focus="general", old=None):
+    """A new study week. Rules already tested in earlier weeks carry over (no need to re-read them)."""
+    cur = FOCUS.get(focus, CURRICULUM)
+    carried = {rid: r for rid, r in ((old or {}).get("rules") or {}).items() if r.get("status") != "untested"}
+    return {"startedAt": iso(), "endsAt": iso(now_utc() + timedelta(days=days)), "days": days, "focus": focus,
+            "week": int((old or {}).get("week") or 1) + (1 if old else 0),
+            "queue": [{"kind": k, "about": about, "tag": tag} for k, about, tag in cur],
+            "pendingSources": [], "doneSources": list((old or {}).get("doneSources") or []), "failedSources": [],
+            "lessons": [], "rules": carried,
             "mentions": [], "counts": {"videos": 0, "papers": 0, "written": 0, "lessons": 0, "rulesTested": 0},
             "pass": 1, "log": []}
 
@@ -514,6 +543,10 @@ def baseline_rules():
         {"name": "Crypto above 50-day", "universe": "crypto", "max_positions": 3, "regime": "none",
          "entry": [{"f": "close_above_sma", "n": 50}, {"f": "return_above", "days": 63, "pct": 0}], "rank": "momentum_63",
          "exit": {"exit_below_sma": 50}},
+        {"name": "Coins over their 200-day while BTC is too", "universe": "crypto", "max_positions": 3, "regime": "btc_above_200",
+         "entry": [{"f": "close_above_sma", "n": 200}], "rank": "momentum_63", "exit": {"exit_below_sma": 200}},
+        {"name": "Crypto 20-day breakout, 10% stop", "universe": "crypto", "max_positions": 3, "regime": "btc_above_50",
+         "entry": [{"f": "breakout", "days": 20}], "rank": "momentum_63", "exit": {"stop_pct": 10, "trail_pct": 20}},
     ]
 
 
@@ -556,10 +589,9 @@ def run(days=7):
         log("No Gemini key for the lab. Add keys with: tb lab keys", "Research Lab")
         return
     note(st, f"Lab running with {len(brain.keys)} Gemini key(s) until {st['endsAt'][:16]} UTC")
-    if not any(r["rule"].get("baseline") for r in st["rules"].values()):
-        for r in baseline_rules():
-            r = E.validate(r); r["baseline"] = True; r["from"] = "baseline"
-            st["rules"][E.rule_id(r)] = {"rule": r, "status": "untested"}
+    for r in baseline_rules():
+        r = E.validate(r); r["baseline"] = True; r["from"] = "baseline"
+        st["rules"].setdefault(E.rule_id(r), {"rule": r, "status": "untested"})
     data, data_day = None, None
     while True:
         if now_utc() >= parse_time(st["endsAt"]) or st.get("finishNow"):
@@ -672,6 +704,7 @@ def leaderboard(st, n=15):
 def publish(st):
     tested = [r for r in st["rules"].values() if r["status"] != "untested"]
     out = {"updatedAt": iso(), "startedAt": st["startedAt"], "endsAt": st["endsAt"], "done": bool(st.get("done")),
+           "week": st.get("week", 1), "focus": st.get("focus", "general"),
            "counts": {**st["counts"], "sourcesRead": len(st["doneSources"]), "waiting": len(st["pendingSources"]) + len(st["queue"]),
                       "rules": len(st["rules"]), "passed": sum(1 for r in tested if r["status"] == "passed"),
                       "promising": sum(1 for r in tested if r["status"] == "promising")},
@@ -690,6 +723,7 @@ def final_report(st, brain):
                                 "-3% stop or 3% trailing stop, 3-day limit"}}
     prompt = ("You are writing the final report of a trading research lab for Omar, a beginner who wants the truth in plain "
               "words (no emojis, no arrow math, short sentences, bold headers and bullets). Use ONLY the facts below.\n"
+              f"This week's focus: {st.get('focus', 'general')} (crypto rules are compared with just holding Bitcoin).\n"
               "Sections: **The short answer** (3 lines). **What everyone agrees on** (common factors across the most "
               "different people, and where they disagree). **What the bot was doing wrong** (from the post-mortem numbers). "
               "**Rules that passed the tests** (with return, worst drop vs SPY, robustness; say plainly if none passed). "
@@ -739,12 +773,21 @@ def main(argv):
         run(int(argv[1]) if len(argv) > 1 and argv[1].isdigit() else 7)
     elif cmd == "init":
         days = int(argv[1]) if len(argv) > 1 and argv[1].isdigit() else 7
+        focus = argv[2] if len(argv) > 2 and argv[2] in FOCUS else "general"
         st = read_json(STATE, None)
         if st and not st.get("done"):
             print(f"Already running, ends {st['endsAt'][:16]} UTC.")
             return
-        write_json(STATE, fresh_state(days))
-        print(f"Lab set for {days} days.")
+        if st:                                         # keep last week's results: data/trading/lab/week-N-<focus>/
+            arch = OUT / f"week-{st.get('week', 1)}-{st.get('focus', 'general')}"
+            arch.mkdir(parents=True, exist_ok=True)
+            for f in ("lab.json", "report.md", "playbook.json", "skill.md"):
+                if (OUT / f).exists():
+                    (arch / f).write_bytes((OUT / f).read_bytes())
+        new = fresh_state(days, focus, st)
+        write_json(STATE, new)
+        print(f"Lab week {new['week']} set for {days} days, focus: {focus}. "
+              f"{len(new['rules'])} tested rules carried over from earlier weeks.")
     elif cmd == "status":
         status()
     elif cmd == "report":

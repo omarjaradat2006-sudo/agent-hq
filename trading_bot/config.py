@@ -14,15 +14,33 @@ ALPACA_DATA_URL = "https://data.alpaca.markets"
 RISK = _frozen({
     "max_pct_per_trade": 0.05,        # 5% of account equity per trade
     "max_open_positions": 5,
-    "stop_loss_pct": 0.03,            # -3%, placed on Alpaca's side when the trade opens
-    "take_profit_pct": 0.06,          # +6%
-    "stock_max_hold_trading_days": 3,
+    # Research Lab (Dec 2 2026): the bot's own 44 trades replayed lost -$7.1k with a -3% stop but made +$19k with -8%;
+    # O'Neil's -8% / +20% rule passed every test on 3 years of prices. -3% sold normal daily wobble.
+    "stop_loss_pct": 0.08,            # -8%, placed on Alpaca's side when the trade opens
+    "take_profit_pct": 0.20,          # +20%
+    "stock_max_hold_trading_days": 20,
     "stock_no_new_trades_before_close_min": 30,
     "stock_first_entry_after_open_min": 10,   # let opening auction noise settle
-    "crypto_max_hold_hours": 48,
+    "crypto_max_hold_hours": 240,     # 10 days (holding 10 days beat every short exit in the replay)
     "daily_loss_halt_pct": 0.03,      # down 3% on the day -> no new trades today
     "total_loss_kill_pct": 0.10,      # down 10% from the start -> sell all, lock, alert
 })
+
+def stop_label():
+    return f"stop-loss -{RISK['stop_loss_pct'] * 100:g}%"
+
+
+def target_label():
+    return f"target +{RISK['take_profit_pct'] * 100:g}%"
+
+
+def stock_limit_label():
+    return f"{RISK['stock_max_hold_trading_days']} trading-day limit"
+
+
+def crypto_limit_label():
+    return f"{RISK['crypto_max_hold_hours'] // 24}-day limit"
+
 
 # ---------------------------------------------------------------- confirmation
 CONFIRM = _frozen({
@@ -118,36 +136,44 @@ MAX_TRADE_SHARE = 1 / 3    # AUTO sizing: one news trade gets at most a third of
 def core_share():
     import os
     try:
-        v = float(os.environ.get("CORE_PCT") or 50)
+        v = float(os.environ.get("CORE_PCT") or 30)
     except ValueError:
-        v = 50.0
+        v = 30.0
     return max(0.0, min(90.0, v)) / 100
 
 
 # Trailing stop (let winners run): instead of selling at a fixed +6%, the stop-loss follows the price up and only
 # sells once the stock falls TRAIL_PCT from its high. Starts as the same -3% stop. `tb trail <pct>` (0 = off,
 # back to the fixed -3% / +6% bracket). Stocks: Alpaca's own trailing-stop order (lives on Alpaca's servers).
-# Coins: the bot raises the stop itself. A news trade that is up 2%+ is not sold by the 3-day time limit.
+# Coins: the bot raises the stop itself. A news trade that is up 2%+ is not sold by the time limit.
+# Since Dec 2 2026 the default is OFF (fixed -8% / +20% bracket): the Research Lab found tight stops lost money.
 # Market Study trend sleeve (study.py). Off until `tb trend <pct>`. Budget order: core first, then trend, then news.
-TREND = {"stocks": 5, "coins": 2, "trail_pct": 10}
+# Since Dec 2 2026 the sleeve runs William O'Neil's rule, the safest of the 5 rules that passed the Research Lab:
+# price over its 200-day average and within 10% of its 1-year high, only while SPY is over its 200-day average,
+# top 10 by 6-month momentum, -8% stop / +20% target. (+70% vs SPY +48.5% over ~3 years, worst drop -17.5% vs -18.7%.)
+# Coins: 0 until the crypto study week tests a crypto rule that passes.
+TREND = {"stocks": 10, "coins": 0, "trail_pct": 0, "stop_pct": 8, "target_pct": 20, "near_high_pct": 10}
+
+# Only news about the company itself sells a stock. Fed / oil / "market" headlines sold good holdings all week.
+NEWS_SELL_CATEGORIES = ("company_bad_news", "earnings_miss")
 
 
 def trend_share():
-    """Share of the invested budget for the trend sleeve (TREND_PCT, default 0 = off). Core + trend never exceed 95%."""
+    """Share of the invested budget for the trend sleeve (TREND_PCT, default 50; 0 = off). Core + trend never exceed 95%."""
     import os
     try:
-        v = float(os.environ.get("TREND_PCT") or 0)
+        v = float(os.environ.get("TREND_PCT") or 50)
     except ValueError:
-        v = 0.0
+        v = 50.0
     return max(0.0, min(95.0 - core_share() * 100, v)) / 100
 
 
 def trail_pct():
     import os
     try:
-        v = float(os.environ.get("TRAIL_PCT") or 3)
+        v = float(os.environ.get("TRAIL_PCT") or 0)
     except ValueError:
-        v = 3.0
+        v = 0.0
     return max(0.0, min(15.0, v))
 
 

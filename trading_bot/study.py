@@ -58,10 +58,13 @@ def score(closes, crypto=False, debt=None):
     else:
         up = m200 is not None and p > m50 > m200 and (r6 if r6 is not None else mom) > 0
     quality = None if debt is None else max(0.0, 1 - debt / 0.33)
+    hi = max(closes[-252:])
+    oneil = (not crypto) and m200 is not None and p > m200 and p >= hi * (1 - C.TREND["near_high_pct"] / 100)
     s = mom / v * (0.8 + 0.4 * (quality if quality is not None else 0.5))
     return {"price": round(p, 4), "ma50": round(m50, 4), "ma200": round(m200, 4) if m200 else None,
             "r3": _pct(r3), "r6": _pct(r6), "r12": _pct(r12), "vol": round(v * 100, 1),
-            "quality": None if quality is None else round(quality, 2), "uptrend": bool(up), "score": round(s, 3)}
+            "quality": None if quality is None else round(quality, 2), "uptrend": bool(up), "score": round(s, 3),
+            "fromHighPct": round((p / hi - 1) * 100, 1), "oneil": bool(oneil)}
 
 
 def _pct(x):
@@ -74,9 +77,10 @@ def regime_on(closes, n=200):
 
 
 def picks(cards, n_stocks, n_coins):
-    """The names the trend sleeve should hold: top uptrending stocks + coins, by score."""
-    st = sorted((c for c in cards if c["uptrend"] and not c["crypto"] and c["symbol"] not in C.CORE_ETFS),
-                key=lambda c: -c["score"])
+    """The names the trend sleeve should hold. Stocks: William O'Neil's rule (passed the Research Lab): over the
+    200-day average and within 10% of the 1-year high, strongest 6-month move first. Coins: uptrending, by score."""
+    st = sorted((c for c in cards if c.get("oneil") and not c["crypto"] and c["symbol"] not in C.CORE_ETFS),
+                key=lambda c: -(c.get("r6") if c.get("r6") is not None else -999))
     co = sorted((c for c in cards if c["uptrend"] and c["crypto"]), key=lambda c: -c["score"])
     return [c["symbol"] for c in st[:n_stocks]], [c["symbol"] for c in co[:n_coins]]
 
@@ -104,7 +108,7 @@ def build(a, universe):
         c = score([float(b["c"]) for b in bs], crypto="/" in sym, debt=info.get("debtToMarketCap"))
         if c:
             cards.append({"symbol": sym, "crypto": "/" in sym, "theme": info.get("theme"), **c})
-    cards.sort(key=lambda c: -c["score"])
+    cards.sort(key=lambda c: (not c.get("oneil"), -c["score"]))
     spy = [float(b["c"]) for b in bars.get(REGIME) or []]
     btc = [float(b["c"]) for b in bars.get(COIN_REGIME) or []]
     n_s, n_c = C.TREND["stocks"], C.TREND["coins"]
@@ -133,8 +137,8 @@ def plain(cards, ps, pc, spy, btc):
            else "Stock market trend unknown")
     reg += "; coins " + ("in an uptrend" if con else "in a downtrend, no new coin buys" if con is False else "unknown")
     by = {c["symbol"]: c for c in cards}
-    lines = [f"{s}: up {by[s]['r6']:+.0f}% in 6 months, above its averages" if by[s].get("r6") is not None
-             else f"{s}: above its averages" for s in ps + pc]
+    lines = [f"{s}: {by[s]['r6']:+.0f}% in 6 months, {abs(by[s].get('fromHighPct') or 0):.0f}% below its 1-year high"
+             if by[s].get("r6") is not None else f"{s}: above its averages" for s in ps + pc]
     return {"regime": reg, "picks": lines}
 
 

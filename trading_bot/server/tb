@@ -18,6 +18,8 @@
 #   tb trend 30         put 30% of the invested budget in the Market Study picks (trend sleeve). tb trend 0 = off
 #   tb lab keys         type extra Gemini keys for the Research Lab (hidden; one per Google project)
 #   tb lab start 7      start the Research Lab for 7 days (studies traders, tests their rules; never trades)
+#   tb lab start 7 crypto   a study week focused on crypto traders (keeps earlier weeks' tested rules)
+#   tb playbook         apply the Research Lab playbook settings: 30% core, 50% O'Neil trend, ~20% news, no trailing stop
 #   tb lab status | stop | report | logs
 #   tb coach            run the Coach's review now (what it learned + its own settings); tb coach reset = undo all
 #   tb universe         re-run the halal screen now and show how many stocks + coins pass
@@ -57,6 +59,12 @@ case "${1:-help}" in
                 sudo systemctl restart agenthq-trading && echo "Trailing stop now: $M% (new trades). Bot restarted." ;;
   coach)        "$PY" -m trading_bot.coach "${2:-}" ;;
   study)        "$PY" -m trading_bot.study ;;
+  playbook)     sed -i '/^CORE_PCT=/d; /^TREND_PCT=/d; /^TRAIL_PCT=/d' ~/.trading-bot.env
+                printf 'CORE_PCT=30\nTREND_PCT=50\nTRAIL_PCT=0\n' >> ~/.trading-bot.env
+                sudo systemctl restart agenthq-trading
+                echo "Playbook on: 30% core (SPUS/HLAL), 50% O'Neil trend picks, the rest (~20%) for news trades."
+                echo "New trades: -8% stop / +20% target, up to 20 days. No new stock buys while SPY is under its 200-day."
+                echo "Only company news sells a news trade. Bot restarted." ;;
   lab)          case "${2:-status}" in
                   keys)   K_ALL=""; i=1
                           while true; do read -rsp "Lab Gemini key $i (hidden, just Enter when done): " K; echo
@@ -66,9 +74,9 @@ case "${1:-help}" in
                           sed -i '/^LAB_GEMINI_KEYS=/d' ~/.trading-bot.env && echo "LAB_GEMINI_KEYS=${OLD:+$OLD,}$K_ALL" >> ~/.trading-bot.env
                           chmod 600 ~/.trading-bot.env; unset K K_ALL OLD
                           echo "Saved $((i-1)) key(s) for the lab."; systemctl is-active --quiet agenthq-lab && sudo systemctl restart agenthq-lab || true ;;
-                  start)  D="${3:-7}"; case "$D" in *[!0-9]*|'') echo "Use: tb lab start <days>"; exit 1;; esac
+                  start)  D="${3:-7}"; F="${4:-general}"; case "$D" in *[!0-9]*|'') echo "Use: tb lab start <days> [crypto]"; exit 1;; esac
                           sed "s#__REPO__#$REPO#g; s#__USER__#$(whoami)#g" trading_bot/server/agenthq-lab.service | sudo tee /etc/systemd/system/agenthq-lab.service >/dev/null
-                          sudo systemctl daemon-reload && "$PY" -m trading_bot.lab init "$D" && sudo systemctl restart agenthq-lab
+                          sudo systemctl daemon-reload && sudo systemctl enable -q agenthq-lab && "$PY" -m trading_bot.lab init "$D" "$F" && sudo systemctl restart agenthq-lab
                           sleep 3 && systemctl --no-pager status agenthq-lab | head -4 ;;
                   stop)   sudo systemctl stop agenthq-lab && echo "Lab paused (tb lab start continues where it left off)." ;;
                   report) "$PY" -m trading_bot.lab report ;;
@@ -83,5 +91,5 @@ case "${1:-help}" in
   universe)     "$PY" -m trading_bot.bot universe ;;
   unlock)       "$PY" -m trading_bot.bot unlock ;;
   update)       git pull -q --rebase --autostash origin main && sudo systemctl restart agenthq-trading && { systemctl is-active --quiet agenthq-lab && sudo systemctl restart agenthq-lab || true; } && echo "Updated + restarted." ;;
-  *)            sed -n '2,26p' "$0" ;;
+  *)            sed -n '2,28p' "$0" ;;
 esac

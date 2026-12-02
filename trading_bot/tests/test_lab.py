@@ -147,3 +147,31 @@ def test_search_and_video_without_quota_fall_back(monkeypatch):
     with pytest.raises(L.NoVideo):
         b.ask([{"file_data": {"file_uri": "u"}}, {"text": "watch"}], video=True)
     assert not b._slot("k1").get("done")                          # keys stay usable for text
+
+
+def test_crypto_rules_are_judged_against_bitcoin_on_a_7_day_calendar():
+    from datetime import date, timedelta
+    def every_day(prices, start="2023-01-02"):
+        d0 = date.fromisoformat(start)
+        return [{"t": f"{(d0 + timedelta(days=i)).isoformat()}T00:00:00Z", "o": p, "h": p * 1.01, "l": p * 0.99, "c": p, "v": 1}
+                for i, p in enumerate(prices)]
+    n = 1100
+    btc = [100 * (1.001 ** i) for i in range(n)]
+    eth = [100 * (1.0015 ** i) for i in range(n)]
+    spy_days = [b for b in every_day([100.0] * n) if date.fromisoformat(b["t"][:10]).weekday() < 5]
+    data = E.load_series({"SPY": spy_days, "BTC/USD": every_day(btc), "ETH/USD": every_day(eth)})
+    r = E.validate({"name": "c", "universe": "crypto", "max_positions": 1, "regime": "btc_above_50",
+                    "entry": [{"f": "close_above_sma", "n": 50}], "exit": {"exit_below_sma": 50}})
+    ev = E.evaluate(r, data)
+    f = ev["periods"]["full"]
+    assert f["bench"] == "Bitcoin" and f["spyReturnPct"] > 0            # compared with holding BTC, not flat SPY
+    assert f["returnPct"] > 0
+
+
+def test_new_week_keeps_tested_rules_and_read_sources():
+    old = L.fresh_state(7)
+    old["rules"] = {"a": {"rule": {}, "status": "passed"}, "b": {"rule": {}, "status": "untested"}}
+    old["doneSources"] = ["vid1"]
+    new = L.fresh_state(7, "crypto", old)
+    assert new["focus"] == "crypto" and new["week"] == 2 and list(new["rules"]) == ["a"] and new["doneSources"] == ["vid1"]
+    assert any("TJR" in q["about"] for q in new["queue"])

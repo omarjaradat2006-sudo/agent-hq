@@ -216,8 +216,8 @@ class Bot:
 
     def trend_sleeve(self, acct, clock):
         """Trend sleeve (TREND_PCT of the invested budget, off by default). Once a day in the stock window:
-        sell holdings whose trend broke or that fell out of the top list, then buy today's top picks.
-        Each stock gets a wide Alpaca trailing stop; coins get a stop the bot raises. No time limit."""
+        buy today's O'Neil picks into empty slots. Each stock gets a -8% stop / +20% target bracket on Alpaca's side;
+        nothing else sells it (that's the rule exactly as the Research Lab tested it). No time limit."""
         from . import risk, study, halal
         share, today = C.trend_share(), now_et().date().isoformat()
         ok, _ = risk.stock_entry_window_open(clock)
@@ -229,15 +229,8 @@ class Bot:
         self.s["trendDate"] = today
         n = C.TREND["stocks"] + C.TREND["coins"]
         ranked = st.get("ranked") or []
-        keep = set((st.get("picks") or {}).get("stocks", []) + (st.get("picks") or {}).get("coins", [])) | \
-            {c["symbol"] for c in ranked[:2 * n] if c.get("uptrend")}
         by = {c["symbol"]: c for c in ranked}
-        for t in [t for t in self.open_trades() if t.get("strategy") == "trend" and t["status"] == "open"]:
-            c = by.get(t["symbol"])
-            if c and c["price"] < c["ma50"]:
-                self.close(t, "trend broke: closed under its 50-day average")
-            elif t["symbol"] not in keep:
-                self.close(t, "dropped out of the Market Study top list")
+        # O'Neil's rule as tested: a holding is sold only by its -8% stop or +20% target (bracket orders on Alpaca).
         if risk.daily_halt_hit(acct):
             return
         reg = st.get("regime") or {}
@@ -248,7 +241,7 @@ class Bot:
         budget = C.invest_base(eq, self.ledger.get("startEquity")) * cap
         slot = budget * share / n
         held = {t["symbol"].replace("/", "") for t in self.open_trades()} | {p["symbol"] for p in self.a.positions()}
-        trail = C.TREND["trail_pct"]
+        stop_p, tgt_p = C.TREND["stop_pct"] / 100, C.TREND["target_pct"] / 100
         for sym in want:
             if sym.replace("/", "") in held or not halal.allowed(sym, self.universe or {}):
                 continue
@@ -269,19 +262,20 @@ class Bot:
                     qty = int(spend // price)
                     if qty < 1:
                         continue
-                    o, cost = self.a.buy_stock(sym, qty, tid), qty * price
+                    o, cost = self.a.buy_stock_bracket(sym, qty, round(price * (1 - stop_p), 2), round(price * (1 + tgt_p), 2), tid), qty * price
             except HttpError as err:
                 event("error", "order_failed", err, sym)
                 continue
             c = by.get(sym) or {}
-            why = f"Market Study pick: score {c.get('score')}, 6-month {c.get('r6')}%, above its 50/200-day averages"
+            why = (f"O'Neil rule: over its 200-day average, within {C.TREND['near_high_pct']}% of its 1-year high, "
+                   f"6-month {c.get('r6')}%; -{C.TREND['stop_pct']}% stop / +{C.TREND['target_pct']}% target")
             self.ledger["trades"].insert(0, {
                 "id": tid, "symbol": sym, "asset": "crypto" if "/" in sym else "stock", "status": "pending",
                 "strategy": "trend", "entryOrderId": o["id"], "qty": qty, "cost": round(cost, 2), "estPrice": price,
-                "entryPrice": price, "stop": round_price(price * (1 - trail / 100)), "target": round_price(price * 100),
-                "trail": trail, "openedAt": iso(),
+                "entryPrice": price, "stop": round_price(price * (1 - stop_p)), "target": round_price(price * (1 + tgt_p)),
+                "trail": None, "openedAt": iso(),
                 "news": {"summary": why, "category": "trend", "sources": []},
-                "reason": {"triage": "market study (trend + momentum + quality)", "confidence": None,
+                "reason": {"triage": "Research Lab playbook: O'Neil rule", "confidence": None,
                            "confirmation": why, "publishers": [], "tradingAgents": "not used (trend)"}})
             held.add(sym.replace("/", ""))
             self.decide(f"trend|{today}|{sym}", sym, "bought", why)
@@ -417,7 +411,8 @@ class Bot:
                         px = float(leg["filled_avg_price"])
                         reason = f"trailing stop hit ({(px - t['entryPrice']) / t['entryPrice'] * 100:+.1f}%)"
                     else:
-                        reason = "target +6% hit" if leg.get("type") == "limit" else "stop-loss -3% hit"
+                        reason = (f"target +{round((t['target'] / t['entryPrice'] - 1) * 100)}% hit" if leg.get("type") == "limit"
+                                  else f"stop-loss -{round((1 - t['stop'] / t['entryPrice']) * 100)}% hit")
             self.finish(t, exit_price or t.get("lastPrice") or t["entryPrice"], reason)
 
     def finish(self, t, price, reason):
@@ -450,9 +445,9 @@ class Bot:
                 if price and t.get("trail"):
                     self.trail_crypto(t, price)
                 elif price and price >= t["target"]:
-                    self.close(t, "target +6% hit")
+                    self.close(t, f"target +{round((t['target'] / t['entryPrice'] - 1) * 100)}% hit")
                 elif t.get("strategy") != "trend" and now_utc() - opened >= timedelta(hours=C.RISK["crypto_max_hold_hours"]):
-                    self.close(t, "48h limit")
+                    self.close(t, f"{C.RISK['crypto_max_hold_hours'] // 24}-day limit")
                 continue
             if not clock.get("is_open"):
                 continue
@@ -486,10 +481,14 @@ class Bot:
     def bad_news_exits(self):
         from .triage import publishers
         for t in [t for t in self.open_trades() if t["status"] == "open"]:
+            if t.get("strategy") in ("core", "dip", "trend"):
+                continue                     # these follow their own rules; headlines never sell them
             for e in self.s["events"].values():
                 a = e["assets"].get(t["symbol"])
                 if not a or a["direction"] != "down" or a["confidence"] < C.CONFIRM["sell_min_confidence"]:
                     continue
+                if e.get("category") not in C.NEWS_SELL_CATEGORIES and len(e.get("assets") or {}) > 2:
+                    continue                 # market-wide story (Fed, oil, tariffs...): not a reason to sell this one
                 if e["firstSeen"] < t["openedAt"]:
                     continue
                 _, news_pubs = publishers(e)
@@ -530,7 +529,9 @@ class Bot:
     def entries(self, acct, clock):
         from . import market, risk, deep, halal
         from .triage import publishers
+        from . import study
         R = C.confirm_rules()
+        regime = study.load().get("regime") or {}     # from today's Market Study (None = unknown: don't block)
         fresh_cut = iso(now_utc() - timedelta(hours=C.CONFIRM["event_fresh_hours"]))
         cands = []
         stock_ok, stock_why = risk.stock_entry_window_open(clock)
@@ -547,6 +548,11 @@ class Bot:
                     event("halal", "halal_screen", "fails the halal screen", sym)
                     continue
                 if a["confidence"] < R["min_confidence"]:
+                    continue
+                reg_ok = regime.get("coins" if "/" in sym else "stocks")
+                if reg_ok is False:
+                    self.decide(key, sym, "skipped", "market in a downtrend (" + ("BTC under its 50-day average" if "/" in sym
+                                else "SPY under its 200-day average") + "): no new buys", e)
                     continue
                 av = (C.coach().get("avoid") or {}).get(sym)
                 if av and parse_time(av) > now_utc():
@@ -658,8 +664,8 @@ class Bot:
 def exit_rule(reason):
     """Which risk rule closed a trade (None for exits that aren't a risk rule)."""
     r = reason.lower()
-    for key, rule in (("trailing stop", "trailing_stop"), ("stop-loss", "stop_loss_-3%"), ("target", "take_profit_+6%"), ("3 trading-day", "stock_3_day_limit"),
-                      ("48h", "crypto_48h_limit"), ("bad news", "bad_news_exit"), ("kill switch", "kill_switch_exit"),
+    for key, rule in (("trailing stop", "trailing_stop"), ("stop-loss", "stop_loss"), ("target", "take_profit"), ("trading-day", "stock_time_limit"),
+                      ("day limit", "crypto_time_limit"), ("48h", "crypto_time_limit"), ("bad news", "bad_news_exit"), ("kill switch", "kill_switch_exit"),
                       ("no stop-loss", "no_stop_loss_possible"), ("outside the bot", "closed_outside_bot")):
         if key in r:
             return rule

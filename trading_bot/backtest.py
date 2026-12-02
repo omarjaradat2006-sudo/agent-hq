@@ -11,7 +11,7 @@ Built to run for 6-12 months on the free Gemini tier:
     Triage uses Flash-Lite only, so it never spends the Flash quota the 9 agent teams use.
   - results so far are published every run; the Backtest tab says PARTIAL until every day is read.
 Same rules as live: confirmation (2 articles, volume 1.5x, move +0.3% to +3%), 5% per trade, max 5 positions,
-cash only, -3% stop / +6% target, 3-trading-day stock limit, 48h crypto limit, -3% day halt, -10% kill switch.
+cash only, the live stop / target / time limits (config.RISK), -3% day halt, -10% kill switch.
 TradingAgents re-checks the --ta strongest trades (default 10) once the whole period has been read.
 """
 import bisect, json, sys
@@ -248,8 +248,9 @@ def simulate(a, events, start, end, rules=None, diag=None):
         ex = exit_for(c, bars[c["symbol"]], downs.get(c["symbol"], []), start_idx=c.pop("_i"))
         tr = {**c, **ex, "qty": qty, "pnl": round((ex["exit"] - c["entry"]) * qty, 2),
               "pnlPct": round((ex["exit"] - c["entry"]) / c["entry"] * 100, 2)}
-        hit({"stop-loss -3%": "stop-loss -3%", "target +6%": "take-profit +6%", "3 trading-day limit": "stock 3-day limit",
-             "48h limit": "crypto 48h limit", "bad news": "sold on bad news"}.get(ex["exitReason"], ex["exitReason"]))
+        hit({C.stop_label(): C.stop_label(), C.target_label(): "take-profit " + C.target_label()[7:],
+             C.stock_limit_label(): "stock " + C.stock_limit_label(), C.crypto_limit_label(): "crypto " + C.crypto_limit_label(),
+             "bad news": "sold on bad news"}.get(ex["exitReason"], ex["exitReason"]))
         cash -= qty * c["entry"]
         open_.append(tr); trades.append(tr)
     return trades, rules
@@ -268,19 +269,19 @@ def exit_for(c, bars, downs, start_idx=0):
         if bad and bt >= bad[0]:
             return {"exit": float(b["o"]), "exitT": bt, "exitReason": "bad news"}
         if float(b["l"]) <= stop:
-            return {"exit": min(stop, float(b["o"])), "exitT": bt, "exitReason": "stop-loss -3%"}
+            return {"exit": min(stop, float(b["o"])), "exitT": bt, "exitReason": C.stop_label()}
         if float(b["h"]) >= target:
-            return {"exit": max(target, float(b["o"])), "exitT": bt, "exitReason": "target +6%"}
+            return {"exit": max(target, float(b["o"])), "exitT": bt, "exitReason": C.target_label()}
         if crypto:
             if bt - t0 >= timedelta(hours=C.RISK["crypto_max_hold_hours"]):
-                return {"exit": float(b["c"]), "exitT": bt, "exitReason": "48h limit"}
+                return {"exit": float(b["c"]), "exitT": bt, "exitReason": C.crypto_limit_label()}
         else:
             d = bt.astimezone(ET).date()
             if d != last_day:
                 days_seen, last_day = days_seen + 1, d
             et = bt.astimezone(ET)
             if days_seen >= C.RISK["stock_max_hold_trading_days"] and (et.hour, et.minute) >= (15, 45):
-                return {"exit": float(b["c"]), "exitT": bt, "exitReason": "3 trading-day limit"}
+                return {"exit": float(b["c"]), "exitT": bt, "exitReason": C.stock_limit_label()}
     last = bars[-1]
     return {"exit": float(last["c"]), "exitT": parse_time(last["t"]), "exitReason": "still open at end of test"}
 

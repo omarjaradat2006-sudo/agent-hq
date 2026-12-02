@@ -25,6 +25,8 @@ OUT_MD = DATA / "report_7d.md"
 RULE_LABELS = {
     "stop_loss_-3%": "Stop-loss -3% (on Alpaca's side)", "take_profit_+6%": "Take-profit +6%",
     "stock_3_day_limit": "Stock 3-trading-day limit", "crypto_48h_limit": "Crypto 48h limit",
+    "stop_loss": "Stop-loss (on Alpaca's side)", "take_profit": "Take-profit", "stock_time_limit": "Stock time limit",
+    "crypto_time_limit": "Crypto time limit",
     "bad_news_exit": "Sold on bad news", "kill_switch": "Kill switch -10% (sold all, locked)",
     "kill_switch_exit": "Closed by the kill switch", "daily_loss_halt": "Daily -3% halt (no new trades)",
     "max_invested": "Max % of account invested", "max_5_positions": "Max 5 open positions (old rule)", "one_position_per_asset": "Already holding that asset",

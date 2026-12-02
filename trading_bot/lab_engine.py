@@ -9,7 +9,7 @@ A rule is a small JSON recipe (the Lab's Gemini reader writes these from videos,
 Long only, cash only (halal: no shorting, no margin). Decide on a close, buy at the NEXT open (no peeking),
 stops fill at the stop or a worse opening gap, 0.05% cost per side.
 """
-import json, hashlib, math
+import bisect, json, hashlib, math
 
 CONDITIONS = {
     "close_above_sma": {"n": (5, 300)},
@@ -31,9 +31,14 @@ CONDITIONS = {
 EXITS = {"stop_pct": (0.5, 50), "trail_pct": (0.5, 50), "atr_stop": (0.5, 6), "target_pct": (1, 500),
          "exit_below_sma": (5, 300), "max_days": (1, 400)}
 RANKS = ("momentum_126", "momentum_63", "momentum_252", "rsi_low", "volume_surge")
-REGIMES = ("none", "spy_above_200", "spy_above_50")
+REGIMES = ("none", "spy_above_200", "spy_above_50", "btc_above_200", "btc_above_50")
 COST = 0.0005
 BENCH = "SPY"
+COIN_BENCH = "BTC/USD"           # crypto-only rules are judged against just holding Bitcoin, on crypto's 7-day calendar
+
+
+def bench_for(rule):
+    return COIN_BENCH if rule.get("universe") == "crypto" else BENCH
 
 
 def validate(rule):
@@ -220,9 +225,10 @@ def load_series(bars):
 
 def simulate(rule, data, start, end):
     """Replay one rule from date `start` to `end` (YYYY-MM-DD). data = load_series(...). Returns stats."""
-    spy = data.get(BENCH)
+    spy = data.get(bench_for(rule))
     if not spy:
-        return {"error": "no SPY"}
+        return {"error": f"no {bench_for(rule)} prices"}
+    btc = data.get(COIN_BENCH)
     dates = [d for d in spy.d if start <= d <= end]
     syms = [s for s in data if s != BENCH and (rule["universe"] == "both" or (rule["universe"] == "crypto") == ("/" in s))]
     ex, mp = rule["exit"], rule["max_positions"]
@@ -285,11 +291,15 @@ def simulate(rule, data, start, end):
         value = cash + sum(p["qty"] * data[k].c[p["last"]] for k, p in pos.items())
         curve.append(value)
         # 3. today's close: new signals
-        si = spy.ix[d]
-        if rule["regime"] == "spy_above_200" and not cond(spy, {"f": "close_above_sma", "n": 200}, si, {}):
-            continue
-        if rule["regime"] == "spy_above_50" and not cond(spy, {"f": "close_above_sma", "n": 50}, si, {}):
-            continue
+        if rule["regime"] != "none":
+            ref = btc if rule["regime"].startswith("btc") else data.get(BENCH)
+            ri = None
+            if ref:                              # SPY has no weekend prices: use its last close on or before today
+                k = bisect.bisect_right(ref.d, d) - 1
+                ri = k if k >= 0 else None
+            n = 200 if rule["regime"].endswith("200") else 50
+            if ri is None or not cond(ref, {"f": "close_above_sma", "n": n}, ri, {}):
+                continue
         free = mp - len(pos) + len(sells)
         if free <= 0:
             continue
@@ -366,10 +376,11 @@ def stats(curve, trades, spy, dates):
             "spyMar": round(sret / abs(sdd), 2) if sdd else round(sret * 10, 2)}
 
 
-def periods(data, years=3):
+def periods(data, years=3, bench=BENCH):
     """Full test window, its three thirds, and the most recent 60 trading days (the current drop)."""
-    d = data[BENCH].d
-    first = max(0, len(d) - int(years * 252))
+    d = data[bench].d
+    per_year = 365 if "/" in bench else 252
+    first = max(0, len(d) - int(years * per_year))
     first = max(first, 200) if len(d) > 400 else min(first, len(d) - 1)
     full = d[first:]
     n = len(full) // 3
@@ -384,7 +395,11 @@ def periods(data, years=3):
 
 def evaluate(rule, data, years=3):
     """Test a rule on every period and give a verdict: passed / promising / failed."""
-    res = {name: simulate(rule, data, a, b) for name, (a, b) in periods(data, years).items()}
+    if bench_for(rule) not in data:
+        return {"verdict": "failed", "why": f"no {bench_for(rule)} prices", "periods": {}}
+    res = {name: simulate(rule, data, a, b) for name, (a, b) in periods(data, years, bench_for(rule)).items()}
+    for v in res.values():
+        v["bench"] = "Bitcoin" if bench_for(rule) == COIN_BENCH else "SPY"
     f = res["full"]
     if f.get("error"):
         return {"verdict": "failed", "why": f["error"], "periods": res}
@@ -429,7 +444,7 @@ def robustness(rule, data, years=3):
     ns = neighbours(rule)
     if not ns:
         return None
-    full = periods(data, years)["full"]
+    full = periods(data, years, bench_for(rule))["full"]
     good = 0
     for r in ns:
         st = simulate(r, data, *full)
