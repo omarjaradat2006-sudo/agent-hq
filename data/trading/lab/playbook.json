@@ -1,0 +1,271 @@
+{
+ "builtAt": "2026-12-02T22:06:08Z",
+ "rules": [
+  {
+   "name": "O'Neil 8% Stop",
+   "universe": "stocks",
+   "max_positions": 10,
+   "regime": "spy_above_200",
+   "entry": [
+    {
+     "f": "close_above_sma",
+     "n": 200
+    },
+    {
+     "f": "near_high",
+     "days": 252,
+     "within_pct": 10.0
+    }
+   ],
+   "rank": "momentum_126",
+   "exit": {
+    "stop_pct": 8.0,
+    "target_pct": 20.0
+   },
+   "from": "William O'Neil",
+   "lesson": "Always sell a stock if it drops 7-8% below your purchase price regardless of the fundamental story.",
+   "id": "5fb1cf27f1",
+   "status": "passed",
+   "why": "made money in most periods, beat holding SPY for the risk, and too consistent to be luck",
+   "score": 4.9,
+   "robustness": 1.0,
+   "full": {
+    "returnPct": 70.12,
+    "maxDrawdownPct": -17.51,
+    "trades": 242,
+    "winRatePct": 37.2,
+    "avgWinPct": 20.82,
+    "avgLossPct": -8.3,
+    "profitFactor": 1.49,
+    "tStat": 2.76,
+    "spyReturnPct": 48.5,
+    "spyMaxDrawdownPct": -18.74,
+    "mar": 4.0,
+    "spyMar": 2.59
+   },
+   "last60": {
+    "returnPct": -7.29,
+    "maxDrawdownPct": -14.12,
+    "trades": 19,
+    "winRatePct": 10.5,
+    "avgWinPct": 20.0,
+    "avgLossPct": -8.18,
+    "profitFactor": 0.29,
+    "tStat": -2.55,
+    "spyReturnPct": -6.09,
+    "spyMaxDrawdownPct": -11.35,
+    "mar": -0.52,
+    "spyMar": -0.54
+   }
+  },
+  {
+   "name": "5_day_ma_trend_filter",
+   "universe": "stocks",
+   "max_positions": 10,
+   "regime": "none",
+   "entry": [
+    {
+     "f": "close_above_sma",
+     "n": 5
+    }
+   ],
+   "rank": "momentum_63",
+   "exit": {
+    "stop_pct": 5.0,
+    "exit_below_sma": 5
+   },
+   "from": "Brian Shannon",
+   "lesson": "Do not buy stocks trading below a declining 5-day moving average, and do not short stocks trading above an advancing 5-day moving average.",
+   "id": "ce244459b4",
+   "status": "passed",
+   "why": "made money in most periods, beat holding SPY for the risk, and too consistent to be luck",
+   "score": 4.16,
+   "robustness": 1.0,
+   "full": {
+    "returnPct": 84.6,
+    "maxDrawdownPct": -24.48,
+    "trades": 1686,
+    "winRatePct": 42.4,
+    "avgWinPct": 4.96,
+    "avgLossPct": -2.74,
+    "profitFactor": 1.33,
+    "tStat": 3.08,
+    "spyReturnPct": 48.5,
+    "spyMaxDrawdownPct": -18.74,
+    "mar": 3.46,
+    "spyMar": 2.59
+   },
+   "last60": {
+    "returnPct": -15.07,
+    "maxDrawdownPct": -16.82,
+    "trades": 152,
+    "winRatePct": 34.9,
+    "avgWinPct": 3.43,
+    "avgLossPct": -3.53,
+    "profitFactor": 0.52,
+    "tStat": -3.12,
+    "spyReturnPct": -6.09,
+    "spyMaxDrawdownPct": -11.35,
+    "mar": -0.9,
+    "spyMar": -0.54
+   }
+  },
+  {
+   "name": "Market Regime Filter",
+   "universe": "stocks",
+   "max_positions": 10,
+   "regime": "none",
+   "entry": [
+    {
+     "f": "close_above_sma",
+     "n": 20
+    }
+   ],
+   "rank": "momentum_126",
+   "exit": {
+    "max_days": 20
+   },
+   "from": "Oliver Kell",
+   "lesson": "Only trade long when the market index is above its 20-day moving average, otherwise be cautious or stay in cash.",
+   "id": "c648476df5",
+   "status": "passed",
+   "why": "made money in most periods, beat holding SPY for the risk, and too consistent to be luck",
+   "score": 4.12,
+   "robustness": 1.0,
+   "full": {
+    "returnPct": 102.27,
+    "maxDrawdownPct": -29.92,
+    "trades": 330,
+    "winRatePct": 55.8,
+    "avgWinPct": 10.79,
+    "avgLossPct": -7.64,
+    "profitFactor": 1.78,
+    "tStat": 3.69,
+    "spyReturnPct": 48.5,
+    "spyMaxDrawdownPct": -18.74,
+    "mar": 3.42,
+    "spyMar": 2.59
+   },
+   "last60": {
+    "returnPct": -22.63,
+    "maxDrawdownPct": -27.26,
+    "trades": 20,
+    "winRatePct": 30.0,
+    "avgWinPct": 7.21,
+    "avgLossPct": -18.28,
+    "profitFactor": 0.17,
+    "tStat": -2.98,
+    "spyReturnPct": -6.09,
+    "spyMaxDrawdownPct": -11.35,
+    "mar": -0.83,
+    "spyMar": -0.54
+   }
+  },
+  {
+   "name": "Donchian 4-week Rule",
+   "universe": "both",
+   "max_positions": 20,
+   "regime": "none",
+   "entry": [
+    {
+     "f": "breakout",
+     "days": 20
+    }
+   ],
+   "rank": "momentum_126",
+   "exit": {
+    "max_days": 20
+   },
+   "from": "Richard Donchian",
+   "lesson": "Follow the trend by entering long positions when price breaks above a specific high and exiting when it breaks below a specific low.",
+   "id": "846b4ae6b3",
+   "status": "passed",
+   "why": "made money in most periods, beat holding SPY for the risk, and too consistent to be luck",
+   "score": 4.09,
+   "robustness": 0.75,
+   "full": {
+    "returnPct": 100.34,
+    "maxDrawdownPct": -29.59,
+    "trades": 647,
+    "winRatePct": 53.8,
+    "avgWinPct": 11.87,
+    "avgLossPct": -8.24,
+    "profitFactor": 1.68,
+    "tStat": 3.63,
+    "spyReturnPct": 48.5,
+    "spyMaxDrawdownPct": -18.74,
+    "mar": 3.39,
+    "spyMar": 2.59
+   },
+   "last60": {
+    "returnPct": -17.52,
+    "maxDrawdownPct": -20.28,
+    "trades": 40,
+    "winRatePct": 22.5,
+    "avgWinPct": 7.37,
+    "avgLossPct": -12.57,
+    "profitFactor": 0.17,
+    "tStat": -4.23,
+    "spyReturnPct": -6.09,
+    "spyMaxDrawdownPct": -11.35,
+    "mar": -0.86,
+    "spyMar": -0.54
+   }
+  },
+  {
+   "name": "Donchian Trend Following",
+   "universe": "stocks",
+   "max_positions": 20,
+   "regime": "spy_above_200",
+   "entry": [
+    {
+     "f": "close_above_sma",
+     "n": 100
+    },
+    {
+     "f": "breakout",
+     "days": 50
+    }
+   ],
+   "rank": "momentum_252",
+   "exit": {
+    "exit_below_sma": 40
+   },
+   "from": "Richard Donchian",
+   "lesson": "Trade in the direction of the market trend using an index moving average filter.",
+   "id": "ca1b4f134c",
+   "status": "passed",
+   "why": "made money in most periods, beat holding SPY for the risk, and too consistent to be luck",
+   "score": 3.6,
+   "robustness": 1.0,
+   "full": {
+    "returnPct": 55.36,
+    "maxDrawdownPct": -20.52,
+    "trades": 421,
+    "winRatePct": 41.6,
+    "avgWinPct": 13.76,
+    "avgLossPct": -5.83,
+    "profitFactor": 1.68,
+    "tStat": 2.96,
+    "spyReturnPct": 48.5,
+    "spyMaxDrawdownPct": -18.74,
+    "mar": 2.7,
+    "spyMar": 2.59
+   },
+   "last60": {
+    "returnPct": -13.43,
+    "maxDrawdownPct": -15.57,
+    "trades": 53,
+    "winRatePct": 9.4,
+    "avgWinPct": 4.29,
+    "avgLossPct": -7.3,
+    "profitFactor": 0.06,
+    "tStat": -7.17,
+    "spyReturnPct": -6.09,
+    "spyMaxDrawdownPct": -11.35,
+    "mar": -0.86,
+    "spyMar": -0.54
+   }
+  }
+ ]
+}
