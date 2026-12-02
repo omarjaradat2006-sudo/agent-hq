@@ -134,6 +134,10 @@ Scenes (bodies: earth moon mars venus mercury jupiter saturn uranus neptune plut
 ```
 
 ## Omar's inspo templates (added 2026-11-29): use them a lot, and keep making MORE like them
+- HARD RULE: an inspo slot's `format` is the inspo template's exact name (hiw_toilet, cup_grid, split_cups, ...) and its
+  `settings.template` must be that SAME name, or leave `settings` out. Never point an inspo slot at an older template
+  (chaos_holes4, brick_wall, overflow_pendulum, adds_ball, ...): that posts a different video under the inspo title.
+  Do not put l1/l2 text on inspo slots; the inspo template writes its own on-screen text.
 TITLES for these (Omar, 2026-11-30): say in plain words what the viewer SEES, as a hook. Never put the channel name ("Bounce Theory:") in a title and never use the
 template's code name or made-up jargon ("Cup Grid Cascade & Ball Dispersion" is wrong). The server adds the right hashtags itself. Good examples:
 - hiw_toilet: "What actually happens when you flush 🚽"   hiw_lock: "How a key really opens a lock 🔑"   hiw_engine: "Inside a car engine, slowed down ⚙️"
