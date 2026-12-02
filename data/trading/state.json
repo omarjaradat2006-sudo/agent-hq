@@ -1,37 +1,37 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $5,373.75 since start · 54 trades · holding: SLB, SNOW, CVX, OXY, PLTR, SHOP, HLAL, SPUS",
+  "line": "Down $5,394.60 since start · 54 trades · holding: SLB, SNOW, CVX, OXY, PLTR, SHOP, HLAL, SPUS",
   "rulesMode": "ultra",
-  "top": "Down $5,373.75 since start (-5.37%) · just holding SPY would be -1.85%",
+  "top": "Down $5,394.60 since start (-5.39%) · just holding SPY would be -1.66%",
   "up": false,
   "holding": [
-   "SLB: buy order sent, waiting to fill",
-   "SNOW: buy order sent, waiting to fill",
-   "CVX: 3 shares worth $650.10, up $8.34 (trailing stop: sells if it falls 3% from its high)",
-   "OXY: 160 shares worth $9,065.60, up $65.60 (trailing stop: sells if it falls 3% from its high)",
-   "PLTR: 57 shares worth $10,355.19, up $580.83 (trailing stop: sells if it falls 3% from its high)",
-   "SHOP: 45 shares worth $6,334.65, up $246.15 (trailing stop: sells if it falls 3% from its high)",
-   "HLAL: 274 shares worth $18,601.56, up $139.44 (sells at $95.69 or stops at $57.41)",
-   "SPUS: 318 shares worth $17,553.60, up $76.32 (sells at $82.48 or stops at $49.49)"
+   "SLB: 2 shares worth $98.42, down $0.12 (trailing stop: sells if it falls 3% from its high)",
+   "SNOW: 28 shares worth $8,222.48, down $82.93 (trailing stop: sells if it falls 3% from its high)",
+   "CVX: 3 shares worth $652.73, up $10.96 (trailing stop: sells if it falls 3% from its high)",
+   "OXY: 160 shares worth $9,105.60, up $105.60 (trailing stop: sells if it falls 3% from its high)",
+   "PLTR: 57 shares worth $10,390.53, up $616.17 (trailing stop: sells if it falls 3% from its high)",
+   "SHOP: 45 shares worth $6,324.30, up $235.80 (trailing stop: sells if it falls 3% from its high)",
+   "HLAL: 274 shares worth $18,549.80, up $87.68 (sells at $95.69 or stops at $57.41)",
+   "SPUS: 318 shares worth $17,563.14, up $85.86 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
    "Bought SLB after the news: SLB has been contracted to deliver an Early Production Facility for an oil production project in Turkana County, Kenya.",
    "Bought SNOW after the news: Incedo has partnered with Snowflake to enhance data and AI engineering capabilities for financial services.",
    "Sold TSLA (bad news: Expectations mount that the Federal Reserve will implement an interest rate hike): made $10.61.",
    "Sold AVGO (bad news: Expectations mount that the Federal Reserve will implement an interest rate hike): made $191.06.",
-   "Scanned the news 40 times today: read 3624 headlines, found 91 that could move a stock or coin it's allowed to trade.",
-   "Passed on CVX, OXY, PLTR: already holding it.",
-   "Passed on AAPL, AMZN, MU, XOM: order failed: not enough cash for one share.",
-   "Passed on AMD, NVDA: already $70,934 invested (max 75% of $94,627).",
-   "Passed on AMD, NVDA: already $70,943 invested (max 75% of $94,636).",
-   "Safety rules that stepped in: bad news exit (x2), stock entry window (x45), cash only no margin (x9), one position per asset (x21), max invested (x13)."
+   "Scanned the news 49 times today: read 3814 headlines, found 97 that could move a stock or coin it's allowed to trade.",
+   "Passed on CVX, OXY, PLTR, SLB: already holding it.",
+   "Passed on AMD, COP, NVDA, TSLA, XOM: already $71,352 invested (max 75% of $95,046).",
+   "Passed on AMD, NVDA, TSLA, XOM: already $70,899 invested (max 75% of $94,592).",
+   "Passed on COP, XOM: already $70,914 invested (max 75% of $94,607).",
+   "Safety rules that stepped in: bad news exit (x2), stock entry window (x45), cash only no margin (x9), one position per asset (x219), max invested (x130)."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-02T14:41:35Z"
+  "lastScan": "2026-12-02T15:29:26Z"
  },
  "hired": true,
- "updatedAt": "2026-12-02T14:41:55Z",
+ "updatedAt": "2026-12-02T15:29:41Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -39,8 +39,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 7 new headlines/posts, 0 market-moving stories",
-   "lastRun": "2026-12-02T14:41:38Z"
+   "doing": "Read 3 new headlines/posts, 0 market-moving stories",
+   "lastRun": "2026-12-02T15:29:28Z"
   },
   {
    "id": "analyst",
@@ -70,17 +70,17 @@
    "id": "risk",
    "name": "Risk Officer",
    "role": "Hard limits, stop-losses, kill switch",
-   "status": "idle",
-   "doing": "",
-   "lastRun": null
+   "status": "ok",
+   "doing": "Trailing stop for SNOW placed on Alpaca: sells if it falls 3% from its high",
+   "lastRun": "2026-12-02T14:46:57Z"
   },
   {
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "working",
-   "doing": "Order for XOM failed: not enough cash for one share",
-   "lastRun": "2026-12-02T14:41:48Z"
+   "status": "ok",
+   "doing": "Bought 28 SNOW at $296.62 (stop $287.80, target $314.51)",
+   "lastRun": "2026-12-02T14:46:57Z"
   },
   {
    "id": "coins",
@@ -100,6 +100,76 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-02T15:29:28Z",
+   "agent": "News Scout",
+   "msg": "Read 3 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T15:24:11Z",
+   "agent": "News Scout",
+   "msg": "Read 4 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T15:18:55Z",
+   "agent": "News Scout",
+   "msg": "Read 53 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T15:13:33Z",
+   "agent": "News Scout",
+   "msg": "Read 6 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T15:08:17Z",
+   "agent": "News Scout",
+   "msg": "Read 2 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T15:02:59Z",
+   "agent": "News Scout",
+   "msg": "Read 69 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T14:57:38Z",
+   "agent": "News Scout",
+   "msg": "Read 3 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T14:52:22Z",
+   "agent": "News Scout",
+   "msg": "Read 4 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T14:47:06Z",
+   "agent": "News Scout",
+   "msg": "Read 46 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-02T14:46:57Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for SNOW placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-12-02T14:46:57Z",
+   "agent": "Trader",
+   "msg": "Bought 28 SNOW at $296.62 (stop $287.80, target $314.51)"
+  },
+  {
+   "t": "2026-12-02T14:46:57Z",
+   "agent": "Risk Officer",
+   "msg": "Trailing stop for SLB placed on Alpaca: sells if it falls 3% from its high"
+  },
+  {
+   "t": "2026-12-02T14:46:57Z",
+   "agent": "Trader",
+   "msg": "Bought 2 SLB at $49.27 (stop $47.77, target $52.21)"
+  },
+  {
+   "t": "2026-12-02T14:41:57Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-02T14:41:48Z",
    "agent": "Trader",
@@ -779,98 +849,28 @@
    "t": "2026-12-01T17:06:20Z",
    "agent": "News Scout",
    "msg": "Read 66 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T17:01:17Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-12-01T17:01:06Z",
-   "agent": "News Scout",
-   "msg": "Read 6 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:55:51Z",
-   "agent": "News Scout",
-   "msg": "Read 6 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:50:34Z",
-   "agent": "News Scout",
-   "msg": "Read 3 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:45:16Z",
-   "agent": "News Scout",
-   "msg": "Read 8 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:39:53Z",
-   "agent": "News Scout",
-   "msg": "Read 2 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:34:37Z",
-   "agent": "News Scout",
-   "msg": "Read 67 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:29:20Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:24:01Z",
-   "agent": "News Scout",
-   "msg": "Read 3 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:18:44Z",
-   "agent": "News Scout",
-   "msg": "Read 3 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:13:28Z",
-   "agent": "News Scout",
-   "msg": "Read 63 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:08:08Z",
-   "agent": "News Scout",
-   "msg": "Read 15 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T16:02:52Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-01T15:57:36Z",
-   "agent": "News Scout",
-   "msg": "Read 45 new headlines/posts, 1 market-moving stories"
   }
  ],
  "brief": {
   "date": "Wed Dec 2",
-  "createdAt": "2026-12-02T14:41:55Z",
-  "headline": "Paper account -$144 today (-0.15%), -5.37% total vs SPY -1.85% · 8 open",
+  "createdAt": "2026-12-02T15:29:41Z",
+  "headline": "Paper account -$165 today (-0.17%), -5.39% total vs SPY -1.66% · 8 open",
   "summary": "2 trade(s) closed today, 16/46 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 94626.25,
+  "equity": 94605.4,
   "cash": 23693.76,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": -144.02,
-  "dayPct": -0.15,
-  "totalPnl": -5373.75,
-  "totalPct": -5.37,
-  "spyPct": -1.85,
-  "vsSpyPct": -3.53
+  "dayPnl": -164.87,
+  "dayPct": -0.17,
+  "totalPnl": -5394.6,
+  "totalPct": -5.39,
+  "spyPct": -1.66,
+  "vsSpyPct": -3.74
  },
  "status": {
   "killed": false,
@@ -878,7 +878,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-02T14:28:33Z",
+   "at": "2026-12-02T15:18:52Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -886,13 +886,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-02T14:28:33Z",
-    "tickers": 42,
+    "at": "2026-12-02T15:18:52Z",
+    "tickers": 15,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-02T14:28:34Z",
+    "at": "2026-12-02T15:18:53Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -909,14 +909,14 @@
    "id": "ahq-SLB-20261202144145",
    "symbol": "SLB",
    "asset": "stock",
-   "status": "pending",
+   "status": "open",
    "entryOrderId": "9f34cb4b-8b5d-4620-8b73-9fb13a94d3f3",
    "qty": 2,
    "cost": 98.5,
    "estPrice": 49.25,
-   "entryPrice": 49.25,
+   "entryPrice": 49.27,
    "stop": 47.77,
-   "target": 52.21,
+   "target": null,
    "openedAt": "2026-12-02T14:41:45Z",
    "trail": 3.0,
    "news": {
@@ -947,20 +947,23 @@
     ],
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
-   }
+   },
+   "stopOrderId": "92bd0d3d-55ce-45d2-af39-28347da4ce01",
+   "lastPrice": 49.18,
+   "unrealizedPct": -0.18
   },
   {
    "id": "ahq-SNOW-20261202144145",
    "symbol": "SNOW",
    "asset": "stock",
-   "status": "pending",
+   "status": "open",
    "entryOrderId": "745aef58-865f-4179-bac8-d44c441d566f",
    "qty": 28,
    "cost": 8307.74,
    "estPrice": 296.705,
-   "entryPrice": 296.705,
+   "entryPrice": 296.621786,
    "stop": 287.8,
-   "target": 314.51,
+   "target": null,
    "openedAt": "2026-12-02T14:41:45Z",
    "trail": 3.0,
    "news": {
@@ -985,7 +988,10 @@
     ],
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
-   }
+   },
+   "stopOrderId": "97e26764-8ed2-410e-a632-599b2e179ca6",
+   "lastPrice": 293.75,
+   "unrealizedPct": -0.97
   },
   {
    "id": "ahq-CVX-20261201151519",
@@ -1100,8 +1106,8 @@
     "taSummary": ""
    },
    "stopOrderId": "f287be52-44ee-4cdb-bc77-e18c82193094",
-   "lastPrice": 216.76,
-   "unrealizedPct": 1.33
+   "lastPrice": 217.575,
+   "unrealizedPct": 1.71
   },
   {
    "id": "ahq-OXY-20261201144324",
@@ -1202,8 +1208,8 @@
     "taSummary": ""
    },
    "stopOrderId": "2d73a238-2f13-43ac-9b26-d51bda108366",
-   "lastPrice": 56.66,
-   "unrealizedPct": 0.73
+   "lastPrice": 56.88,
+   "unrealizedPct": 1.12
   },
   {
    "id": "ahq-PLTR-20261130160614",
@@ -1261,8 +1267,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 182.154,
-   "unrealizedPct": 6.22
+   "lastPrice": 182.46,
+   "unrealizedPct": 6.4
   },
   {
    "id": "ahq-SHOP-20261130154540",
@@ -1302,8 +1308,8 @@
     "taSummary": ""
    },
    "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 140.92,
-   "unrealizedPct": 4.15
+   "lastPrice": 140.59,
+   "unrealizedPct": 3.91
   },
   {
    "id": "ahq-core-HLAL-20261130144415",
@@ -1331,8 +1337,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.8889,
-   "unrealizedPct": 0.76
+   "lastPrice": 67.7,
+   "unrealizedPct": 0.47
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -1360,8 +1366,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.2,
-   "unrealizedPct": 0.44
+   "lastPrice": 55.23,
+   "unrealizedPct": 0.49
   }
  ],
  "charts": {
@@ -1642,6 +1648,42 @@
     [
      "2026-12-02T14:40:00Z",
      94615.45
+    ],
+    [
+     "2026-12-02T14:45:00Z",
+     94786.49
+    ],
+    [
+     "2026-12-02T14:50:00Z",
+     94918.67
+    ],
+    [
+     "2026-12-02T14:55:00Z",
+     94982.35
+    ],
+    [
+     "2026-12-02T15:00:00Z",
+     94977.22
+    ],
+    [
+     "2026-12-02T15:05:00Z",
+     95027.9
+    ],
+    [
+     "2026-12-02T15:10:00Z",
+     94984.6
+    ],
+    [
+     "2026-12-02T15:15:00Z",
+     94890.08
+    ],
+    [
+     "2026-12-02T15:20:00Z",
+     94696.86
+    ],
+    [
+     "2026-12-02T15:25:00Z",
+     94481.09
     ]
    ],
    "1W": [
@@ -2728,6 +2770,18 @@
     [
      "2026-12-02T14:30:00Z",
      94646.27
+    ],
+    [
+     "2026-12-02T14:45:00Z",
+     94715.09
+    ],
+    [
+     "2026-12-02T15:00:00Z",
+     94992.29
+    ],
+    [
+     "2026-12-02T15:15:00Z",
+     94890.08
     ]
    ]
   },
@@ -2948,12 +3002,24 @@
      ],
      [
       "2026-12-02T14:30:00Z",
-      49.32
+      49.185
+     ],
+     [
+      "2026-12-02T14:45:00Z",
+      49.55
+     ],
+     [
+      "2026-12-02T15:00:00Z",
+      49.45
+     ],
+     [
+      "2026-12-02T15:15:00Z",
+      49.13
      ]
     ],
-    "entry": 49.25,
+    "entry": 49.27,
     "stop": 47.77,
-    "target": 52.21,
+    "target": null,
     "openedAt": "2026-12-02T14:41:45Z",
     "qty": 2
    },
@@ -3173,12 +3239,24 @@
      ],
      [
       "2026-12-02T14:30:00Z",
-      296.56
+      296.59
+     ],
+     [
+      "2026-12-02T14:45:00Z",
+      297.73
+     ],
+     [
+      "2026-12-02T15:00:00Z",
+      296.7
+     ],
+     [
+      "2026-12-02T15:15:00Z",
+      293.915
      ]
     ],
-    "entry": 296.705,
+    "entry": 296.621786,
     "stop": 287.8,
-    "target": 314.51,
+    "target": null,
     "openedAt": "2026-12-02T14:41:45Z",
     "qty": 28
    },
@@ -3394,7 +3472,19 @@
      ],
      [
       "2026-12-02T14:30:00Z",
-      216.63
+      216.32
+     ],
+     [
+      "2026-12-02T14:45:00Z",
+      216.74
+     ],
+     [
+      "2026-12-02T15:00:00Z",
+      217.355
+     ],
+     [
+      "2026-12-02T15:15:00Z",
+      217.775
      ]
     ],
     "entry": 213.92,
@@ -3615,7 +3705,19 @@
      ],
      [
       "2026-12-02T14:30:00Z",
-      56.68
+      56.56
+     ],
+     [
+      "2026-12-02T14:45:00Z",
+      56.815
+     ],
+     [
+      "2026-12-02T15:00:00Z",
+      56.805
+     ],
+     [
+      "2026-12-02T15:15:00Z",
+      56.845
      ]
     ],
     "entry": 56.25,
@@ -3852,7 +3954,19 @@
      ],
      [
       "2026-12-02T14:30:00Z",
-      181.26
+      182.0
+     ],
+     [
+      "2026-12-02T14:45:00Z",
+      183.01
+     ],
+     [
+      "2026-12-02T15:00:00Z",
+      183.24
+     ],
+     [
+      "2026-12-02T15:15:00Z",
+      182.41
      ]
     ],
     "entry": 171.48,
@@ -4081,7 +4195,19 @@
      ],
      [
       "2026-12-02T14:30:00Z",
-      140.56
+      141.41
+     ],
+     [
+      "2026-12-02T14:45:00Z",
+      142.42
+     ],
+     [
+      "2026-12-02T15:00:00Z",
+      141.77
+     ],
+     [
+      "2026-12-02T15:15:00Z",
+      140.58
      ]
     ],
     "entry": 135.3,
@@ -4259,7 +4385,19 @@
      ],
      [
       "2026-12-02T14:30:00Z",
-      55.25
+      55.275
+     ],
+     [
+      "2026-12-02T14:45:00Z",
+      55.54
+     ],
+     [
+      "2026-12-02T15:00:00Z",
+      55.4
+     ],
+     [
+      "2026-12-02T15:15:00Z",
+      55.18
      ]
     ],
     "entry": 54.96,
@@ -4589,7 +4727,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-02T14:35:38Z",
+  "updatedAt": "2026-12-02T15:05:39Z",
   "startedAt": "2026-11-25T21:57:13Z",
   "endsAt": "2026-12-02T21:57:13Z",
   "done": false,
@@ -6149,14 +6287,14 @@
    "id": "ahq-SLB-20261202144145",
    "symbol": "SLB",
    "asset": "stock",
-   "status": "pending",
+   "status": "open",
    "entryOrderId": "9f34cb4b-8b5d-4620-8b73-9fb13a94d3f3",
    "qty": 2,
    "cost": 98.5,
    "estPrice": 49.25,
-   "entryPrice": 49.25,
+   "entryPrice": 49.27,
    "stop": 47.77,
-   "target": 52.21,
+   "target": null,
    "openedAt": "2026-12-02T14:41:45Z",
    "trail": 3.0,
    "news": {
@@ -6187,20 +6325,23 @@
     ],
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
-   }
+   },
+   "stopOrderId": "92bd0d3d-55ce-45d2-af39-28347da4ce01",
+   "lastPrice": 49.18,
+   "unrealizedPct": -0.18
   },
   {
    "id": "ahq-SNOW-20261202144145",
    "symbol": "SNOW",
    "asset": "stock",
-   "status": "pending",
+   "status": "open",
    "entryOrderId": "745aef58-865f-4179-bac8-d44c441d566f",
    "qty": 28,
    "cost": 8307.74,
    "estPrice": 296.705,
-   "entryPrice": 296.705,
+   "entryPrice": 296.621786,
    "stop": 287.8,
-   "target": 314.51,
+   "target": null,
    "openedAt": "2026-12-02T14:41:45Z",
    "trail": 3.0,
    "news": {
@@ -6225,7 +6366,10 @@
     ],
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
-   }
+   },
+   "stopOrderId": "97e26764-8ed2-410e-a632-599b2e179ca6",
+   "lastPrice": 293.75,
+   "unrealizedPct": -0.97
   },
   {
    "id": "ahq-CVX-20261201151519",
@@ -6340,8 +6484,8 @@
     "taSummary": ""
    },
    "stopOrderId": "f287be52-44ee-4cdb-bc77-e18c82193094",
-   "lastPrice": 216.76,
-   "unrealizedPct": 1.33
+   "lastPrice": 217.575,
+   "unrealizedPct": 1.71
   },
   {
    "id": "ahq-OXY-20261201144324",
@@ -6442,8 +6586,8 @@
     "taSummary": ""
    },
    "stopOrderId": "2d73a238-2f13-43ac-9b26-d51bda108366",
-   "lastPrice": 56.66,
-   "unrealizedPct": 0.73
+   "lastPrice": 56.88,
+   "unrealizedPct": 1.12
   },
   {
    "id": "ahq-TSLA-20261130190014",
@@ -6693,8 +6837,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 182.154,
-   "unrealizedPct": 6.22
+   "lastPrice": 182.46,
+   "unrealizedPct": 6.4
   },
   {
    "id": "ahq-AMZN-20261130154540",
@@ -6781,8 +6925,8 @@
     "taSummary": ""
    },
    "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 140.92,
-   "unrealizedPct": 4.15
+   "lastPrice": 140.59,
+   "unrealizedPct": 3.91
   },
   {
    "id": "ahq-CVX-20261130154035",
@@ -6857,8 +7001,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 67.8889,
-   "unrealizedPct": 0.76
+   "lastPrice": 67.7,
+   "unrealizedPct": 0.47
   },
   {
    "id": "ahq-core-SPUS-20261130144415",
@@ -6886,8 +7030,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.2,
-   "unrealizedPct": 0.44
+   "lastPrice": 55.23,
+   "unrealizedPct": 0.49
   },
   {
    "id": "ahq-XOM-20261127144557",
@@ -9089,432 +9233,427 @@
  ],
  "decisions": [
   {
-   "t": "2026-12-02T14:41:53Z",
-   "symbol": "AMD",
-   "outcome": "waiting",
-   "why": "already $70,934 invested (max 75% of $94,627)",
-   "event": "AMD and Hewlett Packard Enterprise expand their AI infrastructure collaboration with new rack-scale servers."
-  },
-  {
-   "t": "2026-12-02T14:41:53Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Geopolitical tensions and missile interceptions driven by Iran-related conflicts continue to push oil prices higher and weigh on broader markets and crypto."
-  },
-  {
-   "t": "2026-12-02T14:41:53Z",
+   "t": "2026-12-02T15:29:39Z",
    "symbol": "NVDA",
    "outcome": "waiting",
-   "why": "already $70,934 invested (max 75% of $94,627)",
-   "event": "Nvidia highlighted Micron's massive investment exceeding $250 billion into U.S. memory manufacturing."
-  },
-  {
-   "t": "2026-12-02T14:41:52Z",
-   "symbol": "CVX",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Trump's remarks and Middle East conflict escalation send Brent crude prices surging toward $95."
-  },
-  {
-   "t": "2026-12-02T14:41:52Z",
-   "symbol": "NVDA",
-   "outcome": "waiting",
-   "why": "already $70,943 invested (max 75% of $94,636)",
+   "why": "already $70,912 invested (max 75% of $94,605)",
    "event": "SEW.AI and NVIDIA have partnered to develop vertical agentic AI solutions for the energy and water industries."
   },
   {
-   "t": "2026-12-02T14:41:52Z",
+   "t": "2026-12-02T15:29:39Z",
    "symbol": "AMD",
    "outcome": "waiting",
-   "why": "already $70,943 invested (max 75% of $94,636)",
-   "event": "Advanced Micro Devices expects revenue to grow more than 80% in 2027 as AI demand significantly outstrips available supply."
+   "why": "already $70,913 invested (max 75% of $94,606)",
+   "event": "AMD and Hewlett Packard Enterprise expand their AI infrastructure collaboration with new rack-scale servers."
   },
   {
-   "t": "2026-12-02T14:41:52Z",
+   "t": "2026-12-02T15:29:39Z",
    "symbol": "TSLA",
    "outcome": "waiting",
-   "why": "already $70,951 invested (max 75% of $94,645)",
+   "why": "already $70,913 invested (max 75% of $94,606)",
    "event": "Tesla stock closed at a five-month high, fueled by rising speculation regarding a potential SpaceX merger."
   },
   {
-   "t": "2026-12-02T14:41:51Z",
-   "symbol": "CVX",
+   "t": "2026-12-02T15:29:38Z",
+   "symbol": "AMD",
    "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
+   "why": "already $70,913 invested (max 75% of $94,606)",
+   "event": "Advanced Micro Devices expects revenue to grow more than 80% in 2027 as AI demand significantly outstrips available supply."
   },
   {
-   "t": "2026-12-02T14:41:50Z",
-   "symbol": "ANET",
-   "outcome": "waiting",
-   "why": "already $70,971 invested (max 75% of $94,665)",
-   "event": "Arista Networks reaffirmed its 2027 financial outlook at the UBS Tech Conference, highlighting strong artificial intelligence networking demand and doubled AI fabric revenue expectations."
-  },
-  {
-   "t": "2026-12-02T14:41:49Z",
-   "symbol": "OXY",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
-  },
-  {
-   "t": "2026-12-02T14:41:49Z",
-   "symbol": "COP",
-   "outcome": "waiting",
-   "why": "already $70,974 invested (max 75% of $94,668)",
-   "event": "Crude oil prices continue to rise and exceed $105 per barrel amid ongoing Middle East conflict escalation and supply disruption fears."
-  },
-  {
-   "t": "2026-12-02T14:41:48Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $70,974 invested (max 75% of $94,668)",
-   "event": "Crude oil prices continue to surge higher amid Middle East conflict escalation, shipping attacks, and supply disruption fears."
-  },
-  {
-   "t": "2026-12-02T14:41:48Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $70,978 invested (max 75% of $94,671)",
-   "event": "Crude oil extends gains as Middle East conflict escalates and two tankers are reported struck by mines in the Strait of Hormuz."
-  },
-  {
-   "t": "2026-12-02T14:41:47Z",
-   "symbol": "XOM",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Crude oil prices continue to rise and exceed $105 per barrel amid ongoing Middle East conflict escalation and supply disruption fears."
-  },
-  {
-   "t": "2026-12-02T14:41:47Z",
-   "symbol": "MU",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Nvidia highlighted Micron's massive investment exceeding $250 billion into U.S. memory manufacturing."
-  },
-  {
-   "t": "2026-12-02T14:41:47Z",
-   "symbol": "AAPL",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Apple successfully won an appeal against a $502 million lump sum payment in a UK patent dispute."
-  },
-  {
-   "t": "2026-12-02T14:41:46Z",
+   "t": "2026-12-02T15:29:38Z",
    "symbol": "PLTR",
    "outcome": "waiting",
    "why": "already holding it",
    "event": "Billionaire investor Stanley Druckenmiller purchased $15 million in Palantir shares after exiting Nvidia."
   },
   {
-   "t": "2026-12-02T14:41:46Z",
-   "symbol": "MU",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Micron highlights robust long-term customer agreements extending past 2031 and confirms buybacks under its $35 billion authorization starting soon."
+   "t": "2026-12-02T15:29:38Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Geopolitical tensions and missile interceptions driven by Iran-related conflicts continue to push oil prices higher and weigh on broader markets and crypto."
   },
   {
-   "t": "2026-12-02T14:41:46Z",
-   "symbol": "AMZN",
-   "outcome": "error",
-   "why": "order failed: not enough cash for one share",
-   "event": "Amazon has partnered with AI startup Lila Sciences in a $100 million deal to discover new materials."
+   "t": "2026-12-02T15:29:38Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,914 invested (max 75% of $94,607)",
+   "event": "Crude oil prices continue to surge higher amid Middle East conflict escalation, shipping attacks, and supply disruption fears."
   },
   {
-   "t": "2026-12-02T14:41:45Z",
+   "t": "2026-12-02T15:29:38Z",
+   "symbol": "COP",
+   "outcome": "waiting",
+   "why": "already $70,914 invested (max 75% of $94,607)",
+   "event": "Crude oil prices continue to rise and exceed $105 per barrel amid ongoing Middle East conflict escalation and supply disruption fears."
+  },
+  {
+   "t": "2026-12-02T15:29:37Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,914 invested (max 75% of $94,607)",
+   "event": "ExxonMobil provided 2027 guidance and reaffirmed robust long-term earnings and cash flow growth plans through 2030."
+  },
+  {
+   "t": "2026-12-02T15:29:37Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Trump's remarks and Middle East conflict escalation send Brent crude prices surging toward $95."
+  },
+  {
+   "t": "2026-12-02T15:29:37Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,914 invested (max 75% of $94,607)",
+   "event": "Crude oil extends gains as Middle East conflict escalates and two tankers are reported struck by mines in the Strait of Hormuz."
+  },
+  {
+   "t": "2026-12-02T15:29:35Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
+  },
+  {
+   "t": "2026-12-02T15:29:34Z",
+   "symbol": "CVX",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
+  },
+  {
+   "t": "2026-12-02T15:29:33Z",
+   "symbol": "ANET",
+   "outcome": "waiting",
+   "why": "already $70,910 invested (max 75% of $94,604)",
+   "event": "Arista Networks reaffirmed its 2027 financial outlook at the UBS Tech Conference, highlighting strong artificial intelligence networking demand and doubled AI fabric revenue expectations."
+  },
+  {
+   "t": "2026-12-02T15:29:33Z",
    "symbol": "SLB",
-   "outcome": "bought",
-   "why": "volume 1.2x normal, price -0.53% since the news; TradingAgents: not used (ultra mode)",
-   "event": "SLB has been contracted to deliver an Early Production Facility for an oil production project in Turkana County, Kenya."
-  },
-  {
-   "t": "2026-12-02T14:41:45Z",
-   "symbol": "SNOW",
-   "outcome": "bought",
-   "why": "volume 2.3x normal, price -1.14% since the news; TradingAgents: not used (ultra mode)",
-   "event": "Incedo has partnered with Snowflake to enhance data and AI engineering capabilities for financial services."
-  },
-  {
-   "t": "2026-12-01T21:31:07Z",
-   "symbol": "BTC/USD",
    "outcome": "waiting",
-   "why": "already $71,218 invested (max 75% of $94,744)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
+   "why": "already holding it",
+   "event": "Middle East conflict escalation and attacks on oil tankers in the Strait of Hormuz continue to push crude oil prices higher."
   },
   {
-   "t": "2026-12-01T21:15:54Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,164 invested (max 75% of $94,690)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T21:00:43Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,238 invested (max 75% of $94,763)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:55:37Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,282 invested (max 75% of $94,808)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:50:28Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,386 invested (max 75% of $94,912)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:45:23Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,388 invested (max 75% of $94,914)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:40:17Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,473 invested (max 75% of $94,999)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:35:08Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,398 invested (max 75% of $94,923)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:30:02Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,452 invested (max 75% of $94,978)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:24:56Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,509 invested (max 75% of $95,034)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:24:56Z",
+   "t": "2026-12-02T15:24:22Z",
    "symbol": "NVDA",
    "outcome": "waiting",
-   "why": "already $71,509 invested (max 75% of $95,034)",
-   "event": "Nvidia CEO Jensen Huang's congressional testimony and ongoing AI hardware collaborations drive positive momentum for chip stocks."
+   "why": "already $70,898 invested (max 75% of $94,592)",
+   "event": "Nvidia highlighted Micron's massive investment exceeding $250 billion into U.S. memory manufacturing."
   },
   {
-   "t": "2026-12-01T20:24:56Z",
+   "t": "2026-12-02T15:24:22Z",
+   "symbol": "NVDA",
+   "outcome": "waiting",
+   "why": "already $70,899 invested (max 75% of $94,592)",
+   "event": "SEW.AI and NVIDIA have partnered to develop vertical agentic AI solutions for the energy and water industries."
+  },
+  {
+   "t": "2026-12-02T15:24:22Z",
    "symbol": "AMD",
    "outcome": "waiting",
-   "why": "already $71,508 invested (max 75% of $95,034)",
-   "event": "Waymo has selected AMD chips to power its autonomous ride-hailing fleet in a multi-year strategic partnership."
+   "why": "already $70,899 invested (max 75% of $94,592)",
+   "event": "AMD and Hewlett Packard Enterprise expand their AI infrastructure collaboration with new rack-scale servers."
   },
   {
-   "t": "2026-12-01T20:24:55Z",
-   "symbol": "OXY",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Geopolitical tensions and tanker attacks in the Middle East continue to drive oil prices higher, putting pressure on broader markets."
-  },
-  {
-   "t": "2026-12-01T20:24:55Z",
-   "symbol": "MU",
-   "outcome": "waiting",
-   "why": "already $71,509 invested (max 75% of $95,035)",
-   "event": "Micron CEO confirmed at a conference that memory supply will remain tight through 2028 and highlighted new long-term customer supply agreements."
-  },
-  {
-   "t": "2026-12-01T20:24:55Z",
+   "t": "2026-12-02T15:24:22Z",
    "symbol": "TSLA",
    "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Tesla shares gained following strong November sales data across several European countries led by a surge in France."
+   "why": "already $70,899 invested (max 75% of $94,592)",
+   "event": "Tesla stock closed at a five-month high, fueled by rising speculation regarding a potential SpaceX merger."
   },
   {
-   "t": "2026-12-01T20:24:54Z",
+   "t": "2026-12-02T15:24:22Z",
+   "symbol": "AMD",
+   "outcome": "waiting",
+   "why": "already $70,899 invested (max 75% of $94,592)",
+   "event": "Advanced Micro Devices expects revenue to grow more than 80% in 2027 as AI demand significantly outstrips available supply."
+  },
+  {
+   "t": "2026-12-02T15:24:21Z",
+   "symbol": "PLTR",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Billionaire investor Stanley Druckenmiller purchased $15 million in Palantir shares after exiting Nvidia."
+  },
+  {
+   "t": "2026-12-02T15:24:21Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,899 invested (max 75% of $94,592)",
+   "event": "ExxonMobil plans to raise oil and gas production by about 10% in 2027 to reach its highest output in at least 50 years."
+  },
+  {
+   "t": "2026-12-02T15:24:21Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,901 invested (max 75% of $94,595)",
+   "event": "Crude oil prices continue to surge higher amid Middle East conflict escalation, shipping attacks, and supply disruption fears."
+  },
+  {
+   "t": "2026-12-02T15:24:21Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,902 invested (max 75% of $94,596)",
+   "event": "Middle East conflict escalation and attacks on oil tankers in the Strait of Hormuz continue to push crude oil prices higher."
+  },
+  {
+   "t": "2026-12-02T15:24:21Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $70,899 invested (max 75% of $94,593)",
+   "event": "Crude oil extends gains as Middle East conflict escalates and two tankers are reported struck by mines in the Strait of Hormuz."
+  },
+  {
+   "t": "2026-12-02T15:24:20Z",
    "symbol": "CVX",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Geopolitical tensions and tanker attacks in the Middle East continue to drive oil prices higher, putting pressure on broader markets."
+   "event": "Geopolitical tensions and missile interceptions driven by Iran-related conflicts continue to push oil prices higher and weigh on broader markets and crypto."
   },
   {
-   "t": "2026-12-01T20:24:54Z",
-   "symbol": "PLTR",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Palantir stock climbs following a new Buy rating from Stifel highlighting sovereign AI demand."
-  },
-  {
-   "t": "2026-12-01T20:24:54Z",
-   "symbol": "META",
-   "outcome": "waiting",
-   "why": "already $71,511 invested (max 75% of $95,036)",
-   "event": "Meta and Mercedes-Benz have entered into a strategic partnership to integrate Meta's AI glasses technology into the in-vehicle experience."
-  },
-  {
-   "t": "2026-12-01T20:24:53Z",
-   "symbol": "PLTR",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Palantir Technologies has signed a five-year enterprise partnership with Italy's FIS to deploy software for pharmaceutical manufacturing."
-  },
-  {
-   "t": "2026-12-01T20:24:53Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $71,511 invested (max 75% of $95,037)",
-   "event": "Crude oil prices jump more than 3% amid renewed Middle East supply concerns and geopolitical risks."
-  },
-  {
-   "t": "2026-12-01T20:19:40Z",
-   "symbol": "BTC/USD",
-   "outcome": "waiting",
-   "why": "already $71,424 invested (max 75% of $94,949)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
-  },
-  {
-   "t": "2026-12-01T20:19:40Z",
-   "symbol": "NVDA",
-   "outcome": "waiting",
-   "why": "already $71,424 invested (max 75% of $94,949)",
-   "event": "Nvidia CEO Jensen Huang's congressional testimony and ongoing AI hardware collaborations drive positive momentum for chip stocks."
-  },
-  {
-   "t": "2026-12-01T20:19:40Z",
-   "symbol": "AMD",
-   "outcome": "waiting",
-   "why": "already $71,424 invested (max 75% of $94,949)",
-   "event": "Waymo has selected AMD chips to power its autonomous ride-hailing fleet in a multi-year strategic partnership."
-  },
-  {
-   "t": "2026-12-01T20:19:39Z",
+   "t": "2026-12-02T15:24:20Z",
    "symbol": "OXY",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Geopolitical tensions and tanker attacks in the Middle East continue to drive oil prices higher, putting pressure on broader markets."
+   "event": "Geopolitical tensions and missile interceptions driven by Iran-related conflicts continue to push oil prices higher and weigh on broader markets and crypto."
   },
   {
-   "t": "2026-12-01T20:19:39Z",
-   "symbol": "MU",
-   "outcome": "waiting",
-   "why": "already $71,424 invested (max 75% of $94,950)",
-   "event": "Micron CEO confirmed at a conference that memory supply will remain tight through 2028 and highlighted new long-term customer supply agreements."
-  },
-  {
-   "t": "2026-12-01T20:19:38Z",
+   "t": "2026-12-02T15:24:20Z",
    "symbol": "CVX",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Geopolitical tensions and tanker attacks in the Middle East continue to drive oil prices higher, putting pressure on broader markets."
+   "event": "Trump's remarks and Middle East conflict escalation send Brent crude prices surging toward $95."
   },
   {
-   "t": "2026-12-01T20:19:38Z",
-   "symbol": "TSLA",
+   "t": "2026-12-02T15:24:20Z",
+   "symbol": "SLB",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Tesla shares gained following strong November sales data across several European countries led by a surge in France."
+   "event": "Middle East conflict escalation and attacks on oil tankers in the Strait of Hormuz continue to push crude oil prices higher."
   },
   {
-   "t": "2026-12-01T20:19:38Z",
-   "symbol": "META",
-   "outcome": "waiting",
-   "why": "already $71,423 invested (max 75% of $94,948)",
-   "event": "Meta and Mercedes-Benz have entered into a strategic partnership to integrate Meta's AI glasses technology into the in-vehicle experience."
-  },
-  {
-   "t": "2026-12-01T20:19:37Z",
-   "symbol": "PLTR",
+   "t": "2026-12-02T15:24:20Z",
+   "symbol": "OXY",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Palantir stock climbs following a new Buy rating from Stifel highlighting sovereign AI demand."
+   "event": "Trump's remarks and Middle East conflict escalation send Brent crude prices surging toward $95."
   },
   {
-   "t": "2026-12-01T20:19:37Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $71,423 invested (max 75% of $94,948)",
-   "event": "Reported attacks and mine strikes on oil tankers in the Strait of Hormuz continue to drive up oil prices and supply disruption concerns."
-  },
-  {
-   "t": "2026-12-01T20:19:37Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $71,423 invested (max 75% of $94,949)",
-   "event": "Brent crude rises nearly 5% following statements and drone attacks near the Strait of Hormuz."
-  },
-  {
-   "t": "2026-12-01T20:19:37Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $71,421 invested (max 75% of $94,947)",
-   "event": "Crude oil prices jump more than 3% amid renewed Middle East supply concerns and geopolitical risks."
-  },
-  {
-   "t": "2026-12-01T20:19:37Z",
-   "symbol": "PLTR",
+   "t": "2026-12-02T15:24:18Z",
+   "symbol": "CVX",
    "outcome": "waiting",
    "why": "already holding it",
-   "event": "Palantir Technologies has signed a five-year enterprise partnership with Italy's FIS to deploy software for pharmaceutical manufacturing."
+   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
   },
   {
-   "t": "2026-12-01T20:14:28Z",
+   "t": "2026-12-02T15:24:17Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
+  },
+  {
+   "t": "2026-12-02T15:24:17Z",
+   "symbol": "COP",
+   "outcome": "waiting",
+   "why": "already $70,897 invested (max 75% of $94,591)",
+   "event": "Crude oil prices continue to rise and exceed $105 per barrel amid ongoing Middle East conflict escalation and supply disruption fears."
+  },
+  {
+   "t": "2026-12-02T15:24:17Z",
+   "symbol": "ANET",
+   "outcome": "waiting",
+   "why": "already $70,897 invested (max 75% of $94,591)",
+   "event": "Arista Networks reaffirmed its 2027 financial outlook at the UBS Tech Conference, highlighting strong artificial intelligence networking demand and doubled AI fabric revenue expectations."
+  },
+  {
+   "t": "2026-12-02T15:19:06Z",
    "symbol": "NVDA",
    "outcome": "waiting",
-   "why": "already $71,447 invested (max 75% of $94,972)",
-   "event": "Nvidia CEO Jensen Huang's congressional testimony and ongoing AI hardware collaborations drive positive momentum for chip stocks."
+   "why": "already $71,024 invested (max 75% of $94,717)",
+   "event": "SEW.AI and NVIDIA have partnered to develop vertical agentic AI solutions for the energy and water industries."
   },
   {
-   "t": "2026-12-01T20:14:28Z",
-   "symbol": "BTC/USD",
+   "t": "2026-12-02T15:19:06Z",
+   "symbol": "TSLA",
    "outcome": "waiting",
-   "why": "already $71,447 invested (max 75% of $94,972)",
-   "event": "The Abu Dhabi Exchange is set to list Grayscale's Bitcoin ETF starting December 9."
+   "why": "already $71,024 invested (max 75% of $94,717)",
+   "event": "Tesla stock closed at a five-month high, fueled by rising speculation regarding a potential SpaceX merger."
   },
   {
-   "t": "2026-12-01T20:14:28Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $71,447 invested (max 75% of $94,972)",
-   "event": "Reported attacks and mine strikes on oil tankers in the Strait of Hormuz continue to drive up oil prices and supply disruption concerns."
-  },
-  {
-   "t": "2026-12-01T20:14:28Z",
-   "symbol": "XOM",
-   "outcome": "waiting",
-   "why": "already $71,447 invested (max 75% of $94,973)",
-   "event": "Crude oil prices jump more than 3% amid renewed Middle East supply concerns and geopolitical risks."
-  },
-  {
-   "t": "2026-12-01T20:14:27Z",
+   "t": "2026-12-02T15:19:06Z",
    "symbol": "AMD",
    "outcome": "waiting",
-   "why": "already $71,449 invested (max 75% of $94,975)",
-   "event": "Waymo has selected AMD chips to power its autonomous ride-hailing fleet in a multi-year strategic partnership."
+   "why": "already $71,024 invested (max 75% of $94,717)",
+   "event": "Advanced Micro Devices expects revenue to grow more than 80% in 2027 as AI demand significantly outstrips available supply."
   },
   {
-   "t": "2026-12-01T20:14:27Z",
-   "symbol": "MU",
+   "t": "2026-12-02T15:19:05Z",
+   "symbol": "PLTR",
    "outcome": "waiting",
-   "why": "already $71,449 invested (max 75% of $94,975)",
-   "event": "Micron CEO confirmed at a conference that memory supply will remain tight through 2028 and highlighted new long-term customer supply agreements."
+   "why": "already holding it",
+   "event": "Billionaire investor Stanley Druckenmiller purchased $15 million in Palantir shares after exiting Nvidia."
+  },
+  {
+   "t": "2026-12-02T15:19:05Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $71,023 invested (max 75% of $94,717)",
+   "event": "ExxonMobil provided 2027 guidance and reaffirmed robust long-term earnings and cash flow growth plans through 2030."
+  },
+  {
+   "t": "2026-12-02T15:19:04Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Geopolitical tensions and missile interceptions driven by Iran-related conflicts continue to push oil prices higher and weigh on broader markets and crypto."
+  },
+  {
+   "t": "2026-12-02T15:19:04Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $71,029 invested (max 75% of $94,723)",
+   "event": "Middle East conflict escalation and attacks on oil tankers in the Strait of Hormuz continue to push crude oil prices higher."
+  },
+  {
+   "t": "2026-12-02T15:19:04Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $71,028 invested (max 75% of $94,722)",
+   "event": "Crude oil extends gains as Middle East conflict escalates and two tankers are reported struck by mines in the Strait of Hormuz."
+  },
+  {
+   "t": "2026-12-02T15:19:03Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
+  },
+  {
+   "t": "2026-12-02T15:19:02Z",
+   "symbol": "SLB",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Middle East conflict escalation and attacks on oil tankers in the Strait of Hormuz continue to push crude oil prices higher."
+  },
+  {
+   "t": "2026-12-02T15:19:01Z",
+   "symbol": "CVX",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
+  },
+  {
+   "t": "2026-12-02T15:19:00Z",
+   "symbol": "ANET",
+   "outcome": "waiting",
+   "why": "already $71,032 invested (max 75% of $94,726)",
+   "event": "Arista Networks reaffirmed its 2027 financial outlook at the UBS Tech Conference, highlighting strong artificial intelligence networking demand and doubled AI fabric revenue expectations."
+  },
+  {
+   "t": "2026-12-02T15:19:00Z",
+   "symbol": "COP",
+   "outcome": "waiting",
+   "why": "already $71,033 invested (max 75% of $94,727)",
+   "event": "Crude oil prices continue to rise and exceed $105 per barrel amid ongoing Middle East conflict escalation and supply disruption fears."
+  },
+  {
+   "t": "2026-12-02T15:13:44Z",
+   "symbol": "NVDA",
+   "outcome": "waiting",
+   "why": "already $71,271 invested (max 75% of $94,965)",
+   "event": "SEW.AI and NVIDIA have partnered to develop vertical agentic AI solutions for the energy and water industries."
+  },
+  {
+   "t": "2026-12-02T15:13:44Z",
+   "symbol": "TSLA",
+   "outcome": "waiting",
+   "why": "already $71,271 invested (max 75% of $94,965)",
+   "event": "Tesla stock closed at a five-month high, fueled by rising speculation regarding a potential SpaceX merger."
+  },
+  {
+   "t": "2026-12-02T15:13:44Z",
+   "symbol": "AMD",
+   "outcome": "waiting",
+   "why": "already $71,271 invested (max 75% of $94,965)",
+   "event": "Advanced Micro Devices expects revenue to grow more than 80% in 2027 as AI demand significantly outstrips available supply."
+  },
+  {
+   "t": "2026-12-02T15:13:43Z",
+   "symbol": "PLTR",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Billionaire investor Stanley Druckenmiller purchased $15 million in Palantir shares after exiting Nvidia."
+  },
+  {
+   "t": "2026-12-02T15:13:43Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $71,269 invested (max 75% of $94,963)",
+   "event": "ExxonMobil plans to raise oil and gas production by about 10% in 2027 to reach its highest output in at least 50 years."
+  },
+  {
+   "t": "2026-12-02T15:13:43Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $71,267 invested (max 75% of $94,961)",
+   "event": "ExxonMobil provided 2027 guidance and reaffirmed robust long-term earnings and cash flow growth plans through 2030."
+  },
+  {
+   "t": "2026-12-02T15:13:42Z",
+   "symbol": "XOM",
+   "outcome": "waiting",
+   "why": "already $71,268 invested (max 75% of $94,962)",
+   "event": "Crude oil extends gains as Middle East conflict escalates and two tankers are reported struck by mines in the Strait of Hormuz."
+  },
+  {
+   "t": "2026-12-02T15:13:41Z",
+   "symbol": "OXY",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
+  },
+  {
+   "t": "2026-12-02T15:13:41Z",
+   "symbol": "SLB",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Middle East conflict escalation and attacks on oil tankers in the Strait of Hormuz continue to push crude oil prices higher."
+  },
+  {
+   "t": "2026-12-02T15:13:40Z",
+   "symbol": "ANET",
+   "outcome": "waiting",
+   "why": "already $71,267 invested (max 75% of $94,961)",
+   "event": "Arista Networks reaffirmed its 2027 financial outlook at the UBS Tech Conference, highlighting strong artificial intelligence networking demand and doubled AI fabric revenue expectations."
+  },
+  {
+   "t": "2026-12-02T15:13:39Z",
+   "symbol": "CVX",
+   "outcome": "waiting",
+   "why": "already holding it",
+   "event": "Ongoing Middle East conflict escalation and tanker attacks continue to push oil prices higher and pressure broader markets."
+  },
+  {
+   "t": "2026-12-02T15:13:39Z",
+   "symbol": "COP",
+   "outcome": "waiting",
+   "why": "already $71,270 invested (max 75% of $94,964)",
+   "event": "Crude oil prices continue to rise and exceed $105 per barrel amid ongoing Middle East conflict escalation and supply disruption fears."
+  },
+  {
+   "t": "2026-12-02T15:08:28Z",
+   "symbol": "NVDA",
+   "outcome": "waiting",
+   "why": "already $71,299 invested (max 75% of $94,992)",
+   "event": "SEW.AI and NVIDIA have partnered to develop vertical agentic AI solutions for the energy and water industries."
   }
  ],
  "equity": [
-  {
-   "t": "2026-11-24T00:46:56Z",
-   "equity": 95687.8,
-   "spy": 723.44
-  },
   {
    "t": "2026-11-24T01:17:29Z",
    "equity": 96299.75,
@@ -11509,6 +11648,11 @@
    "t": "2026-12-02T14:31:24Z",
    "equity": 94703.54,
    "spy": 738.82
+  },
+  {
+   "t": "2026-12-02T15:03:11Z",
+   "equity": 95027.06,
+   "spy": 740.24
   }
  ],
  "watch": [],
@@ -11520,164 +11664,110 @@
  },
  "events": [
   {
-   "summary": "Key artificial intelligence and tech stocks lead a Nasdaq slide amid ongoing selling pressure.",
-   "category": "earnings_miss",
-   "firstSeen": "2026-12-02T14:35:56Z",
+   "summary": "Bitcoin hovers below $60,000 amid persistent ETF outflows and macroeconomic pressures.",
+   "category": "crypto_negative",
+   "firstSeen": "2026-12-02T11:32:26Z",
    "publishers": [
-    "CNBC"
-   ],
-   "assets": {},
-   "sources": [
-    {
-     "id": "824abc2280061d09",
-     "publisher": "CNBC",
-     "kind": "news",
-     "title": "Nasdaq slides as Nvidia leads AI stocks lower: Live updates",
-     "url": "https://www.cnbc.com/2026/12/01/stock-market-today-live-updates.html",
-     "time": "2026-12-02T14:35:56Z"
-    }
-   ]
-  },
-  {
-   "summary": "Middle East conflict escalation and fragility continue to keep oil supply fears elevated.",
-   "category": "oil_supply",
-   "firstSeen": "2026-12-02T09:44:00Z",
-   "publishers": [
-    "101 WIXX",
-    "24 News HD",
-    "A News",
-    "ANI News",
-    "AOL.co.uk",
-    "AP",
-    "BNN Bloomberg",
-    "Baird Maritime",
-    "Big News Network.com",
-    "BigMint",
-    "Bloomberg.com",
-    "Breakingthenews.net",
-    "Business Recorder",
-    "CNBC",
-    "CNBC TV18",
-    "Charlotte Observer",
+    "BigGo Finance",
+    "Bitcoin Magazine",
+    "Blockonomi",
     "Coinpaper",
-    "Coinpedia",
+    "Cointribune",
+    "CryptoDaily",
+    "CryptoPotato",
     "CryptoRank",
-    "DNE Africa",
-    "Daily Nation",
-    "Daily Times",
-    "Demócrata",
-    "Economies.com",
-    "Egyptian Gazette",
-    "EnergyNow.com",
-    "Firstpost",
-    "FleetOwner",
-    "Gulf News",
-    "Head Topics",
-    "IBTimes India",
-    "Inner East Review",
-    "Investing.com",
-    "Investing.com Australia",
-    "Investing.com India",
-    "Kyiv Post",
-    "Laodong.vn",
-    "Latest news from Azerbaijan",
-    "Libya Herald",
-    "LinkedIn",
-    "Macau Business",
-    "Mid-Day",
-    "Mitrade",
-    "Moneycontrol.com",
-    "NewsCord",
-    "Observer Voice",
-    "Quantum Commodity Intelligence",
-    "RTL Today",
-    "Rediff.com",
-    "Reuters",
-    "Rich Picks Daily",
-    "SRN News",
-    "Springfield News-Sun",
-    "StreetInsider",
-    "Telegraph India",
-    "The Lufkin Daily News",
-    "The National",
-    "TipRanks",
-    "TradeWinds News",
-    "Traders Union",
-    "Tribune Online",
-    "UrduPoint",
-    "bdnews24.com",
-    "houseofsaud.com",
-    "https://thefact.ng/",
-    "inkl",
-    "marketscreener.com",
-    "tennews.in",
-    "www.tmgm.com",
-    "Українські Національні Новини (УНН)",
-    "شبكة تواصل الإخبارية",
-    "وكالة سبأ"
+    "Cryptonews.net",
+    "Hokanews",
+    "Moomoo",
+    "Pluang",
+    "The Economic Times",
+    "www.tokenpost.com"
    ],
    "assets": {
-    "CVX": {
-     "direction": "up",
+    "BTC/USD": {
+     "direction": "down",
      "confidence": 0.85,
-     "why": "Strait of Hormuz tanker attacks and supply disruptions heighten geopolitical risk, driving oil and gas company stocks higher."
+     "why": "Record ETF outflows and surging rate hike expectations create severe downside pressure on Bitcoin."
     },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Ongoing Middle East conflict and pipeline attacks support higher crude prices, boosting energy equities."
-    },
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Strait of Hormuz tanker explosions and supply disruptions drive oil and gas company stocks higher."
+    "ETH/USD": {
+     "direction": "down",
+     "confidence": 0.8,
+     "why": "Massive spot ETF redemptions and tumbling prices point to continued negative momentum."
     }
    },
    "sources": [
     {
-     "id": "3b11de06f4c92c75",
-     "publisher": "Libya Herald",
+     "id": "3e09507ef5d8ce42",
+     "publisher": "Blockonomi",
      "kind": "news",
-     "title": "Libya NOC Reports Over $434 Million in Oil Production Losses",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUFlKSTlsTmZnUlNwbVFiWkFKR1Rfa2QyMHBfNEp0aW5VLTBmQUR5bWRpNGZiRktUc3FqRmZib1dFa0F4WF9MWW42LWhxR1NzWXdvR2RBbnBpaWpJbkNYcnZJUEdvZy1lNjQ3c3ZrdW9pNy1yeXRjTDloWWpSU1E1MlJLazdBcjNzaWxWQzREMGltZ05XazFNeVJYQzFTcUQ0d0hFdUw5cXY0Z1ctTXRRZUE3YzBNODQ?oc=5",
-     "time": "2026-12-02T09:44:00Z"
+     "title": "Bitcoin ETFs Lose Record $6.2 Billion as Fed Rate Hike Odds Hit 99.6%",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbTlVRDRZR1RiVGs1a1RBeWhVeVptX0ZQS3VpN0E0S3Uxc2N4NlRKczk1aWJ6OFdnQncyWFNiOTlMZTlFWTBOZXlDbW95OHhJS205S3NWWGNlYjhSV0h2UDZYMTRhSFNyWFJxcFhSc0V5QmpLLW5mcWJQaXA1YnJPbjNBRm5DaHcxRHdyMndCVDR2WThvSVE?oc=5",
+     "time": "2026-12-02T11:32:26Z"
     },
     {
-     "id": "f5a7c94504c620e5",
-     "publisher": "LinkedIn",
+     "id": "85eb6a43c1761740",
+     "publisher": "Cointribune",
      "kind": "news",
-     "title": "Global cues, rising crude oil prices drag Sensex 852 points lower; Nifty slips below 25,700 - CNBC TV18",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQS0FDcXAyQ0s0TWFPOExteEJuYUQ3Vm1ybDJrcGxDT1JDSktJT0RzQUpoNldoakppeWFBNWJiQ0J0dnliWnlDTlNJZUdqVDFSLVdTVi1saEpPUWtYVk5nUksyUnlOTUVCbTliVUg5V3NaUjI0Nl9ZUmNTeTZrX2huSDc3TEFicGdWRjluVXlrS21ua1dvS1Q4VGhQYWhfa1pnbVIzYzFUYWJOM01VSkZ4RDNkSXYzUQ?oc=5",
-     "time": "2026-12-02T10:13:29Z"
+     "title": "Bitcoin: ETFs Record Historic Withdrawals of $6.2 Billion",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOa0xwLU41Z0g3M3Z6WE9vZGQ4TnlOdE1KUmlBekkzTTVnV200MkpWbjQ4SjBNbjJjUTZZTUt4WG9LbWdBVjljd3pzbjJqbC1ET1YyeXJRWnZ4R3pkYmR0cmY0ZEdibktOZG9sQ3ZHYVNOMUxMSTRMdnV2ZE9zUUVBOG05blNybnNoRDFwR0pSc0J2SVpzTFAydQ?oc=5",
+     "time": "2026-12-02T12:05:50Z"
     },
     {
-     "id": "9e6cee0da54fdf0b",
-     "publisher": "CNBC TV18",
+     "id": "c37a289d51be98d3",
+     "publisher": "CryptoPotato",
      "kind": "news",
-     "title": "Global cues, rising crude oil prices drag Sensex 852 points lower; Nifty slips below 25,700",
-     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeDh6ZFVKNkMzNmxQQ3V3TEZTZVFINUJoYVVPQU5WczBwbnowZWRjOGZJWDhMQ1o0MXBPSFNHQTAwZGkycVhXNFEtdks5Q1Y5X01GLWhMZjh6VjM5aFgzR1BWUFQzaXl0ZEE4VGxxRWMtV1hrUzduZGtTRTRaVFo4bGZvTmxPdTdDUzItLWdFTno5TzJGRnFvMVE3M0NLMHdFMDNUSHlUMm9JSHk1RmdYbWVQb0tsMzl4TjdlTUJpMUFRTnR6R2x5dDMwYUpyd9IB0wFBVV95cUxNQW1VVFBxLVg3R1c0R0REQkJ1WUJPRUY3Q01HSWItSmxFQWk1M1kzMU5mSUthUDRsbkVuMnNKUWxNWFIxcktiUW1kTWZTeXRLYzFlZ0NPalhXUldMRG5KUkphVzJKRTlLRnBpMEhjVm5KZVlNVUtveTlWVXg1WDlUWkdNcmg5SV9SbGtXVTdFdUZrcHMzWDBjb3ByZFBobER1MFdKTEs4QXRiTDZrTVBUb2VCaWN3Z2p5YnA0aUN2RnBjQkRRRHI0SGxmdGRHZ2RFMUo4?oc=5",
-     "time": "2026-12-02T10:11:16Z"
+     "title": "Bitcoin Retail Investors Are Giving Up, But Whales Aren’t Buying the Dip",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdV9hbU5QTGdLQWdTWlRDWmdQMXFBLTloUVNYWWVmLVlwUDlPWUhtblo5a1g2TE1jc25PMDN0YTFkYmd2blJZNXI1RHNlSC1tS25wZ0hhbUhDWnBfRVI5eDNUMzA2RndsVGVMc1NPbXpjTXNxVmg4X2l5SXlNQjVDZDBpNlBKOXI4MlNaS1dYY2M2Vk0tMWFtWXhzTzg?oc=5",
+     "time": "2026-12-02T13:06:00Z"
     },
     {
-     "id": "f3d41f26949a0310",
-     "publisher": "ANI News",
+     "id": "29b1e7c4c126249c",
+     "publisher": "Pluang",
      "kind": "news",
-     "title": "Sensex plunges over 850 points, Nifty slips below 25,700 as oil prices, global concerns weigh on sentiment",
-     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGx1T3Jtc3RDQ1Vzc0pvdk1DWGJRRlBqc3RzcHE1UzBtbDR4a2ZYRmRBU211MWd2Szk4MV95SGJJc2hjbGd1NDRLMW5fWXljam5pQkxENmFXeVU3XzhxUHNPMl96VXpSQ2FRN3FPSWVTSmU0ODdkZk40NjUzUS1xUG1HbkxjUjBUM243MF9HaTVJVVZjVG1GSm5CaEtfenA2VTZnOWRUTjJSQmRqVDlYZmpkak5Jb0tNY0tNY2tuYmVXVi02elIwYmFxZ3ZrOTZQMnlLSTkwLXNQc0taYXpoNzIzQVRxNEpwZ1E?oc=5",
-     "time": "2026-12-02T10:19:00Z"
+     "title": "Bitcoin may stay between $57,336 and $62,250 th...",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQ1FSWWZmbEh0T2xuT0dvX3NZRXRQWTBTSS1EYW92UkpqcHJycWYtVVRWbERGOFozREdXN1NuaHdCWjNIZTR4THZDVndLUElWeEczMWVOU0MyaU1Cb0RlMWRkMWU3TkFqRHNTVW1xVlpiMmtoQURlVWJHenI0QVo5eHJkN1V2RWd4MngyU0lIRTB3YV95SzJv?oc=5",
+     "time": "2026-12-02T13:05:35Z"
     },
     {
-     "id": "88adcc25b1dfd1fb",
-     "publisher": "Bloomberg.com",
+     "id": "7e5f97ef1d410ec0",
+     "publisher": "Cryptonews.net",
      "kind": "news",
-     "title": "EU Forces Boarded Russian Shadow Fleet Oil Tanker in Arabian Sea",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTXhsN3RTY2RYd0ZpU0dRaUNlLTktOENRUDN6am9ZQzhPVlVGQmg1ODdPX2FGTGFOQmVKc1RPTkNDSzhDeHZFb0hvQ3FnZTRuTWR4V3ZzZ1FlUUphai13Slljb2JCd0N1a2YwTzU4QkRXdjk0Ym5TZ3Y5NWotMXZ3TEgzTEFLOUpLelViMmhRWVhCZ0lLU25CMlVsYUNmTnBsakRWVGtLX0FOZ3VCWWtoQTRRbVA5dw?oc=5",
-     "time": "2026-12-02T09:59:17Z"
+     "title": "Spot bitcoin ETF outflow streak hits 10 days as price rebound fades",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9yMGROa09ZQkpqVDB3TGMzREdwNTRLdzZyZkhzSUF4Y096MG1fV1NRWElOS0ZzMWdVREtlSXJsRk9fNG1SRjR4MlZ4X1J5ZUdfT3hrRGZEbWE?oc=5",
+     "time": "2026-12-02T13:03:02Z"
     }
    ]
   },
   {
-   "summary": "Nvidia CEO Jensen Huang admitted before lawmakers that chips were diverted to China, adding pressure to AI chip stocks.",
+   "summary": "Okta shares fell further following weaker fourth-quarter guidance and results.",
+   "category": "earnings_miss",
+   "firstSeen": "2026-12-02T13:19:53Z",
+   "publishers": [
+    "Pluang",
+    "Quartz"
+   ],
+   "assets": {},
+   "sources": [
+    {
+     "id": "cc1a51ea00e3ba86",
+     "publisher": "Quartz",
+     "kind": "news",
+     "title": "Okta stock falls 8% after Q3 earnings beat and light guidance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9xT0VBWnhtM3ZQMUFQYnNqVDdEaXo0M1B6bUc5eGt1ZVdWbjhFQ1dhaWM0TWgtMDFRSXJvaVVIeUxYUXU2MjBTWHpyazJRMDMtNFJJbjZmaWNCSWFhX0FjbC1hOU5vVmZiaWpzYnVuM0xHc2ZsTmc?oc=5",
+     "time": "2026-12-02T13:19:53Z"
+    },
+    {
+     "id": "acfad1e3daac493e",
+     "publisher": "Pluang",
+     "kind": "news",
+     "title": "Okta shares fell 6% as weaker fourth-quarter ea...",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQUVJT2twX2IyNHk1Z1pXTGpkYllwZ2k0a2pQSk5rc1BUd19VY091WmVjTVBINUdobGotOUxlTXhMU3l2Nm5uLW1ZUmZLTFA4M1pDZm02MEh1dDQ1cHptNy1YZTAtUUhreXVuSjdaVFdVei1mbkJzUzBsV3IzLVVXaURFUk9MWGZoWHZ5YjRZVDdqbFNncFJ4bG9ETmgxTlpSS1pz?oc=5",
+     "time": "2026-12-02T15:14:25Z"
+    }
+   ]
+  },
+  {
+   "summary": "Nvidia CEO Jensen Huang faced continued scrutiny from lawmakers regarding chip diversion issues to China.",
    "category": "company_bad_news",
    "firstSeen": "2026-12-02T10:11:12Z",
    "publishers": [
@@ -11744,6 +11834,170 @@
    ]
   },
   {
+   "summary": "Middle East conflict escalation and attacks on oil tankers in the Strait of Hormuz continue to push crude oil prices higher.",
+   "category": "oil_supply",
+   "firstSeen": "2026-12-02T09:44:00Z",
+   "publishers": [
+    "101 WIXX",
+    "24 News HD",
+    "A News",
+    "ANI News",
+    "AOL.co.uk",
+    "AP",
+    "BNN Bloomberg",
+    "Baird Maritime",
+    "Big News Network.com",
+    "BigMint",
+    "Bloomberg.com",
+    "Breakingthenews.net",
+    "Business Recorder",
+    "CNBC",
+    "CNBC TV18",
+    "Charlotte Observer",
+    "Coinpaper",
+    "Coinpedia",
+    "CryptoRank",
+    "DNE Africa",
+    "Daily Nation",
+    "Daily Times",
+    "Demócrata",
+    "Economies.com",
+    "Egyptian Gazette",
+    "EnergyNow.com",
+    "Firstpost",
+    "FleetOwner",
+    "Gulf News",
+    "Head Topics",
+    "IBTimes India",
+    "Inner East Review",
+    "Investing.com",
+    "Investing.com Australia",
+    "Investing.com India",
+    "Kyiv Post",
+    "Laodong.vn",
+    "Latest news from Azerbaijan",
+    "Libya Herald",
+    "LinkedIn",
+    "Macau Business",
+    "Mid-Day",
+    "Mitrade",
+    "Moneycontrol.com",
+    "Moomoo",
+    "NewsCord",
+    "Observer Voice",
+    "Quantum Commodity Intelligence",
+    "RTL Today",
+    "Rediff.com",
+    "Reuters",
+    "Rich Picks Daily",
+    "SRN News",
+    "Springfield News-Sun",
+    "StreetInsider",
+    "Telegraph India",
+    "The Lufkin Daily News",
+    "The National",
+    "TipRanks",
+    "TradeWinds News",
+    "Traders Union",
+    "Tribune Online",
+    "UrduPoint",
+    "bdnews24.com",
+    "houseofsaud.com",
+    "https://thefact.ng/",
+    "inkl",
+    "marketscreener.com",
+    "tennews.in",
+    "www.marketscreener.com",
+    "www.tmgm.com",
+    "Українські Національні Новини (УНН)",
+    "شبكة تواصل الإخبارية",
+    "وكالة سبأ"
+   ],
+   "assets": {
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.85,
+     "why": "Oil supply disruption fears push oil and gas majors higher."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.85,
+     "why": "Ongoing Middle East conflict and pipeline attacks support higher crude prices, boosting energy equities."
+    },
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.85,
+     "why": "Strait of Hormuz attacks and rising crude prices benefit major oil producers."
+    },
+    "SLB": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Energy sector rallies on oil supply concerns."
+    }
+   },
+   "sources": [
+    {
+     "id": "3b11de06f4c92c75",
+     "publisher": "Libya Herald",
+     "kind": "news",
+     "title": "Libya NOC Reports Over $434 Million in Oil Production Losses",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUFlKSTlsTmZnUlNwbVFiWkFKR1Rfa2QyMHBfNEp0aW5VLTBmQUR5bWRpNGZiRktUc3FqRmZib1dFa0F4WF9MWW42LWhxR1NzWXdvR2RBbnBpaWpJbkNYcnZJUEdvZy1lNjQ3c3ZrdW9pNy1yeXRjTDloWWpSU1E1MlJLazdBcjNzaWxWQzREMGltZ05XazFNeVJYQzFTcUQ0d0hFdUw5cXY0Z1ctTXRRZUE3YzBNODQ?oc=5",
+     "time": "2026-12-02T09:44:00Z"
+    },
+    {
+     "id": "f5a7c94504c620e5",
+     "publisher": "LinkedIn",
+     "kind": "news",
+     "title": "Global cues, rising crude oil prices drag Sensex 852 points lower; Nifty slips below 25,700 - CNBC TV18",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQS0FDcXAyQ0s0TWFPOExteEJuYUQ3Vm1ybDJrcGxDT1JDSktJT0RzQUpoNldoakppeWFBNWJiQ0J0dnliWnlDTlNJZUdqVDFSLVdTVi1saEpPUWtYVk5nUksyUnlOTUVCbTliVUg5V3NaUjI0Nl9ZUmNTeTZrX2huSDc3TEFicGdWRjluVXlrS21ua1dvS1Q4VGhQYWhfa1pnbVIzYzFUYWJOM01VSkZ4RDNkSXYzUQ?oc=5",
+     "time": "2026-12-02T10:13:29Z"
+    },
+    {
+     "id": "9e6cee0da54fdf0b",
+     "publisher": "CNBC TV18",
+     "kind": "news",
+     "title": "Global cues, rising crude oil prices drag Sensex 852 points lower; Nifty slips below 25,700",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeDh6ZFVKNkMzNmxQQ3V3TEZTZVFINUJoYVVPQU5WczBwbnowZWRjOGZJWDhMQ1o0MXBPSFNHQTAwZGkycVhXNFEtdks5Q1Y5X01GLWhMZjh6VjM5aFgzR1BWUFQzaXl0ZEE4VGxxRWMtV1hrUzduZGtTRTRaVFo4bGZvTmxPdTdDUzItLWdFTno5TzJGRnFvMVE3M0NLMHdFMDNUSHlUMm9JSHk1RmdYbWVQb0tsMzl4TjdlTUJpMUFRTnR6R2x5dDMwYUpyd9IB0wFBVV95cUxNQW1VVFBxLVg3R1c0R0REQkJ1WUJPRUY3Q01HSWItSmxFQWk1M1kzMU5mSUthUDRsbkVuMnNKUWxNWFIxcktiUW1kTWZTeXRLYzFlZ0NPalhXUldMRG5KUkphVzJKRTlLRnBpMEhjVm5KZVlNVUtveTlWVXg1WDlUWkdNcmg5SV9SbGtXVTdFdUZrcHMzWDBjb3ByZFBobER1MFdKTEs4QXRiTDZrTVBUb2VCaWN3Z2p5YnA0aUN2RnBjQkRRRHI0SGxmdGRHZ2RFMUo4?oc=5",
+     "time": "2026-12-02T10:11:16Z"
+    },
+    {
+     "id": "f3d41f26949a0310",
+     "publisher": "ANI News",
+     "kind": "news",
+     "title": "Sensex plunges over 850 points, Nifty slips below 25,700 as oil prices, global concerns weigh on sentiment",
+     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZGx1T3Jtc3RDQ1Vzc0pvdk1DWGJRRlBqc3RzcHE1UzBtbDR4a2ZYRmRBU211MWd2Szk4MV95SGJJc2hjbGd1NDRLMW5fWXljam5pQkxENmFXeVU3XzhxUHNPMl96VXpSQ2FRN3FPSWVTSmU0ODdkZk40NjUzUS1xUG1HbkxjUjBUM243MF9HaTVJVVZjVG1GSm5CaEtfenA2VTZnOWRUTjJSQmRqVDlYZmpkak5Jb0tNY0tNY2tuYmVXVi02elIwYmFxZ3ZrOTZQMnlLSTkwLXNQc0taYXpoNzIzQVRxNEpwZ1E?oc=5",
+     "time": "2026-12-02T10:19:00Z"
+    },
+    {
+     "id": "88adcc25b1dfd1fb",
+     "publisher": "Bloomberg.com",
+     "kind": "news",
+     "title": "EU Forces Boarded Russian Shadow Fleet Oil Tanker in Arabian Sea",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTXhsN3RTY2RYd0ZpU0dRaUNlLTktOENRUDN6am9ZQzhPVlVGQmg1ODdPX2FGTGFOQmVKc1RPTkNDSzhDeHZFb0hvQ3FnZTRuTWR4V3ZzZ1FlUUphai13Slljb2JCd0N1a2YwTzU4QkRXdjk0Ym5TZ3Y5NWotMXZ3TEgzTEFLOUpLelViMmhRWVhCZ0lLU25CMlVsYUNmTnBsakRWVGtLX0FOZ3VCWWtoQTRRbVA5dw?oc=5",
+     "time": "2026-12-02T09:59:17Z"
+    }
+   ]
+  },
+  {
+   "summary": "Key artificial intelligence and tech stocks lead a Nasdaq slide amid ongoing selling pressure.",
+   "category": "earnings_miss",
+   "firstSeen": "2026-12-02T14:35:56Z",
+   "publishers": [
+    "CNBC"
+   ],
+   "assets": {},
+   "sources": [
+    {
+     "id": "824abc2280061d09",
+     "publisher": "CNBC",
+     "kind": "news",
+     "title": "Nasdaq slides as Nvidia leads AI stocks lower: Live updates",
+     "url": "https://www.cnbc.com/2026/12/01/stock-market-today-live-updates.html",
+     "time": "2026-12-02T14:35:56Z"
+    }
+   ]
+  },
+  {
    "summary": "The 10-year Treasury yield holds above 5% as traders anticipate upcoming jobs data and further tightening.",
    "category": "central_bank_hawkish",
    "firstSeen": "2026-12-02T14:04:09Z",
@@ -11759,79 +12013,6 @@
      "title": "10-year Treasury yield holds above 5% as traders look ahead to jobs data",
      "url": "https://www.cnbc.com/2026/12/02/treasury-yields-bonds-fed.html",
      "time": "2026-12-02T14:04:09Z"
-    }
-   ]
-  },
-  {
-   "summary": "Bitcoin and crypto markets face continued pressure below $60,000 as rising interest rate hike expectations and ETF outflows weigh on sentiment.",
-   "category": "crypto_negative",
-   "firstSeen": "2026-12-02T11:32:26Z",
-   "publishers": [
-    "BigGo Finance",
-    "Bitcoin Magazine",
-    "Blockonomi",
-    "Coinpaper",
-    "Cointribune",
-    "CryptoDaily",
-    "CryptoPotato",
-    "CryptoRank",
-    "Cryptonews.net",
-    "Hokanews",
-    "Pluang",
-    "www.tokenpost.com"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.85,
-     "why": "Record ETF outflows and surging rate hike expectations create severe downside pressure on Bitcoin."
-    },
-    "ETH/USD": {
-     "direction": "down",
-     "confidence": 0.8,
-     "why": "Massive spot ETF redemptions and tumbling prices point to continued negative momentum."
-    }
-   },
-   "sources": [
-    {
-     "id": "3e09507ef5d8ce42",
-     "publisher": "Blockonomi",
-     "kind": "news",
-     "title": "Bitcoin ETFs Lose Record $6.2 Billion as Fed Rate Hike Odds Hit 99.6%",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbTlVRDRZR1RiVGs1a1RBeWhVeVptX0ZQS3VpN0E0S3Uxc2N4NlRKczk1aWJ6OFdnQncyWFNiOTlMZTlFWTBOZXlDbW95OHhJS205S3NWWGNlYjhSV0h2UDZYMTRhSFNyWFJxcFhSc0V5QmpLLW5mcWJQaXA1YnJPbjNBRm5DaHcxRHdyMndCVDR2WThvSVE?oc=5",
-     "time": "2026-12-02T11:32:26Z"
-    },
-    {
-     "id": "85eb6a43c1761740",
-     "publisher": "Cointribune",
-     "kind": "news",
-     "title": "Bitcoin: ETFs Record Historic Withdrawals of $6.2 Billion",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOa0xwLU41Z0g3M3Z6WE9vZGQ4TnlOdE1KUmlBekkzTTVnV200MkpWbjQ4SjBNbjJjUTZZTUt4WG9LbWdBVjljd3pzbjJqbC1ET1YyeXJRWnZ4R3pkYmR0cmY0ZEdibktOZG9sQ3ZHYVNOMUxMSTRMdnV2ZE9zUUVBOG05blNybnNoRDFwR0pSc0J2SVpzTFAydQ?oc=5",
-     "time": "2026-12-02T12:05:50Z"
-    },
-    {
-     "id": "c37a289d51be98d3",
-     "publisher": "CryptoPotato",
-     "kind": "news",
-     "title": "Bitcoin Retail Investors Are Giving Up, But Whales Aren’t Buying the Dip",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdV9hbU5QTGdLQWdTWlRDWmdQMXFBLTloUVNYWWVmLVlwUDlPWUhtblo5a1g2TE1jc25PMDN0YTFkYmd2blJZNXI1RHNlSC1tS25wZ0hhbUhDWnBfRVI5eDNUMzA2RndsVGVMc1NPbXpjTXNxVmg4X2l5SXlNQjVDZDBpNlBKOXI4MlNaS1dYY2M2Vk0tMWFtWXhzTzg?oc=5",
-     "time": "2026-12-02T13:06:00Z"
-    },
-    {
-     "id": "29b1e7c4c126249c",
-     "publisher": "Pluang",
-     "kind": "news",
-     "title": "Bitcoin may stay between $57,336 and $62,250 th...",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQ1FSWWZmbEh0T2xuT0dvX3NZRXRQWTBTSS1EYW92UkpqcHJycWYtVVRWbERGOFozREdXN1NuaHdCWjNIZTR4THZDVndLUElWeEczMWVOU0MyaU1Cb0RlMWRkMWU3TkFqRHNTVW1xVlpiMmtoQURlVWJHenI0QVo5eHJkN1V2RWd4MngyU0lIRTB3YV95SzJv?oc=5",
-     "time": "2026-12-02T13:05:35Z"
-    },
-    {
-     "id": "7e5f97ef1d410ec0",
-     "publisher": "Cryptonews.net",
-     "kind": "news",
-     "title": "Spot bitcoin ETF outflow streak hits 10 days as price rebound fades",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9yMGROa09ZQkpqVDB3TGMzREdwNTRLdzZyZkhzSUF4Y096MG1fV1NRWElOS0ZzMWdVREtlSXJsRk9fNG1SRjR4MlZ4X1J5ZUdfT3hrRGZEbWE?oc=5",
-     "time": "2026-12-02T13:03:02Z"
     }
    ]
   },
@@ -11904,25 +12085,6 @@
      "title": "Citigroup adds January Fed hike after run of hawkish data",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdG5tX0JrWnJSR1ZON1Vha1RnQUhnTlE0N184WUprUmp6VlJ0VG82NnlVc1hWY0xCN21Xb2diSWs5ZkNTV19NYnQta0hJbzhUeDRfRVU1R0RrOVRZQkFlZDdvbDByUGVlaGpJdGxNQVJpeGJoUlhUZFlhRHlCb3BFRmFuM2hjdzRLZFdEZU9sczVIVWZhYVR6cDVvd21BQXd1?oc=5",
      "time": "2026-12-02T13:39:43Z"
-    }
-   ]
-  },
-  {
-   "summary": "Okta shares continue to slide following Q3 results featuring light guidance.",
-   "category": "earnings_miss",
-   "firstSeen": "2026-12-02T13:19:53Z",
-   "publishers": [
-    "Quartz"
-   ],
-   "assets": {},
-   "sources": [
-    {
-     "id": "cc1a51ea00e3ba86",
-     "publisher": "Quartz",
-     "kind": "news",
-     "title": "Okta stock falls 8% after Q3 earnings beat and light guidance",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9xT0VBWnhtM3ZQMUFQYnNqVDdEaXo0M1B6bUc5eGt1ZVdWbjhFQ1dhaWM0TWgtMDFRSXJvaVVIeUxYUXU2MjBTWHpyazJRMDMtNFJJbjZmaWNCSWFhX0FjbC1hOU5vVmZiaWpzYnVuM0xHc2ZsTmc?oc=5",
-     "time": "2026-12-02T13:19:53Z"
     }
    ]
   },
