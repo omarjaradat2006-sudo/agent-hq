@@ -151,7 +151,33 @@ def search(prompt):
     return (A.parse(text) or {}), (src[0][1] if src else None)
 
 
+_ufc_cache, _lookups = {}, [0]
+MAX_LOOKUPS = 8
+
+
 def ufc_result(leg):
+    key = tuple(sorted(norm(leg["home"])[-1:] + norm(leg["away"])[-1:]))
+    lg = S.ledger()
+    cache = lg.get("ufcResults", {})
+    if "|".join(key) in cache:
+        c = cache["|".join(key)]
+        return c["r"], c["url"]
+    if key in _ufc_cache:
+        return _ufc_cache[key]
+    if _lookups[0] >= MAX_LOOKUPS:
+        return None, None
+    _lookups[0] += 1
+    res = _ufc_lookup(leg)
+    _ufc_cache[key] = res
+    if res[0] and res[0].get("status") == "finished":
+        _SAVE_RESULTS["|".join(key)] = {"r": res[0], "url": res[1]}
+    return res
+
+
+_SAVE_RESULTS = {}
+
+
+def _ufc_lookup(leg):
     r, url = search(f"Search for the official result of the UFC fight {leg['away']} vs {leg['home']} around {str(leg['commence'])[:10]}. "
                     'Reply JSON only: {"status":"finished|cancelled|not_yet|unknown","winner":"exact name, or draw, or no contest",'
                     '"method":"KO/TKO|submission|decision|...","round":2,"time":"3:41","rounds":3}  (rounds = scheduled rounds)')
@@ -238,6 +264,7 @@ def run():
             elif _age_h(leg["commence"]) > GIVE_UP_DAYS * 24:
                 leg["status"] = "unresolved"
         settle_bet(b)
+    lg.setdefault("ufcResults", {}).update(_SAVE_RESULTS)
     still = sum(b.get("status") == "open" for b in lg["bets"])
     msg = f"Graded {n} leg(s); {still} bet(s) still waiting on games" if n else f"Nothing final yet ({still} bet(s) open)"
     S.agent(st, "grader", "ok", msg); S.log(st, "Results Grader", msg)

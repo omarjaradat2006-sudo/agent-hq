@@ -55,6 +55,10 @@ def main(argv):
     except Exception as e:
         traceback.print_exc()
         st = S.state()
+        if job == "picks" and sport in ("nba", "ufc"):   # never leave yesterday's slips up after a failed run
+            reason = "the free Gemini daily limit is used up (resets 3 AM)" if "quota" in str(e).lower() else str(e)[:100]
+            st.setdefault("cards", {})[sport] = {"id": f"{sport}-{S.today()}", "date": S.today(), "sport": sport, "parlays": [],
+                                                 "message": f"Today's {sport.upper()} slips couldn't be made: {reason}."}
         S.agent(st, aid, "error", f"{job} failed: {str(e)[:110]}")
         S.log(st, NAME[aid], f"{job} {sport or ''} failed: {str(e)[:180]}")
         import report; report.refresh(st, S.ledger())

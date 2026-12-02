@@ -6,7 +6,7 @@ import wording as W
 
 # Own key (a separate free Google AI Studio project) so the video and trading jobs can't use up its quota.
 # Uses GEMINI_API_KEY_FIGHT if set, otherwise falls back to the shared GEMINI_API_KEY.
-_own = (os.environ.get("GEMINI_API_KEY_FIGHT") or os.environ.get("FIGHT_GEMINI_API_KEY") or "").strip()
+_own = "" if os.environ.get("FIGHT_USE_SHARED_KEY") == "1" else (os.environ.get("GEMINI_API_KEY_FIGHT") or os.environ.get("FIGHT_GEMINI_API_KEY") or "").strip()
 if _own:
     os.environ["GEMINI_API_KEY"] = _own
 KEY_SOURCE = "own key (GEMINI_API_KEY_FIGHT)" if _own else "shared key (GEMINI_API_KEY)"
