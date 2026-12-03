@@ -1,34 +1,54 @@
 {
   "team": "repos",
   "hired": true,
-  "updatedAt": "2026-12-02T20:37:02Z",
+  "updatedAt": "2026-12-03T20:37:02Z",
   "agents": [
     {
       "id": "lead",
       "name": "Scout Lead",
       "status": "ok",
-      "doing": "GitHub Scout completed request analysis and answered the video editing repository search.",
-      "lastRun": "2026-12-02T20:37:02Z",
+      "doing": "GitHub Scout completed request analysis and selected top open-source optimization tools",
+      "lastRun": "2026-12-03T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "scout",
       "name": "Repo Scout",
       "status": "ok",
-      "doing": "GitHub Scout completed request analysis and answered the video editing repository search.",
-      "lastRun": "2026-12-02T20:37:02Z",
+      "doing": "GitHub Scout completed request analysis and selected top open-source optimization tools",
+      "lastRun": "2026-12-03T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "tester",
       "name": "Fit Checker",
       "status": "ok",
-      "doing": "GitHub Scout completed request analysis and answered the video editing repository search.",
-      "lastRun": "2026-12-02T20:37:02Z",
+      "doing": "GitHub Scout completed request analysis and selected top open-source optimization tools",
+      "lastRun": "2026-12-03T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-03T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Prepared weekly open-source repository recommendations from research notes"
+    },
+    {
+      "t": "2026-12-03T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Selected Houseofmvps/codesight as the best fit for token conservation with zero dependencies"
+    },
+    {
+      "t": "2026-12-03T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Compared Houseofmvps/codesight, zdk/lowfat, cnighswonger/claude-code-cache-fix, and others"
+    },
+    {
+      "t": "2026-12-03T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Analyzed 10 candidate repositories for the Claude usage saving request"
+    },
     {
       "t": "2026-12-02T23:43:21Z",
       "agent": "Omar",
@@ -451,9 +471,98 @@
       "status": "pending",
       "createdAt": "2026-11-30T20:37:02Z",
       "madeBy": "gemini"
+    },
+    {
+      "title": "codesight: universal AI context generator",
+      "hook": "Saves thousands of tokens per session in Claude Code with zero dependencies",
+      "why": "Helps save Claude token usage by packing project context precisely before feeding it to coding agents, as supported by N7 and repository evaluations.",
+      "format": "Agent HQ · Runs on: Laptop · 5 min setup",
+      "business": "Agent HQ",
+      "repo": "https://github.com/Houseofmvps/codesight",
+      "stars": 1431,
+      "lastCommit": "2026-07-27",
+      "license": "MIT",
+      "score": 9,
+      "script": "Replaces manual file dumping into Claude chats with an automated AST-precision summary tool. Run via npx to inject clean project context. Setup: run `npx codesight` in your project root. Risks: none significant; inspect generated context before sharing. Track success by measuring token consumption drops per session over one week.",
+      "buildPrompt": "Paste into Claude Code opened in Downloads\\agent-hq: Please review the codesight repository at https://github.com/Houseofmvps/codesight and integrate its context generation approach to reduce token usage in our local workflow.",
+      "sources": [
+        {
+          "title": "codesight repo",
+          "url": "https://github.com/Houseofmvps/codesight"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-03T20:37:02Z",
+      "id": "repo-2026-12-03-1",
+      "madeBy": "gemini"
+    },
+    {
+      "title": "ai-ready: automated agent configuration",
+      "hook": "Generates AGENTS.md and coding instructions to align AI agents",
+      "why": "Reduces repetitive context overhead and token waste across Claude Code sessions, supported by findings in note [N7].",
+      "format": "Agent HQ · Runs on: Laptop · 5 min setup",
+      "business": "Agent HQ",
+      "repo": "https://github.com/johnpapa/ai-ready",
+      "stars": 239,
+      "lastCommit": "2026-09-27",
+      "license": "MIT",
+      "score": 8,
+      "script": "Adds standardized configuration files to repository workspaces. Setup: clone https://github.com/johnpapa/ai-ready into a sandbox folder and run the analysis script on your target repo. Risks: verify generated instructions for local correctness. Track success by observing fewer repetitive clarifications needed in AI coding sessions.",
+      "buildPrompt": "Paste into Claude Code opened in Downloads\\agent-hq: Install and test the ai-ready skill from https://github.com/johnpapa/ai-ready to generate standard agent configuration files for our repositories.",
+      "sources": [
+        {
+          "title": "johnpapa/ai-ready",
+          "url": "https://github.com/johnpapa/ai-ready"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-03T20:37:02Z",
+      "id": "repo-2026-12-03-2",
+      "madeBy": "gemini"
     }
   ],
   "research": [
+    {
+      "date": "2026-12-03",
+      "createdAt": "2026-12-03T20:37:02Z",
+      "items": [
+        {
+          "title": "codesight",
+          "creator": "Houseofmvps/codesight",
+          "url": "https://github.com/Houseofmvps/codesight",
+          "metric": "1431 stars, updated Jul 2026",
+          "whyItWorks": "Universal AI context generator with AST precision that saves thousands of tokens per conversation."
+        },
+        {
+          "title": "lowfat",
+          "creator": "zdk/lowfat",
+          "url": "https://github.com/zdk/lowfat",
+          "metric": "590 stars, updated Nov 2026",
+          "whyItWorks": "Lightweight CLI tool that filters output and file content to reduce token costs."
+        },
+        {
+          "title": "ai-ready",
+          "creator": "johnpapa/ai-ready",
+          "url": "https://github.com/johnpapa/ai-ready",
+          "metric": "239 stars, updated Sep 2026",
+          "whyItWorks": "Agent Skill that analyzes repositories to generate standardized AI configuration files."
+        },
+        {
+          "title": "VideoGraphAI",
+          "creator": "mikeoller82/VideoGraphAI",
+          "url": "https://github.com/mikeoller82/VideoGraphAI",
+          "metric": "74 stars, updated Feb 2026",
+          "whyItWorks": "Automates YouTube Shorts creation with graph-based agents and F5-TTS."
+        },
+        {
+          "title": "voxlock",
+          "creator": "arbazsiddiqui/voxlock",
+          "url": "https://github.com/arbazsiddiqui/voxlock",
+          "metric": "132 stars, updated Nov 2026",
+          "whyItWorks": "Open-source voice isolation model running on CPU for clean speech-to-text processing."
+        }
+      ]
+    },
     {
       "date": "2026-12-02",
       "createdAt": "2026-12-02T20:37:02Z",
@@ -866,15 +975,15 @@
     }
   ],
   "brief": {
-    "date": "2026-12-02",
-    "createdAt": "2026-12-02T20:37:02Z",
-    "headline": "Answered video editing repository request with YeJe-cpu/SeeCut",
-    "summary": "Evaluated 10 video editing repositories and selected YeJe-cpu/SeeCut for automated talking-head and short-form video editing. It provides local motion effects and draft export capabilities suitable for laptop CPU execution.",
+    "date": "2026-12-03",
+    "createdAt": "2026-12-03T20:37:02Z",
+    "headline": "Answered Claude usage request with Houseofmvps/codesight",
+    "summary": "Evaluated 10 repositories for reducing Claude token consumption and selected Houseofmvps/codesight for its zero-dependency AST precision. Also proposed ai-ready for standardized repository context management.",
     "filmToday": [
-      "SeeCut — review local setup and test short-form editing pipeline"
+      "codesight — test npx context generation in local repository"
     ],
     "approvals": [
-      "1 request answered",
+      "2 repositories to review",
       "Waiting on Omar: Pocket TTS: local voice cloning on CPU",
       "Waiting on Omar: MoneyPrinterTurbo: automated short video generator",
       "Waiting on Omar: Gentelella: high quality web dashboard template",
@@ -883,15 +992,17 @@
       "Waiting on Omar: claude-mem: persistent context across coding sessions"
     ],
     "notes": [
-      "No licence assertion on YeJe-cpu/SeeCut; review code locally before production use.",
-      "Runs on standard hardware with local script processing."
+      "Houseofmvps/codesight runs with zero dependencies via npx on standard hardware.",
+      "Ensure local testing is performed inside a throwaway sandbox folder before workspace adoption."
     ]
   },
   "requests": [
     {
       "text": "I need a github repo that helps save claude usage",
       "at": "2026-12-02T23:43:21Z",
-      "status": "open"
+      "status": "answered",
+      "answer": "{'status': 'answered', 'answer': 'Best: Houseofmvps/codesight — beat zdk/lowfat, cnighswonger/claude-code-cache-fix, and messkan/prompt-cache because it provides zero-dependency universal AI context generation with AST precision across 30+ frameworks in a single command, saving thousands of tokens per conversation without proxy overhead.'}",
+      "answeredAt": "2026-12-03T20:37:02Z"
     },
     {
       "text": "something with no AI slop",
