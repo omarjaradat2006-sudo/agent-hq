@@ -1,37 +1,29 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $4,596.46 since start · 54 trades · holding: SLB, SNOW, CVX, OXY, PLTR, SHOP, HLAL, SPUS",
+  "line": "Down $5,008.24 since start · 54 trades · holding: SLB, CVX, OXY, PLTR, HLAL, SPUS",
   "rulesMode": "ultra",
-  "top": "Down $4,596.46 since start (-4.60%) · just holding SPY would be -1.94%",
+  "top": "Down $5,008.24 since start (-5.01%) · just holding SPY would be -1.94%",
   "up": false,
   "holding": [
-   "SLB: 2 shares worth $99.82, up $1.28 (trailing stop: sells if it falls 3% from its high)",
-   "SNOW: 28 shares worth $8,976.90, up $671.49 (trailing stop: sells if it falls 3% from its high)",
-   "CVX: 3 shares worth $649.35, up $7.59 (trailing stop: sells if it falls 3% from its high)",
-   "OXY: 160 shares worth $8,995.20, down $4.80 (trailing stop: sells if it falls 3% from its high)",
-   "PLTR: 57 shares worth $10,388.25, up $613.89 (trailing stop: sells if it falls 3% from its high)",
-   "SHOP: 45 shares worth $6,367.50, up $279.00 (trailing stop: sells if it falls 3% from its high)",
+   "SLB: 2 shares worth $99.70, up $1.16 (trailing stop: sells if it falls 3% from its high)",
+   "CVX: 3 shares worth $641.43, down $0.33 (trailing stop: sells if it falls 3% from its high)",
+   "OXY: 160 shares worth $8,894.40, down $105.60 (trailing stop: sells if it falls 3% from its high)",
+   "PLTR: 57 shares worth $10,313.01, up $538.65 (trailing stop: sells if it falls 3% from its high)",
    "HLAL: 274 shares worth $18,615.56, up $153.44 (sells at $95.69 or stops at $57.41)",
-   "SPUS: 318 shares worth $17,617.20, up $139.92 (sells at $82.48 or stops at $49.49)"
+   "SPUS: 318 shares worth $17,563.14, up $85.86 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
-   "Bought SLB after the news: SLB has been contracted to deliver an Early Production Facility for an oil production project in Turkana County, Kenya.",
-   "Bought SNOW after the news: Incedo has partnered with Snowflake to enhance data and AI engineering capabilities for financial services.",
-   "Sold TSLA (bad news: Expectations mount that the Federal Reserve will implement an interest rate hike): made $10.61.",
-   "Sold AVGO (bad news: Expectations mount that the Federal Reserve will implement an interest rate hike): made $191.06.",
-   "Scanned the news 129 times today: read 6433 headlines, found 194 that could move a stock or coin it's allowed to trade.",
-   "Passed on CVX, OXY, SLB: already holding it.",
-   "Passed on AMZN, ETN, GOOGL, XOM: already $71,308 invested (max 75% of $95,002).",
-   "Passed on AMZN, AVGO, ETN, XOM: already $71,345 invested (max 75% of $95,039).",
-   "Passed on AVGO, ETN, GOOGL, XOM: already $71,289 invested (max 75% of $94,983).",
-   "Safety rules that stepped in: bad news exit (x2), stock entry window (x141), cash only no margin (x9), one position per asset (x905), max invested (x498)."
+   "Sold SNOW (bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex): made $746.15.",
+   "Sold SHOP (bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex): made $327.60.",
+   "Scanned the news 28 times today: read 2121 headlines, found 96 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Safety rules that stepped in: bad news exit (x2)."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-03T00:59:53Z"
+  "lastScan": "2026-12-03T11:47:45Z"
  },
  "hired": true,
- "updatedAt": "2026-12-03T01:00:02Z",
+ "updatedAt": "2026-12-03T11:47:52Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -39,16 +31,16 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 42 new headlines/posts, 2 market-moving stories",
-   "lastRun": "2026-12-03T01:00:00Z"
+   "doing": "Read 18 new headlines/posts, 0 market-moving stories",
+   "lastRun": "2026-12-03T11:47:50Z"
   },
   {
    "id": "analyst",
    "name": "News Analyst",
    "role": "Gemini: is it real, what moves, which way",
    "status": "ok",
-   "doing": "Bad news for AVGO: Expectations mount that the Federal Reserve will implement an interest rate hike in January amid ris",
-   "lastRun": "2026-12-02T13:12:26Z"
+   "doing": "Bad news for SHOP: Growing conviction that the Federal Reserve will raise interest rates at the next meeting is pressur",
+   "lastRun": "2026-12-03T05:18:23Z"
   },
   {
    "id": "confirm",
@@ -78,9 +70,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
-   "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2026-12-02T22:11:48Z"
+   "status": "working",
+   "doing": "Paper-trading bot started (Alpaca PAPER account only). Close this window to stop it.",
+   "lastRun": "2026-12-03T11:47:44Z"
   },
   {
    "id": "coins",
@@ -100,6 +92,256 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-03T11:47:50Z",
+   "agent": "News Scout",
+   "msg": "Read 18 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T11:47:44Z",
+   "agent": "News Scout",
+   "msg": "Agent Reach not found: news feeds + Yahoo Finance + Reddit direct (no X)"
+  },
+  {
+   "t": "2026-12-03T11:47:44Z",
+   "agent": "Trader",
+   "msg": "Paper-trading bot started (Alpaca PAPER account only). Close this window to stop it."
+  },
+  {
+   "t": "2026-12-03T11:44:09Z",
+   "agent": "News Scout",
+   "msg": "Read 136 new headlines/posts, 6 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T11:28:52Z",
+   "agent": "News Scout",
+   "msg": "Read 86 new headlines/posts, 6 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T11:13:38Z",
+   "agent": "News Scout",
+   "msg": "Read 121 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T10:58:21Z",
+   "agent": "News Scout",
+   "msg": "Read 69 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T10:43:00Z",
+   "agent": "News Scout",
+   "msg": "Read 79 new headlines/posts, 6 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T10:27:46Z",
+   "agent": "News Scout",
+   "msg": "Read 99 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T10:10:54Z",
+   "agent": "News Scout",
+   "msg": "Read 95 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T09:55:41Z",
+   "agent": "News Scout",
+   "msg": "Read 60 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T09:40:23Z",
+   "agent": "News Scout",
+   "msg": "Read 88 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T09:24:58Z",
+   "agent": "News Scout",
+   "msg": "Read 75 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T09:09:48Z",
+   "agent": "News Scout",
+   "msg": "Read 129 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T08:54:32Z",
+   "agent": "News Scout",
+   "msg": "Read 78 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T08:39:20Z",
+   "agent": "News Scout",
+   "msg": "Read 102 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T08:23:56Z",
+   "agent": "News Scout",
+   "msg": "Read 142 new headlines/posts, 7 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T08:08:24Z",
+   "agent": "News Scout",
+   "msg": "Read 139 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T07:51:15Z",
+   "agent": "News Scout",
+   "msg": "Read 1 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T07:21:04Z",
+   "agent": "News Scout",
+   "msg": "Google News is rate-limiting this server: pausing it for 1 hour"
+  },
+  {
+   "t": "2026-12-03T07:05:23Z",
+   "agent": "News Scout",
+   "msg": "Read 89 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T06:49:34Z",
+   "agent": "News Scout",
+   "msg": "Read 54 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T06:34:24Z",
+   "agent": "News Scout",
+   "msg": "Read 67 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T06:19:12Z",
+   "agent": "News Scout",
+   "msg": "Read 71 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T06:03:57Z",
+   "agent": "News Scout",
+   "msg": "Read 61 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T05:48:47Z",
+   "agent": "News Scout",
+   "msg": "Read 63 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T05:33:35Z",
+   "agent": "News Scout",
+   "msg": "Read 63 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T05:18:25Z",
+   "agent": "Trader",
+   "msg": "Closed SHOP: bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex, +5.38% ($+327.60)"
+  },
+  {
+   "t": "2026-12-03T05:18:23Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for SHOP: Growing conviction that the Federal Reserve will raise interest rates at the next meeting is pressur"
+  },
+  {
+   "t": "2026-12-03T05:18:23Z",
+   "agent": "Trader",
+   "msg": "Closed SNOW: bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex, +8.98% ($+746.15)"
+  },
+  {
+   "t": "2026-12-03T05:18:20Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for SNOW: Growing conviction that the Federal Reserve will raise interest rates at the next meeting is pressur"
+  },
+  {
+   "t": "2026-12-03T05:18:20Z",
+   "agent": "News Scout",
+   "msg": "Read 79 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T05:03:05Z",
+   "agent": "News Scout",
+   "msg": "Read 57 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T04:47:55Z",
+   "agent": "News Scout",
+   "msg": "Read 70 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T04:32:45Z",
+   "agent": "News Scout",
+   "msg": "Read 48 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T04:17:35Z",
+   "agent": "News Scout",
+   "msg": "Read 76 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T04:02:25Z",
+   "agent": "News Scout",
+   "msg": "Read 86 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T03:47:07Z",
+   "agent": "News Scout",
+   "msg": "Read 1 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T03:32:01Z",
+   "agent": "News Scout",
+   "msg": "Read 1 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T03:16:56Z",
+   "agent": "News Scout",
+   "msg": "Read 9 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T03:01:48Z",
+   "agent": "News Scout",
+   "msg": "Read 23 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T03:01:44Z",
+   "agent": "News Scout",
+   "msg": "Google News is rate-limiting this server: pausing it for 1 hour"
+  },
+  {
+   "t": "2026-12-03T02:46:34Z",
+   "agent": "News Scout",
+   "msg": "Read 1 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T02:16:24Z",
+   "agent": "News Scout",
+   "msg": "Read 1 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T02:01:18Z",
+   "agent": "News Scout",
+   "msg": "Read 13 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T02:01:13Z",
+   "agent": "News Scout",
+   "msg": "Google News is rate-limiting this server: pausing it for 1 hour"
+  },
+  {
+   "t": "2026-12-03T01:46:05Z",
+   "agent": "News Scout",
+   "msg": "Read 43 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T01:30:54Z",
+   "agent": "News Scout",
+   "msg": "Read 49 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T01:15:19Z",
+   "agent": "News Scout",
+   "msg": "Read 84 new headlines/posts, 6 market-moving stories"
+  },
+  {
+   "t": "2026-12-03T01:00:04Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-03T01:00:00Z",
    "agent": "News Scout",
@@ -599,278 +841,28 @@
    "t": "2026-12-02T14:41:47Z",
    "agent": "Trader",
    "msg": "Order for XOM failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-12-02T14:41:47Z",
-   "agent": "Trader",
-   "msg": "Order for XOM failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-12-02T14:41:47Z",
-   "agent": "Trader",
-   "msg": "Order for MU failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-12-02T14:41:47Z",
-   "agent": "Trader",
-   "msg": "Order for AAPL failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-12-02T14:41:46Z",
-   "agent": "Trader",
-   "msg": "Order for MU failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-12-02T14:41:46Z",
-   "agent": "Trader",
-   "msg": "Order for AMZN failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-12-02T14:41:46Z",
-   "agent": "Trader",
-   "msg": "Order for AMZN failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-12-02T14:41:46Z",
-   "agent": "Trader",
-   "msg": "Order for AMZN failed: not enough cash for one share"
-  },
-  {
-   "t": "2026-12-02T14:41:45Z",
-   "agent": "Trader",
-   "msg": "BUY SLB: SLB has been contracted to deliver an Early Production Facility for an oil production proj | volume 1.2x normal, price -0.53% since the news | TradingAgents not used (ultra mode)"
-  },
-  {
-   "t": "2026-12-02T14:41:45Z",
-   "agent": "Trader",
-   "msg": "BUY SNOW: Incedo has partnered with Snowflake to enhance data and AI engineering capabilities for fi | volume 2.3x normal, price -1.14% since the news | TradingAgents not used (ultra mode)"
-  },
-  {
-   "t": "2026-12-02T14:41:38Z",
-   "agent": "News Scout",
-   "msg": "Read 7 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T14:36:32Z",
-   "agent": "Market Study",
-   "msg": "Market study: 22 of 82 names in uptrends; picks COST, ABBV, LLY, REGN, CVX; Stock market is in an uptrend (SPY over its 200-day average); coins in a downtrend, no new coin buys"
-  },
-  {
-   "t": "2026-12-02T14:36:30Z",
-   "agent": "News Scout",
-   "msg": "Read 119 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T14:31:24Z",
-   "agent": "News Scout",
-   "msg": "Read 89 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T14:13:26Z",
-   "agent": "News Scout",
-   "msg": "Read 261 new headlines/posts, 5 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T13:58:11Z",
-   "agent": "News Scout",
-   "msg": "Read 75 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T13:42:51Z",
-   "agent": "News Scout",
-   "msg": "Read 85 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T13:27:41Z",
-   "agent": "News Scout",
-   "msg": "Read 83 new headlines/posts, 5 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T13:12:29Z",
-   "agent": "Trader",
-   "msg": "Closed AVGO: bad news: Expectations mount that the Federal Reserve will implement an interest rate hike, +2.43% ($+191.06)"
-  },
-  {
-   "t": "2026-12-02T13:12:26Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for AVGO: Expectations mount that the Federal Reserve will implement an interest rate hike in January amid ris"
-  },
-  {
-   "t": "2026-12-02T13:12:26Z",
-   "agent": "Trader",
-   "msg": "Closed TSLA: bad news: Expectations mount that the Federal Reserve will implement an interest rate hike, +2.57% ($+10.61)"
-  },
-  {
-   "t": "2026-12-02T13:12:24Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for TSLA: Expectations mount that the Federal Reserve will implement an interest rate hike in January amid ris"
-  },
-  {
-   "t": "2026-12-02T13:12:24Z",
-   "agent": "News Scout",
-   "msg": "Read 188 new headlines/posts, 7 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T12:57:10Z",
-   "agent": "News Scout",
-   "msg": "Read 82 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T12:41:59Z",
-   "agent": "News Scout",
-   "msg": "Read 174 new headlines/posts, 5 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T12:26:45Z",
-   "agent": "News Scout",
-   "msg": "Read 87 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T12:11:34Z",
-   "agent": "News Scout",
-   "msg": "Read 134 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T11:56:24Z",
-   "agent": "News Scout",
-   "msg": "Read 77 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T11:41:15Z",
-   "agent": "News Scout",
-   "msg": "Read 127 new headlines/posts, 10 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T11:26:01Z",
-   "agent": "News Scout",
-   "msg": "Read 96 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T11:10:46Z",
-   "agent": "News Scout",
-   "msg": "Read 113 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T10:55:35Z",
-   "agent": "News Scout",
-   "msg": "Read 76 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T10:40:16Z",
-   "agent": "News Scout",
-   "msg": "Read 86 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T10:25:04Z",
-   "agent": "News Scout",
-   "msg": "Read 88 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T10:09:36Z",
-   "agent": "News Scout",
-   "msg": "Read 102 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T09:53:52Z",
-   "agent": "News Scout",
-   "msg": "Read 88 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T09:38:42Z",
-   "agent": "News Scout",
-   "msg": "Read 93 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T09:23:32Z",
-   "agent": "News Scout",
-   "msg": "Read 81 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T09:08:21Z",
-   "agent": "News Scout",
-   "msg": "Read 165 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T08:53:10Z",
-   "agent": "News Scout",
-   "msg": "Read 89 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T08:38:01Z",
-   "agent": "News Scout",
-   "msg": "Read 116 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T08:22:50Z",
-   "agent": "News Scout",
-   "msg": "Read 90 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T08:07:39Z",
-   "agent": "News Scout",
-   "msg": "Read 216 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T07:52:28Z",
-   "agent": "News Scout",
-   "msg": "Read 1 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T07:07:14Z",
-   "agent": "News Scout",
-   "msg": "Read 53 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T07:07:11Z",
-   "agent": "News Scout",
-   "msg": "Google News is rate-limiting this server: pausing it for 1 hour"
-  },
-  {
-   "t": "2026-12-02T06:52:02Z",
-   "agent": "News Scout",
-   "msg": "Read 62 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T06:36:54Z",
-   "agent": "News Scout",
-   "msg": "Read 56 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T06:21:44Z",
-   "agent": "News Scout",
-   "msg": "Read 50 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T06:06:35Z",
-   "agent": "News Scout",
-   "msg": "Read 55 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-02T05:51:26Z",
-   "agent": "News Scout",
-   "msg": "Read 51 new headlines/posts, 1 market-moving stories"
   }
  ],
  "brief": {
-  "date": "Wed Dec 2",
-  "createdAt": "2026-12-03T01:00:02Z",
-  "headline": "Paper account +$633 today (+0.67%), -4.60% total vs SPY -1.94% · 8 open",
-  "summary": "2 trade(s) closed today, 16/46 winners overall. TradingAgents checks used today: 0/5.",
+  "date": "Thu Dec 3",
+  "createdAt": "2026-12-03T11:47:52Z",
+  "headline": "Paper account +$87 today (+0.09%), -5.01% total vs SPY -1.94% · 6 open",
+  "summary": "2 trade(s) closed today, 18/48 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 95403.54,
-  "cash": 23693.76,
+  "equity": 94991.76,
+  "cash": 23693.57,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": 633.27,
-  "dayPct": 0.67,
-  "totalPnl": -4596.46,
-  "totalPct": -4.6,
+  "dayPnl": 86.72,
+  "dayPct": 0.09,
+  "totalPnl": -5008.24,
+  "totalPct": -5.01,
   "spyPct": -1.94,
-  "vsSpyPct": -2.66
+  "vsSpyPct": -3.07
  },
  "status": {
   "killed": false,
@@ -878,7 +870,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-03T00:59:57Z",
+   "at": "2026-12-03T11:47:48Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -886,13 +878,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-03T00:59:57Z",
-    "tickers": 50,
+    "at": "2026-12-03T11:47:48Z",
+    "tickers": 35,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-03T00:59:57Z",
+    "at": "2026-12-03T11:47:49Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -949,49 +941,8 @@
     "taSummary": ""
    },
    "stopOrderId": "92bd0d3d-55ce-45d2-af39-28347da4ce01",
-   "lastPrice": 49.91,
-   "unrealizedPct": 1.3
-  },
-  {
-   "id": "ahq-SNOW-20261202144145",
-   "symbol": "SNOW",
-   "asset": "stock",
-   "status": "open",
-   "entryOrderId": "745aef58-865f-4179-bac8-d44c441d566f",
-   "qty": 28,
-   "cost": 8307.74,
-   "estPrice": 296.705,
-   "entryPrice": 296.621786,
-   "stop": 287.8,
-   "target": null,
-   "openedAt": "2026-12-02T14:41:45Z",
-   "trail": 3.0,
-   "news": {
-    "summary": "Incedo has partnered with Snowflake to enhance data and AI engineering capabilities for financial services.",
-    "category": "contract",
-    "sources": [
-     {
-      "publisher": "fiscal.ai",
-      "title": "Incedo Partners with Snowflake to Support Enterprise Data Foundations",
-      "url": "https://fintechmagazine.com/news/incedo-connecting-ai-insight-to-banking-operations-at-scale"
-     }
-    ]
-   },
-   "reason": {
-    "triage": "New strategic partnership focused on enterprise data foundations and AI engineering.",
-    "confidence": 0.65,
-    "confirmation": "volume 2.3x normal, price -1.14% since the news",
-    "rvol": 2.34,
-    "movePct": -1.14,
-    "publishers": [
-     "fiscal.ai"
-    ],
-    "tradingAgents": "not used (ultra mode)",
-    "taSummary": ""
-   },
-   "stopOrderId": "97e26764-8ed2-410e-a632-599b2e179ca6",
-   "lastPrice": 320.6794,
-   "unrealizedPct": 8.11
+   "lastPrice": 49.85,
+   "unrealizedPct": 1.18
   },
   {
    "id": "ahq-CVX-20261201151519",
@@ -1106,8 +1057,8 @@
     "taSummary": ""
    },
    "stopOrderId": "f287be52-44ee-4cdb-bc77-e18c82193094",
-   "lastPrice": 216.45,
-   "unrealizedPct": 1.18
+   "lastPrice": 213.81,
+   "unrealizedPct": -0.05
   },
   {
    "id": "ahq-OXY-20261201144324",
@@ -1208,8 +1159,8 @@
     "taSummary": ""
    },
    "stopOrderId": "2d73a238-2f13-43ac-9b26-d51bda108366",
-   "lastPrice": 56.22,
-   "unrealizedPct": -0.05
+   "lastPrice": 55.59,
+   "unrealizedPct": -1.17
   },
   {
    "id": "ahq-PLTR-20261130160614",
@@ -1267,49 +1218,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 182.25,
-   "unrealizedPct": 6.28
-  },
-  {
-   "id": "ahq-SHOP-20261130154540",
-   "symbol": "SHOP",
-   "asset": "stock",
-   "status": "open",
-   "entryOrderId": "b0884fde-7b7b-4314-88f1-a672e452c769",
-   "qty": 45,
-   "cost": 6084.0,
-   "estPrice": 135.2,
-   "entryPrice": 135.3,
-   "stop": 131.14,
-   "target": null,
-   "openedAt": "2026-11-30T15:45:40Z",
-   "trail": 3.0,
-   "news": {
-    "summary": "Record online Black Friday spending of $13.1 billion provides a positive consumer demand indicator.",
-    "category": "earnings_beat",
-    "sources": [
-     {
-      "publisher": "Yahoo Finance",
-      "title": "Online Shoppers Spend a Record $13.1 Billion on Black Friday",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/online-shoppers-spend-record-13-153400851.html?.tsrc=rss"
-     }
-    ]
-   },
-   "reason": {
-    "triage": "Strong e-commerce sales figures benefit platform providers like Shopify.",
-    "confidence": 0.6,
-    "confirmation": "volume 0.9x normal, price -0.23% since the news",
-    "rvol": 0.89,
-    "movePct": -0.23,
-    "publishers": [
-     "Yahoo Finance"
-    ],
-    "tradingAgents": "not used (ultra mode)",
-    "taSummary": ""
-   },
-   "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 141.5,
-   "unrealizedPct": 4.58
+   "lastPrice": 180.93,
+   "unrealizedPct": 5.51
   },
   {
    "id": "ahq-core-HLAL-20261130144415",
@@ -1366,1047 +1276,151 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.4,
-   "unrealizedPct": 0.8
+   "lastPrice": 55.23,
+   "unrealizedPct": 0.49
   }
  ],
  "charts": {
   "account": {
    "1D": [
     [
-     "2026-12-02T09:00:00Z",
-     94395.51
+     "2026-12-03T09:00:00Z",
+     95556.41
     ],
     [
-     "2026-12-02T09:05:00Z",
-     94395.51
+     "2026-12-03T09:05:00Z",
+     95556.41
     ],
     [
-     "2026-12-02T09:10:00Z",
-     94461.41
+     "2026-12-03T09:10:00Z",
+     95467.0
     ],
     [
-     "2026-12-02T09:15:00Z",
-     94455.74
+     "2026-12-03T09:15:00Z",
+     95496.71
     ],
     [
-     "2026-12-02T09:20:00Z",
-     94483.66
+     "2026-12-03T09:20:00Z",
+     95451.35
     ],
     [
-     "2026-12-02T09:25:00Z",
-     94493.04
+     "2026-12-03T09:25:00Z",
+     95394.62
     ],
     [
-     "2026-12-02T09:30:00Z",
-     94424.21
+     "2026-12-03T09:30:00Z",
+     95390.4
     ],
     [
-     "2026-12-02T09:35:00Z",
-     94431.49
+     "2026-12-03T09:35:00Z",
+     95332.45
     ],
     [
-     "2026-12-02T09:40:00Z",
-     94417.74
+     "2026-12-03T09:40:00Z",
+     95277.12
     ],
     [
-     "2026-12-02T09:45:00Z",
-     94429.46
+     "2026-12-03T09:45:00Z",
+     95303.44
     ],
     [
-     "2026-12-02T09:50:00Z",
-     94414.13
+     "2026-12-03T09:50:00Z",
+     95309.95
     ],
     [
-     "2026-12-02T09:55:00Z",
-     94414.17
+     "2026-12-03T09:55:00Z",
+     95238.65
     ],
     [
-     "2026-12-02T10:00:00Z",
-     94418.39
+     "2026-12-03T10:00:00Z",
+     95168.63
     ],
     [
-     "2026-12-02T10:05:00Z",
-     94417.95
+     "2026-12-03T10:05:00Z",
+     95228.74
     ],
     [
-     "2026-12-02T10:10:00Z",
-     94439.81
+     "2026-12-03T10:10:00Z",
+     95290.85
     ],
     [
-     "2026-12-02T10:15:00Z",
-     94422.09
+     "2026-12-03T10:15:00Z",
+     95268.08
     ],
     [
-     "2026-12-02T10:20:00Z",
-     94395.13
+     "2026-12-03T10:20:00Z",
+     95286.53
     ],
     [
-     "2026-12-02T10:25:00Z",
-     94403.5
+     "2026-12-03T10:25:00Z",
+     95273.76
     ],
     [
-     "2026-12-02T10:30:00Z",
-     94438.11
+     "2026-12-03T10:30:00Z",
+     95272.59
     ],
     [
-     "2026-12-02T10:35:00Z",
-     94440.74
+     "2026-12-03T10:35:00Z",
+     95220.18
     ],
     [
-     "2026-12-02T10:40:00Z",
-     94437.81
+     "2026-12-03T10:40:00Z",
+     95203.28
     ],
     [
-     "2026-12-02T10:45:00Z",
-     94433.45
+     "2026-12-03T10:45:00Z",
+     95041.9
     ],
     [
-     "2026-12-02T10:50:00Z",
-     94429.94
+     "2026-12-03T10:50:00Z",
+     95036.75
     ],
     [
-     "2026-12-02T10:55:00Z",
-     94425.96
+     "2026-12-03T10:55:00Z",
+     95128.7
     ],
     [
-     "2026-12-02T11:00:00Z",
-     94458.28
+     "2026-12-03T11:00:00Z",
+     95123.0
     ],
     [
-     "2026-12-02T11:05:00Z",
-     94449.13
+     "2026-12-03T11:05:00Z",
+     95108.2
     ],
     [
-     "2026-12-02T11:10:00Z",
-     94466.63
+     "2026-12-03T11:10:00Z",
+     95065.84
     ],
     [
-     "2026-12-02T11:15:00Z",
-     94464.9
+     "2026-12-03T11:15:00Z",
+     95016.81
     ],
     [
-     "2026-12-02T11:20:00Z",
-     94475.62
+     "2026-12-03T11:20:00Z",
+     95073.29
     ],
     [
-     "2026-12-02T11:25:00Z",
-     94524.83
+     "2026-12-03T11:25:00Z",
+     95000.29
     ],
     [
-     "2026-12-02T11:30:00Z",
-     94513.99
+     "2026-12-03T11:30:00Z",
+     94956.15
     ],
     [
-     "2026-12-02T11:35:00Z",
-     94534.3
+     "2026-12-03T11:35:00Z",
+     94938.96
     ],
     [
-     "2026-12-02T11:40:00Z",
-     94538.54
+     "2026-12-03T11:40:00Z",
+     94899.62
     ],
     [
-     "2026-12-02T11:45:00Z",
-     94538.75
-    ],
-    [
-     "2026-12-02T11:50:00Z",
-     94557.15
-    ],
-    [
-     "2026-12-02T11:55:00Z",
-     94578.56
-    ],
-    [
-     "2026-12-02T12:00:00Z",
-     94579.88
-    ],
-    [
-     "2026-12-02T12:05:00Z",
-     94559.76
-    ],
-    [
-     "2026-12-02T12:10:00Z",
-     94550.38
-    ],
-    [
-     "2026-12-02T12:15:00Z",
-     94550.42
-    ],
-    [
-     "2026-12-02T12:20:00Z",
-     94557.29
-    ],
-    [
-     "2026-12-02T12:25:00Z",
-     94588.84
-    ],
-    [
-     "2026-12-02T12:30:00Z",
-     94595.68
-    ],
-    [
-     "2026-12-02T12:35:00Z",
-     94630.95
-    ],
-    [
-     "2026-12-02T12:40:00Z",
-     94643.42
-    ],
-    [
-     "2026-12-02T12:45:00Z",
-     94677.55
-    ],
-    [
-     "2026-12-02T12:50:00Z",
-     94622.4
-    ],
-    [
-     "2026-12-02T12:55:00Z",
-     94636.45
-    ],
-    [
-     "2026-12-02T13:00:00Z",
-     94622.44
-    ],
-    [
-     "2026-12-02T13:05:00Z",
-     94561.45
-    ],
-    [
-     "2026-12-02T13:10:00Z",
-     94547.84
-    ],
-    [
-     "2026-12-02T13:15:00Z",
-     94576.94
-    ],
-    [
-     "2026-12-02T13:20:00Z",
-     94606.61
-    ],
-    [
-     "2026-12-02T13:25:00Z",
-     94698.9
-    ],
-    [
-     "2026-12-02T13:30:00Z",
-     94728.28
-    ],
-    [
-     "2026-12-02T13:35:00Z",
-     94774.18
-    ],
-    [
-     "2026-12-02T13:40:00Z",
-     94794.42
-    ],
-    [
-     "2026-12-02T13:45:00Z",
-     94807.82
-    ],
-    [
-     "2026-12-02T13:50:00Z",
-     94726.01
-    ],
-    [
-     "2026-12-02T13:55:00Z",
-     94764.57
-    ],
-    [
-     "2026-12-02T14:00:00Z",
-     94745.14
-    ],
-    [
-     "2026-12-02T14:05:00Z",
-     94733.81
-    ],
-    [
-     "2026-12-02T14:10:00Z",
-     94633.8
-    ],
-    [
-     "2026-12-02T14:15:00Z",
-     94658.3
-    ],
-    [
-     "2026-12-02T14:20:00Z",
-     94589.79
-    ],
-    [
-     "2026-12-02T14:25:00Z",
-     94580.88
-    ],
-    [
-     "2026-12-02T14:30:00Z",
-     94628.78
-    ],
-    [
-     "2026-12-02T14:35:00Z",
-     94769.91
-    ],
-    [
-     "2026-12-02T14:40:00Z",
-     94615.45
-    ],
-    [
-     "2026-12-02T14:45:00Z",
-     94786.49
-    ],
-    [
-     "2026-12-02T14:50:00Z",
-     94918.67
-    ],
-    [
-     "2026-12-02T14:55:00Z",
-     94982.35
-    ],
-    [
-     "2026-12-02T15:00:00Z",
-     94977.22
-    ],
-    [
-     "2026-12-02T15:05:00Z",
-     95027.9
-    ],
-    [
-     "2026-12-02T15:10:00Z",
-     94984.6
-    ],
-    [
-     "2026-12-02T15:15:00Z",
-     94890.08
-    ],
-    [
-     "2026-12-02T15:20:00Z",
-     94696.86
-    ],
-    [
-     "2026-12-02T15:25:00Z",
-     94481.09
-    ],
-    [
-     "2026-12-02T15:30:00Z",
-     94568.77
-    ],
-    [
-     "2026-12-02T15:35:00Z",
-     94668.48
-    ],
-    [
-     "2026-12-02T15:40:00Z",
-     94662.81
-    ],
-    [
-     "2026-12-02T15:45:00Z",
-     94630.09
-    ],
-    [
-     "2026-12-02T15:50:00Z",
-     94702.12
-    ],
-    [
-     "2026-12-02T15:55:00Z",
-     94633.75
-    ],
-    [
-     "2026-12-02T16:00:00Z",
-     94762.73
-    ],
-    [
-     "2026-12-02T16:05:00Z",
-     94810.71
-    ],
-    [
-     "2026-12-02T16:10:00Z",
-     94854.32
-    ],
-    [
-     "2026-12-02T16:15:00Z",
-     94873.11
-    ],
-    [
-     "2026-12-02T16:20:00Z",
-     94807.74
-    ],
-    [
-     "2026-12-02T16:25:00Z",
-     94625.19
-    ],
-    [
-     "2026-12-02T16:30:00Z",
-     94668.91
-    ],
-    [
-     "2026-12-02T16:35:00Z",
-     94657.72
-    ],
-    [
-     "2026-12-02T16:40:00Z",
-     94655.62
-    ],
-    [
-     "2026-12-02T16:45:00Z",
-     94739.23
-    ],
-    [
-     "2026-12-02T16:50:00Z",
-     94800.57
-    ],
-    [
-     "2026-12-02T16:55:00Z",
-     94842.01
-    ],
-    [
-     "2026-12-02T17:00:00Z",
-     94813.49
-    ],
-    [
-     "2026-12-02T17:05:00Z",
-     94757.68
-    ],
-    [
-     "2026-12-02T17:10:00Z",
-     94815.17
-    ],
-    [
-     "2026-12-02T17:15:00Z",
-     94776.73
-    ],
-    [
-     "2026-12-02T17:20:00Z",
-     94812.98
-    ],
-    [
-     "2026-12-02T17:25:00Z",
-     94906.05
-    ],
-    [
-     "2026-12-02T17:30:00Z",
-     94956.46
-    ],
-    [
-     "2026-12-02T17:35:00Z",
-     94975.82
-    ],
-    [
-     "2026-12-02T17:40:00Z",
-     94985.15
-    ],
-    [
-     "2026-12-02T17:45:00Z",
-     95065.4
-    ],
-    [
-     "2026-12-02T17:50:00Z",
-     95040.07
-    ],
-    [
-     "2026-12-02T17:55:00Z",
-     95053.68
-    ],
-    [
-     "2026-12-02T18:00:00Z",
-     95052.35
-    ],
-    [
-     "2026-12-02T18:05:00Z",
-     95010.27
-    ],
-    [
-     "2026-12-02T18:10:00Z",
-     94955.35
-    ],
-    [
-     "2026-12-02T18:15:00Z",
-     94912.9
-    ],
-    [
-     "2026-12-02T18:20:00Z",
-     94943.2
-    ],
-    [
-     "2026-12-02T18:25:00Z",
-     94878.8
-    ],
-    [
-     "2026-12-02T18:30:00Z",
-     94875.25
-    ],
-    [
-     "2026-12-02T18:35:00Z",
-     94852.81
-    ],
-    [
-     "2026-12-02T18:40:00Z",
-     94868.82
-    ],
-    [
-     "2026-12-02T18:45:00Z",
-     94902.45
-    ],
-    [
-     "2026-12-02T18:50:00Z",
-     94901.68
-    ],
-    [
-     "2026-12-02T18:55:00Z",
-     94907.45
-    ],
-    [
-     "2026-12-02T19:00:00Z",
-     94857.79
-    ],
-    [
-     "2026-12-02T19:05:00Z",
-     94924.2
-    ],
-    [
-     "2026-12-02T19:10:00Z",
-     94917.28
-    ],
-    [
-     "2026-12-02T19:15:00Z",
-     94834.95
-    ],
-    [
-     "2026-12-02T19:20:00Z",
-     94781.89
-    ],
-    [
-     "2026-12-02T19:25:00Z",
-     94744.43
-    ],
-    [
-     "2026-12-02T19:30:00Z",
-     94743.47
-    ],
-    [
-     "2026-12-02T19:35:00Z",
-     94738.35
-    ],
-    [
-     "2026-12-02T19:40:00Z",
-     94725.09
-    ],
-    [
-     "2026-12-02T19:45:00Z",
-     94746.43
-    ],
-    [
-     "2026-12-02T19:50:00Z",
-     94732.05
-    ],
-    [
-     "2026-12-02T19:55:00Z",
-     94788.42
-    ],
-    [
-     "2026-12-02T20:00:00Z",
-     94840.55
-    ],
-    [
-     "2026-12-02T20:05:00Z",
-     94944.45
-    ],
-    [
-     "2026-12-02T20:10:00Z",
-     94940.23
-    ],
-    [
-     "2026-12-02T20:15:00Z",
-     95008.65
-    ],
-    [
-     "2026-12-02T20:20:00Z",
-     94986.9
-    ],
-    [
-     "2026-12-02T20:25:00Z",
-     94990.05
-    ],
-    [
-     "2026-12-02T20:30:00Z",
-     95017.46
-    ],
-    [
-     "2026-12-02T20:35:00Z",
-     95015.0
-    ],
-    [
-     "2026-12-02T20:40:00Z",
-     95022.44
-    ],
-    [
-     "2026-12-02T20:45:00Z",
-     95025.65
-    ],
-    [
-     "2026-12-02T20:50:00Z",
-     95053.16
-    ],
-    [
-     "2026-12-02T20:55:00Z",
-     95028.06
-    ],
-    [
-     "2026-12-02T21:00:00Z",
-     94893.19
-    ],
-    [
-     "2026-12-02T21:05:00Z",
-     94811.66
-    ],
-    [
-     "2026-12-02T21:10:00Z",
-     95284.09
-    ],
-    [
-     "2026-12-02T21:15:00Z",
-     95470.17
-    ],
-    [
-     "2026-12-02T21:20:00Z",
-     95627.1
-    ],
-    [
-     "2026-12-02T21:25:00Z",
-     95726.23
-    ],
-    [
-     "2026-12-02T21:30:00Z",
-     95678.35
-    ],
-    [
-     "2026-12-02T21:35:00Z",
-     95568.35
-    ],
-    [
-     "2026-12-02T21:40:00Z",
-     95550.7
-    ],
-    [
-     "2026-12-02T21:45:00Z",
-     95542.6
-    ],
-    [
-     "2026-12-02T21:50:00Z",
-     95545.99
-    ],
-    [
-     "2026-12-02T21:55:00Z",
-     95539.75
-    ],
-    [
-     "2026-12-02T22:00:00Z",
-     95532.84
-    ],
-    [
-     "2026-12-02T22:05:00Z",
-     95555.04
-    ],
-    [
-     "2026-12-02T22:10:00Z",
-     95473.71
-    ],
-    [
-     "2026-12-02T22:15:00Z",
-     95454.7
-    ],
-    [
-     "2026-12-02T22:20:00Z",
-     95437.61
-    ],
-    [
-     "2026-12-02T22:25:00Z",
-     95431.01
-    ],
-    [
-     "2026-12-02T22:30:00Z",
-     95416.51
-    ],
-    [
-     "2026-12-02T22:35:00Z",
-     95385.96
-    ],
-    [
-     "2026-12-02T22:40:00Z",
-     95382.81
-    ],
-    [
-     "2026-12-02T22:45:00Z",
-     95348.6
-    ],
-    [
-     "2026-12-02T22:50:00Z",
-     95315.8
-    ],
-    [
-     "2026-12-02T22:55:00Z",
-     95364.48
-    ],
-    [
-     "2026-12-02T23:00:00Z",
-     95384.99
-    ],
-    [
-     "2026-12-02T23:05:00Z",
-     95375.25
-    ],
-    [
-     "2026-12-02T23:10:00Z",
-     95398.03
-    ],
-    [
-     "2026-12-02T23:15:00Z",
-     95356.72
-    ],
-    [
-     "2026-12-02T23:20:00Z",
-     95347.55
-    ],
-    [
-     "2026-12-02T23:25:00Z",
-     95332.87
-    ],
-    [
-     "2026-12-02T23:30:00Z",
-     95318.79
-    ],
-    [
-     "2026-12-02T23:35:00Z",
-     95325.29
-    ],
-    [
-     "2026-12-02T23:40:00Z",
-     95325.66
-    ],
-    [
-     "2026-12-02T23:45:00Z",
-     95280.08
-    ],
-    [
-     "2026-12-02T23:50:00Z",
-     95317.82
-    ],
-    [
-     "2026-12-02T23:55:00Z",
-     95289.44
-    ],
-    [
-     "2026-12-03T00:00:00Z",
-     95274.24
-    ],
-    [
-     "2026-12-03T00:05:00Z",
-     95346.14
-    ],
-    [
-     "2026-12-03T00:10:00Z",
-     95418.62
-    ],
-    [
-     "2026-12-03T00:15:00Z",
-     95403.84
-    ],
-    [
-     "2026-12-03T00:20:00Z",
-     95426.64
-    ],
-    [
-     "2026-12-03T00:25:00Z",
-     95456.5
-    ],
-    [
-     "2026-12-03T00:30:00Z",
-     95441.86
-    ],
-    [
-     "2026-12-03T00:35:00Z",
-     95450.24
-    ],
-    [
-     "2026-12-03T00:40:00Z",
-     95478.69
-    ],
-    [
-     "2026-12-03T00:45:00Z",
-     95443.43
-    ],
-    [
-     "2026-12-03T00:50:00Z",
-     95432.33
-    ],
-    [
-     "2026-12-03T00:55:00Z",
-     95433.26
-    ],
-    [
-     "2026-12-03T01:00:00Z",
-     95426.5
+     "2026-12-03T11:45:00Z",
+     94993.16
     ]
    ],
    "1W": [
-    [
-     "2026-11-25T09:00:00Z",
-     91910.15
-    ],
-    [
-     "2026-11-25T09:15:00Z",
-     91910.15
-    ],
-    [
-     "2026-11-25T09:30:00Z",
-     91582.44
-    ],
-    [
-     "2026-11-25T09:45:00Z",
-     91385.5
-    ],
-    [
-     "2026-11-25T10:00:00Z",
-     91562.68
-    ],
-    [
-     "2026-11-25T10:15:00Z",
-     91493.02
-    ],
-    [
-     "2026-11-25T10:30:00Z",
-     91384.27
-    ],
-    [
-     "2026-11-25T10:45:00Z",
-     91443.08
-    ],
-    [
-     "2026-11-25T11:00:00Z",
-     91515.92
-    ],
-    [
-     "2026-11-25T11:15:00Z",
-     91425.26
-    ],
-    [
-     "2026-11-25T11:30:00Z",
-     91325.89
-    ],
-    [
-     "2026-11-25T11:45:00Z",
-     91411.37
-    ],
-    [
-     "2026-11-25T12:00:00Z",
-     91488.61
-    ],
-    [
-     "2026-11-25T12:15:00Z",
-     91400.25
-    ],
-    [
-     "2026-11-25T12:30:00Z",
-     91377.6
-    ],
-    [
-     "2026-11-25T12:45:00Z",
-     91382.0
-    ],
-    [
-     "2026-11-25T13:00:00Z",
-     91453.51
-    ],
-    [
-     "2026-11-25T13:15:00Z",
-     91178.86
-    ],
-    [
-     "2026-11-25T13:30:00Z",
-     91172.5
-    ],
-    [
-     "2026-11-25T13:45:00Z",
-     91012.6
-    ],
-    [
-     "2026-11-25T14:00:00Z",
-     91087.25
-    ],
-    [
-     "2026-11-25T14:15:00Z",
-     90855.32
-    ],
-    [
-     "2026-11-25T14:30:00Z",
-     90746.46
-    ],
-    [
-     "2026-11-25T14:45:00Z",
-     90584.29
-    ],
-    [
-     "2026-11-25T15:00:00Z",
-     91052.49
-    ],
-    [
-     "2026-11-25T15:15:00Z",
-     90858.28
-    ],
-    [
-     "2026-11-25T15:30:00Z",
-     90520.55
-    ],
-    [
-     "2026-11-25T15:45:00Z",
-     90633.16
-    ],
-    [
-     "2026-11-25T16:00:00Z",
-     90559.41
-    ],
-    [
-     "2026-11-25T16:15:00Z",
-     90455.01
-    ],
-    [
-     "2026-11-25T16:30:00Z",
-     90594.8
-    ],
-    [
-     "2026-11-25T16:45:00Z",
-     90457.77
-    ],
-    [
-     "2026-11-25T17:00:00Z",
-     90778.19
-    ],
-    [
-     "2026-11-25T17:15:00Z",
-     91175.49
-    ],
-    [
-     "2026-11-25T17:30:00Z",
-     91311.46
-    ],
-    [
-     "2026-11-25T17:45:00Z",
-     91551.03
-    ],
-    [
-     "2026-11-25T18:00:00Z",
-     91645.25
-    ],
-    [
-     "2026-11-25T18:15:00Z",
-     91774.64
-    ],
-    [
-     "2026-11-25T18:30:00Z",
-     92015.66
-    ],
-    [
-     "2026-11-25T18:45:00Z",
-     92017.85
-    ],
-    [
-     "2026-11-25T19:00:00Z",
-     92161.66
-    ],
-    [
-     "2026-11-25T19:15:00Z",
-     92220.57
-    ],
-    [
-     "2026-11-25T19:30:00Z",
-     92212.71
-    ],
-    [
-     "2026-11-25T19:45:00Z",
-     92199.64
-    ],
-    [
-     "2026-11-25T20:00:00Z",
-     92168.12
-    ],
-    [
-     "2026-11-25T20:15:00Z",
-     92163.28
-    ],
-    [
-     "2026-11-25T20:30:00Z",
-     92157.24
-    ],
-    [
-     "2026-11-25T20:45:00Z",
-     92101.81
-    ],
-    [
-     "2026-11-25T21:00:00Z",
-     92251.37
-    ],
-    [
-     "2026-11-25T21:15:00Z",
-     92283.38
-    ],
-    [
-     "2026-11-25T21:30:00Z",
-     92340.56
-    ],
-    [
-     "2026-11-25T21:45:00Z",
-     92340.56
-    ],
-    [
-     "2026-11-25T22:00:00Z",
-     92340.56
-    ],
-    [
-     "2026-11-25T22:15:00Z",
-     92340.56
-    ],
-    [
-     "2026-11-25T22:30:00Z",
-     92340.56
-    ],
-    [
-     "2026-11-25T22:45:00Z",
-     92340.56
-    ],
-    [
-     "2026-11-25T23:00:00Z",
-     92340.56
-    ],
-    [
-     "2026-11-25T23:15:00Z",
-     92340.56
-    ],
-    [
-     "2026-11-25T23:30:00Z",
-     92309.46
-    ],
-    [
-     "2026-11-25T23:45:00Z",
-     92309.46
-    ],
-    [
-     "2026-11-26T00:00:00Z",
-     92309.46
-    ],
-    [
-     "2026-11-26T00:15:00Z",
-     92351.84
-    ],
-    [
-     "2026-11-26T00:30:00Z",
-     92351.84
-    ],
-    [
-     "2026-11-26T00:45:00Z",
-     92397.48
-    ],
-    [
-     "2026-11-26T01:00:00Z",
-     92283.38
-    ],
     [
      "2026-11-27T09:00:00Z",
      92974.86
@@ -3398,6 +2412,54 @@
     [
      "2026-12-03T01:00:00Z",
      95426.5
+    ],
+    [
+     "2026-12-03T09:00:00Z",
+     95624.46
+    ],
+    [
+     "2026-12-03T09:15:00Z",
+     95624.46
+    ],
+    [
+     "2026-12-03T09:30:00Z",
+     95400.0
+    ],
+    [
+     "2026-12-03T09:45:00Z",
+     95313.04
+    ],
+    [
+     "2026-12-03T10:00:00Z",
+     95203.83
+    ],
+    [
+     "2026-12-03T10:15:00Z",
+     95268.08
+    ],
+    [
+     "2026-12-03T10:30:00Z",
+     95272.59
+    ],
+    [
+     "2026-12-03T10:45:00Z",
+     95159.15
+    ],
+    [
+     "2026-12-03T11:00:00Z",
+     95057.4
+    ],
+    [
+     "2026-12-03T11:15:00Z",
+     95008.81
+    ],
+    [
+     "2026-12-03T11:30:00Z",
+     94956.15
+    ],
+    [
+     "2026-12-03T11:45:00Z",
+     94953.11
     ]
    ]
   },
@@ -3726,347 +2788,6 @@
     "target": null,
     "openedAt": "2026-12-02T14:41:45Z",
     "qty": 2
-   },
-   "SNOW": {
-    "bars": [
-     [
-      "2026-11-30T14:30:00Z",
-      285.0
-     ],
-     [
-      "2026-11-30T14:45:00Z",
-      284.64
-     ],
-     [
-      "2026-11-30T15:00:00Z",
-      284.5
-     ],
-     [
-      "2026-11-30T15:15:00Z",
-      288.17
-     ],
-     [
-      "2026-11-30T15:30:00Z",
-      290.25
-     ],
-     [
-      "2026-11-30T15:45:00Z",
-      291.91
-     ],
-     [
-      "2026-11-30T16:00:00Z",
-      291.75
-     ],
-     [
-      "2026-11-30T16:15:00Z",
-      290.37
-     ],
-     [
-      "2026-11-30T16:30:00Z",
-      290.34
-     ],
-     [
-      "2026-11-30T16:45:00Z",
-      291.85
-     ],
-     [
-      "2026-11-30T17:00:00Z",
-      291.745
-     ],
-     [
-      "2026-11-30T17:15:00Z",
-      292.875
-     ],
-     [
-      "2026-11-30T17:30:00Z",
-      292.99
-     ],
-     [
-      "2026-11-30T17:45:00Z",
-      293.9
-     ],
-     [
-      "2026-11-30T18:00:00Z",
-      293.77
-     ],
-     [
-      "2026-11-30T18:15:00Z",
-      295.07
-     ],
-     [
-      "2026-11-30T18:30:00Z",
-      294.11
-     ],
-     [
-      "2026-11-30T18:45:00Z",
-      293.94
-     ],
-     [
-      "2026-11-30T19:00:00Z",
-      294.395
-     ],
-     [
-      "2026-11-30T19:15:00Z",
-      293.325
-     ],
-     [
-      "2026-11-30T19:30:00Z",
-      293.22
-     ],
-     [
-      "2026-11-30T19:45:00Z",
-      294.3
-     ],
-     [
-      "2026-11-30T20:00:00Z",
-      294.23
-     ],
-     [
-      "2026-11-30T20:15:00Z",
-      294.475
-     ],
-     [
-      "2026-11-30T20:30:00Z",
-      294.72
-     ],
-     [
-      "2026-11-30T20:45:00Z",
-      291.21
-     ],
-     [
-      "2026-11-30T21:00:00Z",
-      291.47
-     ],
-     [
-      "2026-12-01T14:30:00Z",
-      296.52
-     ],
-     [
-      "2026-12-01T14:45:00Z",
-      298.335
-     ],
-     [
-      "2026-12-01T15:00:00Z",
-      297.685
-     ],
-     [
-      "2026-12-01T15:15:00Z",
-      297.74
-     ],
-     [
-      "2026-12-01T15:30:00Z",
-      300.77
-     ],
-     [
-      "2026-12-01T15:45:00Z",
-      302.31
-     ],
-     [
-      "2026-12-01T16:00:00Z",
-      301.82
-     ],
-     [
-      "2026-12-01T16:15:00Z",
-      301.0
-     ],
-     [
-      "2026-12-01T16:30:00Z",
-      301.945
-     ],
-     [
-      "2026-12-01T16:45:00Z",
-      300.46
-     ],
-     [
-      "2026-12-01T17:00:00Z",
-      300.26
-     ],
-     [
-      "2026-12-01T17:15:00Z",
-      301.33
-     ],
-     [
-      "2026-12-01T17:30:00Z",
-      301.77
-     ],
-     [
-      "2026-12-01T17:45:00Z",
-      302.23
-     ],
-     [
-      "2026-12-01T18:00:00Z",
-      302.12
-     ],
-     [
-      "2026-12-01T18:15:00Z",
-      303.25
-     ],
-     [
-      "2026-12-01T18:30:00Z",
-      304.02
-     ],
-     [
-      "2026-12-01T18:45:00Z",
-      304.71
-     ],
-     [
-      "2026-12-01T19:00:00Z",
-      305.0
-     ],
-     [
-      "2026-12-01T19:15:00Z",
-      305.105
-     ],
-     [
-      "2026-12-01T19:30:00Z",
-      305.805
-     ],
-     [
-      "2026-12-01T19:45:00Z",
-      305.08
-     ],
-     [
-      "2026-12-01T20:00:00Z",
-      306.3
-     ],
-     [
-      "2026-12-01T20:15:00Z",
-      305.79
-     ],
-     [
-      "2026-12-01T20:30:00Z",
-      304.31
-     ],
-     [
-      "2026-12-01T20:45:00Z",
-      299.985
-     ],
-     [
-      "2026-12-02T14:30:00Z",
-      296.59
-     ],
-     [
-      "2026-12-02T14:45:00Z",
-      297.73
-     ],
-     [
-      "2026-12-02T15:00:00Z",
-      296.7
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      293.54
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      294.625
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      296.15
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      296.5
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      295.47
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      295.35
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      296.43
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      297.16
-     ],
-     [
-      "2026-12-02T17:15:00Z",
-      298.675
-     ],
-     [
-      "2026-12-02T17:30:00Z",
-      298.47
-     ],
-     [
-      "2026-12-02T17:45:00Z",
-      298.93
-     ],
-     [
-      "2026-12-02T18:00:00Z",
-      297.05
-     ],
-     [
-      "2026-12-02T18:15:00Z",
-      297.89
-     ],
-     [
-      "2026-12-02T18:30:00Z",
-      298.09
-     ],
-     [
-      "2026-12-02T18:45:00Z",
-      298.285
-     ],
-     [
-      "2026-12-02T19:00:00Z",
-      295.995
-     ],
-     [
-      "2026-12-02T19:15:00Z",
-      292.33
-     ],
-     [
-      "2026-12-02T19:30:00Z",
-      292.77
-     ],
-     [
-      "2026-12-02T19:45:00Z",
-      294.51
-     ],
-     [
-      "2026-12-02T20:00:00Z",
-      298.22
-     ],
-     [
-      "2026-12-02T20:15:00Z",
-      298.6
-     ],
-     [
-      "2026-12-02T20:30:00Z",
-      299.37
-     ],
-     [
-      "2026-12-02T20:45:00Z",
-      299.17
-     ],
-     [
-      "2026-12-02T21:00:00Z",
-      322.71
-     ],
-     [
-      "2026-12-02T21:15:00Z",
-      329.32
-     ],
-     [
-      "2026-12-02T21:30:00Z",
-      323.0
-     ],
-     [
-      "2026-12-02T21:45:00Z",
-      323.27
-     ]
-    ],
-    "entry": 296.621786,
-    "stop": 287.8,
-    "target": null,
-    "openedAt": "2026-12-02T14:41:45Z",
-    "qty": 28
    },
    "CVX": {
     "bars": [
@@ -5051,335 +3772,6 @@
     "openedAt": "2026-11-30T16:06:14Z",
     "qty": 57
    },
-   "SHOP": {
-    "bars": [
-     [
-      "2026-11-30T14:30:00Z",
-      135.53
-     ],
-     [
-      "2026-11-30T14:45:00Z",
-      135.23
-     ],
-     [
-      "2026-11-30T15:00:00Z",
-      135.92
-     ],
-     [
-      "2026-11-30T15:15:00Z",
-      135.57
-     ],
-     [
-      "2026-11-30T15:30:00Z",
-      134.82
-     ],
-     [
-      "2026-11-30T15:45:00Z",
-      136.535
-     ],
-     [
-      "2026-11-30T16:00:00Z",
-      136.05
-     ],
-     [
-      "2026-11-30T16:15:00Z",
-      136.455
-     ],
-     [
-      "2026-11-30T16:30:00Z",
-      136.295
-     ],
-     [
-      "2026-11-30T16:45:00Z",
-      136.855
-     ],
-     [
-      "2026-11-30T17:00:00Z",
-      137.57
-     ],
-     [
-      "2026-11-30T17:15:00Z",
-      136.71
-     ],
-     [
-      "2026-11-30T17:30:00Z",
-      136.72
-     ],
-     [
-      "2026-11-30T17:45:00Z",
-      137.31
-     ],
-     [
-      "2026-11-30T18:00:00Z",
-      137.185
-     ],
-     [
-      "2026-11-30T18:15:00Z",
-      137.58
-     ],
-     [
-      "2026-11-30T18:30:00Z",
-      137.365
-     ],
-     [
-      "2026-11-30T18:45:00Z",
-      137.01
-     ],
-     [
-      "2026-11-30T19:00:00Z",
-      137.25
-     ],
-     [
-      "2026-11-30T19:15:00Z",
-      137.52
-     ],
-     [
-      "2026-11-30T19:30:00Z",
-      137.39
-     ],
-     [
-      "2026-11-30T19:45:00Z",
-      137.22
-     ],
-     [
-      "2026-11-30T20:00:00Z",
-      137.66
-     ],
-     [
-      "2026-11-30T20:15:00Z",
-      137.235
-     ],
-     [
-      "2026-11-30T20:30:00Z",
-      137.76
-     ],
-     [
-      "2026-11-30T20:45:00Z",
-      136.74
-     ],
-     [
-      "2026-12-01T14:15:00Z",
-      138.47
-     ],
-     [
-      "2026-12-01T14:30:00Z",
-      135.48
-     ],
-     [
-      "2026-12-01T14:45:00Z",
-      138.295
-     ],
-     [
-      "2026-12-01T15:00:00Z",
-      136.29
-     ],
-     [
-      "2026-12-01T15:15:00Z",
-      136.26
-     ],
-     [
-      "2026-12-01T15:30:00Z",
-      137.5
-     ],
-     [
-      "2026-12-01T15:45:00Z",
-      140.02
-     ],
-     [
-      "2026-12-01T16:00:00Z",
-      140.61
-     ],
-     [
-      "2026-12-01T16:15:00Z",
-      140.965
-     ],
-     [
-      "2026-12-01T16:30:00Z",
-      140.63
-     ],
-     [
-      "2026-12-01T16:45:00Z",
-      139.955
-     ],
-     [
-      "2026-12-01T17:00:00Z",
-      140.35
-     ],
-     [
-      "2026-12-01T17:15:00Z",
-      140.475
-     ],
-     [
-      "2026-12-01T17:30:00Z",
-      140.81
-     ],
-     [
-      "2026-12-01T17:45:00Z",
-      140.48
-     ],
-     [
-      "2026-12-01T18:00:00Z",
-      140.76
-     ],
-     [
-      "2026-12-01T18:15:00Z",
-      141.49
-     ],
-     [
-      "2026-12-01T18:30:00Z",
-      141.76
-     ],
-     [
-      "2026-12-01T18:45:00Z",
-      141.07
-     ],
-     [
-      "2026-12-01T19:00:00Z",
-      141.295
-     ],
-     [
-      "2026-12-01T19:15:00Z",
-      140.95
-     ],
-     [
-      "2026-12-01T19:30:00Z",
-      140.985
-     ],
-     [
-      "2026-12-01T19:45:00Z",
-      140.56
-     ],
-     [
-      "2026-12-01T20:00:00Z",
-      140.975
-     ],
-     [
-      "2026-12-01T20:15:00Z",
-      140.9
-     ],
-     [
-      "2026-12-01T20:30:00Z",
-      141.32
-     ],
-     [
-      "2026-12-01T20:45:00Z",
-      140.91
-     ],
-     [
-      "2026-12-01T21:45:00Z",
-      141.46
-     ],
-     [
-      "2026-12-02T14:30:00Z",
-      141.41
-     ],
-     [
-      "2026-12-02T14:45:00Z",
-      142.42
-     ],
-     [
-      "2026-12-02T15:00:00Z",
-      141.77
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      140.545
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      140.76
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      141.63
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      142.06
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      141.53
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      141.98
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      142.035
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      141.915
-     ],
-     [
-      "2026-12-02T17:15:00Z",
-      142.175
-     ],
-     [
-      "2026-12-02T17:30:00Z",
-      142.235
-     ],
-     [
-      "2026-12-02T17:45:00Z",
-      142.68
-     ],
-     [
-      "2026-12-02T18:00:00Z",
-      142.33
-     ],
-     [
-      "2026-12-02T18:15:00Z",
-      142.05
-     ],
-     [
-      "2026-12-02T18:30:00Z",
-      142.04
-     ],
-     [
-      "2026-12-02T18:45:00Z",
-      142.185
-     ],
-     [
-      "2026-12-02T19:00:00Z",
-      142.37
-     ],
-     [
-      "2026-12-02T19:15:00Z",
-      142.24
-     ],
-     [
-      "2026-12-02T19:30:00Z",
-      142.54
-     ],
-     [
-      "2026-12-02T19:45:00Z",
-      142.76
-     ],
-     [
-      "2026-12-02T20:00:00Z",
-      143.32
-     ],
-     [
-      "2026-12-02T20:15:00Z",
-      143.1
-     ],
-     [
-      "2026-12-02T20:30:00Z",
-      142.74
-     ],
-     [
-      "2026-12-02T20:45:00Z",
-      142.58
-     ]
-    ],
-    "entry": 135.3,
-    "stop": 131.14,
-    "target": null,
-    "openedAt": "2026-11-30T15:45:40Z",
-    "qty": 45
-   },
    "HLAL": {
     "bars": [
      [
@@ -5979,28 +4371,28 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-03T00:51:14Z",
+  "updatedAt": "2026-12-03T11:47:45Z",
   "startedAt": "2026-12-02T22:11:44Z",
   "endsAt": "2026-12-09T22:11:44Z",
   "done": false,
   "week": 2,
   "focus": "crypto",
   "counts": {
-   "videos": 55,
+   "videos": 108,
    "papers": 0,
    "written": 47,
-   "lessons": 310,
-   "rulesTested": 184,
-   "sourcesRead": 376,
+   "lessons": 471,
+   "rulesTested": 189,
+   "sourcesRead": 429,
    "waiting": 0,
-   "rules": 184,
+   "rules": 189,
    "passed": 5,
-   "promising": 87
+   "promising": 89
   },
   "consensus": [
    {
     "theme": "patience_wait_for_setup",
-    "people": 25,
+    "people": 46,
     "examples": [
      "TJR Trades: Wait for price to sweep internal or external liquidity pools before looking for entry triggers.",
      "TJR Trades: Never enter trades blindly right when a high or low is breached; wait for confirmation like market reaction and structural shift.",
@@ -6009,78 +4401,8 @@
     ]
    },
    {
-    "theme": "crypto_cycles_halving",
-    "people": 22,
-    "examples": [
-     "Benjamin Cowen: Bitcoin and the broader cryptocurrency market follow predictable multi-year macro cycles dictated by the halving schedule and systemic liquidity.",
-     "Benjamin Cowen: Account for diminishing returns and lengthening cycles in cryptocurrency markets rather than expecting identical previous peaks.",
-     "Benjamin Cowen: Incorporate lengthening cycles and diminishing returns into long-term cryptocurrency valuation and risk assessments.",
-     "Rekt Capital: Bitcoin price action follows a predictable four-phase cycle structured around the quadrennial halving event."
-    ]
-   },
-   {
-    "theme": "market_regime_filter",
-    "people": 17,
-    "examples": [
-     "JadeCap: Use market structure shifts (breaks of prior highs or lows) to confirm the direction of the trend.",
-     "JadeCap: Use SMT divergence between correlated assets to identify which market is stronger or weaker.",
-     "Jesse Rogers: Align your trading timeframes from key structural levels down to lower timeframe execution models.",
-     "Benjamin Cowen: Participants should adjust their risk exposure and shift into cash or stable assets when macro indicators and risk metrics signal an overheated market."
-    ]
-   },
-   {
-    "theme": "cash_is_a_position",
-    "people": 17,
-    "examples": [
-     "Benjamin Cowen: Holding cash or stablecoins during macro-downtrends or high-risk phases is a valid position that protects capital for subsequent cycle lows.",
-     "Bob Loukas: Maintaining cash reserves in a portfolio allows investors to add exposure during market pullbacks or before trend confirmation.",
-     "Michael Saylor: Avoid holding fiat currency or traditional fixed-income bonds as long-term stores of value because their purchasing power degrades over time.",
-     "Arthur Hayes: Investors should exit risk assets and hold fiat or stablecoins when central banks tighten monetary policy or drain liquidity."
-    ]
-   },
-   {
-    "theme": "long_term_holding",
-    "people": 16,
-    "examples": [
-     "Bob Loukas: Investors should avoid overtrading during the mid-cycle; the primary risk is being shaken out of a position during volatility before the cycle peak.",
-     "Bob Loukas: A model portfolio hoddle strategy is designed for long-term investors who want exposure without active trading or timing the market.",
-     "Michael Saylor: Hold Bitcoin indefinitely as a permanent corporate reserve asset, never selling regardless of short-term macroeconomic volatility.",
-     "Coin Bureau: Long-term holding through multiple cycles outperforms short-term trading for the vast majority of retail market participants."
-    ]
-   },
-   {
-    "theme": "cut_losses_fast",
-    "people": 14,
-    "examples": [
-     "TJR Trades: Place strict stop losses just beyond the recent swing point or fair value gap boundary to limit downside.",
-     "ICT Inner Circle Trader: Stops should be placed logically beyond market structure highs or lows to invalidate the setup immediately if price breaches key levels.",
-     "Peter Brandt: Always place a hard stop-loss order at the point where the technical thesis is invalidated, usually just beyond the pattern's breakout or reversal point.",
-     "Peter Brandt: Cut losing positions quickly and protect winning trades rather than riding them back to the starting point."
-    ]
-   },
-   {
-    "theme": "concentration_vs_diversification",
-    "people": 14,
-    "examples": [
-     "Peter Brandt: Focus capital on a select number of well-defined trades instead of over-diversifying or pyramiding losing positions.",
-     "Michael Saylor: Concentrate 100 percent of treasury capital into a single superior asset rather than diversifying into inferior stores of value like gold or real estate.",
-     "Michael Saylor: Increasing the percentage of assets allocated to Bitcoin correlates with higher long-term wealth accumulation.",
-     "Raoul Pal: Concentrate capital heavily in the strongest secular growth asset, specifically Bitcoin and select major crypto networks."
-    ]
-   },
-   {
-    "theme": "psychology_emotions",
-    "people": 13,
-    "examples": [
-     "TJR Trades: Manage risk per trade rigidly to avoid emotional decision-making during drawdown periods.",
-     "Benjamin Cowen: Remove emotion from trading decisions by relying on quantitative risk metrics instead of subjective feelings about market direction.",
-     "Peter Brandt: Trading is a game of probabilities where the trader must accept that a majority of trades will be losses, and success comes from the few large winners.",
-     "Peter Brandt: Guard your emotional state and avoid getting caught up in the noise of blinking prices during the trading day."
-    ]
-   },
-   {
     "theme": "trade_with_the_trend",
-    "people": 13,
+    "people": 27,
     "examples": [
      "TJR Trades: Trade in the direction of high timeframe liquidity sweeps and sessions highs/lows where market makers trigger retail stop-outs.",
      "TJR Trades: Trade in the direction of higher timeframe bias and wait for liquidity sweeps at key highs or lows for potential reversals.",
@@ -6089,8 +4411,38 @@
     ]
    },
    {
+    "theme": "market_regime_filter",
+    "people": 25,
+    "examples": [
+     "JadeCap: Use market structure shifts (breaks of prior highs or lows) to confirm the direction of the trend.",
+     "JadeCap: Use SMT divergence between correlated assets to identify which market is stronger or weaker.",
+     "Jesse Rogers: Align your trading timeframes from key structural levels down to lower timeframe execution models.",
+     "Benjamin Cowen: Participants should adjust their risk exposure and shift into cash or stable assets when macro indicators and risk metrics signal an overheated market."
+    ]
+   },
+   {
+    "theme": "psychology_emotions",
+    "people": 24,
+    "examples": [
+     "TJR Trades: Manage risk per trade rigidly to avoid emotional decision-making during drawdown periods.",
+     "Benjamin Cowen: Remove emotion from trading decisions by relying on quantitative risk metrics instead of subjective feelings about market direction.",
+     "Peter Brandt: Trading is a game of probabilities where the trader must accept that a majority of trades will be losses, and success comes from the few large winners.",
+     "Peter Brandt: Guard your emotional state and avoid getting caught up in the noise of blinking prices during the trading day."
+    ]
+   },
+   {
+    "theme": "crypto_cycles_halving",
+    "people": 24,
+    "examples": [
+     "Benjamin Cowen: Bitcoin and the broader cryptocurrency market follow predictable multi-year macro cycles dictated by the halving schedule and systemic liquidity.",
+     "Benjamin Cowen: Account for diminishing returns and lengthening cycles in cryptocurrency markets rather than expecting identical previous peaks.",
+     "Benjamin Cowen: Incorporate lengthening cycles and diminishing returns into long-term cryptocurrency valuation and risk assessments.",
+     "Rekt Capital: Bitcoin price action follows a predictable four-phase cycle structured around the quadrennial halving event."
+    ]
+   },
+   {
     "theme": "risk_per_trade",
-    "people": 11,
+    "people": 23,
     "examples": [
      "Benjamin Cowen: Altcoins carry significantly higher risk relative to Bitcoin, especially when measured against their Bitcoin-denominated trading pairs.",
      "Peter Brandt: Limit risk on any single trade to a maximum of one percent of nominal capital.",
@@ -6099,18 +4451,18 @@
     ]
    },
    {
-    "theme": "macro_liquidity",
-    "people": 11,
+    "theme": "cash_is_a_position",
+    "people": 20,
     "examples": [
-     "Raoul Pal: Global central bank liquidity cycles are the primary driver of asset prices and crypto market cycles.",
-     "Raoul Pal: A strong dollar and high interest rates tighten financial conditions and starve risk assets of liquidity, so watch both as leading indicators for markets.",
-     "Raoul Pal: Asset prices like Bitcoin and NASDAQ are heavily driven by global liquidity cycles, showing strong correlation with M2 and central bank balance sheet expansions.",
-     "Arthur Hayes: Crypto bull markets are fundamentally driven by central bank liquidity injections and fiat currency devaluation."
+     "Benjamin Cowen: Holding cash or stablecoins during macro-downtrends or high-risk phases is a valid position that protects capital for subsequent cycle lows.",
+     "Bob Loukas: Maintaining cash reserves in a portfolio allows investors to add exposure during market pullbacks or before trend confirmation.",
+     "Michael Saylor: Avoid holding fiat currency or traditional fixed-income bonds as long-term stores of value because their purchasing power degrades over time.",
+     "Arthur Hayes: Investors should exit risk assets and hold fiat or stablecoins when central banks tighten monetary policy or drain liquidity."
     ]
    },
    {
     "theme": "discipline_follow_rules",
-    "people": 10,
+    "people": 19,
     "examples": [
      "Crypto Banter: Implement a strict daily routine and rule system to prevent emotional overtrading after taking losses.",
      "Subasish (Power of Stocks): Stick to strict money management rules and avoid emotional decision-making when using leverage.",
@@ -6119,28 +4471,68 @@
     ]
    },
    {
-    "theme": "let_winners_run",
-    "people": 7,
+    "theme": "cut_losses_fast",
+    "people": 17,
     "examples": [
-     "Rekt Capital: Bull markets enter an accelerated parabolic upward trend only after successfully breaking out of the post-halving re-accumulation range.",
-     "Subasish (Power of Stocks): Aim for large reward-to-risk ratios (like 1:6 or 1:10) rather than high win rates.",
-     "Matthew Manuel: Trail stop losses up as the trade moves in your favor to secure profits and reduce risk.",
-     "Tone Vays: Holding Bitcoin long-term avoids the risk of missing major bull runs and over-concentrating retirement capital in single assets."
+     "TJR Trades: Place strict stop losses just beyond the recent swing point or fair value gap boundary to limit downside.",
+     "ICT Inner Circle Trader: Stops should be placed logically beyond market structure highs or lows to invalidate the setup immediately if price breaches key levels.",
+     "Peter Brandt: Always place a hard stop-loss order at the point where the technical thesis is invalidated, usually just beyond the pattern's breakout or reversal point.",
+     "Peter Brandt: Cut losing positions quickly and protect winning trades rather than riding them back to the starting point."
     ]
    },
    {
-    "theme": "buy_pullbacks_in_uptrends",
-    "people": 6,
+    "theme": "long_term_holding",
+    "people": 17,
     "examples": [
-     "JadeCap: Enter trades on pullbacks into fair value gaps or order blocks rather than chasing price displacement.",
-     "Rekt Capital: A pre-halving retrace typically occurs a few weeks before the halving, offering a final bargain buying opportunity of roughly 15 to 30 percent downside.",
-     "Rekt Capital: Macro capitulation phases in past cycles acted as pullbacks following ascending triangle breakouts before trend continuation.",
-     "Bob Loukas: Adding exposure near cyclical lows or during transitional periods protects against underinvesting in a bull market."
+     "Bob Loukas: Investors should avoid overtrading during the mid-cycle; the primary risk is being shaken out of a position during volatility before the cycle peak.",
+     "Bob Loukas: A model portfolio hoddle strategy is designed for long-term investors who want exposure without active trading or timing the market.",
+     "Michael Saylor: Hold Bitcoin indefinitely as a permanent corporate reserve asset, never selling regardless of short-term macroeconomic volatility.",
+     "Coin Bureau: Long-term holding through multiple cycles outperforms short-term trading for the vast majority of retail market participants."
+    ]
+   },
+   {
+    "theme": "concentration_vs_diversification",
+    "people": 16,
+    "examples": [
+     "Peter Brandt: Focus capital on a select number of well-defined trades instead of over-diversifying or pyramiding losing positions.",
+     "Michael Saylor: Concentrate 100 percent of treasury capital into a single superior asset rather than diversifying into inferior stores of value like gold or real estate.",
+     "Michael Saylor: Increasing the percentage of assets allocated to Bitcoin correlates with higher long-term wealth accumulation.",
+     "Raoul Pal: Concentrate capital heavily in the strongest secular growth asset, specifically Bitcoin and select major crypto networks."
+    ]
+   },
+   {
+    "theme": "macro_liquidity",
+    "people": 13,
+    "examples": [
+     "Raoul Pal: Global central bank liquidity cycles are the primary driver of asset prices and crypto market cycles.",
+     "Raoul Pal: A strong dollar and high interest rates tighten financial conditions and starve risk assets of liquidity, so watch both as leading indicators for markets.",
+     "Raoul Pal: Asset prices like Bitcoin and NASDAQ are heavily driven by global liquidity cycles, showing strong correlation with M2 and central bank balance sheet expansions.",
+     "Arthur Hayes: Crypto bull markets are fundamentally driven by central bank liquidity injections and fiat currency devaluation."
+    ]
+   },
+   {
+    "theme": "volume_confirmation",
+    "people": 12,
+    "examples": [
+     "Guy (Coin Bureau): Favor cryptocurrencies that are native coins of major layer-1 networks or have organic demand drivers like fee generation, rather than tokens without fees.",
+     "ETM FX: Higher volume moves price faster, requiring lower operating timeframes to spot clear swing structures.",
+     "Brad Goh (The Trading Geek): Trade assets with high volume and liquidity to avoid slippage and execution issues.",
+     "Financial Wisdom: A breakout should be accompanied by increased volume during the breakout week."
+    ]
+   },
+   {
+    "theme": "backtest_and_edge",
+    "people": 11,
+    "examples": [
+     "Discover Crypto: Use linear regression models across historical cycle low-to-high periods to test alternative cycle timing hypotheses.",
+     "Scott Melker: Start trading with very small amounts to prove competence and emotional control before scaling up capital.",
+     "Dollar Cost Averaging Advocates: Lump sum investing statistically outperforms dollar cost averaging in rising markets due to immediate capital exposure.",
+     "TradingView: Systematic strategies must be rigorously backtested across historical market data to verify edge before committing real capital."
     ]
    },
    {
     "theme": "position_sizing",
-    "people": 6,
+    "people": 10,
     "examples": [
      "Benjamin Cowen: Dynamically scale position sizes and dollar-cost average based on risk bands instead of making lump-sum emotional trades.",
      "Peter Brandt: Never risk more than 1% to 2% of total account equity on any single trade to ensure survival through drawdowns.",
@@ -6953,27 +5345,27 @@
    }
   ],
   "postMortem": {
-   "builtAt": "2026-12-03T00:21:14Z",
-   "trades": 46,
+   "builtAt": "2026-12-03T11:47:45Z",
+   "trades": 48,
    "alternatives": {
-    "actual": -6943,
-    "stop_8pct": 23935,
-    "atr_2x": 26227,
-    "hold_10_days": 31107,
+    "actual": -5869,
+    "stop_8pct": 22772,
+    "atr_2x": 24044,
+    "hold_10_days": 28633,
     "trend_filter_only": 0
    },
    "filters": {
     "both: no": {
-     "trades": 46,
-     "pnl": -6943
+     "trades": 48,
+     "pnl": -5869
     },
     "market (SPY) above its 50-day: no": {
-     "trades": 46,
-     "pnl": -6943
+     "trades": 48,
+     "pnl": -5869
     },
     "stock above its 50-day: no": {
-     "trades": 41,
-     "pnl": -6378
+     "trades": 43,
+     "pnl": -5304
     },
     "stock above its 50-day: yes": {
      "trades": 5,
@@ -6981,6 +5373,18 @@
     }
    },
    "rows": [
+    {
+     "symbol": "SNOW",
+     "date": "2026-12-02",
+     "pnl": 746,
+     "stop8": 71,
+     "atr2": 71,
+     "hold10": 71,
+     "stockUptrend": false,
+     "marketUptrend": false,
+     "moveBeforeBuyPct": -1.14,
+     "exit": "bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex"
+    },
     {
      "symbol": "TSLA",
      "date": "2026-11-30",
@@ -7040,6 +5444,18 @@
      "marketUptrend": false,
      "moveBeforeBuyPct": -0.01,
      "exit": "bad news: Amazon shares slip after announcing a $13 billion convertible senior notes offer"
+    },
+    {
+     "symbol": "SHOP",
+     "date": "2026-11-30",
+     "pnl": 328,
+     "stop8": 327,
+     "atr2": 327,
+     "hold10": 327,
+     "stockUptrend": false,
+     "marketUptrend": false,
+     "moveBeforeBuyPct": -0.23,
+     "exit": "bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex"
     },
     {
      "symbol": "CVX",
@@ -7105,9 +5521,9 @@
      "symbol": "BTC/USD",
      "date": "2026-11-26",
      "pnl": -136,
-     "stop8": -327,
-     "atr2": -327,
-     "hold10": -327,
+     "stop8": -882,
+     "atr2": -1279,
+     "hold10": -1458,
      "stockUptrend": false,
      "marketUptrend": null,
      "moveBeforeBuyPct": 0.61,
@@ -7117,9 +5533,9 @@
      "symbol": "BTC/USD",
      "date": "2026-11-26",
      "pnl": 50,
-     "stop8": -261,
-     "atr2": -261,
-     "hold10": -261,
+     "stop8": -883,
+     "atr2": -1288,
+     "hold10": -1400,
      "stockUptrend": false,
      "marketUptrend": null,
      "moveBeforeBuyPct": -0.5,
@@ -7129,9 +5545,9 @@
      "symbol": "LINK/USD",
      "date": "2026-11-26",
      "pnl": -39,
-     "stop8": -585,
-     "atr2": -585,
-     "hold10": -585,
+     "stop8": -969,
+     "atr2": -1188,
+     "hold10": -1188,
      "stockUptrend": false,
      "marketUptrend": null,
      "moveBeforeBuyPct": 0.45,
@@ -7537,26 +5953,26 @@
    "note": "Daily prices after the buy day; the buy day's own path is unknown, so this is an estimate."
   },
   "log": [
-   "12-03 00:21 Replayed the bot's 46 trades",
-   "12-02 22:51 Read written: psychology emotions trading evidence, 0 lessons",
-   "12-02 22:50 Found 5 sources on psychology emotions trading evidence",
-   "12-02 22:50 Read written: cash is a position trading evidence, 3 lessons",
-   "12-02 22:50 Found 5 sources on cash is a position trading evidence",
-   "12-02 22:50 Read written: macro liquidity trading evidence, 3 lessons",
-   "12-02 22:50 Found 5 sources on macro liquidity trading evidence",
-   "12-02 22:50 Found 3 sources on market regime filter trading evidence",
-   "12-02 22:50 Read written: crypto cycles halving trading evidence, 3 lessons",
-   "12-02 22:50 Found 5 sources on crypto cycles halving trading evidence",
-   "12-02 22:50 Read written: patience wait for setup trading evidence, 4 lessons",
-   "12-02 22:49 Found 4 sources on patience wait for setup trading evidence",
-   "12-02 22:49 Read written: Rekt Capital, 4 lessons",
-   "12-02 22:49 Found 5 sources on Rekt Capital",
-   "12-02 22:49 Read written: Bitcoin Risk Metric, 3 lessons",
-   "12-02 22:49 Found 4 sources on Bitcoin Risk Metric",
-   "12-02 22:49 Read written: Logarithmic Regression, 2 lessons",
-   "12-02 22:49 Found 5 sources on Logarithmic Regression",
-   "12-02 22:49 Read written: Inner Circle Trader, 3 lessons",
-   "12-02 22:49 Found 3 sources on Inner Circle Trader"
+   "12-03 11:47 Replayed the bot's 48 trades",
+   "12-03 11:47 Lab running with 6 Gemini key(s) until 2026-12-09T22:11 UTC",
+   "12-03 08:56 Video watching has no quota on the lab keys today: videos wait for tomorrow, reading the rest",
+   "12-03 08:56 Read video: Richard W Schabacker Trading Mind Part 1, 4 lessons",
+   "12-03 08:56 Read video: How to Read BITCOIN Price Charts For Beginners!! Price Action Explaine, 8 lessons",
+   "12-03 08:55 Read video: The Book That Started It All — Schabacker's Technical Analysis and Sto, 4 lessons",
+   "12-03 08:54 Read video: MUST-KNOW Top 6 Crypto Trading Terms (Explained in 3 minutes), 2 lessons",
+   "12-03 08:54 Read video: How to Read Volume: The Half of Chart Analysis Almost Nobody Teaches (, 6 lessons",
+   "12-03 08:54 Read video: HOW TO USE COINGECKO! INSIGHTS!!, 1 lessons",
+   "12-03 08:54 Read video: \"The Bible of Technical Analysis? 📊 | Review of Edwards & Magee Classi, 5 lessons",
+   "12-03 08:53 Read video: [Review] Technical Analysis of Stock Trends (Robert D. Edwards) Summar, 3 lessons",
+   "12-03 08:53 Read video: SUPER EASY 1 Minute Scalping Strategy for Crypto Forex High Win Rate S, 4 lessons",
+   "12-03 08:53 Read video: Summary review of \"Technical Analysis of Stock Trends\" by Robert Edwar, 4 lessons",
+   "12-03 08:52 Read video: The BEST 5 Minute Scalping Strategy Ever (Simple and Proven), 3 lessons",
+   "12-03 08:52 Read video: Classical Charting Explained: What a Chart Actually Records (Edwards &, 2 lessons",
+   "12-03 08:52 Read video: This NEW TradingView Indicator Pinpoints EXACT BUY & SELL Levels (LATE, 5 lessons",
+   "12-03 08:51 Read video: Technical Analysis of Stock Trends by Edwards and, 4 lessons",
+   "12-03 08:50 Read video: A Complete TradingView Tutorial in 30 Minutes... From Setup to Executi, 0 lessons",
+   "12-03 08:50 Read video: 50-Minute Ethereum Trade Breakdown | Live Chart Analysis & Risk Manage, 4 lessons",
+   "12-03 08:49 Read video: How To Use TradingView For Beginners [Full 2026 Tutorial], 4 lessons"
   ],
   "reportUrl": null
  },
@@ -7605,14 +6021,14 @@
     "taSummary": ""
    },
    "stopOrderId": "92bd0d3d-55ce-45d2-af39-28347da4ce01",
-   "lastPrice": 49.91,
-   "unrealizedPct": 1.3
+   "lastPrice": 49.85,
+   "unrealizedPct": 1.18
   },
   {
    "id": "ahq-SNOW-20261202144145",
    "symbol": "SNOW",
    "asset": "stock",
-   "status": "open",
+   "status": "closed",
    "entryOrderId": "745aef58-865f-4179-bac8-d44c441d566f",
    "qty": 28,
    "cost": 8307.74,
@@ -7646,8 +6062,14 @@
     "taSummary": ""
    },
    "stopOrderId": "97e26764-8ed2-410e-a632-599b2e179ca6",
-   "lastPrice": 320.6794,
-   "unrealizedPct": 8.11
+   "lastPrice": 323.65,
+   "unrealizedPct": 9.11,
+   "closing": "bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex",
+   "closedAt": "2026-12-03T05:18:23Z",
+   "exitPrice": 323.27,
+   "exitReason": "bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex",
+   "pnl": 746.15,
+   "pnlPct": 8.98
   },
   {
    "id": "ahq-CVX-20261201151519",
@@ -7762,8 +6184,8 @@
     "taSummary": ""
    },
    "stopOrderId": "f287be52-44ee-4cdb-bc77-e18c82193094",
-   "lastPrice": 216.45,
-   "unrealizedPct": 1.18
+   "lastPrice": 213.81,
+   "unrealizedPct": -0.05
   },
   {
    "id": "ahq-OXY-20261201144324",
@@ -7864,8 +6286,8 @@
     "taSummary": ""
    },
    "stopOrderId": "2d73a238-2f13-43ac-9b26-d51bda108366",
-   "lastPrice": 56.22,
-   "unrealizedPct": -0.05
+   "lastPrice": 55.59,
+   "unrealizedPct": -1.17
   },
   {
    "id": "ahq-TSLA-20261130190014",
@@ -8115,8 +6537,8 @@
     "taSummary": ""
    },
    "stopOrderId": "9af718a6-3d7e-4321-bf34-6db69c0c44c2",
-   "lastPrice": 182.25,
-   "unrealizedPct": 6.28
+   "lastPrice": 180.93,
+   "unrealizedPct": 5.51
   },
   {
    "id": "ahq-AMZN-20261130154540",
@@ -8169,7 +6591,7 @@
    "id": "ahq-SHOP-20261130154540",
    "symbol": "SHOP",
    "asset": "stock",
-   "status": "open",
+   "status": "closed",
    "entryOrderId": "b0884fde-7b7b-4314-88f1-a672e452c769",
    "qty": 45,
    "cost": 6084.0,
@@ -8203,8 +6625,14 @@
     "taSummary": ""
    },
    "stopOrderId": "eb27cb5d-e94f-4bc3-a5fa-d3b247e4b41f",
-   "lastPrice": 141.5,
-   "unrealizedPct": 4.58
+   "lastPrice": 143.5,
+   "unrealizedPct": 6.06,
+   "closing": "bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex",
+   "closedAt": "2026-12-03T05:18:25Z",
+   "exitPrice": 142.58,
+   "exitReason": "bad news: Growing conviction that the Federal Reserve will raise interest rates at the nex",
+   "pnl": 327.6,
+   "pnlPct": 5.38
   },
   {
    "id": "ahq-CVX-20261130154035",
@@ -8308,8 +6736,8 @@
     "publishers": [],
     "tradingAgents": "not used (core)"
    },
-   "lastPrice": 55.4,
-   "unrealizedPct": 0.8
+   "lastPrice": 55.23,
+   "unrealizedPct": 0.49
   },
   {
    "id": "ahq-XOM-20261127144557",
@@ -10933,111 +9361,6 @@
  ],
  "equity": [
   {
-   "t": "2026-11-24T11:10:00Z",
-   "equity": 93954.95,
-   "spy": 723.44
-  },
-  {
-   "t": "2026-11-24T11:40:49Z",
-   "equity": 93886.29,
-   "spy": 723.44
-  },
-  {
-   "t": "2026-11-24T12:13:31Z",
-   "equity": 94086.76,
-   "spy": 723.44
-  },
-  {
-   "t": "2026-11-24T12:45:38Z",
-   "equity": 94008.36,
-   "spy": 723.44
-  },
-  {
-   "t": "2026-11-24T13:22:37Z",
-   "equity": 93249.04,
-   "spy": 713.31
-  },
-  {
-   "t": "2026-11-24T13:54:27Z",
-   "equity": 93678.41,
-   "spy": 713.21
-  },
-  {
-   "t": "2026-11-24T14:28:22Z",
-   "equity": 93756.74,
-   "spy": 714.65
-  },
-  {
-   "t": "2026-11-24T14:59:13Z",
-   "equity": 93785.05,
-   "spy": 719.48
-  },
-  {
-   "t": "2026-11-24T15:32:19Z",
-   "equity": 93381.25,
-   "spy": 716.2
-  },
-  {
-   "t": "2026-11-24T16:03:27Z",
-   "equity": 93190.98,
-   "spy": 713.67
-  },
-  {
-   "t": "2026-11-24T16:35:40Z",
-   "equity": 93186.24,
-   "spy": 714.315
-  },
-  {
-   "t": "2026-11-24T17:06:06Z",
-   "equity": 93014.39,
-   "spy": 716.17
-  },
-  {
-   "t": "2026-11-24T17:38:06Z",
-   "equity": 93419.54,
-   "spy": 719.25
-  },
-  {
-   "t": "2026-11-24T18:09:03Z",
-   "equity": 93514.31,
-   "spy": 718.44
-  },
-  {
-   "t": "2026-11-24T18:41:34Z",
-   "equity": 93595.71,
-   "spy": 719.12
-  },
-  {
-   "t": "2026-11-24T19:14:24Z",
-   "equity": 93450.07,
-   "spy": 718.105
-  },
-  {
-   "t": "2026-11-24T19:46:01Z",
-   "equity": 93304.48,
-   "spy": 717.78
-  },
-  {
-   "t": "2026-11-24T20:18:03Z",
-   "equity": 93016.64,
-   "spy": 716.87
-  },
-  {
-   "t": "2026-11-24T20:48:13Z",
-   "equity": 93013.89,
-   "spy": 717.445
-  },
-  {
-   "t": "2026-11-24T21:18:49Z",
-   "equity": 93058.54,
-   "spy": 717.59
-  },
-  {
-   "t": "2026-11-24T21:50:43Z",
-   "equity": 93131.4,
-   "spy": 717.59
-  },
-  {
    "t": "2026-11-24T22:21:11Z",
    "equity": 93432.08,
    "spy": 717.59
@@ -12931,6 +11254,111 @@
    "t": "2026-12-03T01:00:00Z",
    "equity": 95405.66,
    "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T01:30:54Z",
+   "equity": 95477.41,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T02:01:18Z",
+   "equity": 95675.2,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T02:31:29Z",
+   "equity": 95662.7,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T03:01:48Z",
+   "equity": 95662.68,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T03:32:01Z",
+   "equity": 95660.65,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T04:02:25Z",
+   "equity": 95742.79,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T04:32:45Z",
+   "equity": 95717.79,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T05:03:06Z",
+   "equity": 95746.29,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T05:33:36Z",
+   "equity": 95731.89,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T06:03:57Z",
+   "equity": 95656.82,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T06:34:24Z",
+   "equity": 95722.17,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T07:05:23Z",
+   "equity": 95721.95,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T07:36:09Z",
+   "equity": 95630.08,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T08:08:25Z",
+   "equity": 95676.86,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T08:39:20Z",
+   "equity": 95717.47,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T09:09:48Z",
+   "equity": 95573.6,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T09:40:23Z",
+   "equity": 95429.07,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T10:10:54Z",
+   "equity": 95410.32,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T10:43:00Z",
+   "equity": 95201.2,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T11:13:38Z",
+   "equity": 95123.92,
+   "spy": 738.11
+  },
+  {
+   "t": "2026-12-03T11:44:09Z",
+   "equity": 94923.52,
+   "spy": 738.11
   }
  ],
  "watch": [],
@@ -12942,683 +11370,728 @@
  },
  "events": [
   {
-   "summary": "Middle East conflict intensifies with missile attacks near Riyadh and ongoing shipping disruptions in the Strait of Hormuz.",
-   "category": "war_escalation",
-   "firstSeen": "2026-12-02T22:03:38Z",
-   "publishers": [
-    "Anadolu Ajansı",
-    "Arab News",
-    "AsiaOne.com",
-    "Bloomberg.com",
-    "Blueprint Newspapers",
-    "Business Recorder",
-    "Crypto Briefing",
-    "Daily Times",
-    "Daily Voice Of Asia",
-    "FXEmpire",
-    "IraqiNews",
-    "JournalArta",
-    "KLSE Screener",
-    "Mediaite",
-    "Metrobank Wealth Insights",
-    "Nation Thailand",
-    "National Security Journal",
-    "Proactive financial news",
-    "Punch Newspapers",
-    "Rutland Herald",
-    "Social News XYZ",
-    "SuaraGarut.ID",
-    "TelegraphHerald.com",
-    "The Business Times",
-    "The Star",
-    "Times of Islamabad",
-    "Vietnam.vn",
-    "WV News",
-    "https://houseofsaud.com/",
-    "www.marketscreener.com"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.75,
-     "why": "Middle East conflict escalation and supply disruption fears support oil prices."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Escalating conflict in the Strait of Hormuz threatens global oil supply."
-    },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Escalating conflict in the Strait of Hormuz threatens global oil supply."
-    },
-    "SLB": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "Oilfield services benefit from increased supply security and production focus."
-    }
-   },
-   "sources": [
-    {
-     "id": "4c74bc0751b085bf",
-     "publisher": "https://houseofsaud.com/",
-     "kind": "news",
-     "title": "Iran Threatens Gulf Oil Terminals So Strait Of Hormuz Won’t Matter",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9DaExna1Q0QU1jNkhpanpqSHF0ZVVUTEVuSWRLaHptZjVCQk1HcmhYM2FXZm5FNXJLVU4yQk1iWjNmQzc1M05adGVtRE8zaVpLYkhLeGpPZFBnV3UzelRUMlNQd3RlYWRyYTJzczAzT2E1aFkzWjZuNzJmYWJtZw?oc=5",
-     "time": "2026-12-02T22:03:38Z"
-    },
-    {
-     "id": "8291b2d54a363923",
-     "publisher": "Crypto Briefing",
-     "kind": "news",
-     "title": "Middle East tensions push Brent crude near $95, WTI nears $87 amid tanker attacks",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaEMzQVhVWHI4QU1BYWlsWkVtSFRTeFdxZEVQUG9PYWFBSFZqSEhpNGdkM1NLRzlWY3hybGRkUVRhamJIMDlGV3dpTHRJU1lBSkw0YU9LTnhuRFN0UjhPNmRacUMxYU9oNVBOcnRINnFfaTFaQmp6eG9xQ2NjR01ZT2YwZjZyVjJqLVlyd1dyUHdydjA1bFY4OVRzUWJwbnlpNUF0QzNoNFY1UQ?oc=5",
-     "time": "2026-12-02T22:24:46Z"
-    },
-    {
-     "id": "ca73d5c9bd946b2a",
-     "publisher": "Blueprint Newspapers",
-     "kind": "news",
-     "title": "Oil prices edge higher as Iran resumes attacks on ships",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPOXFVLTU5dDUtbzNYWkNXX3o2d21zQ0t4c1BfQ01zaEdlS0gwZG5IZ1dreFNoSEZvMnpCUWVMdjhxVUI0MW1WY0dnaWJ4WVl1RjU1d0RRY2FOSGZHLUk2c0d4d1BWUmZiQkthWkVIU1BLbFdXMmQ4dUJXVm91Ty1MX0ZBSQ?oc=5",
-     "time": "2026-12-02T22:12:43Z"
-    },
-    {
-     "id": "c2a9fa016bd4ae93",
-     "publisher": "The Business Times",
-     "kind": "news",
-     "title": "Oil extends rally as mounting attacks on Gulf shipping raise supply concerns",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNd3h6c3FmcGxFNkYwX09QNnFiLUVsTk1zai1kaWFHVUdpT1oxWjlhdERCaXVEaXBVaUJycHZpRkN1anNsUzBWRTVkYjBSQ2szdktZT3M3VXdHaUp3eVE3SXRZNXVIbzhNMm9FdmpidVNtZDl4NzlZdGJyV2t5Uk1GckNZQk03LWRadE92UGVLS1pnV2ZjT3h3dVFVNE1OWUZORkE5MkpwdTE5c2ZpN1lTLXh0Mk1jOWMzcHZYMU5KYjloNTJUblJKejVSSGhvdFVPQjFLb0ZKVQ?oc=5",
-     "time": "2026-12-02T22:09:00Z"
-    },
-    {
-     "id": "a74fcd484315c520",
-     "publisher": "FXEmpire",
-     "kind": "news",
-     "title": "Natural Gas, WTI Oil, Brent Oil Forecasts – Oil Markets Test New Highs As Rebound Continues",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNemlPa3YwaG15V0phekRZSm1uaEhHanpnUkJJR1JQZk9hVmw1al9DMUVzLThPaXJDbDJLTDVPZW54a25MaWZUU0VfX3h0WnF0VjNqb1RZYnNjTjc1RldJTEVHRUxvZG0xRFlIWjhlMlZyamdNMHpZYzh0TXRLYWk3eWg1NzNfb1U5RmlqMWoyMGFKVFNlYTVxYm9LcG9ORnVwY0JlQzZKbWd6Y1hMYmY0c2x6amg0b25jdkdVa0h1bzBHNjZ2NUNjM0plMmRwaVJxWWRMRA?oc=5",
-     "time": "2026-12-02T22:38:29Z"
-    }
-   ]
-  },
-  {
-   "summary": "Tesla has reportedly scrapped its AI4.5 chip due to memory bandwidth issues.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-12-03T00:40:00Z",
-   "publishers": [
-    "Reuters"
-   ],
-   "assets": {
-    "TSLA": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Technical setbacks in proprietary chip development may delay AI roadmap."
-    }
-   },
-   "sources": [
-    {
-     "id": "8e93acf690f90331",
-     "publisher": "Reuters",
-     "kind": "news",
-     "title": "Tesla scraps AI4.5 chip over memory bandwidth issues, The Information reports",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTmU4aWk3VnMyQVBwYW9wQ1RMd28zaWtSYjZ4U0ZQVHFvV2pxclNRQUVQNEV6clc2cGM1a0lWQXhZZVhMQmR5OEtKMnBwdDlUWHM0elpYdlRHNzk1WDJwWVRVWHRpSlZjTURBRmtUYXBnb2c3THc1ZUdFZVdxNzVvdjFGRDlJTDFnV3BxT2h4WkttcFNsT3hqaHJ2dGJQTEQ4Uk9ya1dCYjI5OHZSSzdZY213MDBzVTVfNWhqMGRCd3lKdVVvbGdlRVRxdXhGTkx2OG9R?oc=5",
-     "time": "2026-12-03T00:40:00Z"
-    }
-   ]
-  },
-  {
-   "summary": "Snowflake reported strong Q3 results with 45% product revenue growth and raised full-year guidance.",
+   "summary": "Snowflake shares jump after a strong earnings beat and a major forecast boost driven by robust AI demand.",
    "category": "earnings_beat",
-   "firstSeen": "2026-12-02T21:09:09Z",
+   "firstSeen": "2026-12-03T05:44:18Z",
    "publishers": [
-    "Barron's",
-    "CNBC",
-    "GuruFocus",
-    "Investing.com",
-    "Investor's Business Daily",
-    "KuCoin",
-    "Reddit",
+    "The Economic Times",
     "TradingView",
-    "WSJ",
-    "Yahoo Finance",
-    "www.tokenpost.com"
+    "Yahoo Finance"
    ],
    "assets": {
     "SNOW": {
      "direction": "up",
-     "confidence": 0.9,
-     "why": "Snowflake beat revenue estimates and raised its full-year guidance alongside an expanded Microsoft Azure partnership."
-    },
-    "MSFT": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Named partner in Snowflake's expanded cloud deal."
+     "confidence": 0.85,
+     "why": "Strong earnings beat, high revenue growth, and raised full-year guidance."
     }
    },
    "sources": [
     {
-     "id": "de4ee2aad8578aa0",
-     "publisher": "Investing.com",
+     "id": "22796a466f88e97c",
+     "publisher": "The Economic Times",
      "kind": "news",
-     "title": "Snowflake surges 8% on strong revenue beat, raised guidance",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMWZJcXF4eW9ERWtmamxDVHI1VHRqbkMyeEZNQnA3QWdDSXFHUFVVWW5GNEM0a050Q2Rqbm9uazFVS0V5SkdpeWtZV2cwV0hhcDgwU3VxWTIzRHlZRU85ZFRCNl9WTWJWbjJhX2gzY0xoRHZqQlZBLVE5eWFUbHdBWjhpV1h5SEx0bmlOZ1E1MXhJcGlBTXk1UnJzMENBT2VWdUZ1NWw3S1htTzl2TVljTjVXUlk?oc=5",
-     "time": "2026-12-02T21:17:41Z"
+     "title": "Snowflake stock jumps 8% after Q3 revenue beat: 8 key things to know",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQSXFXOVhZZ2NrV1JFSm9ieWtMNGRLM0ktRGVkV0wzTTgyc3k4WjBnbE1VSnh3cHNYTjdkcWZSRDFFNV9ibndRTW5RNGR3TEtBSnpYblF1SzZIYnJSV2l6VWtCZFYxbERLMmZzMXUzZVhfbWF2M2NUalotcUNsYnhXTkR1eG9GRVhTaUkwbEtrRV9PNkwxME5mVkxJMVFYN2loSHJSNmltZDUxTjdpQThXSVF2c0JSZVF1LTdYUER1YlRrOEhDa05mMUJtYjlQQVhLU2d4VlE2WFM?oc=5",
+     "time": "2026-12-03T05:44:18Z"
     },
     {
-     "id": "5d1b490a68da7d2f",
-     "publisher": "TradingView",
-     "kind": "news",
-     "title": "SNOW: Product revenue growth accelerated to 45% as FY27 guidance rose",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPMWwzZHdEN3ZVWFFmLU1lem9vUzR5eXFhdkdaX3RmTDRWcm9IcmFIdGtXQkprUmxGdGV5THBWUXk3WWtaZlc1WTJBYkNkODRXREpjaWdsTWNNQXpyVV9VNXljcEdPQmgzUkNHUjZadWVDM1B5Tk5tWHpVeEVuZUdERF9EaFFKM1JYUEN6OFBuLXZxR3NpanJDMGZNUzZPUmJOaGd2SEZwRW9tWnVJWnhwTW16dlNTUGdqT3dDNDF1LXpnczdmSWtoUUF3Ty1UUUw0OUtFM2c4a0ZVR0xpcDl2ZlIyU0w?oc=5",
-     "time": "2026-12-02T21:09:09Z"
-    },
-    {
-     "id": "6e9378fa6fe4663f",
-     "publisher": "Investor's Business Daily",
-     "kind": "news",
-     "title": "Snowflake Posts Earnings Miss While Guidance Tops Views",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQmZtMUtYa3VmM1JFaEQ1bDNIUF9XaXloZFVVcE82OGtpWHpqZlM5aXpQQ2pKZ19EeFNMMGxiSGJCX2VBd3Uwd3JKLWtHbkExTWNuNmxXNmU4ejBjUUg1OFozeVJ5a3oyQ01xZ1htU3ROb3BLNmczSXJVUmtlU3VjcnNWa19MUQ?oc=5",
-     "time": "2026-12-02T21:40:00Z"
-    },
-    {
-     "id": "5861ed4ee6181bf8",
-     "publisher": "CNBC",
-     "kind": "news",
-     "title": "Snowflake pops 10% on Q3 revenue beat, strong forecast",
-     "url": "https://www.cnbc.com/2026/12/02/snowflake-snow-q3-earnings-report-2027.html",
-     "time": "2026-12-02T21:37:38Z"
-    },
-    {
-     "id": "a8a1b9daa1862c69",
-     "publisher": "WSJ",
-     "kind": "news",
-     "title": "Snowflake Raises Full-Year View as AI Demand Boosts Revenue",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVmU0Z3FLcXpYc0RmQ2t2Q2lLZTEwZ2F6Ukk1VmlpX3l6U2VEQm9yejNHQXBVMVB2OXBBWUI2X3lEYmd0dmFtTzBRQlBfTEM0aDZQSjBlZU1IUlJ2bVZsel9hZEtkbl9ud1Ztb2hzNEc2d3R2aVBpYmkwaGRDbDNGMU1TZUU4bGctb1UtU2R3VnBWUnpOd1BDdjVlSEoxVW0yZGIwZlp6bm4yQQ?oc=5",
-     "time": "2026-12-02T21:33:00Z"
-    }
-   ]
-  },
-  {
-   "summary": "Salesforce shares fell after issuing a weaker-than-expected fourth-quarter revenue and profit forecast.",
-   "category": "earnings_miss",
-   "firstSeen": "2026-12-02T22:02:40Z",
-   "publishers": [
-    "Beinsure",
-    "BigGo Finance",
-    "CNBC",
-    "Crypto Briefing",
-    "Financial-News.co.uk",
-    "Investing.com",
-    "Mugglehead Investment Magazine",
-    "Reddit",
-    "Reuters",
-    "The Tech Buzz",
-    "TradingView",
-    "Yahoo Finance",
-    "fiscal.ai",
-    "scanx.trade"
-   ],
-   "assets": {
-    "CRM": {
-     "direction": "down",
-     "confidence": 0.9,
-     "why": "Weak Q4 guidance and cooling growth metrics."
-    }
-   },
-   "sources": [
-    {
-     "id": "5ec26c3ac07ce6c0",
+     "id": "e5458f6a33aad5d7",
      "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "Salesforce Stock Slides After Hours on Weak Fourth-Quarter Forecast",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-stock-slides-hours-weak-220240885.html?.tsrc=rss",
-     "time": "2026-12-02T22:02:40Z"
+     "title": "Snowflake Shares Jump After Earnings Beat and Major Forecast Boost",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/snowflake-shares-jump-earnings-beat-111906043.html?.tsrc=rss",
+     "time": "2026-12-03T11:19:06Z"
     },
     {
-     "id": "25eb8bf5b0c6787c",
-     "publisher": "Mugglehead Investment Magazine",
+     "id": "a6b6e13cc7f11de6",
+     "publisher": "TradingView",
      "kind": "news",
-     "title": "Salesforce (CRM) lifts revenue guidance midpoint by US$75M",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNb0FvY1RQSlpGa3ZtWS02NmREQVNhS05kMTNWa3dSYWpJNEI5WUg0d3NGWE9TMGRpYmQyQmFCRFItSkc5dm9mZVBqcEtlZm9WMWNnSXcwMmR1YjNPVkM5YVQwdDhHeS1mTEM4OElSZ2ZQR2ppdkVyUU41cS10RHd1WkpGUQ?oc=5",
-     "time": "2026-12-02T22:34:06Z"
-    },
-    {
-     "id": "1e1a4289e168e15d",
-     "publisher": "Crypto Briefing",
-     "kind": "news",
-     "title": "Salesforce shares plunge nearly 10% after earnings as guidance disappoints",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0wbWRyQk9CZlZlMHJpLUlmT0Y2U19UWkhnbWJNd3hzNk0zT0pZbVNJeVNBNk1CdC1VUWV6UXhYb3U5R2djNHAtM193SXF0LWxTdFlrVGljRmpMd3BfWVA1RUFUa0h0ZXQya2QxbS1KR2J4bjkyczA3OGdhRQ?oc=5",
-     "time": "2026-12-02T22:27:13Z"
-    },
-    {
-     "id": "0a61eaa3ee33eeb1",
-     "publisher": "scanx.trade",
-     "kind": "news",
-     "title": "Salesforce Q4 Guidance: Revenue $12.140B-$12.290B vs Est",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYjBEVlJrMFZoT2NNWUp1bUNKZkRQYmlhUUxoa2tqVnhHVFY5ckUyUEdtS1VOS3RYa2ZhYVJPWXRRUTBULU0yUEdJcGJqcUxoLVpUX3BFVWJnd1l5d3MxMW5yZ1NjVEh3azN4cTU1dFRGam5nMTVpaS0zNHBsVFRtalQ5Qi1MdXVJalJ5bnRJbUw1QTBsVnFnb3FPNFVScGJuT1lBYkcwSmxpTllvNkpF?oc=5",
-     "time": "2026-12-02T22:18:23Z"
-    },
-    {
-     "id": "86a9e812ce1982a5",
-     "publisher": "scanx.trade",
-     "kind": "news",
-     "title": "Salesforce raises FY27 GAAP EPS guidance to $10.63-$10.65",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTHlFUDhkN1JQWGVSdFoxd1NVdGF5ZC13UVZNR0VUaVRGT0dLaFl0aDZFMnpFSUtUYl90V3VQeGc0YTJXeVcyVVZ0R3J0TEZ6UXRFNXc1amNlbE5PemlUZVVwZURrTUhFSFhZRk5XRkRpdlA0ZEN6dUdXdHVZZ3BjZVVvVW9FVlpFcmszYzV1eTdHd3NnVG0ySHJQcUtuMU9xeDFTZllOdjhSQ1JGR0E?oc=5",
-     "time": "2026-12-02T22:18:23Z"
+     "title": "Snowflake Shares Jump After Earnings Beat and Major Forecast Boost",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQUDU0dUVzLWNZVDg1ZUFfb095emNqMXFlaElwRHQ1UDdsdTN4Zmt6R3FuaUVjTE5pYUwwdl96M1NyMks2LWFhWlU4MTJ2YUdfRFMzTlVFYzhPdEhudkljdnpNdjFmN3o0WFhNZ2pUOTRkaGw2eG95d3Z3TlJUVUl2UldWZE1ncWxMUVc4VUtkc3hqUjJYaEdmUEFBSXhWRjNpbnRIRE9hRktMQzFBaXUyc1FKdFVUUG91Tm1mRFRiSHNGUm5r?oc=5",
+     "time": "2026-12-03T11:19:06Z"
     }
    ]
   },
   {
-   "summary": "Bitcoin remains under pressure as ETF outflows persist and Treasury yields breach 5%.",
+   "summary": "Bitcoin suffers a massive price crash amid persistent negative sentiment and quantum computing risk concerns.",
    "category": "crypto_negative",
-   "firstSeen": "2026-12-03T00:06:28Z",
+   "firstSeen": "2026-12-03T08:30:33Z",
    "publishers": [
+    "Anadolu Ajansı",
+    "Around Prague",
+    "BigGo Finance",
+    "Bitbo",
+    "Bitcoin Foundation",
+    "Bitcoin News",
+    "CNBC",
+    "Coinpaper",
+    "Cointribune",
+    "Crypto Briefing",
+    "Crypto News",
+    "CryptoPotato",
+    "CryptoRank",
+    "Daily Forex",
+    "Demokratis.co.id",
+    "FXLeaders",
+    "FXStreet",
+    "Finbold",
+    "Hindustan Times",
+    "Investing.com",
+    "Moneycontrol.com",
     "Moomoo",
-    "디지털투데이"
+    "NDTV Profit",
+    "Pakistan Connect",
+    "Peradaban.id",
+    "Pluang",
+    "Quantum Zeitgeist",
+    "SSBCrack",
+    "SuaraGarut.ID",
+    "TRT World",
+    "The Crypto Times",
+    "TipRanks",
+    "Traders Union",
+    "XTB.com",
+    "Yahoo Finance",
+    "bloomingbit",
+    "bsinews.id",
+    "cwibc.co.id",
+    "www.tmgm.com"
    ],
    "assets": {
     "BTC/USD": {
      "direction": "down",
-     "confidence": 0.75,
-     "why": "Persistent ETF outflows and rising Treasury yields are pressuring crypto assets."
+     "confidence": 0.85,
+     "why": "Severe sell-off and liquidations wiping out billions."
+    },
+    "ETH/USD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Persistent outflows from Ether ETFs and broader crypto market weakness."
+    },
+    "XRP/USD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "ETF outflows and withdrawal of support for protocol upgrades."
     }
    },
    "sources": [
     {
-     "id": "dca1888cd8aa0052",
-     "publisher": "디지털투데이",
+     "id": "d0140711432350d0",
+     "publisher": "Anadolu Ajansı",
      "kind": "news",
-     "title": "Weak bitcoin demand may drag price to $50,000, CryptoQuant says",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWWhXR292S1pvVnhfZ3VVdkRNUEEwZVY4RTNFSnI5YUV2MFVNaHVWSFdaMDBQMzVWSXdPZXRZcE5NbzQ0a3ExQlMtU3VReXBpaHI3N3BiclNDblJjc3l5c0tjdWV4ZTRhcEo4WVBhMFBpNmxRalNTZ05ZSlNZZldOOUtjM042Vk50LWZXcHpmeUhZVzNrT3BUbDJB?oc=5",
-     "time": "2026-12-03T00:06:28Z"
+     "title": "Bitcoin falls more than 6% as quantum security concerns weigh on crypto",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNW8zLWFrUWN3N3JNa3BGWl9QQ0hhLXVmc1R2TEdlZnFjd3ZZRThwTjJPRV9MbTJfcEttazg0aG1pTk9HVnQ4TVA5T0tjTWJmSVhVd005RWVidkpjSmFRZGlaRWJrek1JLXlWVXRLZ3ZKa1J2MDN0SkRqU2dFY1FEa25BU2E4S3JsWXNIaHk1WE9TeVpyMDRlTW11MjlPOGRya0U0alo5RTUwTUduelJoWA?oc=5",
+     "time": "2026-12-03T08:30:33Z"
     },
     {
-     "id": "d57c3707f96be017",
-     "publisher": "Moomoo",
+     "id": "d2fca1b918b646a8",
+     "publisher": "Crypto News",
      "kind": "news",
-     "title": "U.S. Treasury yields breach 5%, exerting pressure; BTC falls below $60,000; ETFs record net outflows for 10 consecutive days.",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOY1o1M04td24wWEZKU1JfaXotbXFyeWVkVWc3dnRxaDdXWjItYWRvLXI5Y1JMa01MU2w4ekl0X1dDTDJEcldlZWVCY2hjOU4zRVZ6UlhNRFVNaC1tc19NUTJWem5UNG04dDd2S3ZaczZvcFRfazBpRnVpRGYtZGtzV3JoMmJvbDlaWkFDR1NoYXpaZkktNGVmcVYwTkdHVmVvN29EcnVRb1U?oc=5",
-     "time": "2026-12-03T00:20:34Z"
+     "title": "Bitwise CEO calls for action on crypto security as NSA warning raises concerns over AI, quantum threats",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5KTWdaNDhkTGdyWFVwYWZpaEZwWkgxTjRONUw4WEZLQUxsT2lRWG1tT2ctSXhpaWREMWc0NldRMktXYkthdzlldXNWZVVPeEkyU2o4QWNic1NwRl9PMHhPV0VFbk1QUHpZVm1OSUdXNjA1ZWlRTWxn?oc=5",
+     "time": "2026-12-03T09:05:00Z"
+    },
+    {
+     "id": "1e4ebc93e7931536",
+     "publisher": "CryptoPotato",
+     "kind": "news",
+     "title": "Bitcoin Plunges Below $56K, but the Bigger Problem Is Elsewhere",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQY3lKcEdCN1FuWlhnc1A5V1BzOFBuRkpBUW9pbUdvaFlOOVYzSWlia2xjWnV4OGRFc3dSeS1tTUowRVhyMlZZanlyd3V6UDhvWC1sbHU4aHdmSjNrNWE2VVZldlF5b2JzWl80VXF4OWJLLXFnTi04QV9DZlBiN242bjdlS3FySUR5UGV1NzcxSVE?oc=5",
+     "time": "2026-12-03T09:05:00Z"
+    },
+    {
+     "id": "ab6a0a0edff5cbf9",
+     "publisher": "Traders Union",
+     "kind": "news",
+     "title": "Why is Bitcoin price down 7.1% today?",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTG1PZ0oyUFFfQ0UxMld5RE5YRUNFM29tNUJyeTVZNnRCM1Z5S0tTYVNGZ1JnMFFWbm96cXJZTWFkR3l4MHQwc3pCT2Jvd3p5NC1mamlmOFJsTUw5aF8yb0N6YkIxbW9EbGV0MlF1R1pFRkc3enpVSjlHaC0wYzdDYnVaQl9pNkVOTTBSeXVVX29jRUZfZ2RfeVFuZGk?oc=5",
+     "time": "2026-12-03T08:53:42Z"
+    },
+    {
+     "id": "310e2464bacbd91c",
+     "publisher": "Daily Forex",
+     "kind": "news",
+     "title": "BTC/USD Signal 03/12: Bearish Pennant Nears Key Confluence",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMTRKOW00Y1FiNktKUWRfRDJlQXVxc2RWbFkyRlR5X3FXcHNuZThSMmF2QWptMTBGN21nWnhwd3BhV0N4NkY4ZUJLQVRFeHZ0cERVMTZZVmdqWF9TYllGQ2VjZWtSRkNSS2pndTVtQVZ6Qzl4cmZKdTJRMEpmUTZ3N19qOVBTR25rb3JiNGFnY2NOT3c4NUh2c2FWQmE?oc=5",
+     "time": "2026-12-03T08:53:13Z"
     }
    ]
   },
   {
-   "summary": "Macy's stock drops 15% as its holiday-quarter profit range falls short of estimates.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-12-03T00:38:00Z",
+   "summary": "Regional conflict intensifies with tanker attacks and strikes in the Gulf, driving oil supply disruption concerns.",
+   "category": "oil_supply",
+   "firstSeen": "2026-12-03T10:18:45Z",
    "publishers": [
-    "Quantisnow"
+    "Ammon News",
+    "Big News Network.com",
+    "Daily Excelsior",
+    "Egypt Independent",
+    "France 24",
+    "Free Press Journal",
+    "Free Press Kashmir",
+    "Hiru News",
+    "Latest news from Azerbaijan",
+    "MLQ.ai",
+    "Marine News Magazine",
+    "Pluang",
+    "Reuters",
+    "Yahoo News Singapore",
+    "شفق نيوز",
+    "صوت الإمارات",
+    "وكالة سبأ"
+   ],
+   "assets": {
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.85,
+     "why": "Strait of Hormuz tanker explosion and supply disruptions drive oil prices higher."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.85,
+     "why": "Strait of Hormuz tanker explosion and supply disruptions drive oil prices higher."
+    },
+    "SLB": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Oil supply risks and elevated crude prices support oilfield services."
+    },
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Ongoing Middle East missile attacks and Gulf shipping disruptions drive up oil prices."
+    }
+   },
+   "sources": [
+    {
+     "id": "ab866563c74892e0",
+     "publisher": "Latest news from Azerbaijan",
+     "kind": "news",
+     "title": "Iran says oil tanker explodes after hitting mine in Strait of Hormuz",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQeWI3bnhBaEhZaFIwQzhPczdLLXBBSDVsYkQ4U3gxekxtRjk0WDkzTzctbVlMVHJQU0o1YmM4M3V2NlFXSmJxMC1rRnVtWkFEMXlDWVBKTy01VElkRVY1MWFsTDE4UTdJdG0zdTR0cXhhRW1hUS11bXRUSVVZRExEN2M5UmFxcXdVMmVpVXRTQnlRNEk?oc=5",
+     "time": "2026-12-03T10:21:07Z"
+    },
+    {
+     "id": "550d90c3bedc7016",
+     "publisher": "MLQ.ai",
+     "kind": "news",
+     "title": "Houthi missile debris hits a Riyadh office tower, injuring four",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOUDlPdzBhNlY4R0VHOU5nbXNpUlhuQk1Fc01kY19Lb2dwRlNSZ3czeFVBcWJ5dV9nSnZtdG9oemh4QldCQVpZZ3QyX0hud3hBZWNwajBFSGdsS3BCdkJNSXI4Ul9Bb0JiQ0tPSlIyLTlNVlJIU2dVSHpDR1N3ZEh2NjU1QXVNeWc1c20w?oc=5",
+     "time": "2026-12-03T10:37:46Z"
+    },
+    {
+     "id": "a8832b610f4229d8",
+     "publisher": "Ammon News",
+     "kind": "news",
+     "title": "Jordan condemns Houthi cruise missile attack on Riyadh",
+     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5XT01Icm9fM21EUkxFQmljMEFteG1vQW1hbnM2a0dDTWEzTEltYzlaalRBaFBDdkRLcGx0QloySGZqTF9RYXpCaVJwQlVIdw?oc=5",
+     "time": "2026-12-03T10:25:07Z"
+    },
+    {
+     "id": "846a76bf3614d3fe",
+     "publisher": "Egypt Independent",
+     "kind": "news",
+     "title": "Ghost ships and deserted beaches on the front lines of Iran’s war with the US",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPX3ZOamxCR1JkSV9hUlJLenlQQzQ1MlJTZzY3ZDRWampnN2tRMklKOGlxYkdOZ3c1SHJJeTRjeFF5OHVVcnRLOGw1Sm1ITG1EMjhTS2h5M1RKaEJhcF9zRGpjZi1KNEgtbTZwbjN3aG8zTzVRWlB4d3FseURVSy15bTczZTlNZXlSWnhKNmhjOGs5UjJSODc5bnhXeHJBTXVRMFlTdTBaZkNKQXlpX3VR?oc=5",
+     "time": "2026-12-03T10:18:45Z"
+    },
+    {
+     "id": "f5e2b5cd8e7ce1bf",
+     "publisher": "وكالة سبأ",
+     "kind": "news",
+     "title": "Iranian Revolutionary Guard: Oil Tanker explodes east of Strait of Hormuz",
+     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1KOUU2YmpXempkdVRrVmdJMEV6R3p1ckhPdmd1TVdFY19lcURacFRmR1RHY1FYTGVwZ245SEZua2VCcVBaSHU5YVJkZlJuTHM?oc=5",
+     "time": "2026-12-03T10:52:53Z"
+    }
+   ]
+  },
+  {
+   "summary": "Lockheed Martin unveiled a cheaper long-range strike missile as defense demand surges.",
+   "category": "contract",
+   "firstSeen": "2026-12-03T11:36:48Z",
+   "publishers": [
+    "CNBC"
    ],
    "assets": {},
    "sources": [
     {
-     "id": "7f10e9896c409621",
-     "publisher": "Quantisnow",
+     "id": "78ee6df61df91b28",
+     "publisher": "CNBC",
      "kind": "news",
-     "title": "Macy's sinks 15% as its reported holiday-quarter profit range falls short of estimates",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaUowTXNtUEw4a29HeTRhR3JLdUFDR1lBNDJVQjdjcWhlMzNhWDZTdWs1cEhGOVRSQUpxWlJJcExDRmNoeW1zWWVWemhqV2tSZV9aalZRVDNDODA5QjA0LVZWeUJuVVVVcnZWZlZwd1JqaUVaaHJWQk5iNUxnbDkxZUF6ejR5TDNzNjF2VnhTaTZQb0FjY3otRlpqdDRDR3BlMFNSUTJDbDFCOEVSMEo0?oc=5",
-     "time": "2026-12-03T00:38:00Z"
+     "title": "Lockheed Martin unveils cheaper long-range strike missile as defense demand surges",
+     "url": "https://www.cnbc.com/2026/12/03/lockheed-martin-missile-patriots-defense.html",
+     "time": "2026-12-03T11:36:48Z"
     }
    ]
   },
   {
-   "summary": "Nvidia faces continued congressional scrutiny and investigations regarding its operations and chip sales to China.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-12-03T00:01:30Z",
-   "publishers": [
-    "Reddit",
-    "fiscal.ai"
-   ],
-   "assets": {
-    "NVDA": {
-     "direction": "down",
-     "confidence": 0.5,
-     "why": "Ongoing congressional scrutiny and investigations create regulatory uncertainty."
-    }
-   },
-   "sources": [
-    {
-     "id": "c413431f81d1fd08",
-     "publisher": "Reddit",
-     "kind": "social",
-     "title": "r/wallstreetbets buzz: NVDA 80 comments today, Bearish (-0.06)",
-     "url": "https://tradestie.com/apps/reddit/",
-     "time": "2026-12-03T00:14:23Z"
-    },
-    {
-     "id": "c204caeeb1c57df2",
-     "publisher": "fiscal.ai",
-     "kind": "news",
-     "title": "NVIDIA Executives Testify Before Congress Regarding AI Chip Exports",
-     "url": "https://michaelwest.com.au/nvidia-boss-surprises-with-appearance-at-conference/",
-     "time": "2026-12-03T00:01:30Z"
-    }
-   ]
-  },
-  {
-   "summary": "Bitcoin remains under pressure as whale selling and ETF outflows persist.",
+   "summary": "Bitcoin plunged below $54,000 to a two-year low amid heavy liquidations and quantum computing security concerns.",
    "category": "crypto_negative",
-   "firstSeen": "2026-12-02T17:45:13Z",
+   "firstSeen": "2026-12-03T11:34:08Z",
    "publishers": [
-    "Benzinga",
-    "BigGo Finance",
-    "Chosunbiz",
-    "Coin Edition",
-    "Crypto Briefing",
-    "Cryptonews.net",
-    "Decrypt",
-    "Moomoo",
-    "Pluang",
-    "The Globe and Mail",
-    "The Motley Fool",
-    "富途牛牛"
+    "Yahoo Finance"
    ],
    "assets": {
     "BTC/USD": {
      "direction": "down",
-     "confidence": 0.8,
-     "why": "Bitcoin dropped below $60,000 amid ongoing ETF outflows and deleveraging pressure."
+     "confidence": 0.9,
+     "why": "Major crash below key psychological levels amid massive liquidations and security concerns"
+    },
+    "ETH/USD": {
+     "direction": "down",
+     "confidence": 0.85,
+     "why": "Correlated market plunge and persistent outflows in crypto"
     }
    },
    "sources": [
     {
-     "id": "2adad0db3b6d8310",
-     "publisher": "Pluang",
+     "id": "ff0d114e6d6ddb2b",
+     "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "Bitcoin fell below $60,000 as risk aversion and continued spot ETF outflows weighed on the market.",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVDRXem1EalZMZDhlLW1NcGp4eFpUVmtKcW1RZDZiNXhseGloRW9GT0ZDVmhHbzFWS2taX0tWbkw1M2U4SGJ3cUNHLU15dE1XMWRqbXJiMjdWaENLeXZlSnNKUlB6dldlWFB6S3lRd2V0dEdONUo1dnBtM0M5SDVfcjJpTklaNXhobGstLThKRVBpZw?oc=5",
-     "time": "2026-12-02T17:45:13Z"
-    },
-    {
-     "id": "c15207e7336e9c98",
-     "publisher": "Crypto Briefing",
-     "kind": "news",
-     "title": "CryptoQuant warns Bitcoin could drop to $50,000 as demand keeps shrinking",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE51RTktcGp2UHQ4Z3NqQ2tjcEZNU2pIaXN1SEY2bGNaQWh2eXZPd3NDdUw1R09Wck80U2dLdFdvcUx1dTk0OEk4MFpNRVZ5SE84cHBQaUNFZEtEck9oTDl6UXhLQklqRE8tcjh0LWhhN055Tzg?oc=5",
-     "time": "2026-12-02T19:43:30Z"
-    },
-    {
-     "id": "92576449faa410ee",
-     "publisher": "Pluang",
-     "kind": "news",
-     "title": "Bitcoin held near $60,000 despite $8.1 billion in realized losses over the seven days through Dec. 1.",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNHJybTdvYWRKWlE1bzNPdzFYaHdBMTdRd3NqLUI5WlB0eEZnNTBvMXVVbmdXU2swVW93cDcyUHdzLWxJZGV5TmNHckNpenZaM0JfWkVzNGpPX2kzY3lOeXF5RWYzZmo0WDk3d3ZNYlZidjBiNlBkRXVpNmhBc0tMRTZLeVRmc0g2blNfX1QwTTV3Q3FKaUZCd2hGREFiWUkyVXFYQnhHLVFoZXBfSGc?oc=5",
-     "time": "2026-12-02T20:47:09Z"
-    },
-    {
-     "id": "1143ea7950057772",
-     "publisher": "Cryptonews.net",
-     "kind": "news",
-     "title": "Dogecoin Creator Flags 2015-Style Lull as Bitcoin Fails to Hold $61,000",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBKdDI5WjFKNXU1d2piLUJqUVpJa050dS1qVF9FNXowZ3I1NGF3eUNHc2RzVVZOVDJFMEo2WGRTdG0xeWY0cWxxN2lmZlBWek5iYnYwRUVfX0g?oc=5",
-     "time": "2026-12-02T20:43:03Z"
-    },
-    {
-     "id": "b161d1a414101a40",
-     "publisher": "Cryptonews.net",
-     "kind": "news",
-     "title": "Bitcoin Slips Below $60K as Extreme Fear Persists and Fed Rate Hike Looms",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA0am54ZnpQVENja19HZzlSLXpQSzdKQjJOaW9Rd3dyS0tMeXBhanJMcm9yRWVwQzVmR3FpZXQzN0ljRnpSb25oRUlBWkM3bUhLOFByRmJEM2g?oc=5",
-     "time": "2026-12-02T20:42:45Z"
+     "title": "Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says ‘Rip Up Your Charts’",
+     "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-crash-btc-eth-xrp-hit-over-2-year-lows-mstr-bmnr-slip-crypto-selloff/cN55nCcR9qw?.tsrc=rss",
+     "time": "2026-12-03T11:34:08Z"
     }
    ]
   },
   {
-   "summary": "Salesforce shares dropped after issuing a weaker-than-expected fourth-quarter revenue and profit forecast.",
-   "category": "earnings_miss",
-   "firstSeen": "2026-12-02T21:01:00Z",
+   "summary": "Tesla has reportedly cancelled its AI4.5 chip project for Full Self-Driving due to memory bandwidth limitations.",
+   "category": "company_bad_news",
+   "firstSeen": "2026-12-03T11:32:09Z",
    "publishers": [
-    "24/7 Wall St.",
-    "AOL.com",
-    "Benzinga",
-    "Breakingthenews.net",
-    "CNBC",
-    "Investing.com",
-    "Investing.com Canada",
-    "Investing.com India",
-    "Investing.com South Africa",
-    "Investing.com UK",
-    "Investor's Business Daily",
-    "MarketBeat",
-    "MarketWatch",
-    "Proactive financial news",
-    "Quantisnow",
-    "Traders Union",
-    "WSJ",
-    "Yahoo Finance",
     "fiscal.ai"
+   ],
+   "assets": {
+    "TSLA": {
+     "direction": "down",
+     "confidence": 0.75,
+     "why": "Cancellation of custom AI chip project due to technical hurdles"
+    }
+   },
+   "sources": [
+    {
+     "id": "fb7345a4910c1634",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "Tesla Scraps Plan for New AI Chip for Full Self-Driving",
+     "url": "https://ca.marketscreener.com/news/tesla-scraps-plan-for-new-ai-chip-to-power-full-self-driving-ce7851ddda89f52d",
+     "time": "2026-12-03T11:32:09Z"
+    }
+   ]
+  },
+  {
+   "summary": "Goldman Sachs upgraded Micron Technology from Neutral to Buy.",
+   "category": "contract",
+   "firstSeen": "2026-12-03T11:31:58Z",
+   "publishers": [
+    "fiscal.ai"
+   ],
+   "assets": {
+    "MU": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Bullish rating upgrade from Goldman Sachs"
+    }
+   },
+   "sources": [
+    {
+     "id": "c16e64bc23fccbe8",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "Goldman Sachs Upgrades Micron Technology to Buy From Neutral",
+     "url": "https://www.marketscreener.com/news/goldman-sachs-upgrades-micron-technology-to-buy-from-neutral-ce7851ddda88f021",
+     "time": "2026-12-03T11:31:58Z"
+    }
+   ]
+  },
+  {
+   "summary": "Cybersecurity stocks surge as tech giants back major encryption upgrades in response to AI security threats.",
+   "category": "other",
+   "firstSeen": "2026-12-03T07:26:45Z",
+   "publishers": [
+    "Reuters",
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "PANW": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Industry-wide push for cybersecurity and encryption enhancements benefits major players."
+    },
+    "CRWD": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Increased focus on cybersecurity standards and encryption upgrades following AI threats boosts demand."
+    }
+   },
+   "sources": [
+    {
+     "id": "30dfc06cb6bc1fb3",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Spy agencies demand massive security overhaul as AI cracks encryption",
+     "url": "https://uk.finance.yahoo.com/news/spy-agencies-demand-massive-security-072645626.html?.tsrc=rss",
+     "time": "2026-12-03T07:26:45Z"
+    },
+    {
+     "id": "dd8ad685ccaa887a",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "CrowdStrike, Rigetti, IonQ and D-Wave Stocks Soar as Tech Companies Back New Cybersecurity Standards",
+     "url": "https://finance.yahoo.com/technology/articles/crowdstrike-rigetti-ionq-d-wave-110958242.html?.tsrc=rss",
+     "time": "2026-12-03T11:09:58Z"
+    },
+    {
+     "id": "85e3f2a67a4eb272",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Cybersecurity Stocks Surge As Apple, Google And Other Tech Giants Back Encryption Upgrades Amid AI Threats",
+     "url": "https://stocktwits.com/news-articles/markets/equity/cybersecurity-stocks-surge-as-apple-google-and-other-tech-giants-back-encryption-upgrades-amid-ai-threats/cN55nfjR9qt?.tsrc=rss",
+     "time": "2026-12-03T11:09:56Z"
+    },
+    {
+     "id": "d08c40aa66a3ffac",
+     "publisher": "Reuters",
+     "kind": "news",
+     "title": "Cyber risk and quantum security threats are huge organisational challenge, FSB official says",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeEh2UEk1ZHluZUFIS01xZU9HM1pCczdjaVFUd283WjREME5XZW5uclFrWF9HMjMyNEczMHNGVVAxRkU5dVJ3QWZTaUY5cTZzVGFpaml0TTN1bml1NVJNZG9xc3pGVkNqMkVlem5TZ3lzUVNCeW50RFIxRWRBQVdIMkx4V2Ruc0FyR05XSG5iczI3Z2FRYVo0TXdBSkFxYnNza1RDSzRHNjJuU1lKY3VmdEkyQXJ5dw?oc=5",
+     "time": "2026-12-03T11:07:15Z"
+    },
+    {
+     "id": "b25d09562207505a",
+     "publisher": "Reuters",
+     "kind": "news",
+     "title": "Britain to ban ransom payments, tighten cyberattack reporting rules",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaTEydEVZazFIOTlVb3lXdi1nX1hkT1lNWVUybm5kNk00VUJSYXB4MThHZy04NWlHNE4yYnFUc1NQTTVYbmRReXAtanJRTlp2eHR4MGxhSThaY0E5VWFjTmdZc1JlelA1UF9KLWxibDdsUFAyYVFIZEVuNEZ2SVI1YXpDTVZ0c1RCejBiUjZGX3JxSWdSNzBMSWROSFY1cTZqRTFUX0ZfbW8xWlIySm8zbDYxekJGSFk?oc=5",
+     "time": "2026-12-03T11:03:48Z"
+    }
+   ]
+  },
+  {
+   "summary": "Salesforce shares tumbled following a weaker-than-expected Q4 forecast that overshadowed its earnings beat.",
+   "category": "earnings_miss",
+   "firstSeen": "2026-12-03T10:34:21Z",
+   "publishers": [
+    "GuruFocus",
+    "Livemint",
+    "Yahoo Finance"
    ],
    "assets": {
     "CRM": {
      "direction": "down",
-     "confidence": 0.9,
-     "why": "Salesforce guided fourth-quarter forecasts below Wall Street estimates, triggering a post-market stock slump."
+     "confidence": 0.7,
+     "why": "Weak Q4 guidance is weighing on the stock despite a Q3 beat."
     }
    },
    "sources": [
     {
-     "id": "720dc214e2fe412b",
-     "publisher": "Investing.com Canada",
+     "id": "8ce680a5405c944e",
+     "publisher": "Livemint",
      "kind": "news",
-     "title": "Salesforce Inc earnings beat by $0.69, revenue topped estimates",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVnBPM0FCNFhxeDJzX19CdkFhQVNNU1ZDVjVOcGFDbnVlalVJSjl0V2oxVE8tM21IM1pYLTc5c3Y3aDZSd1BXcW1IajBFd28zWFYxME5jMHhSQThYSHUtVnItc0FrM0JlVWlJZmxXREdsdEZKNTAyMExOaEItQWFRc3JvaEtYMkxmcVFsUkJldFIyTTVmbGdJRExVSGMxZzhPSk44R0J6ZEhjd1E?oc=5",
-     "time": "2026-12-02T21:17:24Z"
+     "title": "Salesforce stock crashes 11% in pre-market trade despite Q3 earnings beat; what's worrying investors?",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOZXlqVTUxQzhwWVp2TlhfS2hTbGtpdGYzZFdwRzY0X3plSnRJc3hrOXVfV19jb1AyS2NkTHVqRm9VRjItM3psbERNSVl1cW8xTEtZVF9UZ1JweVFLSVJldmNiMlR2NzBLRzNJN3NMcnNnTGZZQ0FXd2xBSjljeFpyd0FKZXJ3N1E4cnFJeF9wZmx5VGw4ZzBsNl9QRVN4d21wbUtNc0R2U0wzdWI1eEJXWkx4REJNS2VQeXEyMUJPZ0t3aWpfb2JJeFNSaXVIZUtDM3hjTFB1aHU2ZllObnZlclhlMNIB6AFBVV95cUxOZTRWeERJQ0hBRHhLdER5QmlkcEdzc190NWhnOGx0WjBQZDRtMmxVRVlod1J1XzE5cWNraVNuZ09fZmVXQkZaUnAweWJJdTRHTTcwS1ZRQWloWnFacUIwZDQwY0VUWDc5WmUyV0Q2a1QwUU40RWp1b05ReE9TRWJIdlVOaUlUZTdGbW1FUVU5dk1YVnZzVWRwdmxiRnVITGxNTEloeVZyQ21tSXVGbTl6Wk4xUk0wdWt5MURwQnZlYi1WMGZuWDg0ZDZTTVpLWndCcHRVZHVXNHFudzZoWGNjdmVObnBFMFVl?oc=5",
+     "time": "2026-12-03T10:34:21Z"
     },
     {
-     "id": "bc7f711ca7d9340a",
-     "publisher": "Investing.com India",
+     "id": "3588a4277954285e",
+     "publisher": "GuruFocus",
      "kind": "news",
-     "title": "Salesforce Inc earnings beat by $0.69, revenue topped estimates",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNN3NIU1d5X3c1UTlBTTF0LWJ4NHNQN1JhQWRJU3ZBbEI0a2lOelVhRGFMSDRwOGxnVUlmUXhncll6cXV2NXJGOU1mNHhMd2F3QmUteTBqQS1heTBGNGhYM0RDWkJoWHk3NURPTnpnaEFMTEZud0JqOEpOblJVcU1vT2JmNXRkNG56N1plaDJvaW9fQVFTejc1UUpsUDFPQ0lOMXBCQjJDVEgyYjA?oc=5",
-     "time": "2026-12-02T21:17:23Z"
+     "title": "Salesforce Stock Tumbles After Weak Q4 Forecast Overshadows Earnings Beat",
+     "url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxQdWpzcTBST2x3R3JBMHJlei1DdEhRcXYzTzMwbWZ5WVVUaXpQSVlZTHJDWVB4aTFVVmNmX3ptbGF0c255c2t3NGFFSDdMRFkzdk5rVDh3aVNlRlRRcEZtTFl2UkJ4VEJJOUVLMFNKNDhBakxiMWhQeC1xdm5fUTUtdVkyX1Z2bkw1cWRYVl9mOTRlR0Y2UTlDZDczeWYzNzctWkdtUEZleDZBdUxSTnRRRWhnQzd1YXl5cVBDdUFjLVlVQzB5N2kzTHNwNWxkRnVIZDBIQTVaTU81OTZUaVlua0FqblF5SWNGYlFlT0RZTjhUa0ZqSzBJMjlGMkR2UVNqbEhmcE0zMnBXcEc5dUE0RVNIdVNWNFVFRnVLd2NyQTV0SFJFbXU0UjRsTkFSdE1JZjFJUWQ5UUwxUUxJancw?oc=5",
+     "time": "2026-12-03T11:27:45Z"
     },
     {
-     "id": "10506091c317aa74",
-     "publisher": "Investing.com UK",
-     "kind": "news",
-     "title": "Salesforce Inc earnings beat by $0.69, revenue topped estimates",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaE81VU9kUkZDdW56WXFtUjRxQ3ZWU2VoQnl6SG1iaEg1V2M4RUJLT0s2VDFDRENINW9pQVN3WjZiQzlXMnI5U1MyRWFDR1hsaWVabW1RWUJ6ZlVnNTFwckdZTDhDUHpiQ2VfVkJFanpxR0RHRTRRZGtuMlo5ejdxTmlDOE5RVU5DN2tienNIa0NBYWhvRzhmdHpnTFNzbTlwZ2cxdnJDTURPYUE?oc=5",
-     "time": "2026-12-02T21:14:00Z"
-    },
-    {
-     "id": "081a9703b46aadbc",
+     "id": "08c3e7a8fd241923",
      "publisher": "Yahoo Finance",
      "kind": "news",
-     "title": "Salesforce stock falls sharply after Q4 revenue, profit guidance miss estimates",
-     "url": "https://finance.yahoo.com/markets/article/salesforce-stock-falls-sharply-after-q4-revenue-profit-guidance-miss-estimates-211629593.html?.tsrc=rss",
-     "time": "2026-12-02T21:16:29Z"
-    },
-    {
-     "id": "742e218e42e2db29",
-     "publisher": "CNBC",
-     "kind": "news",
-     "title": "Salesforce stock sinks 10% on weak earnings and revenue forecast",
-     "url": "https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html",
-     "time": "2026-12-02T21:12:07Z"
+     "title": "Salesforce Stock Tumbles After Weak Q4 Forecast Overshadows Earnings Beat",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-stock-tumbles-weak-q4-111739054.html?.tsrc=rss",
+     "time": "2026-12-03T11:17:39Z"
     }
    ]
   },
   {
-   "summary": "Crude oil and energy prices remain supported following a projectile strike on an LNG carrier in the Strait of Hormuz.",
-   "category": "oil_supply",
-   "firstSeen": "2026-12-02T15:35:30Z",
+   "summary": "10-year Treasury yields pushing above 5% and rising rate hike odds weigh on US stock futures.",
+   "category": "central_bank_hawkish",
+   "firstSeen": "2026-12-03T11:13:28Z",
    "publishers": [
-    "AgWeb",
+    "NDTV Profit"
+   ],
+   "assets": {
+    "HLAL": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Broader market pressure from surging yields and rate hike expectations."
+    },
+    "SPUS": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Broader market correction induced by high yields and hawkish Fed outlook."
+    }
+   },
+   "sources": [
+    {
+     "id": "5c7d8f9e33cc186f",
+     "publisher": "NDTV Profit",
+     "kind": "news",
+     "title": "10-Year Yield Above 5%, Rate Hike Odds At 100%: Is US Stock Market Set For Red Thursday?",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNRHdBZVVQOS1YZThfRUs0cmNULS1nNUxCaHNnamotZC1pQlRVOXBnOTNzcWtZeVoyeUhGaUw0WXhSNWNHTTliLTliZV9tSXRHMFVPNkI4M3ZSemhsOEotMVB0aVVmR2lFUFlmRmVfbjNlRmpoQmg1ZGoyVVozVUp5UzRVbHJZcnVZUENES2trejJkMnE1VmtOeWdQdkN6WDZHZXF6bFB2bEM0TDJFT2JqMFFzanIwMHZDRzFuaWlpeVY0Z1l6dnfSAc4BQVVfeXFMT1dGZVVZUEpIYUxUOFl1a2dNZTZIU2YzejZoYjAzZ1dVVHk4UEZZaEtwQ19LU2RxMXFZMlcyVXlULXFxSmh1dndQeEJuOG9fTEdJRENfZmZVSmhnV0lrTUZyZnhTeS1CMHJlbjVWVi02UjhNWW1nNS1JUk1NUHRDMEU5UXJOZlJ1WFFmSVBVZzcyWEpGZS1xbVNBQWdlLUdIajRyWm5vMHZ0TFU3WHhRME04ckowV21nODlPRGtFM1F4aE5qSHFDUVRGYnhPWUE?oc=5",
+     "time": "2026-12-03T11:13:28Z"
+    }
+   ]
+  },
+  {
+   "summary": "Citi expects the Federal Reserve to hike rates in January following a likely December increase, pressuring risk assets.",
+   "category": "central_bank_hawkish",
+   "firstSeen": "2026-12-03T05:04:23Z",
+   "publishers": [
+    "CoinDesk",
+    "FXStreet",
+    "IndiaIPO",
+    "Investing.com",
+    "Pluang",
+    "Profit by Pakistan Today",
+    "The Economic Times",
+    "The Motley Fool",
+    "UA.NEWS",
+    "Vietnam.vn",
+    "Vocal",
+    "Wisevoter",
+    "Yahoo Finance",
+    "www.tmgm.com"
+   ],
+   "assets": {
+    "SHOP": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Higher interest rates increase discount rates for growth stocks, pressuring valuations."
+    },
+    "SNOW": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Higher interest rates increase discount rates for growth stocks, pressuring valuations."
+    },
+    "AAPL": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Hawkish rate expectations pressure growth and tech stocks."
+    },
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Rising interest rate expectations reduce appetite for risk assets like crypto."
+    },
+    "HLAL": {
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Higher interest rates generally pressure growth-heavy equity portfolios."
+    },
+    "SPUS": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Hawkish Fed policy and higher rates generally pressure broad equity indices."
+    },
+    "NVDA": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Hawkish rate expectations pressure growth and tech stocks."
+    },
+    "MSFT": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Higher rate expectations pressure growth/tech valuations."
+    }
+   },
+   "sources": [
+    {
+     "id": "6a3e0d9c28d287d9",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Dollar hits 20-mth high on rate hike bets; yen on intervention watch",
+     "url": "https://finance.yahoo.com/markets/currencies/articles/dollar-hits-20-mth-high-050423920.html?.tsrc=rss",
+     "time": "2026-12-03T05:04:23Z"
+    },
+    {
+     "id": "cb74997b7dcfbb77",
+     "publisher": "www.tmgm.com",
+     "kind": "news",
+     "title": "US Dollar Index (DXY) hits fresh 21-month top as bulls look to extend gains above 105.00",
+     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQYTJRendQQ3RTU2s0ZjZwbmF3QWgtRTEtcTBvS1lUOXpxWUx5eVRENUhFa3FmZTdwRUVjQVVqajZUWnVsVDdDMG1nLV96UUM2YjJSTXlmeU1saWpLS0l6alNtZFl1MWZTUlBpOTJ3NkhaN2EzOUpla3I2WS1KN21zUGFXczR2YUwzTS1TaHZHY05qSEFzbkg0QlUxcmZZMzVtYUtzTVNDYUNYVFNFSWFYRXdmcDNfUzYwWE8tU3VoclBPeWlZRU5KUjE5eDdlT1VqSDlKQUdkbHh5TlhDcXBDMjNiSkR1b2lfdGc?oc=5",
+     "time": "2026-12-03T05:19:31Z"
+    },
+    {
+     "id": "746786a68879630e",
+     "publisher": "Pluang",
+     "kind": "news",
+     "title": "Bitcoin fell below $59,000 as expectations of a Fed rate hike grew ahead of the December 9 decision.",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcW4xZlRKTExXNGdhRDZmMjNva3JQQm5HRjBMaVNiOTN1Qmp2M1AwQTFWQk0zSHBRa0xwZ0Z4ZmpQS210OWNEcGUwX2ppcmdEbVZDYVNOdDZVWFg3QUdBUnFVYkpPUWpST3VSQVJnMFhiMkxEUHpaQ0JLT1RyN1E1SllQRWs2VW1Jei1YbURFTWpUQi1kZTFaYU9B?oc=5",
+     "time": "2026-12-03T05:46:23Z"
+    },
+    {
+     "id": "aeeda868dda081df",
+     "publisher": "Pluang",
+     "kind": "news",
+     "title": "XRP fell 1.8% to about $0.93 as market-implied odds of a Fed rate hike next week rose to 91.3%.",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMXFXOGFTNkNiUmFhTHVjc3RURzhnNkpWVDFxLTh6VlVZYXloVTdvWEthSUNEWTZsY05QT1kyUWtUQkdZN1NCYzNvWDFGbzV1RTFiQXFXUWZka2pja2txV0ZzcEhRczFMNndfRjJKT1ZfOVo0S3FCeFRvNjF4SWNBckZwa19HU1JjZVhiS3ZobWhMenpY?oc=5",
+     "time": "2026-12-03T06:00:21Z"
+    },
+    {
+     "id": "3b04d4f16480c5ad",
+     "publisher": "UA.NEWS",
+     "kind": "news",
+     "title": "Bitcoin falls below $58,000 amid expectations of a Fed rate hike — CoinDesk",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNU05TY3paRC1HUnhRRW9GODh5WTRicnd0RjlEVU43LVpWaHVHbGhTU0hUSUpIa1V6cWF1SzE2TDQ3dEE1b3c1eGphQ1dZckNOeEY4Vjl4bmxta2N4UnVDV0xwbm9JdUplQlhVM0xTY2IwdV93ZENRMnYwOENmbDdkUlZuUEd4RHhxY0JON3VmT185VTFpak5DVGJqZXlFYjdQeDVIZzNYbkRWOFpkcHJWdEZ4UQ?oc=5",
+     "time": "2026-12-03T05:58:33Z"
+    }
+   ]
+  },
+  {
+   "summary": "Escalating regional conflict and tanker attacks in the Strait of Hormuz continue to drive oil prices higher.",
+   "category": "oil_supply",
+   "firstSeen": "2026-12-03T04:08:10Z",
+   "publishers": [
+    "24 News HD",
+    "ANI News",
+    "ASHARQ AL-AWSAT English",
+    "Al Jazeera",
     "Anadolu Ajansı",
-    "Business Insider Africa",
-    "Crypto Briefing",
-    "ET Chemicals",
-    "Euronext Markets: Real-time Stock Market Data | live",
-    "Finimize",
+    "Arab News",
+    "Arise News",
+    "Armenpress",
+    "Bloom Pakistan",
+    "Bloomberg.com",
+    "CNBC",
+    "Daily Observer",
+    "Daily Times Of Bangladesh",
+    "Demokratis.co.id",
+    "Demócrata",
+    "Dialogue Pakistan",
+    "FXEmpire",
     "FlipItMoney",
-    "Geo News",
-    "GhanaWeb",
-    "KETV",
-    "Modern Ghana",
+    "Free Press Journal",
+    "HUM News English",
+    "Hindustan Times",
+    "India's News.Net",
+    "Investing.com",
+    "Investing.com India",
+    "KLSE Screener",
+    "Kurdistan TV",
+    "Kurdistan24",
+    "Latest news from Azerbaijan",
+    "MLQ.ai",
+    "MTV Lebanon",
+    "Mehr News Agency",
+    "Mettis Global",
+    "Moomoo",
+    "News Karnataka",
+    "News of Bahrain",
     "NewsBytes",
-    "Odessa American",
-    "Oklahoma Energy Today",
-    "Quantum Commodity Intelligence",
-    "Rigzone",
-    "The Jerusalem Post",
-    "The Morning Call",
+    "NewsCord",
+    "Newstalk ZB",
+    "Oil & Gas Middle East",
+    "Profit by Pakistan Today",
+    "Punch Newspapers",
+    "Report.az",
+    "Republic World",
+    "Saudi Gazette",
+    "Speaks Media",
+    "The Diplomatic Insight",
+    "The Edge Malaysia",
+    "The Guardian",
+    "The Independent",
+    "The National",
+    "The Peninsula Qatar",
+    "The Siasat Daily",
+    "The Sunday Guardian",
+    "The Times of India",
     "Traders Union",
-    "XTB.com",
-    "gCaptain",
-    "houseofsaud.com",
-    "www.marketscreener.com",
-    "صوت الإمارات"
+    "UA.NEWS",
+    "WANA News Agency",
+    "WE News English",
+    "WSJ",
+    "Yahoo",
+    "Yahoo! Finance Canada",
+    "en.bd-pratidin.com",
+    "fiscal.ai",
+    "kaaltv.com",
+    "kens5.com",
+    "marketscreener.com",
+    "middle-east-online.com",
+    "newsalert.com.pk",
+    "samaa tv",
+    "www.jordannews.jo",
+    "www.tmgm.com",
+    "www.tokenpost.com",
+    "Мілітарний",
+    "Цензор.НЕТ",
+    "سانا",
+    "شبكة تواصل الإخبارية",
+    "شفق نيوز",
+    "صوت الإمارات",
+    "アラブニュース"
    ],
    "assets": {
     "CVX": {
      "direction": "up",
-     "confidence": 0.8,
-     "why": "Crude oil prices extending gains above $87 supports major oil producers."
+     "confidence": 0.7,
+     "why": "Rising oil prices due to supply disruption in the Middle East directly benefit upstream producers."
     },
     "OXY": {
      "direction": "up",
-     "confidence": 0.8,
-     "why": "Energy sector benefits directly from worsening supply risk headlines."
-    },
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Crude oil prices extending gains above $87 supports major oil producers."
+     "confidence": 0.7,
+     "why": "Rising oil prices due to supply disruption in the Middle East directly benefit upstream producers."
     },
     "SLB": {
      "direction": "up",
-     "confidence": 0.75,
-     "why": "Geopolitical oil supply concerns and rising prices support energy services demand."
+     "confidence": 0.6,
+     "why": "Higher oil prices typically lead to increased exploration and production activity, benefiting oilfield services."
+    },
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Increased geopolitical tension and defense spending rhetoric favor defense tech."
     }
    },
    "sources": [
     {
-     "id": "451ef901edc46706",
-     "publisher": "Traders Union",
+     "id": "9df1a85f31eb4e5b",
+     "publisher": "The National",
      "kind": "news",
-     "title": "Oil prices rise after renewed tanker attacks in Strait of Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA0V2JCcHl2VHU3ZUVCcWdHOS11ZTl6RU5VdFVNV3gxUE1SbmoyOGJNbjBLOXhNYTFyaVNPLVVjMzVnWjVSSndnTGx3UjdITUJfSFFXU3o5YVQtel8zSjgzeHBjSi1TaU5fOEpZNFkzT2UtYUxoUTZIRk5pQQ?oc=5",
-     "time": "2026-12-02T15:44:10Z"
+     "title": "Middle East latest: Four injured after debris from intercepted Houthi missile hits Riyadh tower",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWXpOX0dBaUVGaElzekxyMTcxZUVpd0ItUTMtVmZzbFhoMm1rRXZGN0YtVkpQczBWNDVUNTg4aE1FNWNpN3lybzJBZW0yRVBaR0lDV1IxT3JBczJCTFFlUGc4RDY0aU5UXy1JRGNfdGQ4ckVfczRxNlZ0TDRtTEQ2bERWc0IyTmpvRDEyaUl6WVM?oc=5",
+     "time": "2026-12-03T04:11:53Z"
     },
     {
-     "id": "fa563347bafc1841",
-     "publisher": "ET Chemicals",
+     "id": "601ac4bf24ca3b6f",
+     "publisher": "MLQ.ai",
      "kind": "news",
-     "title": "Oil prices rise as Hormuz attacks outweigh supply glut fears",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQUDVnTFFRSHlQYnNucnlaZXVsVk1nNHoxWFNlWTg3ZGxDalVUY2FhNGtSSm52NVp4a2xlSnRKSnNuUGZ2M0psUEVzYUhGUHVCZW85MTViZ2JMTkpqdGZYSUhxalYyVFpYYmo3NHNrcjFFMUdnd1hERjJ1alRxeVRmekI4VGFoY2pwTW1weTlValh1RVRTQVUwOTZ6ZTI1eEprY3E5a0ZQRHQ1WnZTRnJMZDlMUzhjZTYyYVJNcVVwRWE1YTBCeXRuaF9RREVVWXp3QndCcVpxYWtzd9IB3wFBVV95cUxNWndLODNXVTFSZFhSOVlQZXFZWWNwZzNGWHF0YktJNzdzX2RFekJ6dzNZWFVyaHpFNjEwOXk5aGxBclhyT1V0U0stXzRZd2VvUzJxWnljT0htMmUxRjU2TEpwckZUY0FrOWVwLXJkLTdXRFFWOUdpOVcyZ053ck54Ry15R1NFNVhIZU9BcGplcUtvaWJxdjloMmozMV8wTm9IRlNfY2R5VkR2dGFLM1liX05aS1lDdkFkMnlreGMxdXhEX3EzWG96djE1eFpWVjUwdzFTc1V0R3dMX1pNZUJv?oc=5",
-     "time": "2026-12-02T15:35:30Z"
+     "title": "Persian Gulf oil exports sink from 23.29M to 9.02M bpd on Hormuz mines",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNkdpelVSLWp4VmpBSjVzYnhqN3NHNV9DVnp1NjB3Ry1kdnYtQjVrT1hNc0d3bDQzSEh5dERBU3A1WDVVVUlldXQ0QlBBWHpxWnJYOFcweHN4VWJZTmt5ZUlZLVE0ZzBWTzdoSXl1YmtEM2NIWTBPVHZ3cE0xNnZQNW9nVEYybjB4akpJc0toYk1pZ3c?oc=5",
+     "time": "2026-12-03T04:10:51Z"
     },
     {
-     "id": "bfb16b2c7bfdfb78",
-     "publisher": "XTB.com",
+     "id": "5f5fda5152eac1b5",
+     "publisher": "HUM News English",
      "kind": "news",
-     "title": "US Crude Oil Inventories Rise: What Did the EIA Report Reveal?",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMUloVUZGUzc3ZGpmNk5HMmJ3bzRSbi1qQ2VvS3RKNnJDRmxJalVTZ1BNVlZIUThPWk9sWW5fR0haVHhtb0NxRW8xdER1aEFvLUV1MDV4YWhoQWlTSGt1eGJRU3FvTzBOSzl4cFZZckQzdXktaGxnNDZfb2JNb3NYa05FV2lPVlkwUWdfbzYxbFR2aGVTYXRkVDFpY2JHSm85VWJNNjEwdzEwR0tEVi00R2txTW02Wi13Tnc?oc=5",
-     "time": "2026-12-02T16:03:40Z"
+     "title": "Four injured as debris from intercepted Houthi missile hits Riyadh office tower",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMDBKamRRa2Ntckoxb3FzZFNBSkVwUU9lQjlRZ2ZobUJSaElfNXM4bXQ5YWgzS3hyTy0ySk1WTlhVUDNIUHZvY3NOTXNZYnFGc2h2UDVsVk9fQlFGOU1fM1puUU10akQ2OFVLOWYwSFVwNjRKNUxMSTRTQTRmbkU2RHl2NHBUdmktM0dBSmVPTFR4TS02Q04wNkg5SjlVWVg5UktHb0s1OUZQcEgtQnBFWlY1U3lvemF0S2pJ?oc=5",
+     "time": "2026-12-03T04:10:19Z"
     },
     {
-     "id": "b5eef9470dba229c",
-     "publisher": "Business Insider Africa",
+     "id": "494952c0f2ef6420",
+     "publisher": "FlipItMoney",
      "kind": "news",
-     "title": "Saudi Arabia, Iraq and Russia joins Africa's largest country to defend global oil supplies as maritime disruptions threaten energy markets",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPWTY3X3Bqd2x1bEZnT2hNRGNfZjE0blFGNmRiTFlqV3FXNnVTQnV4eGN0cDhmdHZzcFRkSy1BMHpLQ0dnazhaX01kcVpjVzNHTElOTnNMVFB3MV96ODFMUnMyUXJYZmprdjQwMDNLcll6T0pmUHRNQlFCQ2tONlAzVU9OSHdpX1JOTWNiZXNJemY2dlkyZkY4MmxuLW5LbDZ3ckttSkl0eDJjcXppSFZMVUVzMEFtTURmZ3dKQUJYOHdJOXRLdDk2M01XVTVILWtFcDJwQVVmWQ?oc=5",
-     "time": "2026-12-02T16:00:00Z"
+     "title": "Brent crude tops $95 as US-Iran tensions escalate, pushing oil prices higher",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQUd6X0YyV1oybE1vUkRQbmF4YUdUZDhKMWF5LTVFbmJ2SWtOYTBUODdod19rX1JUTXhiaHdnZDNMaUZkOGZ1aWtZNDFmbTNaYVBfNjVPX3YtZ05UUmpuWG9tVHhzWVNlajVmOHotWHB0elU3MU9NTzFrRUxwRzdpNi1IMDNhRk1vbkNuYW5vbFpzWDFoSm5hSk1QZlpPMndvYnRF?oc=5",
+     "time": "2026-12-03T04:08:10Z"
     },
     {
-     "id": "bfb68afc6bfb8718",
-     "publisher": "Crypto Briefing",
+     "id": "829ee4e1072428a3",
+     "publisher": "The Guardian",
      "kind": "news",
-     "title": "WTI crude rises as US Strategic Petroleum Reserve hits lowest since 1982",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRnZxQTFtci02cTd4TWRZemFSTkVESkFnX20teTVTeWFCcXgzU0szWXB1UVRYUkUyQTBSM08zT1ZXTlBuWG5HRUl2cnpkLU1WelhZbzUxN2hfZ1NFQUdtSnl5cjF4ZXhSX1RwTEtMTUFfSjZadTFrUUVtMTVMd3hKSkRmLUxJOTJfMHV0NHFocy1GNWZHNUlacndEbDU4SUZEX0E?oc=5",
-     "time": "2026-12-02T15:58:19Z"
-    }
-   ]
-  },
-  {
-   "summary": "Snowflake reported strong Q3 results, appointed a new CFO, and expanded its partnership with Microsoft Azure.",
-   "category": "contract",
-   "firstSeen": "2026-12-02T19:58:50Z",
-   "publishers": [
-    "CNBC",
-    "Reuters",
-    "fiscal.ai"
-   ],
-   "assets": {
-    "GOOGL": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "Massive infrastructure investment highlights aggressive cloud capacity expansion."
-    },
-    "SNOW": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Snowflake beats Q3 expectations, names new CFO, and expands Microsoft Azure partnership."
-    },
-    "MSFT": {
-     "direction": "up",
-     "confidence": 0.65,
-     "why": "Expanded partnership with Snowflake provides a positive catalyst for Azure."
-    }
-   },
-   "sources": [
-    {
-     "id": "ba2daefa29a832ec",
-     "publisher": "CNBC",
-     "kind": "news",
-     "title": "Google to invest $17 billion in new Georgia data center campus",
-     "url": "https://www.cnbc.com/2026/12/02/google-to-invest-17-billion-in-new-georgia-data-center-campus.html",
-     "time": "2026-12-02T19:58:50Z"
-    },
-    {
-     "id": "e10b9ec712cb22f1",
-     "publisher": "fiscal.ai",
-     "kind": "news",
-     "title": "Snowflake Reports Q3 Fiscal 2027 Financial Results and Appoints New CFO",
-     "url": "https://www.marketscreener.com/news/snowflake-q3-adjusted-earnings-revenue-rise-ce7851dcd18cf524",
-     "time": "2026-12-02T21:32:51Z"
-    },
-    {
-     "id": "ba04f2afb920e0c0",
-     "publisher": "Reuters",
-     "kind": "news",
-     "title": "Snowflake expands Microsoft Azure deal, names new CFO",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONUQ2WThUUG0zblZMX2ZlT0k4WWFPWHpqMWVWQUNlZXpIVWs3bXZIUW5Mb0NkMF9PYjRPcVV2aENJUGFfV2NXTGljZ0MyZ1NBTThYUnVXVFZTWHdONW1Bc1VVNUpwSGFaem1pakRHbm96TmFFd0pzYnZkczhVYjdjMFJlaGRVLW5DMzIwRkREMHRRR2FkdEw2THBEN0oxMTBL?oc=5",
-     "time": "2026-12-02T21:21:43Z"
-    }
-   ]
-  },
-  {
-   "summary": "Growing expectations of upcoming Federal Reserve rate hikes continue to pressure risk assets and strengthen yields.",
-   "category": "central_bank_hawkish",
-   "firstSeen": "2026-12-02T20:33:22Z",
-   "publishers": [
-    "Barchart.com",
-    "Cryptonews.net"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Bitcoin slips under $60,000 as growing expectations of Fed rate hikes pressure crypto."
-    }
-   },
-   "sources": [
-    {
-     "id": "f3265315a30a62bd",
-     "publisher": "Barchart.com",
-     "kind": "news",
-     "title": "Dollar Edges Higher on Fed Rate Hike Expectations",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPTW1GMVZsVHN4NVZrRTFvbVRrTENjM3prbnc4WTBvTVVRQzVJdHZablZ6WGI3M2FrNnd1dS1xTkhIdTlNcDZ0T2w4dHlRc2FyMVY1cGJUbVlsaG41eE53TWptYU0zWU5oQmJabXNWRHByYU1LbXhrb3g1U2pQUERHSzlfOWhEbnZoT2lsRmJTYVRLNEhyeUs1Qw?oc=5",
-     "time": "2026-12-02T20:33:22Z"
-    },
-    {
-     "id": "07fcd74efe2cc6a7",
-     "publisher": "Cryptonews.net",
-     "kind": "news",
-     "title": "Bitcoin Price Slips Under $60,000 as Fed Rate Hike Bets Grow",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9mTk1Jak5RYXdlQ0NPTUpnOGVwZFZUWTd2R3lEQTJDQnV2cEEtV3BIX1FWei1MdGkyNzVRanZvYzlLaWl1MldWUFZJc2tIcEt3RUIwc2pmeGI?oc=5",
-     "time": "2026-12-02T21:33:02Z"
+     "title": "Four injured by shrapnel in Riyadh as intercepted Houthi missile hits office tower",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbC13T0NQVUsxQVRTZHc2VTFUQi1NeHdfOGpKeGtEcGI5aUFWdVZlWnB6ODFqVEhFUVJJV1l1Mnh4ajZrOTZnbzVuWUhJcDBlZjYyRlU1dmlESDZoRDhvb1Y5b1diN2JCTDdJd1ZkMjAxXzZ5Ni14cGhaZ0l4Y2lwbUhNajRKLXRxd3VndVJsU0tCdktrUE1nUjRra1lxWEpMWXhDR0F5cUk5TVZi?oc=5",
+     "time": "2026-12-03T04:26:08Z"
     }
    ]
   }
