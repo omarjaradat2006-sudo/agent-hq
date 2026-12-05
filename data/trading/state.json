@@ -25,14 +25,14 @@
    "SPUS: 318 shares worth $17,299.20, down $178.08 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
-   "Scanned the news 64 times today: read 3666 headlines, found 213 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Scanned the news 65 times today: read 3712 headlines, found 216 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
    "Passed on AEM, HAL, NEM, OXY, XOM: market in a downtrend (SPY under its 200-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-05T21:15:02Z"
+  "lastScan": "2026-12-05T21:30:16Z"
  },
  "hired": true,
- "updatedAt": "2026-12-05T21:15:12Z",
+ "updatedAt": "2026-12-05T21:30:32Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -41,7 +41,7 @@
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
    "doing": "Read 46 new headlines/posts, 3 market-moving stories",
-   "lastRun": "2026-12-05T21:15:09Z"
+   "lastRun": "2026-12-05T21:30:28Z"
   },
   {
    "id": "analyst",
@@ -49,7 +49,7 @@
    "role": "Gemini: is it real, what moves, which way",
    "status": "working",
    "doing": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand.",
-   "lastRun": "2026-12-05T21:15:09Z"
+   "lastRun": "2026-12-05T21:30:28Z"
   },
   {
    "id": "confirm",
@@ -81,7 +81,7 @@
    "role": "Places paper orders on Alpaca",
    "status": "working",
    "doing": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}",
-   "lastRun": "2026-12-05T21:15:09Z"
+   "lastRun": "2026-12-05T21:30:29Z"
   },
   {
    "id": "coins",
@@ -101,6 +101,36 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-05T21:30:29Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T21:30:28Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T21:30:28Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T21:30:28Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T21:30:28Z",
+   "agent": "News Scout",
+   "msg": "Read 46 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T21:15:14Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-05T21:15:09Z",
    "agent": "Trader",
@@ -820,41 +850,11 @@
    "t": "2026-12-05T14:24:00Z",
    "agent": "News Scout",
    "msg": "Read 46 new headlines/posts, 5 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T14:08:46Z",
-   "agent": "Trader",
-   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
-  },
-  {
-   "t": "2026-12-05T14:08:46Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
-  },
-  {
-   "t": "2026-12-05T14:08:46Z",
-   "agent": "Trader",
-   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
-  },
-  {
-   "t": "2026-12-05T14:08:46Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
-  },
-  {
-   "t": "2026-12-05T14:08:46Z",
-   "agent": "News Scout",
-   "msg": "Read 225 new headlines/posts, 11 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T13:53:25Z",
-   "agent": "Trader",
-   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
   }
  ],
  "brief": {
   "date": "Sat Dec 5",
-  "createdAt": "2026-12-05T21:15:12Z",
+  "createdAt": "2026-12-05T21:30:32Z",
   "headline": "Paper account +$0 today (+0.00%), -6.14% total vs SPY -3.26% · 17 open",
   "summary": "0 trade(s) closed today, 19/53 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
@@ -879,7 +879,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-05T21:15:06Z",
+   "at": "2026-12-05T21:30:24Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -887,13 +887,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-05T21:15:06Z",
+    "at": "2026-12-05T21:30:24Z",
     "tickers": 50,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-05T21:15:06Z",
+    "at": "2026-12-05T21:30:24Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -12582,11 +12582,6 @@
  ],
  "equity": [
   {
-   "t": "2026-11-27T08:35:54Z",
-   "equity": 92309.58,
-   "spy": 716.67
-  },
-  {
    "t": "2026-11-27T09:07:44Z",
    "equity": 92351.96,
    "spy": 716.67
@@ -14580,6 +14575,11 @@
    "t": "2026-12-05T20:59:57Z",
    "equity": 93864.06,
    "spy": 728.21
+  },
+  {
+   "t": "2026-12-05T21:30:29Z",
+   "equity": 93864.06,
+   "spy": 728.21
   }
  ],
  "watch": [],
@@ -14590,6 +14590,213 @@
   "avgPct": null
  },
  "events": [
+  {
+   "summary": "Bitcoin continues to face intense selling pressure and liquidations driven by quantum security concerns and market-wide panic.",
+   "category": "crypto_negative",
+   "firstSeen": "2026-12-05T17:19:25Z",
+   "publishers": [
+    "24/7 Wall St.",
+    "Benzinga",
+    "Bitcoin News",
+    "Coin Edition",
+    "Coinpaper",
+    "Crypto Briefing",
+    "CryptoTicker.io",
+    "Cryptonews.net",
+    "FOREX.com",
+    "Howl.Link",
+    "MLQ.ai",
+    "MarketForces Africa",
+    "Pluang",
+    "The Crypto Times",
+    "Traders Union",
+    "TradingView",
+    "Trending on Weibo",
+    "bloomingbit"
+   ],
+   "assets": {
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.85,
+     "why": "Heavy selling pressure and systemic security fears are driving significant liquidations."
+    }
+   },
+   "sources": [
+    {
+     "id": "8903d802b0592908",
+     "publisher": "Cryptonews.net",
+     "kind": "news",
+     "title": "Bitcoin ETFs bleed $535M in a day as five-day outflows hit $1.8B",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1fQ1VRelJmUVdsM0pYWkN1ZGZDTkdkby1BNlFCMVRQbXFDdjdrUUhXMlptR0NqMkdDaTktVWdKeG9jR3Y2cmx0YzFaRkN5aVVaSXVfNXhBaEU?oc=5",
+     "time": "2026-12-05T17:24:14Z"
+    },
+    {
+     "id": "484627b539534e9d",
+     "publisher": "Bitcoin News",
+     "kind": "news",
+     "title": "Bitcoin Price Nears $40K as Crypto Liquidations Swell to $4.34 Billion",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRjQ4dmRrZm5nYlRuYUJ1ZWhQX3BZemUyd0NUN0lFQkFkRktGTmdsQVVBUXhGZXhqOE52aFpZeWxmc21mUlZFcmJheVF4dmxFX3RQWVFPdG5Gb2dURVpxUnFtTDZWc2RIVzhPMzRJYW1IMDk3NHVhb3BXNS1UUUJmMTFKaFQ0aDk3ZlZJckRYVTNpcnVuM25GQnFETFp6M3VNYkx6eVVSenBudzZKR0E?oc=5",
+     "time": "2026-12-05T17:33:09Z"
+    },
+    {
+     "id": "608b69d2747cbf0e",
+     "publisher": "Coin Edition",
+     "kind": "news",
+     "title": "Bitcoin Breaks 16-Year Bear Market Floor",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBndEgzSUZnWDJrVjFieGFhbWloTmlsQWpfY3lRX2x0N2h3WVlFSkY3dE56ckJza3kwa2hXQS1hcktBaV9BeGdVTXl2dGxhVkpUZnNSUXZwbVVuNlMxZzRmaThvUzZselpBRnVlME5uek5iRUE?oc=5",
+     "time": "2026-12-05T17:30:00Z"
+    },
+    {
+     "id": "b0876d2017ce10d7",
+     "publisher": "Traders Union",
+     "kind": "news",
+     "title": "Binance Coin drops almost 13% after heavy long liquidations and two-year lows",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUmRybGV2MnFWQUF2a1g4RUxuMklJYTFzWkhBeUo5ZzN5WHBNTVpRenZhMWNEMG1GbUJVVGdOWE9acHYyc0xwNVU4aHBoNEEwSjI4dWI1am1JY3JXZXg2RFVRSl9BaWtJSmQwWDNzX3Jtem5VZ0lTc2xOdDVrRUZhTi1SajFtZktvMVVZTTJzMFNBVTNDRlRDVVgzdUVKU0FKUjZB?oc=5",
+     "time": "2026-12-05T17:29:31Z"
+    },
+    {
+     "id": "f5057eb109b7016e",
+     "publisher": "Crypto Briefing",
+     "kind": "news",
+     "title": "Anthropic's Claude models found a theoretical attack on NIST's post-quantum cryptography standards",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPM0IwRjRDRm5KRnhDaDQ0WWp5RFBfbWEtcHM4bmdUUVU5R2dPWDlhdlIwUlA3MXNaZTBwYk5WaEFDS0dJbS1PTFktMEZoMDFvMkc5S0RQdlhRSHoxbzJINlFSMWhoMlBURldFNFVUOThsVGxBS1l1bXYzdk90bmJtT0F3dw?oc=5",
+     "time": "2026-12-05T17:29:13Z"
+    }
+   ]
+  },
+  {
+   "summary": "Geopolitical tensions in the Middle East have escalated sharply following the explosion of five oil tankers near the Strait of Hormuz.",
+   "category": "war_escalation",
+   "firstSeen": "2026-12-05T17:56:07Z",
+   "publishers": [
+    "Anadolu Ajansı",
+    "Bluefield Daily Telegraph",
+    "Breakingthenews.net",
+    "CubaHeadlines",
+    "Demócrata",
+    "Greenwich Time",
+    "Idaho State Journal",
+    "Inquirer.net",
+    "Macau Business",
+    "Marietta Daily Journal",
+    "Operativ Məlumat Mərkəzi",
+    "Ottumwa Courier",
+    "Report.az",
+    "Roya News",
+    "TRT World",
+    "The Killeen Daily Herald",
+    "The Media Line",
+    "The New Arab",
+    "The New Region",
+    "The Times of India",
+    "TribLIVE.com",
+    "WANA News Agency",
+    "news.sbs.co.kr",
+    "وكالة الانباء العراقية (واع)"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.85,
+     "why": "Supply disruption in the Strait of Hormuz increases oil prices."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.85,
+     "why": "Supply disruption in the Strait of Hormuz increases oil prices."
+    }
+   },
+   "sources": [
+    {
+     "id": "2c4973a3fdf27314",
+     "publisher": "TRT World",
+     "kind": "news",
+     "title": "Saudi-led coalition launches 'decisive military response' after thwarting Houthi attacks",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BSy1JbDNidHhkci1Vejg5Yk5EaVc5S09NZXZacW9BMk5mbjB3cG5RRkpLYS1nN1lLVnl0Q3p3RG9JaGhsUWZLTE14WlRJbHZLZXJUWWt6TG0?oc=5",
+     "time": "2026-12-05T18:00:47Z"
+    },
+    {
+     "id": "ffbd99f13ac1cb78",
+     "publisher": "The New Arab",
+     "kind": "news",
+     "title": "Houthi missile alert interrupts Assala concert in Riyadh",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPOVotbGZJcE41MVhKSURVdFVNdnk3c21peTlvRXIxT1dxYkM4cmlTYU1PVWxoLTdJRG1fSDJjQTJYcUZJQVdqbzRtSW9Wd3M0eVFKNjVSVDIzNmRpVzBJaHo3UG5DOXgyUUdUbVcxUXVoc1I5MXNQTWVSYWZsQlRWbmpVRTEybVJremfSAY8BQVVfeXFMTi1PSTF0TlFLMGxKclg5UlJ0N0dsVGxjY1dUTGNZZDdmVkJodTlyWWFsRS1YTnBjTHpWR196c0hEMVpxYl8tMFNMVHpnRDhGenZ5ajNzVlBqZm90WlpQQjluUE43alY5TDR2WlVNQ3Jqa0RBM3RfV3pZWDNpLUJvbG00XzdIbW1PekZmdElNdkE?oc=5",
+     "time": "2026-12-05T18:00:00Z"
+    },
+    {
+     "id": "fa92ee8af7a0c22d",
+     "publisher": "The Media Line",
+     "kind": "news",
+     "title": "US F-16 Crashes Near Strait of Hormuz; Possible Missile Strike Under Investigation",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZTNBWnRnYTYtWGRJZmtpTmU5bDBybzMtangzQUdmSTd1NFI0cnhoLXJ0blNqelhMb0gyZE9tVm5Md1BNb3VPX3BrUEg1QXhxM1hta0hJaVhqaDZwX3dBcTNzSkJZYkkyZmZLSUxqMGpaOTdmazlHT1BrZ200eURQODFpcDhVWUZscXF4S2x1UzNTMi05aUNhQ2VEQl9KdTkxYVBJeWdhUE95dlpQOVVWc3htVTVSSVNr?oc=5",
+     "time": "2026-12-05T17:56:07Z"
+    },
+    {
+     "id": "54a895d56653c208",
+     "publisher": "Ottumwa Courier",
+     "kind": "news",
+     "title": "Saudi Arabia accuses Houthis of port attack, and other Mideast news",
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQbm9KaXpra1F0R0RHR0JZQzZSUjVCMkFLTFNQenc5Y1JGNFg4ZFFGTGRVajUyeG9qMlJ4d1Y5ZXA4d2Jkdzd6a3hzbUh5MUttZnZmc1B3d1pkVFRUMGlnb3lWaThIajM2eks2M3ZrWC1Jb2gzVTQ4OEptLUtfY2lxSFM1ZzVWUGNCcWtadTR1cEhUYUstY2Fxcm5vaWZCbkpaSjZQbHVtWmhmREVSUVZMWHNsTlh3QWtJNjd2Rmo2UkFhQjVTR2pMdkkxdndDdlhMVXppZFFDTEFuZmNiSFpLdjg4cm9BWjhscy1Iblg1LXdSREtodm5vRzZn?oc=5",
+     "time": "2026-12-05T18:19:10Z"
+    },
+    {
+     "id": "285f13e70b239c27",
+     "publisher": "news.sbs.co.kr",
+     "kind": "news",
+     "title": "Houthis Launch Ballistic Missile Attack on Red Sea Port in Saudi Arabia, Escalating Conflict",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LYmZVN1RGX2MyOHUwVUxMYUw3SlpiT1JNTVVfeFFoTy1HSjJqVEMxQl9jV2Y3Ym02MXM0MXJ4TUQwQldibU9ZSnZTQTIzeThoak5QMTBpN1RsVjY1T18waVpXNVB4RXZvMnZETUVR?oc=5",
+     "time": "2026-12-05T18:09:17Z"
+    }
+   ]
+  },
+  {
+   "summary": "Market participants have fully priced in a Federal Reserve rate hike for December, creating a hawkish headwind for risk assets.",
+   "category": "central_bank_hawkish",
+   "firstSeen": "2026-12-05T18:28:37Z",
+   "publishers": [
+    "Crypto Briefing",
+    "news.sbs.co.kr",
+    "재경일보"
+   ],
+   "assets": {
+    "AAPL": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Rate hikes are generally negative for growth-oriented tech stocks."
+    },
+    "NVDA": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Higher interest rates increase borrowing costs and discount rates for growth tech."
+    }
+   },
+   "sources": [
+    {
+     "id": "8472d06dae9ef3cf",
+     "publisher": "news.sbs.co.kr",
+     "kind": "news",
+     "title": "Fed Expected to Continue Tightening, with Some Projections Pointing to Three Hikes Through Next March",
+     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9wUml5MHExeXQ1bk5Yc2xNSTh4LWlINkpNM0lxcm1raFBwbEZXblE1YXZhRkRsaFNiU3g3N3VCcmJjOEMzVTNOYy1KSjc0MXl3ZzRmWTlIcUdETV9zSDVOOE5zdjJkeXpTdnIwNDFR?oc=5",
+     "time": "2026-12-05T18:28:37Z"
+    },
+    {
+     "id": "a38eb65ab88e4713",
+     "publisher": "재경일보",
+     "kind": "news",
+     "title": "U.S. Interest Rate Futures Market Fully Prices in December Rate Hike : Finance : JKN",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA1bUs0MGRBTlJMY29uRHZKUnZJeUxMQ3ZrM1VKWFdTdW9CQnNSNmZzam1MMjhWVGNfM3VGZll1bkU3bWNOWGJkVmNYb1dEc1U0QkJNNzFhVTRiRW9HUXBjSWVB?oc=5",
+     "time": "2026-12-05T20:50:00Z"
+    },
+    {
+     "id": "39fe5dc2587ce75e",
+     "publisher": "Crypto Briefing",
+     "kind": "news",
+     "title": "Fed, Bank of Canada set for year-end rate hikes to tackle inflation",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcEFkOHNlWDhtS2o3dDhHQ0lEYlJtMFEyQ1dMcTdxMTZ4QmlYa25MZE5lc3JsQzNsQmtSQzJaZWc2Q2tsVjhXaEJjbC02dkN1Nm41c2Z0akwxSmgyOHRWdlpnNUJYbFVqbkNxeWdGLW5Dcm12dzlVNUhmS1lpMW51X2pfTjRkR0l4NXM5WTRsSHEwMzJvVFpFWjR3?oc=5",
+     "time": "2026-12-05T21:12:24Z"
+    }
+   ]
+  },
   {
    "summary": "A militant attack on the Reko Diq mining project in Pakistan has resulted in eight fatalities and hostage-taking, increasing regional instability.",
    "category": "war_escalation",
@@ -14740,79 +14947,6 @@
    ]
   },
   {
-   "summary": "Bitcoin continues to experience massive realized losses and selling pressure, exceeding levels seen during the 2022 market crash.",
-   "category": "crypto_negative",
-   "firstSeen": "2026-12-05T17:19:25Z",
-   "publishers": [
-    "24/7 Wall St.",
-    "Benzinga",
-    "Bitcoin News",
-    "Coin Edition",
-    "Coinpaper",
-    "Crypto Briefing",
-    "CryptoTicker.io",
-    "Cryptonews.net",
-    "FOREX.com",
-    "MLQ.ai",
-    "MarketForces Africa",
-    "Pluang",
-    "The Crypto Times",
-    "Traders Union",
-    "TradingView",
-    "Trending on Weibo",
-    "bloomingbit"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.85,
-     "why": "Heavy ETF outflows and sustained selling pressure are driving price declines."
-    }
-   },
-   "sources": [
-    {
-     "id": "8903d802b0592908",
-     "publisher": "Cryptonews.net",
-     "kind": "news",
-     "title": "Bitcoin ETFs bleed $535M in a day as five-day outflows hit $1.8B",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1fQ1VRelJmUVdsM0pYWkN1ZGZDTkdkby1BNlFCMVRQbXFDdjdrUUhXMlptR0NqMkdDaTktVWdKeG9jR3Y2cmx0YzFaRkN5aVVaSXVfNXhBaEU?oc=5",
-     "time": "2026-12-05T17:24:14Z"
-    },
-    {
-     "id": "484627b539534e9d",
-     "publisher": "Bitcoin News",
-     "kind": "news",
-     "title": "Bitcoin Price Nears $40K as Crypto Liquidations Swell to $4.34 Billion",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRjQ4dmRrZm5nYlRuYUJ1ZWhQX3BZemUyd0NUN0lFQkFkRktGTmdsQVVBUXhGZXhqOE52aFpZeWxmc21mUlZFcmJheVF4dmxFX3RQWVFPdG5Gb2dURVpxUnFtTDZWc2RIVzhPMzRJYW1IMDk3NHVhb3BXNS1UUUJmMTFKaFQ0aDk3ZlZJckRYVTNpcnVuM25GQnFETFp6M3VNYkx6eVVSenBudzZKR0E?oc=5",
-     "time": "2026-12-05T17:33:09Z"
-    },
-    {
-     "id": "608b69d2747cbf0e",
-     "publisher": "Coin Edition",
-     "kind": "news",
-     "title": "Bitcoin Breaks 16-Year Bear Market Floor",
-     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBndEgzSUZnWDJrVjFieGFhbWloTmlsQWpfY3lRX2x0N2h3WVlFSkY3dE56ckJza3kwa2hXQS1hcktBaV9BeGdVTXl2dGxhVkpUZnNSUXZwbVVuNlMxZzRmaThvUzZselpBRnVlME5uek5iRUE?oc=5",
-     "time": "2026-12-05T17:30:00Z"
-    },
-    {
-     "id": "b0876d2017ce10d7",
-     "publisher": "Traders Union",
-     "kind": "news",
-     "title": "Binance Coin drops almost 13% after heavy long liquidations and two-year lows",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUmRybGV2MnFWQUF2a1g4RUxuMklJYTFzWkhBeUo5ZzN5WHBNTVpRenZhMWNEMG1GbUJVVGdOWE9acHYyc0xwNVU4aHBoNEEwSjI4dWI1am1JY3JXZXg2RFVRSl9BaWtJSmQwWDNzX3Jtem5VZ0lTc2xOdDVrRUZhTi1SajFtZktvMVVZTTJzMFNBVTNDRlRDVVgzdUVKU0FKUjZB?oc=5",
-     "time": "2026-12-05T17:29:31Z"
-    },
-    {
-     "id": "f5057eb109b7016e",
-     "publisher": "Crypto Briefing",
-     "kind": "news",
-     "title": "Anthropic's Claude models found a theoretical attack on NIST's post-quantum cryptography standards",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPM0IwRjRDRm5KRnhDaDQ0WWp5RFBfbWEtcHM4bmdUUVU5R2dPWDlhdlIwUlA3MXNaZTBwYk5WaEFDS0dJbS1PTFktMEZoMDFvMkc5S0RQdlhRSHoxbzJINlFSMWhoMlBURldFNFVUOThsVGxBS1l1bXYzdk90bmJtT0F3dw?oc=5",
-     "time": "2026-12-05T17:29:13Z"
-    }
-   ]
-  },
-  {
    "summary": "Nvidia faces continued selling pressure and investor anxiety following the delay of its quarterly report and concerns over CEO Jensen Huang's testimony.",
    "category": "company_bad_news",
    "firstSeen": "2026-12-05T19:20:00Z",
@@ -14843,130 +14977,6 @@
      "title": "Nvidia's 10-Q delay adds to investor anxiety over Huang testimony",
      "url": "https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html",
      "time": "2026-12-05T21:09:01Z"
-    }
-   ]
-  },
-  {
-   "summary": "Five oil tankers have exploded near the Strait of Hormuz, significantly escalating geopolitical tensions and threatening regional oil supply.",
-   "category": "war_escalation",
-   "firstSeen": "2026-12-05T17:56:07Z",
-   "publishers": [
-    "Anadolu Ajansı",
-    "Bluefield Daily Telegraph",
-    "Breakingthenews.net",
-    "CubaHeadlines",
-    "Demócrata",
-    "Greenwich Time",
-    "Idaho State Journal",
-    "Inquirer.net",
-    "Macau Business",
-    "Marietta Daily Journal",
-    "Operativ Məlumat Mərkəzi",
-    "Ottumwa Courier",
-    "Report.az",
-    "Roya News",
-    "TRT World",
-    "The Killeen Daily Herald",
-    "The Media Line",
-    "The New Arab",
-    "The New Region",
-    "The Times of India",
-    "TribLIVE.com",
-    "WANA News Agency",
-    "news.sbs.co.kr",
-    "وكالة الانباء العراقية (واع)"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Supply disruption in the Strait of Hormuz increases oil prices."
-    },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Supply disruption in the Strait of Hormuz increases oil prices."
-    }
-   },
-   "sources": [
-    {
-     "id": "2c4973a3fdf27314",
-     "publisher": "TRT World",
-     "kind": "news",
-     "title": "Saudi-led coalition launches 'decisive military response' after thwarting Houthi attacks",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BSy1JbDNidHhkci1Vejg5Yk5EaVc5S09NZXZacW9BMk5mbjB3cG5RRkpLYS1nN1lLVnl0Q3p3RG9JaGhsUWZLTE14WlRJbHZLZXJUWWt6TG0?oc=5",
-     "time": "2026-12-05T18:00:47Z"
-    },
-    {
-     "id": "ffbd99f13ac1cb78",
-     "publisher": "The New Arab",
-     "kind": "news",
-     "title": "Houthi missile alert interrupts Assala concert in Riyadh",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPOVotbGZJcE41MVhKSURVdFVNdnk3c21peTlvRXIxT1dxYkM4cmlTYU1PVWxoLTdJRG1fSDJjQTJYcUZJQVdqbzRtSW9Wd3M0eVFKNjVSVDIzNmRpVzBJaHo3UG5DOXgyUUdUbVcxUXVoc1I5MXNQTWVSYWZsQlRWbmpVRTEybVJremfSAY8BQVVfeXFMTi1PSTF0TlFLMGxKclg5UlJ0N0dsVGxjY1dUTGNZZDdmVkJodTlyWWFsRS1YTnBjTHpWR196c0hEMVpxYl8tMFNMVHpnRDhGenZ5ajNzVlBqZm90WlpQQjluUE43alY5TDR2WlVNQ3Jqa0RBM3RfV3pZWDNpLUJvbG00XzdIbW1PekZmdElNdkE?oc=5",
-     "time": "2026-12-05T18:00:00Z"
-    },
-    {
-     "id": "fa92ee8af7a0c22d",
-     "publisher": "The Media Line",
-     "kind": "news",
-     "title": "US F-16 Crashes Near Strait of Hormuz; Possible Missile Strike Under Investigation",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZTNBWnRnYTYtWGRJZmtpTmU5bDBybzMtangzQUdmSTd1NFI0cnhoLXJ0blNqelhMb0gyZE9tVm5Md1BNb3VPX3BrUEg1QXhxM1hta0hJaVhqaDZwX3dBcTNzSkJZYkkyZmZLSUxqMGpaOTdmazlHT1BrZ200eURQODFpcDhVWUZscXF4S2x1UzNTMi05aUNhQ2VEQl9KdTkxYVBJeWdhUE95dlpQOVVWc3htVTVSSVNr?oc=5",
-     "time": "2026-12-05T17:56:07Z"
-    },
-    {
-     "id": "54a895d56653c208",
-     "publisher": "Ottumwa Courier",
-     "kind": "news",
-     "title": "Saudi Arabia accuses Houthis of port attack, and other Mideast news",
-     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQbm9KaXpra1F0R0RHR0JZQzZSUjVCMkFLTFNQenc5Y1JGNFg4ZFFGTGRVajUyeG9qMlJ4d1Y5ZXA4d2Jkdzd6a3hzbUh5MUttZnZmc1B3d1pkVFRUMGlnb3lWaThIajM2eks2M3ZrWC1Jb2gzVTQ4OEptLUtfY2lxSFM1ZzVWUGNCcWtadTR1cEhUYUstY2Fxcm5vaWZCbkpaSjZQbHVtWmhmREVSUVZMWHNsTlh3QWtJNjd2Rmo2UkFhQjVTR2pMdkkxdndDdlhMVXppZFFDTEFuZmNiSFpLdjg4cm9BWjhscy1Iblg1LXdSREtodm5vRzZn?oc=5",
-     "time": "2026-12-05T18:19:10Z"
-    },
-    {
-     "id": "285f13e70b239c27",
-     "publisher": "news.sbs.co.kr",
-     "kind": "news",
-     "title": "Houthis Launch Ballistic Missile Attack on Red Sea Port in Saudi Arabia, Escalating Conflict",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LYmZVN1RGX2MyOHUwVUxMYUw3SlpiT1JNTVVfeFFoTy1HSjJqVEMxQl9jV2Y3Ym02MXM0MXJ4TUQwQldibU9ZSnZTQTIzeThoak5QMTBpN1RsVjY1T18waVpXNVB4RXZvMnZETUVR?oc=5",
-     "time": "2026-12-05T18:09:17Z"
-    }
-   ]
-  },
-  {
-   "summary": "The U.S. interest rate futures market has fully priced in a Federal Reserve rate hike for December.",
-   "category": "central_bank_hawkish",
-   "firstSeen": "2026-12-05T18:28:37Z",
-   "publishers": [
-    "news.sbs.co.kr",
-    "재경일보"
-   ],
-   "assets": {
-    "AAPL": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Rate hikes are generally negative for growth-oriented tech stocks."
-    },
-    "NVDA": {
-     "direction": "down",
-     "confidence": 0.5,
-     "why": "Hawkish rate expectations generally pressure growth-oriented tech stocks."
-    }
-   },
-   "sources": [
-    {
-     "id": "8472d06dae9ef3cf",
-     "publisher": "news.sbs.co.kr",
-     "kind": "news",
-     "title": "Fed Expected to Continue Tightening, with Some Projections Pointing to Three Hikes Through Next March",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9wUml5MHExeXQ1bk5Yc2xNSTh4LWlINkpNM0lxcm1raFBwbEZXblE1YXZhRkRsaFNiU3g3N3VCcmJjOEMzVTNOYy1KSjc0MXl3ZzRmWTlIcUdETV9zSDVOOE5zdjJkeXpTdnIwNDFR?oc=5",
-     "time": "2026-12-05T18:28:37Z"
-    },
-    {
-     "id": "a38eb65ab88e4713",
-     "publisher": "재경일보",
-     "kind": "news",
-     "title": "U.S. Interest Rate Futures Market Fully Prices in December Rate Hike : Finance : JKN",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA1bUs0MGRBTlJMY29uRHZKUnZJeUxMQ3ZrM1VKWFdTdW9CQnNSNmZzam1MMjhWVGNfM3VGZll1bkU3bWNOWGJkVmNYb1dEc1U0QkJNNzFhVTRiRW9HUXBjSWVB?oc=5",
-     "time": "2026-12-05T20:50:00Z"
     }
    ]
   },
