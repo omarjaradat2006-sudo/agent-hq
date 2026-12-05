@@ -25,14 +25,14 @@
    "SPUS: 318 shares worth $17,299.20, down $178.08 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
-   "Scanned the news 39 times today: read 2460 headlines, found 139 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
-   "Passed on HAL, OXY, XOM: market in a downtrend (SPY under its 200-day average): no new buys."
+   "Scanned the news 48 times today: read 2899 headlines, found 165 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Passed on AEM, HAL, NEM, OXY, XOM: market in a downtrend (SPY under its 200-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-05T14:54:20Z"
+  "lastScan": "2026-12-05T17:11:29Z"
  },
  "hired": true,
- "updatedAt": "2026-12-05T14:54:32Z",
+ "updatedAt": "2026-12-05T17:11:39Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -40,8 +40,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 37 new headlines/posts, 2 market-moving stories",
-   "lastRun": "2026-12-05T14:54:29Z"
+   "doing": "Read 56 new headlines/posts, 2 market-moving stories",
+   "lastRun": "2026-12-05T17:11:36Z"
   },
   {
    "id": "analyst",
@@ -49,7 +49,7 @@
    "role": "Gemini: is it real, what moves, which way",
    "status": "working",
    "doing": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand.",
-   "lastRun": "2026-12-05T14:54:29Z"
+   "lastRun": "2026-12-05T17:11:36Z"
   },
   {
    "id": "confirm",
@@ -81,7 +81,7 @@
    "role": "Places paper orders on Alpaca",
    "status": "working",
    "doing": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}",
-   "lastRun": "2026-12-05T14:54:30Z"
+   "lastRun": "2026-12-05T17:11:37Z"
   },
   {
    "id": "coins",
@@ -101,6 +101,236 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-05T17:11:37Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T17:11:36Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T17:11:36Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T17:11:36Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T17:11:36Z",
+   "agent": "News Scout",
+   "msg": "Read 56 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T16:56:25Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T16:56:25Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T16:56:25Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T16:56:25Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T16:56:25Z",
+   "agent": "News Scout",
+   "msg": "Read 32 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T16:41:12Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T16:41:12Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T16:41:12Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T16:41:12Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T16:41:12Z",
+   "agent": "News Scout",
+   "msg": "Read 53 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T16:25:59Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T16:25:59Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T16:25:59Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T16:25:59Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T16:25:59Z",
+   "agent": "News Scout",
+   "msg": "Read 46 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T16:10:43Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T16:10:43Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T16:10:43Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T16:10:43Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T16:10:43Z",
+   "agent": "News Scout",
+   "msg": "Read 50 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T15:55:30Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T15:55:29Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T15:55:29Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T15:55:29Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T15:55:29Z",
+   "agent": "News Scout",
+   "msg": "Read 40 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T15:40:17Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T15:40:17Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T15:40:17Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T15:40:16Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T15:40:16Z",
+   "agent": "News Scout",
+   "msg": "Read 63 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T15:25:00Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T15:25:00Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T15:25:00Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T15:25:00Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T15:25:00Z",
+   "agent": "News Scout",
+   "msg": "Read 37 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T15:09:47Z",
+   "agent": "Trader",
+   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
+  },
+  {
+   "t": "2026-12-05T15:09:47Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for OXY: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T15:09:47Z",
+   "agent": "Trader",
+   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
+  },
+  {
+   "t": "2026-12-05T15:09:47Z",
+   "agent": "News Analyst",
+   "msg": "Bad news for XOM: Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand."
+  },
+  {
+   "t": "2026-12-05T15:09:47Z",
+   "agent": "News Scout",
+   "msg": "Read 62 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-05T14:54:35Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-05T14:54:30Z",
    "agent": "Trader",
@@ -620,241 +850,11 @@
    "t": "2026-12-05T09:49:21Z",
    "agent": "Trader",
    "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
-  },
-  {
-   "t": "2026-12-05T09:49:21Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for XOM: Saudi Arabia has cut January crude prices for Asia, signaling ongoing demand concerns and market sha"
-  },
-  {
-   "t": "2026-12-05T09:49:21Z",
-   "agent": "News Scout",
-   "msg": "Read 78 new headlines/posts, 7 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T09:34:05Z",
-   "agent": "Trader",
-   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
-  },
-  {
-   "t": "2026-12-05T09:34:05Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for OXY: Saudi Arabia has cut January crude prices for Asia, signaling ongoing demand concerns and market sha"
-  },
-  {
-   "t": "2026-12-05T09:34:05Z",
-   "agent": "Trader",
-   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
-  },
-  {
-   "t": "2026-12-05T09:34:05Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for XOM: Saudi Arabia has cut January crude prices for Asia, signaling ongoing demand concerns and market sha"
-  },
-  {
-   "t": "2026-12-05T09:34:05Z",
-   "agent": "News Scout",
-   "msg": "Read 90 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T09:18:51Z",
-   "agent": "Trader",
-   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
-  },
-  {
-   "t": "2026-12-05T09:18:51Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for OXY: Saudi Arabia has cut January crude prices for Asia, signaling potential demand concerns."
-  },
-  {
-   "t": "2026-12-05T09:18:51Z",
-   "agent": "Trader",
-   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
-  },
-  {
-   "t": "2026-12-05T09:18:51Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for XOM: Saudi Arabia has cut January crude prices for Asia, signaling potential demand concerns."
-  },
-  {
-   "t": "2026-12-05T09:18:51Z",
-   "agent": "News Scout",
-   "msg": "Read 65 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T09:03:37Z",
-   "agent": "Trader",
-   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
-  },
-  {
-   "t": "2026-12-05T09:03:37Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for OXY: Saudi Arabia has cut January crude prices for Asia, signaling potential demand concerns."
-  },
-  {
-   "t": "2026-12-05T09:03:37Z",
-   "agent": "Trader",
-   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
-  },
-  {
-   "t": "2026-12-05T09:03:36Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for XOM: Saudi Arabia has cut January crude prices for Asia, signaling potential demand concerns."
-  },
-  {
-   "t": "2026-12-05T09:03:36Z",
-   "agent": "News Scout",
-   "msg": "Read 105 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T08:48:24Z",
-   "agent": "Trader",
-   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
-  },
-  {
-   "t": "2026-12-05T08:48:23Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for OXY: Saudi Arabia has cut January crude prices for Asia, signaling potential demand concerns."
-  },
-  {
-   "t": "2026-12-05T08:48:23Z",
-   "agent": "Trader",
-   "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
-  },
-  {
-   "t": "2026-12-05T08:48:23Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for XOM: Saudi Arabia has cut January crude prices for Asia, signaling potential demand concerns."
-  },
-  {
-   "t": "2026-12-05T08:48:23Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T08:33:12Z",
-   "agent": "News Scout",
-   "msg": "Read 59 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T08:17:59Z",
-   "agent": "News Scout",
-   "msg": "Read 180 new headlines/posts, 8 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T08:02:26Z",
-   "agent": "News Scout",
-   "msg": "Read 54 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T07:46:07Z",
-   "agent": "News Scout",
-   "msg": "Read 34 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T07:30:55Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T07:15:43Z",
-   "agent": "News Scout",
-   "msg": "Read 72 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T07:00:31Z",
-   "agent": "News Scout",
-   "msg": "Read 81 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T06:45:18Z",
-   "agent": "News Scout",
-   "msg": "Read 60 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T06:30:06Z",
-   "agent": "News Scout",
-   "msg": "Read 45 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T06:12:13Z",
-   "agent": "News Scout",
-   "msg": "Read 45 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T05:56:55Z",
-   "agent": "News Scout",
-   "msg": "Read 37 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T05:41:42Z",
-   "agent": "News Scout",
-   "msg": "Read 50 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T05:26:26Z",
-   "agent": "News Scout",
-   "msg": "Read 54 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T05:11:15Z",
-   "agent": "News Scout",
-   "msg": "Read 51 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T04:55:59Z",
-   "agent": "News Scout",
-   "msg": "Read 37 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T04:40:48Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T04:25:34Z",
-   "agent": "News Scout",
-   "msg": "Read 32 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T04:10:21Z",
-   "agent": "News Scout",
-   "msg": "Read 59 new headlines/posts, 5 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T03:55:07Z",
-   "agent": "News Scout",
-   "msg": "Read 38 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T03:39:54Z",
-   "agent": "News Scout",
-   "msg": "Read 26 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T03:24:42Z",
-   "agent": "News Scout",
-   "msg": "Read 25 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T03:09:29Z",
-   "agent": "News Scout",
-   "msg": "Read 53 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T02:54:18Z",
-   "agent": "News Scout",
-   "msg": "Read 46 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-05T02:39:06Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 5 market-moving stories"
   }
  ],
  "brief": {
   "date": "Sat Dec 5",
-  "createdAt": "2026-12-05T14:54:32Z",
+  "createdAt": "2026-12-05T17:11:39Z",
   "headline": "Paper account +$0 today (+0.00%), -6.14% total vs SPY -3.26% · 17 open",
   "summary": "0 trade(s) closed today, 19/53 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
@@ -879,7 +879,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-05T14:54:23Z",
+   "at": "2026-12-05T17:11:33Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -887,13 +887,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-05T14:54:24Z",
-    "tickers": 35,
+    "at": "2026-12-05T17:11:33Z",
+    "tickers": 41,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-05T14:54:24Z",
+    "at": "2026-12-05T17:11:34Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -3727,14 +3727,6 @@
    "UMMA": {
     "bars": [
      [
-      "2026-12-02T15:45:00Z",
-      33.925
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      33.955
-     ],
-     [
       "2026-12-02T20:45:00Z",
       34.075
      ],
@@ -3825,10 +3817,6 @@
    "SPTE": {
     "bars": [
      [
-      "2026-12-02T15:00:00Z",
-      41.51
-     ],
-     [
       "2026-12-02T20:30:00Z",
       41.82
      ],
@@ -3869,42 +3857,6 @@
    },
    "XOM": {
     "bars": [
-     [
-      "2026-12-02T15:00:00Z",
-      164.2
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      164.635
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      164.695
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      164.375
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      164.55
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      164.21
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      164.15
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      164.19
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      164.0
-     ],
      [
       "2026-12-02T17:15:00Z",
       164.085
@@ -4183,42 +4135,6 @@
    "OXY": {
     "bars": [
      [
-      "2026-12-02T15:00:00Z",
-      56.805
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      56.89
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      56.905
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      56.635
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      56.785
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      56.55
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      56.59
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      56.525
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      56.4
-     ],
-     [
       "2026-12-02T17:15:00Z",
       56.44
      ],
@@ -4496,42 +4412,6 @@
    "MRK": {
     "bars": [
      [
-      "2026-12-02T15:00:00Z",
-      144.94
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      145.13
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      145.08
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      145.12
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      145.07
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      145.48
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      145.035
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      144.395
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      144.55
-     ],
-     [
       "2026-12-02T17:15:00Z",
       144.23
      ],
@@ -4808,42 +4688,6 @@
    },
    "ANET": {
     "bars": [
-     [
-      "2026-12-02T15:00:00Z",
-      196.8
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      195.345
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      195.435
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      195.5
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      195.92
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      194.83
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      195.675
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      196.175
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      197.075
-     ],
      [
       "2026-12-02T17:15:00Z",
       198.31
@@ -5126,42 +4970,6 @@
    "VRTX": {
     "bars": [
      [
-      "2026-12-02T15:00:00Z",
-      535.48
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      534.17
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      532.85
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      532.7
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      533.605
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      534.11
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      533.02
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      533.37
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      534.18
-     ],
-     [
       "2026-12-02T17:15:00Z",
       533.22
      ],
@@ -5438,42 +5246,6 @@
    },
    "LLY": {
     "bars": [
-     [
-      "2026-12-02T15:00:00Z",
-      1415.31
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      1420.2
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      1419.02
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      1418.0
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      1417.325
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      1420.75
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      1415.88
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      1413.69
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      1414.195
-     ],
      [
       "2026-12-02T17:15:00Z",
       1411.65
@@ -5760,42 +5532,6 @@
    "PG": {
     "bars": [
      [
-      "2026-12-02T15:00:00Z",
-      172.295
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      173.285
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      173.19
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      173.18
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      173.385
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      173.62
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      173.61
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      173.935
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      173.94
-     ],
-     [
       "2026-12-02T17:15:00Z",
       173.86
      ],
@@ -6072,42 +5808,6 @@
    },
    "ABBV": {
     "bars": [
-     [
-      "2026-12-02T15:00:00Z",
-      290.215
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      289.24
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      289.26
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      289.07
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      288.67
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      289.335
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      288.285
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      287.53
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      286.93
-     ],
      [
       "2026-12-02T17:15:00Z",
       285.74
@@ -6386,42 +6086,6 @@
    "TMO": {
     "bars": [
      [
-      "2026-12-02T15:00:00Z",
-      696.41
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      696.88
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      693.52
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      695.25
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      699.855
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      699.64
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      697.755
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      698.08
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      699.745
-     ],
-     [
       "2026-12-02T17:15:00Z",
       699.735
      ],
@@ -6698,42 +6362,6 @@
    },
    "CRWD": {
     "bars": [
-     [
-      "2026-12-02T15:00:00Z",
-      228.615
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      226.135
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      226.12
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      228.12
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      228.86
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      227.825
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      229.29
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      230.08
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      230.57
-     ],
      [
       "2026-12-02T17:15:00Z",
       232.125
@@ -7028,42 +6656,6 @@
    "REGN": {
     "bars": [
      [
-      "2026-12-02T15:00:00Z",
-      999.55
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      999.8
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      999.69
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      1000.61
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      1001.925
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      1007.67
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      1004.55
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      1006.17
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      1012.36
-     ],
-     [
       "2026-12-02T17:15:00Z",
       1007.93
      ],
@@ -7336,42 +6928,6 @@
    },
    "PANW": {
     "bars": [
-     [
-      "2026-12-02T15:00:00Z",
-      401.28
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      395.93
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      393.59
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      396.03
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      394.78
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      394.17
-     ],
-     [
-      "2026-12-02T16:30:00Z",
-      396.43
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      397.12
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      398.81
-     ],
      [
       "2026-12-02T17:15:00Z",
       401.37
@@ -7650,10 +7206,6 @@
    "HLAL": {
     "bars": [
      [
-      "2026-12-02T16:30:00Z",
-      67.85
-     ],
-     [
       "2026-12-04T16:15:00Z",
       66.73
      ],
@@ -7678,38 +7230,6 @@
    },
    "SPUS": {
     "bars": [
-     [
-      "2026-12-02T15:00:00Z",
-      55.4
-     ],
-     [
-      "2026-12-02T15:15:00Z",
-      55.18
-     ],
-     [
-      "2026-12-02T15:30:00Z",
-      55.22
-     ],
-     [
-      "2026-12-02T15:45:00Z",
-      55.34
-     ],
-     [
-      "2026-12-02T16:00:00Z",
-      55.44
-     ],
-     [
-      "2026-12-02T16:15:00Z",
-      55.29
-     ],
-     [
-      "2026-12-02T16:45:00Z",
-      55.38
-     ],
-     [
-      "2026-12-02T17:00:00Z",
-      55.37
-     ],
      [
       "2026-12-02T17:15:00Z",
       55.37
@@ -8274,7 +7794,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-05T14:35:47Z",
+  "updatedAt": "2026-12-05T17:05:48Z",
   "startedAt": "2026-12-02T22:11:44Z",
   "endsAt": "2026-12-09T22:11:44Z",
   "done": false,
@@ -13439,6 +12959,20 @@
  ],
  "decisions": [
   {
+   "t": "2026-12-05T15:40:17Z",
+   "symbol": "NEM",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "A militant attack on the Reko Diq mining project in Pakistan has resulted in casualties and hostages."
+  },
+  {
+   "t": "2026-12-05T15:40:17Z",
+   "symbol": "AEM",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "A militant attack on the Reko Diq mining project in Pakistan has resulted in casualties and hostages."
+  },
+  {
    "t": "2026-12-05T14:39:16Z",
    "symbol": "HAL",
    "outcome": "skipped",
@@ -13840,43 +13374,9 @@
    "outcome": "waiting",
    "why": "already holding it",
    "event": "Cybersecurity stocks like Palo Alto Networks continue to gain traction amid surging demand for quantum-resistant encryption infrastructure."
-  },
-  {
-   "t": "2026-12-04T16:49:53Z",
-   "symbol": "PANW",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Cybersecurity stocks like Palo Alto Networks continue to gain traction amid surging demand for quantum-resistant encryption infrastructure."
-  },
-  {
-   "t": "2026-12-04T16:44:46Z",
-   "symbol": "CRWD",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Cybersecurity stocks like Palo Alto Networks continue to gain traction amid surging demand for quantum-resistant encryption infrastructure."
   }
  ],
  "equity": [
-  {
-   "t": "2026-11-27T02:32:41Z",
-   "equity": 91957.5,
-   "spy": 716.67
-  },
-  {
-   "t": "2026-11-27T03:02:57Z",
-   "equity": 91957.5,
-   "spy": 716.67
-  },
-  {
-   "t": "2026-11-27T03:33:11Z",
-   "equity": 91957.5,
-   "spy": 716.67
-  },
-  {
-   "t": "2026-11-27T04:03:26Z",
-   "equity": 92309.58,
-   "spy": 716.67
-  },
   {
    "t": "2026-11-27T04:33:41Z",
    "equity": 92309.58,
@@ -15856,6 +15356,26 @@
    "t": "2026-12-05T14:54:30Z",
    "equity": 93864.06,
    "spy": 728.21
+  },
+  {
+   "t": "2026-12-05T15:25:01Z",
+   "equity": 93864.06,
+   "spy": 728.21
+  },
+  {
+   "t": "2026-12-05T15:55:30Z",
+   "equity": 93864.06,
+   "spy": 728.21
+  },
+  {
+   "t": "2026-12-05T16:25:59Z",
+   "equity": 93864.06,
+   "spy": 728.21
+  },
+  {
+   "t": "2026-12-05T16:56:25Z",
+   "equity": 93864.06,
+   "spy": 728.21
   }
  ],
  "watch": [],
@@ -15867,14 +15387,201 @@
  },
  "events": [
   {
-   "summary": "Bitcoin and broader crypto markets continue to face selling pressure amid ongoing market concerns.",
+   "summary": "Geopolitical tensions in the Middle East have escalated with reports of attacks on oil tankers and infrastructure.",
+   "category": "war_escalation",
+   "firstSeen": "2026-12-05T11:38:31Z",
+   "publishers": [
+    "24 News HD",
+    "AP",
+    "Aaj English TV",
+    "Ahram Online",
+    "Al Jazeera",
+    "Anadolu Ajansı",
+    "Breakingthenews.net",
+    "Business Upturn",
+    "CBS News",
+    "CNBC",
+    "DNE Africa",
+    "Deccan Herald",
+    "Demócrata",
+    "Firstpost",
+    "Gulf News",
+    "KVUE",
+    "MLQ.ai",
+    "Macau Business",
+    "Madhyamam",
+    "Middle East Eye",
+    "Moneycontrol.com",
+    "MyIndMakers",
+    "News9live",
+    "NewsBytes",
+    "NewsDrum",
+    "Ommcom News",
+    "Operativ Məlumat Mərkəzi",
+    "OrissaPOST",
+    "Reuters",
+    "Saudi Gazette",
+    "TAG24 NEWS USA INC",
+    "The Economic Times",
+    "The Hans India",
+    "The Hindu",
+    "The Indian Awaaz",
+    "The Indian EYE",
+    "The Jerusalem Post",
+    "The Manila Times",
+    "The National",
+    "The Seattle Times",
+    "The Times of India",
+    "TimelineDaily",
+    "TribLIVE.com",
+    "UA.NEWS",
+    "UkrMedia News",
+    "WANA News Agency",
+    "Wisevoter",
+    "fiscal.ai",
+    "https://houseofsaud.com/",
+    "https://www.businesstimes-bd.com/",
+    "marketscreener.com",
+    "myind.net",
+    "news.sbs.co.kr",
+    "theopenpress.in",
+    "جريدة القدس",
+    "سانا",
+    "وكالة الأنباء السعودية",
+    "وكالة سبأ"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Escalation in Middle East oil shipping lanes threatens supply."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Escalation in Middle East oil shipping lanes threatens supply."
+    }
+   },
+   "sources": [
+    {
+     "id": "5bfe672f3046eaf9",
+     "publisher": "Ommcom News",
+     "kind": "news",
+     "title": "All 33 Indian Seafarers Safe After Projectile Attack On Tanker Off UAE: Sonowal",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZzZHbDFTYThURVgyd2gzTkVEVEd5T29ZNkpGTVU2TWh4akFsLWZfZ0M2MTJ2cUZPZ0dva21iQklNU1NYTFpYOEpFREg3Y3RXUXlRS3hOcl9USUI1Qk04N0pxdUpLTVFMQ1R4WThPSVBXTTJqRm5la0EwanR2OWIyMDhKMlBsX0FEZG9Yc0Y1Z2duUUdFNGFhRVJlXzdCZXFTS29sWkpqRjRQQkZsdXh6SDlfNA?oc=5",
+     "time": "2026-12-05T11:43:13Z"
+    },
+    {
+     "id": "3e3e36004f48e28a",
+     "publisher": "Anadolu Ajansı",
+     "kind": "news",
+     "title": "Saudi-led coalition reports Houthi missile, drone attacks in Farasan, southern region",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQazdXVFBhbmFOZU40LWVheFVpZWRvUmc0dDZrazhfS2hQUHlkY0l4UXdXNkttVk9JX3NTWmRmWGVqSHBFQzZNcEF1R0Q4UjdwNktyVFVVSl9aaFJDVFhHN3BuUWZGcXR6NGNvaGJuV041NHpKczFLRjZhdktLYUhuYmVLdjR4aEh5OFF4cEM3bDlkcVZfSkdBVEhTT0RrS0VVT0gtOWJTNjZlc2FwbjJYREUzaTFadzA1VXVOblhiTQ?oc=5",
+     "time": "2026-12-05T11:38:31Z"
+    },
+    {
+     "id": "0c154757c3ed6e66",
+     "publisher": "NewsDrum",
+     "kind": "news",
+     "title": "Indian oil tanker attacked off UAE coast, all 33 crew members safe",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZjd0aFpOTXlteTc4MlRUeUV6QjMzMUJRb2U4akZRWWNWbVFCZDhHcVIzNE8xNGx3ZHM1NzNPc2o4U2JVZEtaZlhxVWpkVmNzek1JYm9vaTQ4UGNRd3o0SGdtVTFCd2JoXzA2X1NBWDhRd0V1RTJKcXY4YkptRnZOS1hERmJaeUt5ODV2by1ZdE40WDdRM1daUkY5em90NWpOY0NIblJFRTZ6R3hI0gGsAUFVX3lxTE9mN3RoWk5NeW15NzgyVFR5RXpCMzMxQlFvZThqRlFZY1ZtUUJkOEdxUjM0TzE0bHdkczU3M09zajhTYlVkS1pmWHFVamRWY3N6TUlib29pNDhQY1F3ejRIZ21VMUJ3YmhfMDZfU0FYOFF3RXVFMkpxdjhiSm1Gdk5LWERGYlp5S3k4NXZvLVl0TjRYN1EzV1pSRjl6b3Q1ak5jQ0huUkVFNnpHeEg?oc=5",
+     "time": "2026-12-05T11:59:46Z"
+    },
+    {
+     "id": "4a124c05294761cb",
+     "publisher": "The Hans India",
+     "kind": "news",
+     "title": "All 33 Indian seafarers safe after projectile attack on tanker off UAE: Sonowal",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORDNxb2R0US0wQTN3M2dTRnJhTTloREIyYzNJbEtKODFKLURlU25Oc3FSNzlsemZDcEs3dUVTNGhjek5KNlRtNFp6aVBlQkpzd29oUXpFMnV3VlJNM000bXVGNzY0dU1JeGtJTnZqSGtQYUJBMjYtVjMwWkd4eGxWczdiQkVrMk1IYndYV0pJU2pHeGNNNjY2amhEczZaX0JEc0d5QmNOb3hnY2x1Mm10czJwa1NTeVRMd0dCbjdWRTZHdDN1aEo3OTJEcGpyTlZsNm1j0gHYAUFVX3lxTE9Xal9VdFBZcTBBVlo0NTZWb2ZYRnBxa1RSYk9fMWlQUHZKRFZ3NnZqdTViMExWYmFzNUNhT3RQaDdVVjlrNWM0Y084OGF6Q01fV0kzUk9sWDdXV2NYc1c2MmtsT3ducnJtUm95RkJOU29GZnVHcnhaMFpQcF9LSllSNXlfTTVZUXNlSGhRZkEzQXRBbFdPbHNMdzAzc1RyNkNqTE1zVW8wYkZVMHp2endUM3lQWHNPQnhyd2J1OVlsTklzRkVoQUFLTEdXWTA5cGlaeXJ5c0NISQ?oc=5",
+     "time": "2026-12-05T11:49:55Z"
+    },
+    {
+     "id": "51d75cc36d1ae501",
+     "publisher": "News9live",
+     "kind": "news",
+     "title": "Indian oil tanker targeted in UAE projectile attack, all 33 crew members safe",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTXhRZjd5OHhMR1ExZmVSdk1kYmxEVlF5ODlxb2Y3WGF4ejlDSnVmQWk3NHVEbDVoTlZidlladnc3Z0ZFT2Q3SGNvSmRscU1VakUwaHItckhyTjloQ0FJNy1BVWZMLURZN0NhTmxHeG1wa29UOGw0VDJRRmpTak4tdXFVSzY1Tnlpc19tWi1vakNycEVaRDhlSUFzMEg0bkhRSDUxVDhzdVpxNF9feU5YY2RhWk53b2PSAbwBQVVfeXFMT0ZmeFhvbjVsbjRkTGd4cGt5MC1QYUhoalJSNWhDXzB6Vjd1NEt0T2hsaTlQa2V1c0pUYmVCdlphT3dodlUxOEE5MzNwc3VlXzdyeWc0SjMxTDN4dHhZeVlXeUR4cWVENFBySDBKTGd5UGRXVnhKMTZjdEpSeDJRLUhsbU1FejdOcXpLczY0SjFnRjVYWE5XYnFhLUdMcjgyc2JCT3F4Ty05OG9sbi1zeTRtV253MzN4WVFYNG0?oc=5",
+     "time": "2026-12-05T11:42:15Z"
+    }
+   ]
+  },
+  {
+   "summary": "Militant attack on the Reko Diq mining project in Pakistan has resulted in casualties and foreign hostages.",
+   "category": "war_escalation",
+   "firstSeen": "2026-12-05T16:43:15Z",
+   "publishers": [
+    "BBC",
+    "Castanet",
+    "Kashmir Media Service",
+    "Modern Ghana",
+    "News18",
+    "Oregon Public Broadcasting - OPB",
+    "The Nation (Pakistan )",
+    "UrduPoint",
+    "WE News English",
+    "www.wwbl.com"
+   ],
+   "assets": {
+    "AEM": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Barrick Gold operates the Reko Diq project; security incidents and hostage situations create significant operational risk."
+    }
+   },
+   "sources": [
+    {
+     "id": "1786b4e4abb06279",
+     "publisher": "News18",
+     "kind": "news",
+     "title": "Reko Diq Attack Fallout: Asim Munir Summons Top Huddle; Major Military Shake-Up Likely In Balochistan | Exc",
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOWnl0b0xySGJxa2hZMFc2RDlFbk5LQURJT1IzVlFWMkZGc1N2LVVIWTBvRk9LRzJYVWN4TjZjYk9mcUI2MHY4WkJTV0ZzT1pBM2o2N2ozbmdZZmc2ZHJlVjEwUTBSQXNjQnhnY3VzNkV6SzMtZHJla3d6Vk03YkFhOC1sMkh1SmFGblR3LVh2djZ5bG9waFlYa09PWkdNTWxRZGdwbXU1U1BodF9yUU5uNVUydzljVXlxekVqbGQyTUxZeFFPOGlLc3NmRUF6NHFMVzZ0RmU3a294Wkw1alg2d1lLNGlDMXNOcnFFeS1faTFpV00tR0E4N09vNjFFLXlS0gGAAkFVX3lxTE5aeXRvTHJIYnFraFkwVzZEOUVuTktBRElPUjNWUVYyRkZzU3YtVUhZMG9GT0tHMlhVY3hONmNiT2ZxQjYwdjhaQlNXRnNPWkEzajY3ajNuZ1lmZzZkcmVWMTBRMFJBc2NCeGdjdXM2RXpLMy1kcmVrd3pWTTdiQWE4LWwySHVKYUZuVHctWHZ2Nnlsb3BoWVhrT09aR01NbFFkZ3BtdTVTUGh0X3JRTm41VTJ3OWNVeXF6RWpsZDJNTFl4UU84aUtzc2ZFQXo0cUxXNnRGZTdrb3haTDVqWDZ3WUs0aUMxc05ycUV5LV9pMWlXTS1HQTg3T282MUUteVI?oc=5",
+     "time": "2026-12-05T16:47:25Z"
+    },
+    {
+     "id": "1f8bb0bd54f026b5",
+     "publisher": "UrduPoint",
+     "kind": "news",
+     "title": "Saudi Arabia Strongly Condemns Terrorist Attack on Reko Diq Camp in Balochistan",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWE1ncUZGVzhaOVhZSVZwb3oydGZpaE1Vcl9raVoxQ1pYTjVPV0Jkc2VHdkFmQXBTaXFTV2NKTHE1dGNBWWdkUlBCZXFHQjNscFJ0MlYxc2dSRnNpTlJlQ3Rvd2hhdU9SRlp2TC1fNVJYSFZKMGxqX1pDWTRkQzBVbU9Fd3B2WGFvWXFHY0hBSUFBZEt2Skl4Rg?oc=5",
+     "time": "2026-12-05T16:45:28Z"
+    },
+    {
+     "id": "ba17bb03dedd5c96",
+     "publisher": "Oregon Public Broadcasting - OPB",
+     "kind": "news",
+     "title": "Pakistani official says 5 killed in Balochistan mine camp attack and many held hostage - Oregon Public Broadcasting",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPRm5teDhJZnRtbzRIckdyUE5fOUttZl9VSHNvcUpmZFptdFhVcWs5Vi1jMmc2aXpLUDZRWEZGNzNRN21yN1h2V1ptc1ZGUldUTFo0RkJXeDdWQnNfc3VRYUZnc2lmSHJ4VHZ5RWZ0RlVneGlERjJpeTNkbnI5NXRoZWVXNUlJdmVSWlo1RFpVcTR4b2hSallQVEtDTXhESU1hOTVWSTZYb2k5Z09SR1c1UVFWNnpuZ2VZc2ExOC16UGotSWw1eU1qd3FPMW1wTjlXMkpmVWtlOVVaY204WThhVDRyNGYzZXItU0lucg?oc=5",
+     "time": "2026-12-05T16:43:15Z"
+    },
+    {
+     "id": "d28272bbeabefc59",
+     "publisher": "Castanet",
+     "kind": "news",
+     "title": "Gunmen attack a mining camp in Pakistan's Baluchistan, killing 5 and taking hostages",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcHZGXzBCMTBjUHJBVnBJLU5wem1FcGI3OXgyS1BVYVJsR1dTbUNrYnpDbEtKUURWMzczemVoYmRkNTI4X0VIMG9ZOVptbjlORFNsRzRiZUdOUEM4TWJkTW9UcVdMTUREVGctelVVc2lVNnVsYXVQYjh2QV9fdEpHOG1KWmFNN1FteURxdm1qb09zVkNvWWp5c1dCY1NtaGY1Z3UybmFkYUtMWmxyTE1nazRCZVJ5V1NWNE9QUHNUa2pFdmIt?oc=5",
+     "time": "2026-12-05T17:06:00Z"
+    },
+    {
+     "id": "b2d3e5bc6a65b332",
+     "publisher": "The Nation (Pakistan )",
+     "kind": "news",
+     "title": "Naqvi, Bugti brief media on Reko Diq attack, rescue operation",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNc0ZBOExpNlFDS25LN0ZjdmprczRSeVA1QThvb0FPamRadlZEU3ZYYUFwa3hWOHNTVDRGWmRTd2YxczhYb0p1YURXb1BqRFRONjVWMjBEaXJPbm4yb29BNEZzN2lucnZpNV9OM2Y5cHk2RkNVZS1sY1ZaWm5KM1M1bGlaR1NDY2l4SlBXaTd2R1ctc29mLXhRN1R3?oc=5",
+     "time": "2026-12-05T17:05:33Z"
+    }
+   ]
+  },
+  {
+   "summary": "Bitcoin and broader crypto markets continue to face heavy selling pressure driven by ETF outflows and quantum security concerns.",
    "category": "crypto_negative",
    "firstSeen": "2026-12-05T11:00:46Z",
    "publishers": [
+    "24/7 Wall St.",
     "Around Prague",
     "Benzinga",
     "BigGo Finance",
     "Bloomberg",
+    "CEO Economy",
     "CNBC",
     "CoinGabbar",
     "Coinpaper",
@@ -15883,20 +15590,24 @@
     "CryptoSlate",
     "CryptoTicker.io",
     "Cryptonews.net",
+    "FXEmpire",
     "FXLeaders",
     "Finbold",
     "Global Banking & Finance Review",
     "HESPRESS English - Morocco News",
     "Hokanews",
     "Jacksonville Journal-Courier",
+    "Kriptofoni",
     "Livemint",
     "Pluang",
+    "Quiver Quantitative",
     "Reuters",
     "The Crypto Times",
     "The Market Periodical",
     "Traders Union",
     "TradingView",
     "UkrMedia News",
+    "Vietnam.vn",
     "Yahoo Finance",
     "bloomingbit",
     "finance.biggo.com",
@@ -15964,107 +15675,6 @@
    ]
   },
   {
-   "summary": "Geopolitical tensions in the Middle East have escalated following a projectile attack on an Indian-flagged tanker at a UAE anchorage.",
-   "category": "war_escalation",
-   "firstSeen": "2026-12-05T11:38:31Z",
-   "publishers": [
-    "AP",
-    "Aaj English TV",
-    "Ahram Online",
-    "Al Jazeera",
-    "Anadolu Ajansı",
-    "Breakingthenews.net",
-    "Business Upturn",
-    "CBS News",
-    "CNBC",
-    "DNE Africa",
-    "Demócrata",
-    "KVUE",
-    "MLQ.ai",
-    "Macau Business",
-    "Madhyamam",
-    "Middle East Eye",
-    "Moneycontrol.com",
-    "MyIndMakers",
-    "News9live",
-    "NewsBytes",
-    "NewsDrum",
-    "Ommcom News",
-    "OrissaPOST",
-    "Reuters",
-    "Saudi Gazette",
-    "The Hans India",
-    "The Hindu",
-    "The Indian Awaaz",
-    "The Indian EYE",
-    "The Jerusalem Post",
-    "TimelineDaily",
-    "WANA News Agency",
-    "Wisevoter",
-    "https://houseofsaud.com/",
-    "marketscreener.com",
-    "myind.net",
-    "news.sbs.co.kr",
-    "theopenpress.in",
-    "جريدة القدس",
-    "وكالة الأنباء السعودية"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Escalation in Middle East oil shipping lanes threatens supply."
-    },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Escalation in Middle East oil shipping lanes threatens supply."
-    }
-   },
-   "sources": [
-    {
-     "id": "5bfe672f3046eaf9",
-     "publisher": "Ommcom News",
-     "kind": "news",
-     "title": "All 33 Indian Seafarers Safe After Projectile Attack On Tanker Off UAE: Sonowal",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZzZHbDFTYThURVgyd2gzTkVEVEd5T29ZNkpGTVU2TWh4akFsLWZfZ0M2MTJ2cUZPZ0dva21iQklNU1NYTFpYOEpFREg3Y3RXUXlRS3hOcl9USUI1Qk04N0pxdUpLTVFMQ1R4WThPSVBXTTJqRm5la0EwanR2OWIyMDhKMlBsX0FEZG9Yc0Y1Z2duUUdFNGFhRVJlXzdCZXFTS29sWkpqRjRQQkZsdXh6SDlfNA?oc=5",
-     "time": "2026-12-05T11:43:13Z"
-    },
-    {
-     "id": "3e3e36004f48e28a",
-     "publisher": "Anadolu Ajansı",
-     "kind": "news",
-     "title": "Saudi-led coalition reports Houthi missile, drone attacks in Farasan, southern region",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQazdXVFBhbmFOZU40LWVheFVpZWRvUmc0dDZrazhfS2hQUHlkY0l4UXdXNkttVk9JX3NTWmRmWGVqSHBFQzZNcEF1R0Q4UjdwNktyVFVVSl9aaFJDVFhHN3BuUWZGcXR6NGNvaGJuV041NHpKczFLRjZhdktLYUhuYmVLdjR4aEh5OFF4cEM3bDlkcVZfSkdBVEhTT0RrS0VVT0gtOWJTNjZlc2FwbjJYREUzaTFadzA1VXVOblhiTQ?oc=5",
-     "time": "2026-12-05T11:38:31Z"
-    },
-    {
-     "id": "0c154757c3ed6e66",
-     "publisher": "NewsDrum",
-     "kind": "news",
-     "title": "Indian oil tanker attacked off UAE coast, all 33 crew members safe",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZjd0aFpOTXlteTc4MlRUeUV6QjMzMUJRb2U4akZRWWNWbVFCZDhHcVIzNE8xNGx3ZHM1NzNPc2o4U2JVZEtaZlhxVWpkVmNzek1JYm9vaTQ4UGNRd3o0SGdtVTFCd2JoXzA2X1NBWDhRd0V1RTJKcXY4YkptRnZOS1hERmJaeUt5ODV2by1ZdE40WDdRM1daUkY5em90NWpOY0NIblJFRTZ6R3hI0gGsAUFVX3lxTE9mN3RoWk5NeW15NzgyVFR5RXpCMzMxQlFvZThqRlFZY1ZtUUJkOEdxUjM0TzE0bHdkczU3M09zajhTYlVkS1pmWHFVamRWY3N6TUlib29pNDhQY1F3ejRIZ21VMUJ3YmhfMDZfU0FYOFF3RXVFMkpxdjhiSm1Gdk5LWERGYlp5S3k4NXZvLVl0TjRYN1EzV1pSRjl6b3Q1ak5jQ0huUkVFNnpHeEg?oc=5",
-     "time": "2026-12-05T11:59:46Z"
-    },
-    {
-     "id": "4a124c05294761cb",
-     "publisher": "The Hans India",
-     "kind": "news",
-     "title": "All 33 Indian seafarers safe after projectile attack on tanker off UAE: Sonowal",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORDNxb2R0US0wQTN3M2dTRnJhTTloREIyYzNJbEtKODFKLURlU25Oc3FSNzlsemZDcEs3dUVTNGhjek5KNlRtNFp6aVBlQkpzd29oUXpFMnV3VlJNM000bXVGNzY0dU1JeGtJTnZqSGtQYUJBMjYtVjMwWkd4eGxWczdiQkVrMk1IYndYV0pJU2pHeGNNNjY2amhEczZaX0JEc0d5QmNOb3hnY2x1Mm10czJwa1NTeVRMd0dCbjdWRTZHdDN1aEo3OTJEcGpyTlZsNm1j0gHYAUFVX3lxTE9Xal9VdFBZcTBBVlo0NTZWb2ZYRnBxa1RSYk9fMWlQUHZKRFZ3NnZqdTViMExWYmFzNUNhT3RQaDdVVjlrNWM0Y084OGF6Q01fV0kzUk9sWDdXV2NYc1c2MmtsT3ducnJtUm95RkJOU29GZnVHcnhaMFpQcF9LSllSNXlfTTVZUXNlSGhRZkEzQXRBbFdPbHNMdzAzc1RyNkNqTE1zVW8wYkZVMHp2endUM3lQWHNPQnhyd2J1OVlsTklzRkVoQUFLTEdXWTA5cGlaeXJ5c0NISQ?oc=5",
-     "time": "2026-12-05T11:49:55Z"
-    },
-    {
-     "id": "51d75cc36d1ae501",
-     "publisher": "News9live",
-     "kind": "news",
-     "title": "Indian oil tanker targeted in UAE projectile attack, all 33 crew members safe",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTXhRZjd5OHhMR1ExZmVSdk1kYmxEVlF5ODlxb2Y3WGF4ejlDSnVmQWk3NHVEbDVoTlZidlladnc3Z0ZFT2Q3SGNvSmRscU1VakUwaHItckhyTjloQ0FJNy1BVWZMLURZN0NhTmxHeG1wa29UOGw0VDJRRmpTak4tdXFVSzY1Tnlpc19tWi1vakNycEVaRDhlSUFzMEg0bkhRSDUxVDhzdVpxNF9feU5YY2RhWk53b2PSAbwBQVVfeXFMT0ZmeFhvbjVsbjRkTGd4cGt5MC1QYUhoalJSNWhDXzB6Vjd1NEt0T2hsaTlQa2V1c0pUYmVCdlphT3dodlUxOEE5MzNwc3VlXzdyeWc0SjMxTDN4dHhZeVlXeUR4cWVENFBySDBKTGd5UGRXVnhKMTZjdEpSeDJRLUhsbU1FejdOcXpLczY0SjFnRjVYWE5XYnFhLUdMcjgyc2JCT3F4Ty05OG9sbi1zeTRtV253MzN4WVFYNG0?oc=5",
-     "time": "2026-12-05T11:42:15Z"
-    }
-   ]
-  },
-  {
    "summary": "A militant attack on the Reko Diq mining project in Pakistan has resulted in casualties and hostages.",
    "category": "company_bad_news",
    "firstSeen": "2026-12-05T10:43:08Z",
@@ -16075,11 +15685,16 @@
     "Al Jazeera",
     "Arab News PK",
     "AsiaNews",
+    "Asianet Newsable",
+    "BBC",
     "CBC",
     "Daily Mail",
+    "Daily Mirror - Sri Lanka",
+    "Daily Sabah",
     "Daily Sitka Sentinel",
     "Demócrata",
     "Diplomacy and Law",
+    "Fox News",
     "Geo News",
     "India Today",
     "Informat.ro",
@@ -16091,27 +15706,41 @@
     "NBC News",
     "NDTV",
     "NPR",
+    "New Age BD",
+    "News18",
     "NewsBytes",
+    "Ottumwa Courier",
     "Qazinform",
+    "RTE.ie",
     "RTV English",
+    "Revoi.in",
     "Sahi",
     "Saudi Gazette",
     "Sky News",
+    "TRT World",
     "TV ONE USA",
     "Tapmad",
     "Tasnim",
+    "The Business Standard",
     "The Canberra Times",
     "The Eastern Herald",
     "The Express Tribune",
     "The Globe and Mail",
     "The Journal",
+    "The Killeen Daily Herald",
+    "The Manila Times",
     "The Nation (Pakistan )",
     "The National",
+    "The New Indian Express",
     "The Northern Miner",
     "The Peninsula Qatar",
     "The Sun Malaysia",
+    "The Times",
+    "Times Now",
     "Traders Union",
+    "Traverse City Record-Eagle",
     "UrduPoint",
+    "theopenpress.in",
     "www.thenationalnews.com",
     "| Associated Press Of Pakistan",
     "شبكة تواصل الإخبارية"
@@ -16119,13 +15748,13 @@
    "assets": {
     "AEM": {
      "direction": "down",
-     "confidence": 0.6,
-     "why": "Operational risk and security concerns at a major mining project involving Barrick Gold partners."
+     "confidence": 0.5,
+     "why": "Security incident at a major mining project."
     },
     "NEM": {
-     "direction": "down",
+     "direction": "up",
      "confidence": 0.6,
-     "why": "Operational disruption and security risks at major mining projects negatively impact sentiment for gold miners."
+     "why": "Supply disruption risk at major mining projects typically boosts gold miners."
     },
     "B": {
      "direction": "down",
@@ -16173,6 +15802,54 @@
      "title": "5 killed, 14 injured in attack on Pakistan mining camp",
      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNLV9qU1NpOXphWWhra0hjdlB3SmxpMHBtUVJ2XzdJZTRHNU5aMVRGQW1kZG5nTlV1MHFIVUNaem9EcFBsMmxuVEc4cGtjSmtuSWVoX21QWW1wSzBYRDR3Qm9Ud3JuNFpoNXBwLTJHck5Ddmx3UzdMcE9sWlJsaFhBSmc3Y3FJSmZULTJZNkIxMVTSAZABQVVfeXFMT2cwRGNhczlEMC12dHZPU2NFRmRiUzYxdDlQVGo1ckdCOE1XaXR4R2ZTXzdJMlpGbjJSTjVaM3VjQXA2QW55YU9SOGtkazZLQnNNQWhiemo2VEJmYmg2T3VSMEp0T2V5dlhDekU3SGQ0bW5Ea2FwU0w3M28tQm10dF9VZ1BhMUJlVDdvRS1seFdR?oc=5",
      "time": "2026-12-05T11:18:54Z"
+    }
+   ]
+  },
+  {
+   "summary": "Market expectations for a Federal Reserve rate hike in December remain firm, weighing on risk assets.",
+   "category": "central_bank_hawkish",
+   "firstSeen": "2026-12-05T10:35:00Z",
+   "publishers": [
+    "BigGo Finance",
+    "The Washington Post",
+    "www.tokenpost.com"
+   ],
+   "assets": {
+    "AAPL": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Higher interest rates generally pressure growth-oriented tech stocks."
+    },
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Higher interest rates generally reduce liquidity for speculative assets like crypto."
+    }
+   },
+   "sources": [
+    {
+     "id": "a9c09f9964cde700",
+     "publisher": "BigGo Finance",
+     "kind": "news",
+     "title": "U.S. November Nonfarm Payrolls Unexpectedly Fall by 6,000; Rate Hike Expectations for December Still Above 90%",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9KVmVpOHZsSlU0RWVPWjZUZ0ZSV3pzTnQ4NEttdVJURjJXeDVEMGFSazd1Z0pLbFZqMEFpZl90TUFuVGtkd3pXNHJiazlmQ3RKaGI3QWNHVFAwbkw0dGRoZUY4bUQwd2Z1bFlic3lTVTU2amNLZ0E?oc=5",
+     "time": "2026-12-05T10:35:00Z"
+    },
+    {
+     "id": "1e7087445a2bc30a",
+     "publisher": "The Washington Post",
+     "kind": "news",
+     "title": "The Fed is expected to raise interest rates Dec. 9. Here’s what you can do now.",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaTc0Yk5CWWgyQ0xfYnQ5eHQ5Y2FFRUxyMEFYZmRhYVQtc0w3c1padUdZUnRjUXVFaTZOOEZZTzdtdnVSSUY2R1AyWllfWFV5TnlhQ3htTzRSZ1JwWThDaE94Q29BelZmMXJLRlFBRUNEMU1WSDlrRGUxZlpCdm16cFYxa2xXQ29GLUQtbDJfUUFONnl6VkVvcXZRLUV2MVNyQ3lmNDdzZU5vb3FlZ0hXVGMtcmp6NlcxSFZzRw?oc=5",
+     "time": "2026-12-05T11:01:53Z"
+    },
+    {
+     "id": "26ea38e8ff89c2e2",
+     "publisher": "www.tokenpost.com",
+     "kind": "news",
+     "title": "Bitcoin Enters Fed Week With 94.6% Odds of a Quarter-Point Hike",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE05YVhHR3lTNHZhMjNqcUJncHdCa25fODE3SFMxbWxzRzZDb3FENFpXalVkQVpUb0ZfVHlWbGx2MzRtQ1ppU1cwbjJObm9rYnFnckRaWk1rTGlxdw?oc=5",
+     "time": "2026-12-05T15:05:22Z"
     }
    ]
   },
@@ -16486,113 +16163,6 @@
      "title": "US F-16 Crashes Near Strait Of Hormuz; Iran Missile Hit Suspected",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMHNuRXRCUWFXMWtGS3VocUxZdFRsdDViT2xvcDQ4RmNGSXFxdXpCNDlzZVVjUnFRdjZhdlZrWWpTNW01em5aeWR4WkV5SXVyYW1hdHBUTFhIRjUxZUdoeU0zWGFpM3FHa2o4MmxiUDZ3VDNZUGotRmRxZHBoMG16ZkwwLUpEVndyWHg5WlZ6cjdlczlvRm9DM1ZCcFRRRVNFNmlKVE5VSQ?oc=5",
      "time": "2026-12-05T06:09:21Z"
-    }
-   ]
-  },
-  {
-   "summary": "Market expectations for a Federal Reserve rate hike in December remain firm.",
-   "category": "central_bank_hawkish",
-   "firstSeen": "2026-12-05T10:35:00Z",
-   "publishers": [
-    "BigGo Finance",
-    "The Washington Post"
-   ],
-   "assets": {
-    "AAPL": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Higher interest rates generally pressure growth-oriented tech stocks."
-    }
-   },
-   "sources": [
-    {
-     "id": "a9c09f9964cde700",
-     "publisher": "BigGo Finance",
-     "kind": "news",
-     "title": "U.S. November Nonfarm Payrolls Unexpectedly Fall by 6,000; Rate Hike Expectations for December Still Above 90%",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9KVmVpOHZsSlU0RWVPWjZUZ0ZSV3pzTnQ4NEttdVJURjJXeDVEMGFSazd1Z0pLbFZqMEFpZl90TUFuVGtkd3pXNHJiazlmQ3RKaGI3QWNHVFAwbkw0dGRoZUY4bUQwd2Z1bFlic3lTVTU2amNLZ0E?oc=5",
-     "time": "2026-12-05T10:35:00Z"
-    },
-    {
-     "id": "1e7087445a2bc30a",
-     "publisher": "The Washington Post",
-     "kind": "news",
-     "title": "The Fed is expected to raise interest rates Dec. 9. Here’s what you can do now.",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaTc0Yk5CWWgyQ0xfYnQ5eHQ5Y2FFRUxyMEFYZmRhYVQtc0w3c1padUdZUnRjUXVFaTZOOEZZTzdtdnVSSUY2R1AyWllfWFV5TnlhQ3htTzRSZ1JwWThDaE94Q29BelZmMXJLRlFBRUNEMU1WSDlrRGUxZlpCdm16cFYxa2xXQ29GLUQtbDJfUUFONnl6VkVvcXZRLUV2MVNyQ3lmNDdzZU5vb3FlZ0hXVGMtcmp6NlcxSFZzRw?oc=5",
-     "time": "2026-12-05T11:01:53Z"
-    }
-   ]
-  },
-  {
-   "summary": "Saudi Arabia has cut crude prices for Asia for the third consecutive month, signaling weak demand.",
-   "category": "oil_supply",
-   "firstSeen": "2026-12-05T07:30:00Z",
-   "publishers": [
-    "Business Recorder",
-    "Business Upturn",
-    "Crypto Briefing",
-    "Free Malaysia Today",
-    "Investing.com Canada",
-    "Investing.com India",
-    "NDTV Profit",
-    "The Business Times",
-    "The Edge Malaysia",
-    "Wisevoter",
-    "marketscreener.com",
-    "联合早报"
-   ],
-   "assets": {
-    "XOM": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Lower oil prices and weak demand signals are negative for energy producers."
-    },
-    "OXY": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Lower oil prices and weak demand signals are negative for energy producers."
-    }
-   },
-   "sources": [
-    {
-     "id": "0746e43cefc91255",
-     "publisher": "marketscreener.com",
-     "kind": "news",
-     "title": "Saudi Arabia cuts January crude prices for Asia, document shows",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWnZ2c2RzN0dwRHVIX3JWZ1NaajlhREVCMy1VVFl3WEVValU2Ukp6MWtmLUZRMkhEMER3bWJnMHY5ZWpGVDE0dFJOd3kwZVpYZ3N6dlVjVERNd0NWYTdJcTR3VDUzOThjSU9CNlRTN19LS0pLbmRxRm5tOUZxUlE3ckZrQVM4eDBDUlNIbWhhYnkxT0VFM1FlM3dpcUhIN3M1MmR1Z1RWNnA4LVNTUXN4RUdxNnBUUQ?oc=5",
-     "time": "2026-12-05T07:31:14Z"
-    },
-    {
-     "id": "22cc99f9f4111548",
-     "publisher": "Business Upturn",
-     "kind": "news",
-     "title": "Saudi Arabia sets January Arab Light crude price for Asia at $8 discount to Oman-Dubai benchmark",
-     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQbklRbENaT1BBQ1RNNF9ZWWhFX2lTNXIxU19faVRxNGhINTZMcnpVMVpXUWI2bEhTazd5dzI0QzRXQ0hiMC1ENFVoNnRrTVhkcVhrNG5NeEMwa0JXV0M1QndDRXlhb0ljNEhRZGRXSC03XzQwU29paHRfNmlhUGZnei1JRUEtaWt6S1pvUWxNVWVRb212Z01hNXMzcS1hZVpycjE3NThtTmRwVmxWZ1hXN3pPRUU5eF9vWGdvLUcwcm91bEdyWlQ1NEktcVF2QnU1RVFUYWsxY2t2ODc2SWZzN29B?oc=5",
-     "time": "2026-12-05T07:30:00Z"
-    },
-    {
-     "id": "980aca1e055c656f",
-     "publisher": "Business Recorder",
-     "kind": "news",
-     "title": "Saudi Arabia cuts January crude prices for Asia, document shows",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNc1ktOGRIYnp1ZU0tZk4xWUV2Y1c2bEFGd0tSMGhodkp6NHJxWEhPWjI5dHNLVklQbjV0UlQ0YXE2LWhHWjdoRC1IenZpX3FZeDdLWFd1VG9nN3VtNDVYZFV0aXdRYUs2Tl9YYnBkX2dac2lhVktGVlRENkxUOWNSUm5IT2VfOTdCeE9FUjRKT0lGc2RhWVM0bUtDR1NxcExmQ29wWdIBVkFVX3lxTE9ncFViTkNYWnlTd01zV25ybmx4U3ZOOWVDZURBdDFYNDVwR25CSjJwSXFWeGF0SVlta3ozeFE1aFI4cTJMaTZYSFhGMnE4T1ZBREl2LVBR?oc=5",
-     "time": "2026-12-05T07:45:21Z"
-    },
-    {
-     "id": "6c2acbf05faabf34",
-     "publisher": "The Business Times",
-     "kind": "news",
-     "title": "Saudi Arabia cuts January crude prices for Asia to decades low, document shows",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPM3ZSYzZhVC1Gamx4NUhDcVpGejNaWnNhT0F3U3cwUEwtdFZZclFfd0xzYW53NV9qa0g2MVJKX2JzX1p0QjVFSkhmS0xkZGotb09DckZmMVQ5MUtWWnVtaWl4LWV0R3ZxdmJ1ZkFnVXJ6VHRBVlE1SDhtNkZzRUlfQTV5enFqcVAxc0l2Ylc3YnBUVWt1V2VzdEtDd3VqRUhVdENCVGh5dV9rcUdlTkZjaVBpeDF0R2Jq?oc=5",
-     "time": "2026-12-05T08:28:00Z"
-    },
-    {
-     "id": "6a567efa10c00a61",
-     "publisher": "Wisevoter",
-     "kind": "news",
-     "title": "Saudi Aramco Cuts January Crude Prices to Asia",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAxUjBaUFpfMFRrZnhKOElDR1prWHVTcU5zTGZpZHVzemxzeWp3OVNieFNySE9zSnFxUXdxOVJKc0VfM1lBRlNZMkNMcUgyYVgzeVV5WXZsVllDYzU0VkxzODN3elBBUWh4V1RndFFYcGt2LWRoWUdWWkprQmlnejQ?oc=5",
-     "time": "2026-12-05T09:04:00Z"
     }
    ]
   }
