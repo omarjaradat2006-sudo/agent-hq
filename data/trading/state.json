@@ -25,15 +25,15 @@
    "SPUS: 318 shares worth $17,299.20, down $178.08 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
-   "Scanned the news 56 times today: read 2869 headlines, found 161 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
-   "Passed on CRWD, CVX, OXY, XOM: market in a downtrend (SPY under its 200-day average): no new buys.",
+   "Scanned the news 59 times today: read 2993 headlines, found 163 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Passed on CRWD, CVX, OXY, PLTR, XOM: market in a downtrend (SPY under its 200-day average): no new buys.",
    "Passed on BTC/USD: market in a downtrend (BTC under its 50-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 70 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-06T18:47:49Z"
+  "lastScan": "2026-12-06T19:33:21Z"
  },
  "hired": true,
- "updatedAt": "2026-12-06T18:47:57Z",
+ "updatedAt": "2026-12-06T19:33:33Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -41,14 +41,14 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 17 new headlines/posts, 1 market-moving stories",
-   "lastRun": "2026-12-06T18:47:55Z"
+   "doing": "Read 41 new headlines/posts, 1 market-moving stories",
+   "lastRun": "2026-12-06T19:33:31Z"
   },
   {
    "id": "analyst",
    "name": "News Analyst",
    "role": "Gemini: is it real, what moves, which way",
-   "status": "working",
+   "status": "ok",
    "doing": "Bad news for OXY: Saudi Aramco has lowered official selling prices for crude oil to Asia and Europe, signaling weak de",
    "lastRun": "2026-12-06T18:37:14Z"
   },
@@ -80,9 +80,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "working",
-   "doing": "Paper-trading bot started (Alpaca PAPER account only). Close this window to stop it.",
-   "lastRun": "2026-12-06T18:47:47Z"
+   "status": "ok",
+   "doing": "Saved results to the Agent HQ dashboard",
+   "lastRun": "2026-12-06T18:47:59Z"
   },
   {
    "id": "coins",
@@ -102,6 +102,26 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-06T19:33:31Z",
+   "agent": "News Scout",
+   "msg": "Read 41 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-06T19:18:17Z",
+   "agent": "News Scout",
+   "msg": "Read 36 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-06T19:03:07Z",
+   "agent": "News Scout",
+   "msg": "Read 47 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-06T18:47:59Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-06T18:47:55Z",
    "agent": "News Scout",
@@ -831,31 +851,11 @@
    "t": "2026-12-06T11:45:48Z",
    "agent": "Trader",
    "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
-  },
-  {
-   "t": "2026-12-06T11:45:47Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for XOM: Saudi Aramco has lowered official selling prices for crude oil to Asia and Europe, signaling weak de"
-  },
-  {
-   "t": "2026-12-06T11:45:47Z",
-   "agent": "News Scout",
-   "msg": "Read 54 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-06T11:30:36Z",
-   "agent": "Trader",
-   "msg": "sell OXY failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/OXY: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"30\",\"held_for_orders\":\"30\",\"message\":\"insufficient qty available for order (requested: 30, available: 0)\",\"symbol\":\"OXY\"}"
-  },
-  {
-   "t": "2026-12-06T11:30:35Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for OXY: Saudi Aramco has lowered official selling prices for crude oil to Asia and Europe, signaling weak de"
   }
  ],
  "brief": {
   "date": "Sun Dec 6",
-  "createdAt": "2026-12-06T18:47:57Z",
+  "createdAt": "2026-12-06T19:33:33Z",
   "headline": "Paper account +$0 today (+0.00%), -6.14% total vs SPY -3.26% · 17 open",
   "summary": "0 trade(s) closed today, 19/53 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
@@ -880,7 +880,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-06T18:47:52Z",
+   "at": "2026-12-06T19:33:28Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -888,13 +888,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-06T18:47:52Z",
+    "at": "2026-12-06T19:33:28Z",
     "tickers": 28,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-06T18:47:53Z",
+    "at": "2026-12-06T19:33:29Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -3728,14 +3728,6 @@
    "UMMA": {
     "bars": [
      [
-      "2026-12-03T19:15:00Z",
-      34.46
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      34.44
-     ],
-     [
       "2026-12-03T19:45:00Z",
       34.395
      ],
@@ -3810,18 +3802,6 @@
    },
    "XOM": {
     "bars": [
-     [
-      "2026-12-03T19:00:00Z",
-      162.54
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      162.26
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      162.0
-     ],
      [
       "2026-12-03T19:45:00Z",
       161.565
@@ -3956,18 +3936,6 @@
    "OXY": {
     "bars": [
      [
-      "2026-12-03T19:00:00Z",
-      55.165
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      55.15
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      55.07
-     ],
-     [
       "2026-12-03T19:45:00Z",
       54.895
      ],
@@ -4100,18 +4068,6 @@
    },
    "MRK": {
     "bars": [
-     [
-      "2026-12-03T19:00:00Z",
-      142.535
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      142.35
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      142.29
-     ],
      [
       "2026-12-03T19:45:00Z",
       142.4
@@ -4246,18 +4202,6 @@
    "ANET": {
     "bars": [
      [
-      "2026-12-03T19:00:00Z",
-      201.36
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      200.92
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      201.875
-     ],
-     [
       "2026-12-03T19:45:00Z",
       201.76
      ],
@@ -4391,18 +4335,6 @@
    "VRTX": {
     "bars": [
      [
-      "2026-12-03T19:00:00Z",
-      533.33
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      533.58
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      533.465
-     ],
-     [
       "2026-12-03T19:45:00Z",
       533.54
      ],
@@ -4535,18 +4467,6 @@
    },
    "LLY": {
     "bars": [
-     [
-      "2026-12-03T19:00:00Z",
-      1385.68
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      1389.455
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      1387.83
-     ],
      [
       "2026-12-03T19:45:00Z",
       1387.83
@@ -4689,18 +4609,6 @@
    "PG": {
     "bars": [
      [
-      "2026-12-03T19:00:00Z",
-      174.87
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      174.81
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      174.67
-     ],
-     [
       "2026-12-03T19:45:00Z",
       174.975
      ],
@@ -4833,18 +4741,6 @@
    },
    "ABBV": {
     "bars": [
-     [
-      "2026-12-03T19:00:00Z",
-      285.015
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      285.23
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      285.2
-     ],
      [
       "2026-12-03T19:45:00Z",
       285.48
@@ -4979,18 +4875,6 @@
    "TMO": {
     "bars": [
      [
-      "2026-12-03T19:00:00Z",
-      696.43
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      695.71
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      696.14
-     ],
-     [
       "2026-12-03T19:45:00Z",
       695.17
      ],
@@ -5123,18 +5007,6 @@
    },
    "CRWD": {
     "bars": [
-     [
-      "2026-12-03T19:00:00Z",
-      274.555
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      274.97
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      274.42
-     ],
      [
       "2026-12-03T19:45:00Z",
       273.16
@@ -5273,18 +5145,6 @@
    "REGN": {
     "bars": [
      [
-      "2026-12-03T19:00:00Z",
-      995.88
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      994.99
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      994.83
-     ],
-     [
       "2026-12-03T19:45:00Z",
       994.97
      ],
@@ -5417,18 +5277,6 @@
    },
    "PANW": {
     "bars": [
-     [
-      "2026-12-03T19:00:00Z",
-      470.27
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      470.02
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      467.8
-     ],
      [
       "2026-12-03T19:45:00Z",
       467.02
@@ -5587,18 +5435,6 @@
    },
    "SPUS": {
     "bars": [
-     [
-      "2026-12-03T19:00:00Z",
-      55.55
-     ],
-     [
-      "2026-12-03T19:15:00Z",
-      55.54
-     ],
-     [
-      "2026-12-03T19:30:00Z",
-      55.52
-     ],
      [
       "2026-12-03T20:00:00Z",
       55.57
@@ -6063,9 +5899,9 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-06T18:47:49Z",
+  "updatedAt": "2026-12-06T19:28:32Z",
   "startedAt": "2026-12-02T22:11:44Z",
-  "endsAt": "2026-12-09T22:11:44Z",
+  "endsAt": "2026-12-13T22:00:00Z",
   "done": false,
   "week": 2,
   "focus": "crypto",
@@ -7039,13 +6875,13 @@
    }
   ],
   "postMortem": {
-   "builtAt": "2026-12-06T18:47:49Z",
+   "builtAt": "2026-12-06T18:58:32Z",
    "trades": 53,
    "alternatives": {
     "actual": -5403,
     "stop_8pct": 32083,
     "atr_2x": 30159,
-    "hold_10_days": 31584,
+    "hold_10_days": 31601,
     "trend_filter_only": 0
    },
    "filters": {
@@ -7277,7 +7113,7 @@
      "pnl": -136,
      "stop8": -882,
      "atr2": -1279,
-     "hold10": -2696,
+     "hold10": -2692,
      "stockUptrend": false,
      "marketUptrend": null,
      "moveBeforeBuyPct": 0.61,
@@ -7289,7 +7125,7 @@
      "pnl": 50,
      "stop8": -883,
      "atr2": -1288,
-     "hold10": -2647,
+     "hold10": -2643,
      "stockUptrend": false,
      "marketUptrend": null,
      "moveBeforeBuyPct": -0.5,
@@ -7301,7 +7137,7 @@
      "pnl": -39,
      "stop8": -969,
      "atr2": -2089,
-     "hold10": -2289,
+     "hold10": -2279,
      "stockUptrend": false,
      "marketUptrend": null,
      "moveBeforeBuyPct": 0.45,
@@ -7707,6 +7543,8 @@
    "note": "Daily prices after the buy day; the buy day's own path is unknown, so this is an estimate."
   },
   "log": [
+   "12-06 18:58 Replayed the bot's 53 trades",
+   "12-06 18:58 Lab running with 6 Gemini key(s) until 2026-12-13T22:00 UTC",
    "12-06 18:47 Replayed the bot's 53 trades",
    "12-06 18:47 Lab running with 6 Gemini key(s) until 2026-12-09T22:11 UTC",
    "12-06 18:38 Replayed the bot's 53 trades",
@@ -7724,9 +7562,7 @@
    "12-04 08:58 Read video: 1 BOX Trading Strategy (EVERY DAY), 2 lessons",
    "12-04 08:58 Read video: Liquidity Sweep Trading Strategy Explained, 3 lessons",
    "12-04 08:57 Read video: Cash is a POSITION, 2 lessons",
-   "12-04 08:57 Read video: How to Trade Liquidity on the 5 Minute Chart Day Trading Strategy, 2 lessons",
-   "12-04 08:57 Read video: Bitcoin’s 4-Year Cycle EXPLAINED, 2 lessons",
-   "12-04 08:56 Read video: 8 - 4  Market Regime Filter (Фильтр рыночного режима), 0 lessons"
+   "12-04 08:57 Read video: How to Trade Liquidity on the 5 Minute Chart Day Trading Strategy, 2 lessons"
   ],
   "reportUrl": null
  },
@@ -11228,6 +11064,13 @@
  ],
  "decisions": [
   {
+   "t": "2026-12-06T19:33:31Z",
+   "symbol": "PLTR",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "Continued military escalations and tanker attacks in the Middle East heighten threats to global oil supply."
+  },
+  {
    "t": "2026-12-06T18:47:55Z",
    "symbol": "CVX",
    "outcome": "skipped",
@@ -11639,26 +11482,9 @@
    "outcome": "waiting",
    "why": "already holding it",
    "event": "SentinelOne reported a Q3 earnings and revenue beat with raised guidance."
-  },
-  {
-   "t": "2026-12-04T19:18:22Z",
-   "symbol": "PANW",
-   "outcome": "waiting",
-   "why": "already holding it",
-   "event": "Palo Alto Networks remains supported by increased demand for post-quantum encryption infrastructure following NSA warnings."
   }
  ],
  "equity": [
-  {
-   "t": "2026-11-28T06:07:43Z",
-   "equity": 92596.7,
-   "spy": 728.35
-  },
-  {
-   "t": "2026-11-28T06:38:01Z",
-   "equity": 92596.7,
-   "spy": 728.35
-  },
   {
    "t": "2026-11-28T07:08:23Z",
    "equity": 92596.7,
@@ -13648,6 +13474,16 @@
    "t": "2026-12-06T18:22:03Z",
    "equity": 93864.06,
    "spy": 728.21
+  },
+  {
+   "t": "2026-12-06T19:03:07Z",
+   "equity": 93864.06,
+   "spy": 728.21
+  },
+  {
+   "t": "2026-12-06T19:33:31Z",
+   "equity": 93864.06,
+   "spy": 728.21
   }
  ],
  "watch": [],
@@ -13659,30 +13495,117 @@
  },
  "events": [
   {
-   "summary": "An oil tanker was hit by a sea mine and a skyscraper in Riyadh was struck in attacks linked to regional conflict, threatening global oil supplies.",
+   "summary": "Global condemnation follows the deadly militant attack on the Reko Diq mining project in Pakistan.",
+   "category": "company_bad_news",
+   "firstSeen": "2026-12-06T16:26:08Z",
+   "publishers": [
+    "ANI News",
+    "Ahram Online",
+    "Big News Network.com",
+    "Cityairnews",
+    "Daily Independent",
+    "Denver Gazette",
+    "ETV Bharat",
+    "NDTV",
+    "Pakistan Today",
+    "Tehran Times",
+    "The Express Tribune",
+    "The New Daily",
+    "The Tribune",
+    "Times Now",
+    "UrduPoint",
+    "https://dailyasianage.com/",
+    "theopenpress.in",
+    "شبكة تواصل الإخبارية"
+   ],
+   "assets": {
+    "B": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Suspension of operations at a major project due to security concerns."
+    }
+   },
+   "sources": [
+    {
+     "id": "f8561c7e13fe0b01",
+     "publisher": "ANI News",
+     "kind": "news",
+     "title": "India rejects Pakistan’s allegations over Reko Diq attack, says \"High time Islamabad stopped blaming others for internal failures\"",
+     "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNeFBZc3ozaUlRVVFWMnZDc1NRTXJsaGhmdUo3N0t3WHNncTFXeUNKN3JLV2F2QU1ERGwtczV5RmFZeV9oV2VlWDNlNWlWdkowRGdXampuU2RveDZSa0Q2cE5sMUswMkFXQVRxbDh0cUdFZmxpWTJuTkdxcHJlWDV5RXZEMkpITjVmbkdWeDBPVDRseWdzZktsRUIwQy0wVVV0alZPaXRTeFFtbnZDQzJxVWw4b25uWTNDUG1GeS1FcjRwbWdIdkdNblk3MTJ2Zlg2QUJnTzR1YmN4TG5GVEt2cUxrbTljVEFsRnl4ekY4eGhxaFFsaVQzOF8ySmpjcVZlRnk0WS15VzZPQWZ3Mkt0eg?oc=5",
+     "time": "2026-12-06T16:38:00Z"
+    },
+    {
+     "id": "d14c96d976dbc76a",
+     "publisher": "UrduPoint",
+     "kind": "news",
+     "title": "India Responds to Allegations of Involvement in Reko Diq Attack",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbGlXSWIzTW1oZU1rLW84R19Lc0lQTnItZnFMRXZEU1FydVZsSHA2SWY0Mi1HWG85X1AwcGVObjhvS0p0V2N4U0JvLXNSMENZdHBDNkMwOFpyS3ozQ3RPcWtiZGh3UGtrX2ZyY0VfX2ZLVU4ySjNuTEV5Q3dHYW1wRUdhYnhsUUw4RnYxWTdlZzk5S3c?oc=5",
+     "time": "2026-12-06T16:36:20Z"
+    },
+    {
+     "id": "c25af9b4a2cc863c",
+     "publisher": "شبكة تواصل الإخبارية",
+     "kind": "news",
+     "title": "Huge car bomb was used in Pakistan gold mine attack, regional minister says",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9POFFTMzMzNTQ2TWdsaE5fd0QtUVhXdGRKZ083VTZjWTQxT2dlZ1RiX2ROQ3BtaUdlYXg2S3NyVEtwYVFZSDEzWHh1QWNjTDBkLWVF?oc=5",
+     "time": "2026-12-06T16:30:39Z"
+    },
+    {
+     "id": "647e130a03759254",
+     "publisher": "Times Now",
+     "kind": "news",
+     "title": "India Categorically Rejects Pak's Attempts to Link Attack on Mine Project to So-Called Indian Proxies",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOaUpyS3B3QllXRTFTMW4weGI3dlNYRzVJc3FTTjVreG12d3BLcHMtc3dsYzkwcnhGVEZzSERDNlZxRkpJWFdjNFJmRTMxY0N1dVRnZFY0eDRVbXgxSWgxU1dfSFpNN2NZdjFlOUVWR3lpTncyTkluWV9KT2thaXMzUTJsbUtnZnJTdGMtdi1KUjJGcTg5M3FuNm5vU1RNZWVyYlRlSmhfR3hJcmtYYnRQZ2VCLTBTOGloYzZhX3E1YVRNLTFaQVZ4U2t1UEV5bnd2X0M2MjN1cF82QzFDeFNCTzJWanZRUURf?oc=5",
+     "time": "2026-12-06T16:30:25Z"
+    },
+    {
+     "id": "5715ff6c15598a88",
+     "publisher": "ETV Bharat",
+     "kind": "news",
+     "title": "India Rejects Pakistan's Attempts To Link Attack On Balochistan Mine Project To Indian Proxies",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaV9pY1RsZGk0cnJsQzl1b0dfQ0MzTW5MUE1rR3d1dGNGczRMaVlkM2h2XzR1NkxkYU1UQ2JtdFhMRVNNRDFuZlJGYkxjUjhvZFJwRFdVZFVWQk1rd3Vud1dPX0lKY25paXBEQzlUNDZyME5xUzJHVi00TVNPSE1jMUQwcl8zeGRQMWM2dFNnTzVKckpOZFdvQXR4UVNjNVZJYTZERHFVTFJRTW8tV2xtS1c0d1cxdXA4M0piSHotRFE1QUQySHNLTmxIMEQ2SFN2a2d1NtIB2gFBVV95cUxOU3B4YlBVcUpXWFVxNnhlU3VQZDFWcndVY0ItejJ6MDVFWTJzMENUUmNZREtBR0U1aGtOTEtaUEVua1ZYQWNrSV8yQWY1SzJKekhzMUdCS2hiMjNSaHBDVGNqNUktaDlLVTM4WGoyN3hDZXRSSHYtOTR0NE94TFlTa01iZnVnUW56ZDhaUVd2WjZYd0hyX0dhcWcxUk1MaTVrbHNpNFhKRmJjcEpWUGJGSURlRVNrYWZpYTFGYkNPeFBhY0xsOGFobGJzSGxfY0hrcllsZ2FpV2Jjdw?oc=5",
+     "time": "2026-12-06T16:33:58Z"
+    }
+   ]
+  },
+  {
+   "summary": "Continued military escalations and tanker attacks in the Middle East heighten threats to global oil supply.",
    "category": "oil_supply",
    "firstSeen": "2026-12-06T18:07:09Z",
    "publishers": [
+    "8AM Media",
+    "A News",
+    "Al Arabiya English",
     "Anadolu Ajansı",
+    "Apa.az",
+    "Big News Network.com",
     "Bloomberg.com",
+    "KTVZ",
+    "Khaleej Times",
     "PBS",
-    "The Messenger"
+    "The Messenger",
+    "Yahoo! Finance Canada"
    ],
    "assets": {
     "XOM": {
      "direction": "up",
-     "confidence": 0.8,
-     "why": "Middle East attacks on oil tankers and infrastructure support higher oil prices."
+     "confidence": 0.85,
+     "why": "Middle East war escalation threatens oil supply, lifting energy stocks."
     },
     "OXY": {
      "direction": "up",
-     "confidence": 0.8,
-     "why": "Supply disruption in the Strait of Hormuz increases oil prices."
+     "confidence": 0.82,
+     "why": "Middle East war escalation threatens oil supply, lifting energy stocks."
     },
     "CVX": {
      "direction": "up",
-     "confidence": 0.8,
-     "why": "Regional conflict escalation and tanker strikes heighten supply disruptions, boosting oil majors."
+     "confidence": 0.85,
+     "why": "Middle East war escalation threatens oil supply, lifting energy stocks."
+    },
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Geopolitical conflict escalation increases demand for defense tech."
     }
    },
    "sources": [
@@ -13717,6 +13640,14 @@
      "title": "Skyscraper in Saudi Arabia's capital is hit in attack claimed by Iran-backed Houthis",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZzhsZkJ3ajUwQ3lHSUpVLVpoNlAzVjhrRkZ6c3FXdUNySTE2RWZPS2NQdS1venJhTlBCUjVEUTlkMGV1U212bkdfOXpWeElZNnFjUkJzb1hZNkdMU3BVNFFyUnBKczVyeGZ2ZFVaVWFHdzh6RVNjeDI0OENRT2RKZ2djMmdIYnJqTVRsTFR3aG1nd1l5d3pUUlN4R1NtYTJ5X3Jta19kT29UYUJNQ0gtc09RQ1VWazIzZWfSAb8BQVVfeXFMTjBqMW0zSGE0WTROZmtoZUlFMTNSTVFDTWNaRjdaMW1sNV9JQnpsMnNHbWpzTmIta29HRVpjSThVYWJISnFoMEJBWkZibzQxRXJFaXVrTmJYWVBlOGFzanVXc2pjRW05N0FtQTBpNEFzcmg3d1k1UzUtakl2SUo0RVZkczNieGdxUnBGUVIyZlJTLXUweUUxVk1JYTVmOVg1LVpQQXB2ZG5XRmpxVmh4MWt4empMdW10U0tsNDhqNjg?oc=5",
      "time": "2026-12-06T18:34:55Z"
+    },
+    {
+     "id": "49a201e55bc8b3d8",
+     "publisher": "Big News Network.com",
+     "kind": "news",
+     "title": "Yemen's Houthis claim attack on Al Faisaliah Tower in Riyadh",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTjBGWVRJc2toaUNmZU00ZU1Lak1CSk9ZbXdYQVZMbmxJVFVmX1duOVU1QURRTUp0Z1JBSXZGYjUxSzExQ29KRUdqZi1GbkRiSDVlVjFFZzhEQnJhNmY3RjJnblo3NWo1WmZ4RU5mbGNBR2hsOXRFVVdTX1JYd0xDMWhpd2dIcUJTZ2x3QXlOZlBLV3JxTHZ3QkZKY1pxNkR0dHVwN1N6aw?oc=5",
+     "time": "2026-12-06T18:55:00Z"
     }
    ]
   },
@@ -13828,78 +13759,6 @@
      "title": "Trump Says “There Is No Real Inflation, There Is Deflation” — Fed Expected to Raise Rates Wednesday",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSkdRNmd6VzkzRzkxVTAyWEMwb1RHWk9CSjhwZDFlb2FOcnBNZGo4YTBPSUFKQjdONkgxZV9fMXRzWDBvd1pNeEp0Y3FZYUp0aWJWeklib3Y2c3ZNLVZJeEs1c2E4NkcyTnVNa25lNFRmQlRkeU9RclVQZWtFR2ZXN18xVkFseFNrV3FWZHpIVUJvLVdGM0w5YlRnek1PRkhRcS1UTFhMRVhkemtMOXZodmJwSlJ0SUFNbkpIWF9MWWlnLTNPcGc?oc=5",
      "time": "2026-12-06T17:24:35Z"
-    }
-   ]
-  },
-  {
-   "summary": "Barrick Gold has suspended operations at the Reko Diq project in Pakistan following a deadly militant attack.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-12-06T16:26:08Z",
-   "publishers": [
-    "ANI News",
-    "Ahram Online",
-    "Big News Network.com",
-    "Cityairnews",
-    "Daily Independent",
-    "Denver Gazette",
-    "ETV Bharat",
-    "NDTV",
-    "Tehran Times",
-    "The Express Tribune",
-    "The Tribune",
-    "Times Now",
-    "UrduPoint",
-    "https://dailyasianage.com/",
-    "theopenpress.in",
-    "شبكة تواصل الإخبارية"
-   ],
-   "assets": {
-    "B": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Suspension of operations at a major project due to security concerns."
-    }
-   },
-   "sources": [
-    {
-     "id": "f8561c7e13fe0b01",
-     "publisher": "ANI News",
-     "kind": "news",
-     "title": "India rejects Pakistan’s allegations over Reko Diq attack, says \"High time Islamabad stopped blaming others for internal failures\"",
-     "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNeFBZc3ozaUlRVVFWMnZDc1NRTXJsaGhmdUo3N0t3WHNncTFXeUNKN3JLV2F2QU1ERGwtczV5RmFZeV9oV2VlWDNlNWlWdkowRGdXampuU2RveDZSa0Q2cE5sMUswMkFXQVRxbDh0cUdFZmxpWTJuTkdxcHJlWDV5RXZEMkpITjVmbkdWeDBPVDRseWdzZktsRUIwQy0wVVV0alZPaXRTeFFtbnZDQzJxVWw4b25uWTNDUG1GeS1FcjRwbWdIdkdNblk3MTJ2Zlg2QUJnTzR1YmN4TG5GVEt2cUxrbTljVEFsRnl4ekY4eGhxaFFsaVQzOF8ySmpjcVZlRnk0WS15VzZPQWZ3Mkt0eg?oc=5",
-     "time": "2026-12-06T16:38:00Z"
-    },
-    {
-     "id": "d14c96d976dbc76a",
-     "publisher": "UrduPoint",
-     "kind": "news",
-     "title": "India Responds to Allegations of Involvement in Reko Diq Attack",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbGlXSWIzTW1oZU1rLW84R19Lc0lQTnItZnFMRXZEU1FydVZsSHA2SWY0Mi1HWG85X1AwcGVObjhvS0p0V2N4U0JvLXNSMENZdHBDNkMwOFpyS3ozQ3RPcWtiZGh3UGtrX2ZyY0VfX2ZLVU4ySjNuTEV5Q3dHYW1wRUdhYnhsUUw4RnYxWTdlZzk5S3c?oc=5",
-     "time": "2026-12-06T16:36:20Z"
-    },
-    {
-     "id": "c25af9b4a2cc863c",
-     "publisher": "شبكة تواصل الإخبارية",
-     "kind": "news",
-     "title": "Huge car bomb was used in Pakistan gold mine attack, regional minister says",
-     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9POFFTMzMzNTQ2TWdsaE5fd0QtUVhXdGRKZ083VTZjWTQxT2dlZ1RiX2ROQ3BtaUdlYXg2S3NyVEtwYVFZSDEzWHh1QWNjTDBkLWVF?oc=5",
-     "time": "2026-12-06T16:30:39Z"
-    },
-    {
-     "id": "647e130a03759254",
-     "publisher": "Times Now",
-     "kind": "news",
-     "title": "India Categorically Rejects Pak's Attempts to Link Attack on Mine Project to So-Called Indian Proxies",
-     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOaUpyS3B3QllXRTFTMW4weGI3dlNYRzVJc3FTTjVreG12d3BLcHMtc3dsYzkwcnhGVEZzSERDNlZxRkpJWFdjNFJmRTMxY0N1dVRnZFY0eDRVbXgxSWgxU1dfSFpNN2NZdjFlOUVWR3lpTncyTkluWV9KT2thaXMzUTJsbUtnZnJTdGMtdi1KUjJGcTg5M3FuNm5vU1RNZWVyYlRlSmhfR3hJcmtYYnRQZ2VCLTBTOGloYzZhX3E1YVRNLTFaQVZ4U2t1UEV5bnd2X0M2MjN1cF82QzFDeFNCTzJWanZRUURf?oc=5",
-     "time": "2026-12-06T16:30:25Z"
-    },
-    {
-     "id": "5715ff6c15598a88",
-     "publisher": "ETV Bharat",
-     "kind": "news",
-     "title": "India Rejects Pakistan's Attempts To Link Attack On Balochistan Mine Project To Indian Proxies",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaV9pY1RsZGk0cnJsQzl1b0dfQ0MzTW5MUE1rR3d1dGNGczRMaVlkM2h2XzR1NkxkYU1UQ2JtdFhMRVNNRDFuZlJGYkxjUjhvZFJwRFdVZFVWQk1rd3Vud1dPX0lKY25paXBEQzlUNDZyME5xUzJHVi00TVNPSE1jMUQwcl8zeGRQMWM2dFNnTzVKckpOZFdvQXR4UVNjNVZJYTZERHFVTFJRTW8tV2xtS1c0d1cxdXA4M0piSHotRFE1QUQySHNLTmxIMEQ2SFN2a2d1NtIB2gFBVV95cUxOU3B4YlBVcUpXWFVxNnhlU3VQZDFWcndVY0ItejJ6MDVFWTJzMENUUmNZREtBR0U1aGtOTEtaUEVua1ZYQWNrSV8yQWY1SzJKekhzMUdCS2hiMjNSaHBDVGNqNUktaDlLVTM4WGoyN3hDZXRSSHYtOTR0NE94TFlTa01iZnVnUW56ZDhaUVd2WjZYd0hyX0dhcWcxUk1MaTVrbHNpNFhKRmJjcEpWUGJGSURlRVNrYWZpYTFGYkNPeFBhY0xsOGFobGJzSGxfY0hrcllsZ2FpV2Jjdw?oc=5",
-     "time": "2026-12-06T16:33:58Z"
     }
    ]
   },
