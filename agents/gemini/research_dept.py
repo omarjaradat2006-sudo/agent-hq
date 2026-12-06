@@ -39,6 +39,10 @@ TODAY = LOCAL.date()
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 TAVILY_DEPT_CAP = 10          # whole department, per quota day
 YT_UNITS_CAP = 3000           # YouTube Data API units a day for the department (search = 100, lists = 1)
+JUNK = re.compile(r"(wikipedia\.org|merriam-webster\.com|dictionary\.com|dictionary\.cambridge\.org|thesaurus\.com|collinsdictionary\.com|"
+                  r"vocabulary\.com|wiktionary\.org|britannica\.com/dictionary|quora\.com|pinterest\.)", re.I)
+STOP = {"with", "from", "that", "this", "your", "what", "when", "best", "most", "into", "about", "have", "case", "study", "studies",
+        "2024", "2025", "2026", "site", "videos", "video", "data", "how"}
 SOCIAL = re.compile(r"(tiktok\.com|instagram\.com|facebook\.com|x\.com|twitter\.com|reddit\.com|linkedin\.com|pinterest\.)", re.I)
 
 DESKS = {
@@ -214,7 +218,7 @@ def tavily_count(desk):
 
 def yt_api(path, params, units=1):
     """YouTube Data API v3 (free key, 10,000 units a day for the whole account). Department capped at YT_UNITS_CAP."""
-    yk = (os.environ.get("YOUTUBE_API_KEY") or "").strip()
+    yk = (os.environ.get("YT_API_KEY") or os.environ.get("YOUTUBE_API_KEY") or "").strip()
     if not yk:
         return None
     p, c = _counter("ytapi.json")
@@ -466,8 +470,9 @@ def video_item(vid, why, meta=None):
 def expand_yt_search(st, q, why, n=3):
     ids = []
     try:
-        html = fetch("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": q, "hl": "en"}), timeout=30)
-        ids = list(dict.fromkeys(re.findall(r'"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"', html)))
+        html = fetch("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": q, "hl": "en"}), timeout=30, limit=4000000)
+        ids = list(dict.fromkeys(re.findall(r'"videoRenderer":\{"videoId":"([A-Za-z0-9_-]{11})"', html)
+                                 or re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', html)))
     except Exception:
         pass
     if not ids:
@@ -519,7 +524,7 @@ def find_playlist(q):
     except Exception:
         pass
     try:
-        html = fetch("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": q, "sp": "EgIQAw=="}), timeout=30)
+        html = fetch("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": q, "sp": "EgIQAw=="}), timeout=30, limit=4000000)
         m = re.search(r'"playlistId":"((?:PL|OL)[A-Za-z0-9_-]{10,})"', html)
         return m.group(1) if m else None
     except Exception:
@@ -557,11 +562,13 @@ def expand_channel(st, ref, why):
         cid = channel_id(ref)
     except Exception:
         cid = None
-    if not cid or seen_has(st, f"ch:{cid}"):
+    if not cid:
+        return channel_flat(st, ref, why)
+    if seen_has(st, f"ch:{cid}"):
         return []
     j = yt_api("channels", {"part": "snippet,statistics,contentDetails", "id": cid})
     if not j or not j.get("items"):
-        return []
+        return channel_flat(st, ref, why)
     ch = j["items"][0]
     up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
     pj = yt_api("playlistItems", {"part": "contentDetails", "playlistId": up, "maxResults": 50}) or {}
@@ -598,10 +605,54 @@ def expand_channel(st, ref, why):
     return [item] + [video_item(v, why, vids[v]) for v in top_ids]
 
 
+def on_topic(q, r):
+    """A result must share at least 2 real words with the query (or all of them if the query has fewer), and not be a
+    dictionary / encyclopedia page: a search for 'structure' must never land on the word's definition."""
+    words = {w for w in re.findall(r"[a-z0-9]{4,}", q.lower()) if w not in STOP}
+    have = set(re.findall(r"[a-z0-9]{4,}", (r[0] + " " + r[2] + " " + r[1]).lower()))
+    return r[1].startswith("http") and not JUNK.search(r[1]) and len(words & have) >= min(2, len(words))
+
+
+def channel_flat(st, ref, why):
+    """No API key / quota: the channel's public video list through yt-dlp (titles, views, lengths; no upload dates)."""
+    h = re.search(r"@([\w.\-]+)", ref)
+    if not h:
+        try:
+            html = fetch("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": ref, "sp": "EgIQAg=="}), timeout=30, limit=4000000)
+            m = re.search(r'"canonicalBaseUrl":"/@([^"]+)"', html)
+            h = m and m
+        except Exception:
+            h = None
+    if not h:
+        return []
+    handle = h.group(1)
+    if seen_has(st, "ch:@" + handle.lower()):
+        return []
+    rows = []
+    for tab in ("videos", "shorts"):
+        j = ytdlp_flat(f"https://www.youtube.com/@{handle}/{tab}", 40)
+        rows += [dict(e, tab=tab) for e in (j or {}).get("entries", []) if e.get("id")]
+    if not rows:
+        return []
+    med = lambda xs: sorted(xs)[len(xs) // 2] if xs else 0
+    sh = [r.get("view_count") or 0 for r in rows if r["tab"] == "shorts"]
+    lg = [r.get("view_count") or 0 for r in rows if r["tab"] == "videos"]
+    best = sorted(rows, key=lambda r: -(r.get("view_count") or 0))
+    fmt = lambda r: f"{(r.get('view_count') or 0):,} views | {r['tab']} | {int(r.get('duration') or 0) // 60}m | {str(r.get('title', ''))[:110]}"
+    text = (f"Channel: @{handle} (https://www.youtube.com/@{handle}), numbers from its public video list.\n"
+            f"Recent long videos: {len(lg)}, median {med(lg):,} views. Recent Shorts: {len(sh)}, median {med(sh):,} views.\n"
+            "Top 10:\n" + "\n".join(fmt(r) for r in best[:10]) + "\nWeakest 6:\n" + "\n".join(fmt(r) for r in best[-6:])
+            + "\nRecent titles:\n" + "\n".join(str(r.get("title", ""))[:100] for r in rows[:40]))
+    item = {"t": "item", "kind": "channel", "id": "ch:@" + handle.lower(), "url": f"https://www.youtube.com/@{handle}",
+            "title": f"@{handle}: channel numbers", "author": handle, "why": why, "text": text}
+    top = [r["id"] for r in best[:2] if r["tab"] == "videos" and not seen_has(st, "yt:" + r["id"])]
+    return [item] + [video_item(v, why, {"title": next((r.get("title", "") for r in rows if r["id"] == v), "")}) for v in top]
+
+
 def free_search(desk, q, n=8):
     for name, fn in (("mojeek", G._engine_mojeek), ("bing", G._engine_bing), ("duckduckgo-lite", G._engine_ddg_lite)):
         try:
-            good = [r for r in G._relevant(q, fn(q)) if r[1].startswith("http")]
+            good = [r for r in fn(q) if on_topic(q, r)]
         except Exception:
             good = []
         if good:
@@ -610,7 +661,7 @@ def free_search(desk, q, n=8):
         try:
             res = G._engine_tavily(q)
             tavily_count(desk)
-            return [r for r in res if r[1].startswith("http")][:n]
+            return [r for r in res if on_topic(q, r)][:n]
         except Exception:
             return []
     return []
@@ -734,6 +785,8 @@ def next_item(st, desk, inspo):
             q.append(fr.pop(0))
         task = q.pop(0)
         if task.get("t") == "item":
+            if JUNK.search(task.get("url") or ""):
+                continue
             if not seen_has(st, task["id"]):
                 return task
             continue
