@@ -487,8 +487,8 @@ class Bot:
                 a = e["assets"].get(t["symbol"])
                 if not a or a["direction"] != "down" or a["confidence"] < C.CONFIRM["sell_min_confidence"]:
                     continue
-                if e.get("category") not in C.NEWS_SELL_CATEGORIES and len(e.get("assets") or {}) > 2:
-                    continue                 # market-wide story (Fed, oil, tariffs...): not a reason to sell this one
+                if e.get("category") not in C.NEWS_SELL_CATEGORIES:
+                    continue                 # Fed, jobs, oil, tariffs...: not news about this company, never a reason to sell
                 if e["firstSeen"] < t["openedAt"]:
                     continue
                 _, news_pubs = publishers(e)

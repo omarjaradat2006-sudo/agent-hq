@@ -1008,6 +1008,10 @@ def test_market_wide_headlines_dont_sell_and_core_is_never_sold_on_news(monkeypa
     fake.pos = [{"symbol": "XOM", "qty": "49", "current_price": "101", "unrealized_plpc": "0"}]
     b.reconcile(fake.positions()); b.bad_news_exits()
     assert ("sell", "XOM") not in fake.placed                     # a Fed headline is not news about XOM
+    b.s["events"]["oil"] = {**fed, "key": "oil", "summary": "Global oil prices remain under pressure", "category": "oil_supply",
+                            "assets": {"XOM": fed["assets"]["XOM"]}}  # even when it names only this one stock
+    b.bad_news_exits()
+    assert ("sell", "XOM") not in fake.placed
     b.ledger["trades"][0]["strategy"] = "core"
     b.s["events"]["fed"] = {**fed, "key": "x", "category": "company_bad_news", "assets": {"XOM": fed["assets"]["XOM"]}}
     b.bad_news_exits()
