@@ -840,6 +840,9 @@ def read_item(desk, st, item, max_calls):
     extra = None
     cleanup = None
     if item["kind"] == "video":
+        if not item.get("title"):                             # playlists read without the API have no titles yet
+            m = oembed(item["vid"]) or {}
+            item["title"], item["author"] = m.get("title", ""), item.get("author") or m.get("author", "")
         text = ""
         if not item.get("secs") or item["secs"] > 180:         # long video: the transcript is cheaper and covers all of it
             text = transcript(item["vid"])
