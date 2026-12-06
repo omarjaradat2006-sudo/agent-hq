@@ -887,6 +887,7 @@ def chunk(desk):
     os.environ["AGENT_JOB"] = "rd-" + desk
     st = dstate(desk)
     st.setdefault("week", week_start_iso())
+    st.setdefault("seen", {})
     if LOCAL.weekday() == 6 and LOCAL.hour < 9 and st.get("lastReport") != str(TODAY):
         say(desk, "Sunday before 9 AM: the weekly report goes first")
         return
