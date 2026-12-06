@@ -686,7 +686,7 @@ def expand_paper(st, q, why, n=1):
             {"query": q, "limit": 15, "fields": "title,abstract,year,citationCount,url,externalIds,authors"}), timeout=30)
         for p in sorted(j.get("data", []), key=lambda p: -(p.get("citationCount") or 0)):
             key = "paper:" + (p.get("paperId") or p.get("url", ""))
-            if p.get("abstract") and not seen_has(st, key):
+            if p.get("abstract") and not seen_has(st, key) and on_topic(q, (p.get("title", ""), "https://paper", p["abstract"][:600])):
                 out.append({"t": "item", "kind": "paper", "id": key, "url": p.get("url"), "title": p.get("title", ""),
                             "author": ", ".join(a.get("name", "") for a in (p.get("authors") or [])[:3]), "why": why,
                             "text": f"{p.get('title')} ({p.get('year')}, cited {p.get('citationCount')} times)\nAbstract: {p['abstract']}"})
@@ -695,12 +695,14 @@ def expand_paper(st, q, why, n=1):
     except Exception:
         pass
     try:
-        xml = fetch("http://export.arxiv.org/api/query?" + urllib.parse.urlencode({"search_query": f"all:{q}", "max_results": 10}), timeout=40)
+        words = [w for w in re.findall(r"[a-z0-9\-]{4,}", q.lower()) if w not in STOP][:4]
+        aq = " AND ".join(f"all:{w}" for w in words) or f"all:{q}"
+        xml = fetch("http://export.arxiv.org/api/query?" + urllib.parse.urlencode({"search_query": aq, "max_results": 15, "sortBy": "relevance"}), timeout=40)
         for e in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
             link = (re.search(r"<id>(.*?)</id>", e) or [None, ""])[1].strip()
             title = re.sub(r"\s+", " ", (re.search(r"<title>(.*?)</title>", e, re.S) or [None, ""])[1]).strip()
             abst = re.sub(r"\s+", " ", (re.search(r"<summary>(.*?)</summary>", e, re.S) or [None, ""])[1]).strip()
-            if link and abst and not seen_has(st, "paper:" + link):
+            if link and abst and not seen_has(st, "paper:" + link) and on_topic(q, (title, "https://arxiv", abst[:600])):
                 out.append({"t": "item", "kind": "paper", "id": "paper:" + link, "url": link, "title": title, "why": why,
                             "text": f"{title}\nAbstract: {abst[:3000]}"})
             if len(out) >= n:
