@@ -24,7 +24,7 @@ WORK = os.path.expanduser("~/inspo-work")
 PY = os.environ.get("BOUNCE_PY") or sys.executable
 TZ = ZoneInfo("America/Toronto")
 NOW = datetime.datetime.now(TZ).isoformat(timespec="seconds")
-MAX_ITEMS, TRIES = 12, 4
+MAX_ITEMS, TRIES = 20, 4
 SITE = "https://omarjaradat2006-sudo.github.io/agent-hq/"
 RAW = "https://raw.githubusercontent.com/omarjaradat2006-sudo/agent-hq/main/"
 ALLOWED_IMPORTS = {"auto_bounce2", "engine2", "math", "numpy", "random", "colorsys", "skia", "pymunk", "scipy"}
