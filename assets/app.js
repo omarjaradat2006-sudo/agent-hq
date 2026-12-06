@@ -41,7 +41,10 @@
     const camp = hasY ? await getJSON("data/youtube/wanted_campaigns.json") : null;
     const dec = hasY ? await getJSON("data/youtube/wanted_decisions.json") : null;
     const inspo = hasY ? await getJSON("data/youtube/inspo.json") : null;
-    const sig = JSON.stringify([res, bt && bt.ranAt, wk && wk.updatedAt, USAGE && USAGE.at, camp && camp.updatedAt, dec, inspo]); if (sig === raw) return false; raw = sig;
+    const hasR = CFG.teams.some(t => t.id === "research-dept");
+    const rdin = hasR ? await getJSON("data/research-dept/inbox.json") : null;
+    const lab = hasR ? await getJSON("data/trading/lab/lab.json") : null;
+    const sig = JSON.stringify([res, bt && bt.ranAt, wk && wk.updatedAt, USAGE && USAGE.at, camp && camp.updatedAt, dec, inspo, rdin, lab && lab.updatedAt]); if (sig === raw) return false; raw = sig;
     const teams = {};
     res.forEach(([id, st, mt]) => {
       const cfg = CFG.teams.find(t => t.id === id); const s = st || {}; const hired = !!s.hired;
@@ -56,6 +59,7 @@
       teams[id] = { cfg, hired, state: s, metrics: mt, agents, log };
     });
     if (teams.trading) { teams.trading.backtest = bt; teams.trading.week = wk; }
+    if (teams["research-dept"]) { teams["research-dept"].inbox = rdin || { desks: {} }; teams["research-dept"].lab = lab; }
     if (teams.youtube) { teams.youtube.camp = camp; teams.youtube.dec = dec || {}; teams.youtube.inspo = inspo || { items: [] }; }
     M = { teams };
     return true;
@@ -251,7 +255,7 @@
 
   /* ---------------- panel ---------------- */
   let tab = "overview", agentSel = null, ideaFilter = "pending", statSel = null;
-  function tabForKind(t, kind) { return ["viral", "stats", "research", "ideas", "review", "competitors", "swarm", "positions", "trades", "news", "coins", "picks", "underdogs", "record", "books", "cheapgrowth", "promo"].includes(kind) ? kind : "overview"; }
+  function tabForKind(t, kind) { if (/^rd-/.test(kind || "")) return kind.slice(3); return ["viral", "stats", "research", "ideas", "review", "competitors", "swarm", "positions", "trades", "news", "coins", "picks", "underdogs", "record", "books", "cheapgrowth", "promo"].includes(kind) ? kind : "overview"; }
   function focusTeam(id, tb, agentId) {
     if (!M.teams[id]) return; focused = id; tab = tb || "overview"; agentSel = agentId || null; statSel = null; ideaFilter = id === "youtube" ? "approved" : "pending";
     $("#panel").classList.add("open"); renderPanel(); syncTeambar();
@@ -264,6 +268,7 @@
   function tabsFor(t) {
     if (t.cfg.virtual) return [["schedule", "Schedule"], ["overview", "Brief"], ["activity", "Activity"]];
     if (t.cfg.paused) return [["overview", "Paused"]];
+    if (t.cfg.id === "research-dept") return [["overview", "Desks"], ...RD_DESKS.map(d => [d, RD_NAME[d]]), ["activity", "Activity"]];
     if (t.cfg.id === "fight") return [["overview", "NBA"], ["ufc", "UFC"], ["record", "Record"], ["books", "Odds & cost"], ["activity", "Activity"]];
     if (t.cfg.id === "trading") return [["overview", "Overview"], ["positions", "Positions"], ["trades", "Trades"], ["pnl", "P&L vs SPY"], ["week", "7-day test"], ["news", "News desk"], ["coins", "Coin watch"], ["backtest", "Backtest"], ["activity", "Activity"]];
     const out = [["overview", "Overview"], ["ideas", t.cfg.ideaWord || "Ideas"]];
@@ -299,6 +304,7 @@
     ph.append(tabs); p.append(ph);
     const body = el("div", "pb"); p.append(body);
     if (t.cfg.paused) { vPaused(t, body); return; }
+    if (t.cfg.id === "research-dept" && tab !== "activity") { (tab === "overview" ? vRDOverview : tab === "trading" ? vRDTrading : vRDDesk)(t, body); return; }
     ({ viral: vViral, schedule: vSchedule, promo: vPromo, overview: vOverview, ideas: vIdeas, upgrades: vUpgrades, review: vReview, competitors: vCompetitors, cheapgrowth: vCheapGrowth, swarm: vSwarm, leads: vLeads, lineup: vLineup, inspo: vInspo, picks: vFToday, ufc: vFUfc, record: vFRecord, books: vFBooks, positions: vTPositions, trades: vTTrades, pnl: vTPnl, news: vTNews, coins: vTCoins, backtest: vTBacktest, week: vTWeek, shots: vShots, clips: vClips, stats: vStats, trending: vTrending, research: vResearch, activity: vActivity, ...(t.cfg.id === "fight" && !agentSel ? { overview: vFToday } : {}) }[tab] || vOverview)(t, body);
   }
   function pill(s) { return el("span", "pill s-" + (s || "idle"), ST[s] || s || "Idle"); }
@@ -481,9 +487,15 @@
     "run_cheap_growth.sh chunk": "LinkedAI Cheap Growth: one research chunk", "run_cheap_growth.sh assemble": "LinkedAI Cheap Growth: this week's plan",
     "run_research.sh lab": "R&D Lab: research chunk", "run_research.sh opps": "AI Opportunities: research chunk", "run_research.sh linkedai": "LinkedAI: research chunk",
     "run_research.sh tiktok": "TikTok: research chunk", "run_research.sh youtube": "YouTube: research chunk", "run_research.sh repos": "GitHub Scout: research chunk",
-    "run_team.sh tiktok-ideas": "TikTok: weekly ideas from the research (delivery)", "run_team.sh youtube-ideas": "YouTube: weekly ideas from the research (delivery)" };
+    "run_team.sh tiktok-ideas": "TikTok: weekly ideas from the research (delivery)", "run_team.sh youtube-ideas": "YouTube: weekly ideas from the research (delivery)",
+    "run_rd.sh chunk tiktok": "Research Dept: TikTok desk chunk", "run_rd.sh chunk bounce": "Research Dept: Bounce Theory desk chunk",
+    "run_rd.sh chunk ambient": "Research Dept: Ambient Escape desk chunk", "run_rd.sh chunk linkedai": "Research Dept: LinkedAI desk chunk",
+    "run_rd.sh publish": "Research Dept: progress to the site", "run_rd.sh publish trading": "Research Dept: Trading lab's Sunday report (lab ends 8:30)",
+    "run_rd.sh report tiktok": "Research Dept: TikTok desk Sunday report", "run_rd.sh report bounce": "Research Dept: Bounce Theory desk Sunday report",
+    "run_rd.sh report ambient": "Research Dept: Ambient Escape desk Sunday report", "run_rd.sh report linkedai": "Research Dept: LinkedAI desk Sunday report",
+    "run_rd.sh report missing": "Research Dept: retry any Sunday report that failed" };
   // Weekly delivery runs: 2-3 ideas with evidence, built from the week's research notes (drawn with a bold outline)
-  const DELIVERY = new Set(["run_team.sh lab", "run_team.sh opps", "run_team.sh linkedai", "run_team.sh repos", "run_team.sh tiktok-ideas", "run_team.sh youtube-ideas"]);
+  const DELIVERY = new Set(["run_rd.sh report", "run_rd.sh publish trading", "run_team.sh lab", "run_team.sh opps", "run_team.sh linkedai", "run_team.sh repos", "run_team.sh tiktok-ideas", "run_team.sh youtube-ideas"]);
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   function cronField(f, lo, hi) { if (f === "*") return null; const out = new Set();
     f.split(",").forEach(part => { const [r, st] = part.split("/"); const step = +(st || 1); let a = lo, b = hi;
@@ -497,7 +509,7 @@
       const dname = reqOnly ? "GitHub Scout: answer your repo request" : key === "run_team.sh repos" ? "GitHub Scout: weekly repo ideas + your request (delivery)"
         : key === "run_team.sh lab" ? "R&D Lab: weekly upgrades from the research (delivery)" : key === "run_team.sh opps" ? "AI Opportunities: weekly ideas from the research (delivery)"
         : key === "run_team.sh linkedai" ? "LinkedAI team: competitor study + ideas from the research (delivery)" : null;
-      return { paused, cmd, delivery: !reqOnly && DELIVERY.has(cmd.split(/\s+/).slice(0, 2).join(" ")), f: p.slice(0, 5), name: dname || (key ? JOBNAME[key] : cmd), m: cronField(p[0], 0, 59), h: cronField(p[1], 0, 23), dom: cronField(p[2], 1, 31), mon: cronField(p[3], 1, 12), dow: cronField(p[4], 0, 6) }; }).filter(Boolean); }
+      return { paused, cmd, strip: /run_rd\.sh (chunk|publish$)/.test(cmd), delivery: !reqOnly && (DELIVERY.has(cmd.split(/\s+/).slice(0, 2).join(" ")) || DELIVERY.has(cmd.split(/\s+/).slice(0, 3).join(" "))), f: p.slice(0, 5), name: dname || (key ? JOBNAME[key] : cmd), m: cronField(p[0], 0, 59), h: cronField(p[1], 0, 23), dom: cronField(p[2], 1, 31), mon: cronField(p[3], 1, 12), dow: cronField(p[4], 0, 6) }; }).filter(Boolean); }
   function nextRun(j, from) { const now = from || new Date();
     for (let d = 0; d < 45; d++) { const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
       if (j.dom && !j.dom.includes(day.getDate())) continue; if (j.mon && !j.mon.includes(day.getMonth() + 1)) continue; if (j.dow && !j.dow.includes(day.getDay())) continue;
@@ -514,6 +526,7 @@
     return (day === 0 ? "Today" : day === 1 ? "Tomorrow" : DOW[d.getDay()] + " " + d.toLocaleDateString([], { month: "short", day: "numeric" })) + " · " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
   function jobTeam(j) { const c = j.cmd || ""; const m = c.match(/run_team\.sh ([\w-]+)/);
     if (m) return { chief: "hq", promo: "linkedai", "tiktok-ideas": "tiktok", "youtube-ideas": "youtube" }[m[1]] || m[1];
+    if (/run_rd\.sh/.test(c)) return "research-dept";
     const rs = c.match(/run_research\.sh (\w+)/); if (rs) return rs[1]; if (/promo/.test(c)) return "linkedai"; if (/fight/.test(c)) return "fight"; if (/run_refs/.test(c)) return "tiktok"; if (/cheap_growth/.test(c)) return "linkedai"; if (/trading/.test(c)) return "trading"; return "youtube"; }
   async function loadCron() { if (!CRON) { try { const r = await fetch(ROOT + "scripts/server/crontab.txt?t=" + Date.now(), { cache: "no-store" }); CRON = r.ok ? parseCron(await r.text()) : []; } catch { CRON = []; } } return CRON; }
   let calWeek = 0;
@@ -530,13 +543,13 @@
     const nav = el("div", "row"); const b = (txt, fn) => { const x = el("button", "btn", txt); x.onclick = fn; nav.append(x); };
     b("‹ Prev week", () => { calWeek--; drawCalendar(ov); }); b("This week", () => { calWeek = 0; drawCalendar(ov); }); b("Next week ›", () => { calWeek++; drawCalendar(ov); });
     b("Close ×", () => { ov.hidden = true; }); head.append(ttl, nav); ov.append(head);
-    const jobs = CRON.filter(j => !j.paused), hourly = jobs.filter(j => !j.h), timed = jobs.filter(j => j.h);
+    const jobs = CRON.filter(j => !j.paused), hourly = jobs.filter(j => !j.h || j.strip), timed = jobs.filter(j => j.h && !j.strip);
     const strip = el("div", "cal-strip");
     hourly.forEach(j => { const c = el("span", "cal-chip"); c.style.setProperty("--c", (CFG.teams.find(x => x.id === jobTeam(j)) || {}).color || "#888"); c.textContent = j.name + " · " + howOften(j).toLowerCase(); strip.append(c); });
     const tr = el("span", "cal-chip"); tr.style.setProperty("--c", (CFG.teams.find(x => x.id === "trading") || {}).color || "#888"); tr.textContent = "Trading Desk · always on"; strip.append(tr);
     CRON.filter(j => j.paused).forEach(j => strip.append(el("span", "cal-chip paused", j.name + " · paused")));
     ov.append(strip);
-    const START = 5, END = 22, PX = 56;   // 5 AM to 10 PM, 56px an hour
+    const START = 3, END = 23, PX = 56;   // 3 AM (Sunday reports) to 11 PM, 56px an hour
     const grid = el("div", "cal-grid"); grid.style.setProperty("--rows", END - START);
     const times = el("div", "cal-times"); times.append(el("div", "cal-dayhead"));
     const tbody = el("div", "cal-col-body"); for (let h = START; h < END; h++) tbody.append(el("div", "cal-hour", hm(h, 0).replace(":00", ""))); times.append(tbody); grid.append(times);
@@ -575,7 +588,7 @@
         const l = el("div"); l.append(el("strong", null, j.name)); l.append(el("div", "small muted", howOften(j))); r.append(l, el("span", paused ? "pill s-recharging" : "pill s-idle", paused ? "Paused" : whenLabel(j.next))); c.append(r); });
       body.append(c); };
     card("Next up", jobs.slice(0, 6));
-    const dl = jobs.filter(j => j.delivery); if (dl.length) card("Weekly idea deliveries (2-3 ideas each, with evidence)", dl);
+    const dl = jobs.filter(j => j.delivery); if (dl.length) card("Weekly deliveries (idea runs + Research Department Sunday reports)", dl);
     if (USAGE && (USAGE.keys || []).length) { const c = el("div", "card"); c.append(el("div", "label", `Gemini calls today per key (resets 3 AM Toronto) · updated ${ago(USAGE.at)}`));
       USAGE.keys.forEach(k => { const r = el("div", "row between"); r.style.cssText = "padding:6px 0;border-top:1px solid rgba(255,255,255,.06);gap:12px";
         const l = el("div"); l.append(el("strong", null, k.key)); const jobsTxt = Object.entries(k.jobs || {}).sort((a, b) => b[1] - a[1]).map(([j, n]) => j + " " + n).join(" · ");
@@ -1545,6 +1558,125 @@ Server breakdown (Gemini watched it with sound):
     const rules = el("div", "card"); rules.append(el("div", "label", "Rules")); const ul2 = el("ul"); (t.state.rules || []).forEach(x => ul2.append(el("li", null, x))); rules.append(ul2); body.append(rules);
   }
   /* ---------------- HUD ---------------- */
+
+  /* ---------------- Research Department: one study desk per business, a long report every Sunday for Claude ---------------- */
+  const RD_DESKS = ["tiktok", "bounce", "ambient", "linkedai", "trading"];
+  const RD_NAME = { tiktok: "TikTok", bounce: "Bounce Theory", ambient: "Ambient Escape", linkedai: "LinkedAI", trading: "Trading" };
+  const RD_PROMPT = "Read every data/research-dept/*/latest.md in my repo omarjaradat2006-sudo/agent-hq. Compare each report with how my system works now (agents/SYSTEM_MAP.md, my skills, agent prompts, templates, editor). Apply every change that's clearly an improvement and safe; list anything that needs my decision or money. Then tell me in one short list what changed and what I should film or do this week.";
+  async function commitInbox(mutate, message) {
+    const path = "contents/data/research-dept/inbox.json";
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const r = await gh(path + "?ref=main&t=" + Date.now(), { cache: "no-store" }).catch(e => { if (e.message === "access") return { ok: false, status: 404 }; throw e; });
+      let st = { desks: {} }, sha;
+      if (r.ok) { const f = await r.json(); sha = f.sha; st = JSON.parse(b64ToText(f.content)); } else if (r.status !== 404) throw new Error("http " + r.status);
+      st.desks = st.desks || {}; mutate(st); st.updatedAt = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+      const put = await gh(path, { method: "PUT", body: JSON.stringify({ message, content: textToB64(JSON.stringify(st, null, 1) + "\n"), ...(sha ? { sha } : {}), branch: "main" }) });
+      if (put.ok) return st; if (put.status !== 409 && put.status !== 422) throw new Error("http " + put.status);
+    }
+    throw new Error("busy");
+  }
+  function rdSave(t, mutate, msg, okMsg, btn) {
+    if (!LS.get("hq.ghToken")) { openSettings("Connect GitHub once so your topic and inspo boxes save by themselves."); return; }
+    if (btn) btn.disabled = true; toast("Saving…");
+    commitInbox(mutate, msg).then(st => { t.inbox = st; toast(okMsg); renderPanel(); })
+      .catch(e => { if (btn) btn.disabled = false; toast(e.message === "token" ? "GitHub token expired: open settings" : e.message === "access" ? "Token can't write to agent-hq." : "Couldn't save, try again"); });
+  }
+  function rdReports(list, c) {
+    if (!(list || []).length) { c.append(el("div", "small", "No report yet. The first one lands Sunday by 9 AM.")); return; }
+    list.slice(0, 12).forEach(r => { const row = el("div", "row between"); row.style.cssText = "padding:6px 0;border-top:1px solid rgba(255,255,255,.06);gap:10px";
+      row.append(el("span", null, r.date + (r.pages ? ` · about ${r.pages} pages` : "")));
+      const act = el("div", "row"); const v = el("a", "btn", "Open"); v.href = ROOT + r.path; v.target = "_blank"; v.rel = "noopener";
+      const d = el("a", "btn primary", "Download"); d.href = ROOT + r.path; d.setAttribute("download", r.path.split("/").slice(-2).join("-")); act.append(v, d); row.append(act); c.append(row); });
+  }
+  function rdPromptCard(body) {
+    const c = el("div", "card brief"); c.append(el("div", "label", "Every Sunday"));
+    c.append(el("div", "why", "Reports land Sunday by 9 AM. Copy this, paste it into Claude, and Claude reads every desk's report and upgrades your system."));
+    const b = el("button", "btn primary", "Copy Sunday prompt for Claude"); b.onclick = copyText(RD_PROMPT, c, "Copied. Paste it into Claude."); c.append(b); body.append(c);
+  }
+  function vRDOverview(t, body) {
+    rdPromptCard(body);
+    const ds = t.state.desks || {};
+    RD_DESKS.forEach(id => { const d = ds[id] || {}; const c = el("div", "card"); const top = el("div", "row between");
+      top.append(el("strong", null, RD_NAME[id] + " desk")); const a = t.agents.find(x => x.id === id); top.append(pill(a ? a.status : "idle")); c.append(top);
+      const ib = ((t.inbox || {}).desks || {})[id] || {};
+      if (id === "trading") { const lab = t.lab || {}; c.append(el("div", "small", lab.week ? `Research Lab week ${lab.week} (${lab.focus}) · ${(lab.counts || {}).sourcesRead || 0} sources read · report ${lab.done ? "done" : "Sunday " + new Date(lab.endsAt).toLocaleDateString()}` : "Research Lab not started")); }
+      else { c.append(el("div", "small", (d.focus ? "Focus: " + d.focus : "Picks its focus on its next chunk") + (d.mode === "topic" ? " (your topic)" : " (auto)")));
+        c.append(el("div", "small muted", `${d.notes || 0} sources this week · ${d.callsToday || 0}${d.budget ? "/" + d.budget : ""} Gemini calls today · ${d.ownKey === false ? "on the team key (slower)" : "own key"}`)); }
+      if (ib.topic && ib.topic.text) c.append(el("div", "small", "Your topic: " + ib.topic.text));
+      const latest = (d.reports || [])[0]; const row = el("div", "row");
+      const open = el("button", "btn", "Open desk"); open.onclick = () => { tab = id; renderPanel(); }; row.append(open);
+      if (latest) { const dl = el("a", "btn primary", "Latest report " + latest.date); dl.href = ROOT + latest.path; dl.setAttribute("download", latest.path.split("/").slice(-2).join("-")); row.append(dl); }
+      c.append(row); body.append(c); });
+  }
+  function rdTopicCard(t, id, body, hint) {
+    const ib = ((t.inbox || {}).desks || {})[id] || {}; const d = (t.state.desks || {})[id] || {};
+    const c = el("div", "card brief"); c.append(el("div", "label", "This week's topic"));
+    c.append(el("div", "why", hint));
+    if (ib.topic && ib.topic.text) { c.append(el("div", null, ib.topic.text)); c.append(el("div", "small muted", "Set " + ago(ib.topic.at) + (d.topicUsed ? " · already covered in a report: set a new one or clear it" : " · the desk spends most of the week on it"))); }
+    else c.append(el("div", "small muted", "No topic: AUTO MODE. The desk picks its own focus from your weakest numbers and says why in the report."));
+    const ta = el("textarea"); ta.className = "tokin"; ta.rows = 3; ta.style.width = "100%"; ta.maxLength = 600; ta.placeholder = "e.g. \"How video structures are supposed to work\"";
+    const row = el("div", "row"); const sv2 = el("button", "btn primary", "Save topic");
+    sv2.onclick = () => { const v = ta.value.trim(); if (!v) return; const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+      rdSave(t, st => { st.desks[id] = st.desks[id] || {}; st.desks[id].topic = { text: v, at: now }; }, `Omar: ${id} topic`, "Saved · the desk picks it up within the hour", sv2); };
+    row.append(sv2);
+    if (ib.topic && ib.topic.text) { const cl = el("button", "btn", "Clear (back to auto)"); cl.onclick = () => rdSave(t, st => { st.desks[id] = st.desks[id] || {}; st.desks[id].topic = null; }, `Omar: clear ${id} topic`, "Cleared · auto mode from the next plan", cl); row.append(cl); }
+    c.append(ta, row); body.append(c);
+  }
+  function rdInspoCard(t, id, body) {
+    const ib = ((t.inbox || {}).desks || {})[id] || {}; const d = (t.state.desks || {})[id] || {}; const done = d.inspo || {};
+    const c = el("div", "card"); c.append(el("div", "label", "Inspo box"));
+    c.append(el("div", "why", "Paste links: videos, pages, channels or accounts. The desk studies each one first and explains what to copy in the report."));
+    (ib.inspo || []).slice().reverse().slice(0, 15).forEach(x => { const r = el("div", "row between"); r.style.cssText = "padding:6px 0;border-top:1px solid rgba(255,255,255,.06);gap:10px";
+      const l = el("div"); const u = safeUrl(x.url); const a = el(u ? "a" : "span", null, x.url.slice(0, 70)); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; } l.append(a);
+      if (x.note) l.append(el("div", "small muted", x.note)); const st = done[x.id]; if (st && st.copy && st.copy.length) l.append(el("div", "small", "Copy: " + st.copy.join(" · ")));
+      const s2 = id === "trading" ? "Sent to the lab" : st ? (st.status === "studied" ? "Studied" : "Couldn't open") : "Next chunks";
+      r.append(l, el("span", "pill s-" + (s2 === "Studied" || s2 === "Sent to the lab" ? "ok" : s2 === "Couldn't open" ? "error" : "waiting"), s2));
+      const rm = el("button", "btn", "×"); rm.title = "Remove"; rm.onclick = () => rdSave(t, s3 => { s3.desks[id] = s3.desks[id] || {}; s3.desks[id].inspo = (s3.desks[id].inspo || []).filter(y => y.id !== x.id); }, `Omar: remove ${id} inspo`, "Removed", rm); r.append(rm);
+      c.append(r); });
+    const inp = el("input"); inp.className = "tokin"; inp.placeholder = "https://…"; inp.style.width = "100%";
+    const note = el("input"); note.className = "tokin"; note.placeholder = "What to look at (optional)"; note.style.width = "100%"; note.maxLength = 300;
+    const b = el("button", "btn primary", "Add link");
+    b.onclick = () => { const urls = inp.value.split(/\s+/).map(v => safeUrl(v.trim())).filter(Boolean); if (!urls.length) { toast("Paste a full link starting with https://"); return; }
+      const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+      rdSave(t, st => { st.desks[id] = st.desks[id] || {}; st.desks[id].inspo = [...(st.desks[id].inspo || []), ...urls.map((u, i) => ({ id: "i" + Date.now().toString(36) + i, url: u, note: note.value.trim(), at: now }))].slice(-40); },
+        `Omar: ${id} inspo`, "Saved · studied in the next chunks", b); };
+    c.append(inp, note, b); body.append(c);
+  }
+  function vRDDesk(t, body) {
+    const id = tab; const d = (t.state.desks || {})[id] || {};
+    const hints = { tiktok: "e.g. \"Study how the top discipline creators open their videos\" or \"Why do my 30-second videos die at 2 seconds?\"",
+      bounce: "e.g. \"How marble race channels pick titles and thumbnails\" or \"Shorts vs long videos for simulation channels\"",
+      ambient: "e.g. \"How the biggest rain channels pick video length\" or \"What makes Islamic reminder Shorts get shared\"",
+      linkedai: "e.g. \"How Teal and Jobscan onboard new users\" or \"Which ads do AI resume tools run\"" };
+    rdTopicCard(t, id, body, "Type what this desk should study this week. " + (hints[id] || ""));
+    rdInspoCard(t, id, body);
+    const p = el("div", "card"); p.append(el("div", "label", `This week · since ${d.weekStart || "-"}`));
+    p.append(el("div", null, d.focus ? "Focus: " + d.focus : "The desk picks its focus on its next chunk."));
+    if (d.why) p.append(el("div", "small muted", "Why: " + d.why));
+    const k = el("div", "kpis"); k.append(tk(String(d.notes || 0), "Sources read", Object.entries(d.byKind || {}).map(([a, n]) => `${a} ${n}`).join(" · ")));
+    k.append(tk(`${d.callsToday || 0}${d.budget ? "/" + d.budget : ""}`, "Gemini calls today", d.keyName || ""));
+    k.append(tk(String(d.queue || 0), "Waiting to read", (d.frontier || 0) + " links found in pages"));
+    p.append(k);
+    if (d.guard) p.append(el("div", "small muted", d.guard));
+    (d.recent || []).forEach(r => { const x = el("div", "vid"); const u = safeUrl(r.url); const a = el(u ? "a" : "span", "t", r.title || r.kind); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; }
+      x.append(a, el("span", "n", (r.usefulness || "-") + "/10"), el("span", "m", r.kind || ""), el("span", "m", r.date || "")); p.append(x); });
+    body.append(p);
+    const rc = el("div", "card"); rc.append(el("div", "label", "Weekly reports (for Claude)")); rdReports(d.reports, rc); body.append(rc);
+  }
+  function vRDTrading(t, body) {
+    const d = (t.state.desks || {}).trading || {}; const lab = t.lab || {};
+    rdTopicCard(t, "trading", body, "The trading Research Lab reads this first (e.g. \"Read TJR's full bootcamp on YouTube, every video, analyze it fully\"). The department finds the real videos for free and hands them to the lab. Nothing about the bot or its trades changes.");
+    rdInspoCard(t, "trading", body);
+    const p = el("div", "card"); p.append(el("div", "label", "Research Lab this week"));
+    if (lab.week) { p.append(el("div", null, `Week ${lab.week}, focus ${lab.focus}. Report ${lab.done ? "written" : "due " + new Date(lab.endsAt).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`));
+      const c = lab.counts || {}; const k = el("div", "kpis"); k.append(tk(String(c.sourcesRead || 0), "Sources read", `${c.videos || 0} videos · ${c.papers || 0} papers`)); k.append(tk(String(c.lessons || 0), "Lessons")); k.append(tk(`${c.passed || 0}`, "Rules passed", `${c.rulesTested || 0} tested`)); p.append(k);
+      if (lab.done) p.append(el("div", "small", "The lab has finished this week. A new week starts when it's started again (tb lab start 7 crypto on the server)."));
+      (lab.log || []).slice(0, 5).forEach(l => p.append(el("div", "small muted", l))); }
+    else p.append(el("div", "small", "The Research Lab isn't running right now."));
+    if (d.labTopic && d.labTopic.text) p.append(el("div", "small", `Topic handed to the lab: ${d.labTopic.text} (${d.labTopic.videos} videos found)`));
+    body.append(p);
+    const rc = el("div", "card"); rc.append(el("div", "label", "Weekly reports")); rdReports(d.reports, rc); body.append(rc);
+  }
   function renderHUD() {
     const all = Object.values(M.teams); const working = all.reduce((n, t) => n + t.agents.filter(a => a.status === "working").length, 0);
     const pending = all.filter(t => !t.cfg.paused).reduce((n, t) => n + (t.cfg.id === "lab" ? labView(b => isSystem(b) || BIZ_ALL.includes(b)).state.ideas : (t.state.ideas || [])).filter(i => (i.status || "pending") === "pending").length, 0);

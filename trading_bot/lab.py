@@ -432,11 +432,42 @@ def post_mortem(a, ledger):
 
 
 # ---------------------------------------------------------------- the run loop
+def week_end(start, days):
+    """Dec 6 2026: lab weeks end on SUNDAY 8:30 AM Toronto (all Research Department reports land Sunday by 9 AM).
+    The first Sunday at least (days - 3) days after the start, so a week is never shorter than 4 days."""
+    tz = ZoneInfo("America/Toronto")
+    t = (start + timedelta(days=max(1, days - 3))).astimezone(tz)
+    end = (t + timedelta(days=(6 - t.weekday()) % 7)).replace(hour=8, minute=30, second=0, microsecond=0)
+    if end <= t:
+        end += timedelta(days=7)
+    return end
+
+
+TOPIC_FILE = os.path.expanduser(os.environ.get("LAB_TOPIC_FILE", "~/research-dept/trading/lab_topic.json"))
+
+
+def topic_hook(st):
+    """Dec 6 2026: Omar's weekly topic + inspo links from the Research Department's Trading desk (real YouTube links the
+    department found for free). They go to the FRONT of what the lab reads; nothing else about the lab changes."""
+    j = read_json(TOPIC_FILE, None)
+    if not isinstance(j, dict) or not j.get("id") or j["id"] == st.get("topicId"):
+        return
+    st["topicId"] = j["id"]
+    st["topic"] = str(j.get("text") or "")[:300]
+    about = (st["topic"] or "Omar's inspo links")[:80]
+    have = set(st["doneSources"]) | set(st["failedSources"]) | {x["id"] for x in st["pendingSources"] + st.get("videoLater", [])}
+    vids = [{"kind": "video", "id": v["id"], "url": v["url"], "title": v.get("title", ""), "author": v.get("author", ""), "about": about}
+            for v in (j.get("videos") or [])[:150] if v.get("id") and v.get("url") and v["id"] not in have]
+    st["pendingSources"] = vids + st["pendingSources"]
+    st["queue"] = [{"kind": "person", "about": str(q)[:120], "tag": "topic"} for q in (j.get("searches") or [])[:5]] + st["queue"]
+    note(st, f"Omar's topic: {about} ({len(vids)} videos queued first)")
+
+
 def fresh_state(days, focus="general", old=None):
     """A new study week. Rules already tested in earlier weeks carry over (no need to re-read them)."""
     cur = FOCUS.get(focus, CURRICULUM)
     carried = {rid: r for rid, r in ((old or {}).get("rules") or {}).items() if r.get("status") != "untested"}
-    return {"startedAt": iso(), "endsAt": iso(now_utc() + timedelta(days=days)), "days": days, "focus": focus,
+    return {"startedAt": iso(), "endsAt": iso(week_end(now_utc(), days)), "days": days, "focus": focus,
             "week": int((old or {}).get("week") or 1) + (1 if old else 0),
             "queue": [{"kind": k, "about": about, "tag": tag} for k, about, tag in cur],
             "pendingSources": [], "doneSources": list((old or {}).get("doneSources") or []), "failedSources": [],
@@ -594,6 +625,10 @@ def run(days=7):
         st["rules"].setdefault(E.rule_id(r), {"rule": r, "status": "untested"})
     data, data_day = None, None
     while True:
+        try:
+            topic_hook(st)
+        except Exception as ex:  # noqa: BLE001  (a bad topic file never stops the lab)
+            log(f"topic file skipped: {ex}", "Research Lab")
         if now_utc() >= parse_time(st["endsAt"]) or st.get("finishNow"):
             data = data or market_data(a, st)
             test_rules(st, data, budget_s=3600)
@@ -732,6 +767,9 @@ def final_report(st, brain):
               "Claude skill (markdown with a short YAML header: name: trading-playbook, description) that a future Claude can "
               "follow daily to run this playbook for a halal, long-only, cash-only paper account.\n\nFACTS:\n"
               + json.dumps(facts)[:60000])
+    if st.get("topic"):     # Omar's topic from the Research Department (Dec 6 2026)
+        prompt = prompt.replace("Sections:", f"Omar's topic this week (cover it first; say what was and wasn't covered): {st['topic']}\n"
+                                "Sections:", 1)
     try:
         text, _ = brain.ask([{"text": prompt}], json_out=False, strong=True, temperature=0.4)
     except Exception as ex:  # noqa: BLE001

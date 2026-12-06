@@ -48,11 +48,22 @@
 # items skipped. The quota guard slows a team down before its key hits the daily cap. Starts after the 3 AM quota reset.
 3  3,5,7,10,13,16,19,22 * * *  /home/ubuntu/agent-hq/scripts/server/run_research.sh lab
 17 4,6,9,12,15,18,21 * * *     /home/ubuntu/agent-hq/scripts/server/run_research.sh opps
-24 3,8,11,14,17,20 * * *       /home/ubuntu/agent-hq/scripts/server/run_research.sh linkedai
-58 10,13,16,19 * * *           /home/ubuntu/agent-hq/scripts/server/run_research.sh tiktok
-29 8,11,15,20 * * *            /home/ubuntu/agent-hq/scripts/server/run_research.sh youtube
+# Retired Dec 6 2026 (replaced by the Research Department below): research chunks for linkedai, tiktok, youtube.
 44 4,9,14,19,23 * * *          /home/ubuntu/agent-hq/scripts/server/run_research.sh repos
-# WEEKLY DELIVERIES: 2-3 ideas with evidence from the week's notes, one team per day (Mon R&D Lab 12:23 PM, Tue LinkedAI 10:17 AM,
-# Wed AI Opportunities 10:23 AM, Thu GitHub Scout 3:37 PM: all above), plus:
-47 12 * * 5    /home/ubuntu/agent-hq/scripts/server/run_team.sh tiktok-ideas
-13 14 * * 6    /home/ubuntu/agent-hq/scripts/server/run_team.sh youtube-ideas
+# WEEKLY DELIVERIES: 2-3 ideas with evidence from the week's notes (Mon R&D Lab, Wed AI Opportunities, Thu GitHub Scout: above).
+# Retired Dec 6 2026: Fri tiktok-ideas and Sat youtube-ideas (the Research Department's Sunday reports replace them).
+
+# RESEARCH DEPARTMENT (Dec 6 2026): one study desk per business studies the best in its field all week in small chunks
+# (one item each, max 2 Gemini calls on the desk's OWN key, slower on the team key if missing), after the 3 AM quota reset.
+6  3-23 * * *   /home/ubuntu/agent-hq/scripts/server/run_rd.sh chunk tiktok
+21 3-23 * * *   /home/ubuntu/agent-hq/scripts/server/run_rd.sh chunk bounce
+36 3-23 * * *   /home/ubuntu/agent-hq/scripts/server/run_rd.sh chunk ambient
+51 3-23 * * *   /home/ubuntu/agent-hq/scripts/server/run_rd.sh chunk linkedai
+2  1-23/2 * * * /home/ubuntu/agent-hq/scripts/server/run_rd.sh publish
+# SUNDAY REPORTS (fresh quota at 3 AM), all in by 9 AM. The trading Research Lab ends its week Sunday 8:30 AM; 8:45 copies its report.
+10 3 * * 0      /home/ubuntu/agent-hq/scripts/server/run_rd.sh report tiktok
+40 3 * * 0      /home/ubuntu/agent-hq/scripts/server/run_rd.sh report bounce
+10 4 * * 0      /home/ubuntu/agent-hq/scripts/server/run_rd.sh report ambient
+40 4 * * 0      /home/ubuntu/agent-hq/scripts/server/run_rd.sh report linkedai
+30 6 * * 0      /home/ubuntu/agent-hq/scripts/server/run_rd.sh report missing
+45 8 * * 0      /home/ubuntu/agent-hq/scripts/server/run_rd.sh publish trading

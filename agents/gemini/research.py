@@ -569,7 +569,7 @@ def digest(team, limit=16000):
     """(text, sources) built from this week's notes, most useful first. No Gemini."""
     notes = sorted(week_notes(team), key=lambda r: (-r.get("usefulness", 0), r.get("at", "")))
     if not notes:
-        return "", []
+        return dept_digest(team, limit)
     lines, sources = [], []
     for n, r in enumerate(notes, 1):
         ref = f"[N{n}]"
@@ -587,6 +587,27 @@ def digest(team, limit=16000):
     text = (f"THIS WEEK'S RESEARCH NOTES ({len(notes)} notes collected hour by hour over the last {WEEK_DAYS} days by the "
             f"{TEAMS[team]['name']} research chunks; each was read by Gemini from the real source):\n" + "\n".join(lines))
     return text[:limit], sources
+
+
+def dept_digest(team, limit=16000):
+    """Dec 6 2026: TikTok / YouTube / LinkedAI research moved to the Research Department (research_dept.py). Their teams'
+    runs use the desk's latest Sunday report instead (no Gemini). One source per report, tagged [N1], [N2]."""
+    desks = {"linkedai": ["linkedai"], "tiktok": ["tiktok"], "youtube": ["bounce", "ambient"]}.get(team)
+    if not desks:
+        return "", []
+    lines, sources = [], []
+    for n, d in enumerate(desks, 1):
+        p = os.path.join(ROOT, "data", "research-dept", d, "latest.md")
+        if not os.path.exists(p):
+            continue
+        txt = open(p, encoding="utf-8").read()
+        url = f"https://github.com/omarjaradat2006-sudo/agent-hq/blob/main/data/research-dept/{d}/latest.md"
+        lines.append(f"[N{n}] Research Department {d} desk weekly report | {url}\n{txt[:limit // len(desks)]}")
+        sources.append((f"[N{n}] Research Department {d} desk report", url))
+    if not lines:
+        return "", []
+    return ("THIS WEEK'S RESEARCH (the Research Department's latest weekly report; each finding inside cites its real source):\n"
+            + "\n\n".join(lines))[:limit], sources
 
 
 DELIVERY_RULES = """DELIVERY DAY. Your new ideas this run must come from THIS WEEK'S RESEARCH NOTES above:
@@ -630,7 +651,9 @@ def site_usage():
     """Small summary the site shows on the Schedule tab (written into data/hq/usage.json by run_team.sh, no Gemini)."""
     nice = {"RND": "R&D Lab", "OPPS": "AI Opportunities", "LINKEDIN": "LinkedAI", "REPOS": "GitHub Scout", "PROMO": "Promo Studio",
             "GROWTH": "Cheap Growth", "TIKTOK": "TikTok", "YOUTUBE": "YouTube", "VIDEO": "Video batches", "BOUNCE": "Bounce Theory",
-            "AMBIENT": "Ambient Escape", "FIGHT": "Fight & Court", "TRADING": "Trading Desk", "WANTED": "WANTED LEVEL"}
+            "AMBIENT": "Ambient Escape", "FIGHT": "Fight & Court", "TRADING": "Trading Desk", "WANTED": "WANTED LEVEL",
+            "RD_TIKTOK": "Research Dept: TikTok", "RD_BOUNCE": "Research Dept: Bounce", "RD_AMBIENT": "Research Dept: Ambient",
+            "RD_LINKEDAI": "Research Dept: LinkedAI"}
     names = {}
     for v in sorted(os.environ):
         if v.startswith("GEMINI_API_KEY") and os.environ[v].strip():
@@ -645,7 +668,7 @@ def site_usage():
         out["keys"].append({"key": name, "ok": today.get("ok", 0), "refused": today.get("refused", 0),
                             "budget": b.get(kh, {}).get("budget"), "out": today.get("doneModels", []),
                             "jobs": today.get("jobs", {}), "last7": week})
-    team_notes = {t: len(week_notes(t)) for t in TEAMS}
+    team_notes = {t: len(week_notes(t)) for t in TEAMS if t not in ("tiktok", "youtube", "linkedai")}   # those moved to the Research Department
     out["notesThisWeek"] = team_notes
     wjson(os.path.join(ROOT, "data", "hq", "usage.json"), out)
     print("wrote data/hq/usage.json")

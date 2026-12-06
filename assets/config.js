@@ -73,6 +73,13 @@ window.HQ_CONFIG = {
         { id: "fight", name: "Fight Analyst", role: "UFC: full fighter breakdowns, weigh-ins, line moves", kind: "picks" },
         { id: "value", name: "Parlay Builder", role: "3 placeable parlays, one leg per game, one book", kind: "picks" },
         { id: "grader", name: "Results Grader", role: "Grades every parlay and underdog pick", kind: "record" } ] },
+    { id: "research-dept", name: "Research Department", color: "#f2b8ff", grid: [3, 0], tagline: "One study desk per business: studies the best in the field all week, one long report every Sunday by 9 AM for Claude", virtual: false,
+      agents: [
+        { id: "tiktok", name: "TikTok desk", role: "Top creators in your niche, hooks, retention, why your videos stall", kind: "rd-tiktok" },
+        { id: "bounce", name: "Bounce Theory desk", role: "How the biggest physics / simulation channels grow", kind: "rd-bounce" },
+        { id: "ambient", name: "Ambient Escape desk", role: "Ambient, sleep and Islamic reminder channels", kind: "rd-ambient" },
+        { id: "linkedai", name: "LinkedAI desk", role: "How AI tools and job-search apps market and make money", kind: "rd-linkedai" },
+        { id: "trading", name: "Trading desk", role: "The trading Research Lab's weekly reports + your topic", kind: "rd-trading" } ] },
     { id: "lab", name: "R&D Lab", color: "#2ee6d6", grid: [1, 2], tagline: "Upgrades the whole system: faster, cheaper, more reliable. Business upgrades go to each floor's Upgrades tab", ideaWord: "Upgrades",
       agents: [
         { id: "lead", name: "Lab Director", role: "Picks the upgrades worth doing", kind: "brief" },
