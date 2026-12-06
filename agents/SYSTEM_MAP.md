@@ -42,6 +42,7 @@ Last updated: 2026-11-30 (by Claude, from the real setup). Omar or Claude update
 - **Chief of Staff** weekly: one brief across all teams.
 - **Growth Architect team + Upgrade Lab:** PAUSED (do not run).
 - **Growth Architect research study** (temporary, Nov 30 - Dec 2 2026 8 PM, `agents/study/`, `run_study.sh` every 20 min, own lock, nice/ionice): free Gemini research on store design and Higgsfield ads, saved in `~/growth-research/` on the server; it removes its own cron lines when done. Not a team: don't pitch it.
+- **Growth Architect research study ROUND 2** (temporary, 24 h from when Omar starts it, Dec 2026, `agents/study2/`, `run_study2.sh` every 20 min, own lock, nice/ionice, max 3 Gemini calls a chunk, max 15 Tavily searches a day): fills Round 1's gaps (store look by category from live Shopify stores + Theme Store, conversion checklist from Baymard/NN/g/CXL/Shopify, Higgsfield guide + prompt library, 30+ shot-by-shot ad breakdowns, edit rules). Output in `~/growth-research/round2/` + `round2.zip`; removes its own cron lines when done. Not a team: don't pitch it.
 
 ## TIKTOK (Omar's main page, filmed by him)
 - Sit-down talking videos, self-improvement for young guys + living life the Islamic way (most NOT about Islam).
