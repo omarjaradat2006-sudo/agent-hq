@@ -25,15 +25,15 @@
    "SPUS: 318 shares worth $17,299.20, down $178.08 (sells at $82.48 or stops at $49.49)"
   ],
   "today": [
-   "Scanned the news 66 times today: read 3287 headlines, found 171 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Scanned the news 67 times today: read 3335 headlines, found 172 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
    "Passed on CRWD, CVX, OXY, PLTR, XOM: market in a downtrend (SPY under its 200-day average): no new buys.",
    "Passed on BTC/USD: market in a downtrend (BTC under its 50-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 70 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-06T21:19:42Z"
+  "lastScan": "2026-12-06T21:34:55Z"
  },
  "hired": true,
- "updatedAt": "2026-12-06T21:19:51Z",
+ "updatedAt": "2026-12-06T21:35:03Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -41,8 +41,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 33 new headlines/posts, 1 market-moving stories",
-   "lastRun": "2026-12-06T21:19:49Z"
+   "doing": "Read 48 new headlines/posts, 1 market-moving stories",
+   "lastRun": "2026-12-06T21:35:01Z"
   },
   {
    "id": "analyst",
@@ -80,9 +80,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
+   "status": "working",
    "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2026-12-06T19:33:36Z"
+   "lastRun": "2026-12-06T21:19:53Z"
   },
   {
    "id": "coins",
@@ -102,6 +102,16 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-06T21:35:01Z",
+   "agent": "News Scout",
+   "msg": "Read 48 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-06T21:19:53Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-06T21:19:49Z",
    "agent": "News Scout",
@@ -841,21 +851,11 @@
    "t": "2026-12-06T12:16:12Z",
    "agent": "Trader",
    "msg": "sell XOM failed: HTTP 403 https://paper-api.alpaca.markets/v2/positions/XOM: {\"available\":\"0\",\"code\":40310000,\"existing_qty\":\"16\",\"held_for_orders\":\"16\",\"message\":\"insufficient qty available for order (requested: 16, available: 0)\",\"symbol\":\"XOM\"}"
-  },
-  {
-   "t": "2026-12-06T12:16:12Z",
-   "agent": "News Analyst",
-   "msg": "Bad news for XOM: Saudi Aramco has lowered official selling prices for crude oil to Asia and Europe, signaling weak de"
-  },
-  {
-   "t": "2026-12-06T12:16:12Z",
-   "agent": "News Scout",
-   "msg": "Read 59 new headlines/posts, 4 market-moving stories"
   }
  ],
  "brief": {
   "date": "Sun Dec 6",
-  "createdAt": "2026-12-06T21:19:51Z",
+  "createdAt": "2026-12-06T21:35:03Z",
   "headline": "Paper account +$0 today (+0.00%), -6.14% total vs SPY -3.26% · 17 open",
   "summary": "0 trade(s) closed today, 19/53 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
@@ -880,7 +880,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-06T21:19:46Z",
+   "at": "2026-12-06T21:34:58Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -888,13 +888,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-06T21:19:46Z",
+    "at": "2026-12-06T21:34:58Z",
     "tickers": 42,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-06T21:19:47Z",
+    "at": "2026-12-06T21:34:59Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -5615,7 +5615,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-06T20:58:32Z",
+  "updatedAt": "2026-12-06T21:28:32Z",
   "startedAt": "2026-12-02T22:11:44Z",
   "endsAt": "2026-12-13T22:00:00Z",
   "done": false,
@@ -11202,11 +11202,6 @@
  ],
  "equity": [
   {
-   "t": "2026-11-28T08:39:11Z",
-   "equity": 92595.73,
-   "spy": 728.35
-  },
-  {
    "t": "2026-11-28T09:09:52Z",
    "equity": 92595.73,
    "spy": 728.35
@@ -13200,6 +13195,11 @@
    "t": "2026-12-06T21:04:38Z",
    "equity": 93864.06,
    "spy": 728.21
+  },
+  {
+   "t": "2026-12-06T21:35:01Z",
+   "equity": 93864.06,
+   "spy": 728.21
   }
  ],
  "watch": [],
@@ -13211,7 +13211,7 @@
  },
  "events": [
   {
-   "summary": "Houthi drone strikes and ongoing military incidents in the Middle East escalate regional conflict and threaten global oil supplies.",
+   "summary": "U.S. and allied military actions against oil tankers attempting to breach the Iran blockade continue to disrupt Middle East oil supplies.",
    "category": "oil_supply",
    "firstSeen": "2026-12-06T18:07:09Z",
    "publishers": [
@@ -13243,6 +13243,7 @@
     "The Times of Israel",
     "Yahoo! Finance Canada",
     "www.daily-sun.com",
+    "صحيفة سبق الإلكترونية",
     "조선일보"
    ],
    "assets": {
