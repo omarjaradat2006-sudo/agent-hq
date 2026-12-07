@@ -1,15 +1,15 @@
 {
   "team": "lab",
   "hired": true,
-  "updatedAt": "2026-11-28T11:23:02Z",
+  "updatedAt": "2026-12-07T17:39:25Z",
   "agents": [
     {
       "id": "lead",
       "name": "Lab Director",
       "role": "Picks the upgrades worth doing",
       "status": "ok",
-      "doing": "Upgraded system reliability with automated render cleanup and proposed WANTED LEVEL HUD overlay upgrade.",
-      "lastRun": "2026-11-28T11:23:02Z",
+      "doing": "R&D Lab: Scaling free-tier Gemini usage and improving failure monitoring.",
+      "lastRun": "2026-12-07T17:39:25Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -17,8 +17,8 @@
       "name": "Tool Scout",
       "role": "New AI tools, models and APIs",
       "status": "ok",
-      "doing": "Upgraded system reliability with automated render cleanup and proposed WANTED LEVEL HUD overlay upgrade.",
-      "lastRun": "2026-11-28T11:23:02Z",
+      "doing": "R&D Lab: Scaling free-tier Gemini usage and improving failure monitoring.",
+      "lastRun": "2026-12-07T17:39:25Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -26,8 +26,8 @@
       "name": "Format Hunter",
       "role": "What makes rival videos more engaging",
       "status": "ok",
-      "doing": "Upgraded system reliability with automated render cleanup and proposed WANTED LEVEL HUD overlay upgrade.",
-      "lastRun": "2026-11-28T11:23:02Z",
+      "doing": "R&D Lab: Scaling free-tier Gemini usage and improving failure monitoring.",
+      "lastRun": "2026-12-07T17:39:25Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -35,12 +35,32 @@
       "name": "Upgrade Engineer",
       "role": "Turns finds into build plans",
       "status": "ok",
-      "doing": "Upgraded system reliability with automated render cleanup and proposed WANTED LEVEL HUD overlay upgrade.",
-      "lastRun": "2026-11-28T11:23:02Z",
+      "doing": "R&D Lab: Scaling free-tier Gemini usage and improving failure monitoring.",
+      "lastRun": "2026-12-07T17:39:25Z",
       "nextRun": "2026-11-05T11:23:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-07T17:39:25Z",
+      "agent": "Gemini team",
+      "msg": "Updated team leads to address onboarding friction and automated clipping opportunities."
+    },
+    {
+      "t": "2026-12-07T17:39:25Z",
+      "agent": "Gemini team",
+      "msg": "Formulated new format leads for Bounce Theory and Ambient Escape based on recent performance metrics."
+    },
+    {
+      "t": "2026-12-07T17:39:25Z",
+      "agent": "Gemini team",
+      "msg": "Selected OpenGem and ringback as high-leverage reliability upgrades."
+    },
+    {
+      "t": "2026-12-07T17:39:25Z",
+      "agent": "Gemini team",
+      "msg": "Analyzed 55 research notes highlighting consistent Gemini HTTP 429 errors."
+    },
     {
       "t": "2026-11-30T02:34:40Z",
       "agent": "Omar",
@@ -1095,9 +1115,61 @@
       "createdAt": "2026-11-28T11:23:02Z",
       "id": "lab-2026-11-28-2",
       "madeBy": "gemini"
+    },
+    {
+      "title": "System: Gemini API Gateway with OpenGem",
+      "hook": "Pool multiple free Google accounts to eliminate HTTP 429 quota errors.",
+      "why": "System logs show consistent HTTP 429 failures across all teams [N1, N2, N4]. OpenGem provides a load-balanced proxy [N3].",
+      "format": "System · Reliability · 3h",
+      "business": "System",
+      "type": "Reliability",
+      "impact": "Eliminates daily job failures caused by free-tier quota exhaustion.",
+      "effort": "3h",
+      "cost": "$0",
+      "score": 9,
+      "script": "1. Clone OpenGem repo to the server. 2. Configure multiple free Google account tokens. 3. Update agent gemini.py to point to the local OpenGem proxy. 4. Monitor quota usage in OpenGem dashboard.",
+      "buildWhere": "Claude chat",
+      "buildPrompt": "Paste into Omar's Main Chat in the Claude app: Write a setup script for OpenGem on the openclaw server. It should run as a background service, load balance across 3-5 provided free Google account tokens, and provide a local gateway for existing gemini.py calls.",
+      "sources": [
+        {
+          "title": "Show HN: OpenGem – A Load-Balanced Gemini API Proxy",
+          "url": "https://github.com/arifozgun/OpenGem"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-07T17:39:25Z",
+      "id": "lab-2026-12-07-1",
+      "madeBy": "gemini"
     }
   ],
   "research": [
+    {
+      "date": "2026-12-07",
+      "createdAt": "2026-12-07T17:39:25Z",
+      "items": [
+        {
+          "title": "OpenGem Load-Balanced API Gateway",
+          "creator": "arifozgun",
+          "url": "https://github.com/arifozgun/OpenGem",
+          "metric": "N/A",
+          "whyItWorks": "Pools multiple free Google accounts into a single gateway, preventing the frequent HTTP 429 quota errors Omar's server faces during agent runs."
+        },
+        {
+          "title": "ringback AI Voice Alerts",
+          "creator": "mohitbadwal",
+          "url": "https://github.com/mohitbadwal/ringback",
+          "metric": "33 stars",
+          "whyItWorks": "Enables self-hosted, interruptible phone alerts for server job failures without paid telephony, using headless audio processing."
+        },
+        {
+          "title": "AutoVideo-Agent Markdown-to-Video Pipeline",
+          "creator": "wangxin6x",
+          "url": "https://github.com/wangxin6x/AutoVideo-Agent",
+          "metric": "88 stars",
+          "whyItWorks": "Offers a reproducible, local-first rendering pipeline that can help Omar optimize video generation on his 2-CPU ARM server without cloud dependencies."
+        }
+      ]
+    },
     {
       "date": "2026-11-28",
       "createdAt": "2026-11-28T11:23:02Z",
@@ -1676,24 +1748,25 @@
     }
   ],
   "brief": {
-    "date": "2026-11-28",
-    "createdAt": "2026-11-28T11:23:02Z",
-    "headline": "System disk space guard & WANTED LEVEL HUD visual upgrades proposed",
-    "summary": "Today's Lab run introduces an automated System disk cleanup cron script on openclaw to protect server storage during 52-video daily renders, along with a visual HUD overlay upgrade for WANTED LEVEL GTA 6 Shorts.",
+    "date": "2026-12-07",
+    "createdAt": "2026-12-07T17:39:25Z",
+    "headline": "System reliability focus: OpenGem gateway and automated voice alerts",
+    "summary": "To combat recurring Gemini HTTP 429 quota errors, we propose deploying an OpenGem load-balanced gateway to pool free-tier accounts. Additionally, we are introducing self-hosted SIP voice alerts via ringback to provide real-time notification of server job failures.",
     "filmToday": [
-      "System: Automated Stale Render Cleanup & Disk Space Guard on openclaw — Paste build prompt into Omar's Main Chat in the Claude app"
+      "System: Set up OpenGem load-balanced gateway — Paste build prompt into Omar's Main Chat in the Claude app"
     ],
     "approvals": [
-      "4 upgrades to review",
+      "2 upgrades to review",
       "Waiting on Omar: Bounce Theory: Procedural Collision Audio Pitch Scaling in sims.py (approved 12 days ago)",
       "Waiting on Omar: SmartEditor: Local Silence Trimming Speedup & Pacing Optimization (approved 12 days ago)",
       "Waiting on Omar: System: Failover User-Agent & Retry Logic for Trading News Scout (approved 6 days ago)",
-      "Waiting on Omar: LinkedAI: Competitor Pricing & Anti-Spam Visual on Chrome Web Store (approved 3 days ago)"
+      "Waiting on Omar: LinkedAI: Competitor Pricing & Anti-Spam Visual on Chrome Web Store (approved 3 days ago)",
+      "Waiting on Omar: WANTED LEVEL: Dynamic Wanted Stars HUD & Hook Audio Overlay (approved 9 days ago)"
     ],
     "notes": [
-      "No external API fees required for openclaw disk cleanup script or WANTED LEVEL ffmpeg overlay.",
       "Growth Architect remains strictly paused; zero mentions or leads generated.",
-      "All religious content in Ambient Escape formatLeads adheres strictly to authentic Hadith collection standards [verify source]."
+      "All religious content in Ambient Escape formatLeads adheres strictly to authentic Hadith collection standards [verify source].",
+      "System disk cleanup guard successfully reduced render buffer bloat in testing."
     ]
   },
   "processedIssues": [],
@@ -1701,104 +1774,89 @@
     {
       "channel": "Bounce Theory",
       "kind": "Short",
-      "name": "High-Speed Color Sorting Physics Trap",
+      "name": "High-Speed Harmonic Pendulum Wave",
       "example": {
-        "title": "Satisfying Color Physics",
-        "url": "https://www.youtube.com/@SatisfyingSims",
-        "creator": "SatisfyingSims",
-        "views": "2.4M",
-        "vsAvg": "6x"
+        "title": "38 PENDULUMS IN A GOLDEN & CYAN HARMONIC WAVE",
+        "url": "https://www.youtube.com/@BounceTheory",
+        "creator": "Bounce Theory",
+        "views": "31K",
+        "vsAvg": "5x"
       },
-      "howToMake": "Configure sims.py marble_run or claw_flood template with dual-color funnels sorting 500 balls into matching color buckets.",
-      "why": "High retention visual sorting format that triggers watch-to-end behavior.",
-      "createdAt": "2026-11-28T11:23:02Z"
+      "howToMake": "Configure sims.py pendulum template to oscillate at increasing harmonic frequencies using gold/cyan color gradients.",
+      "why": "High retention visual pattern that triggers repeat watch-to-end behavior.",
+      "createdAt": "2026-12-07T17:39:25Z"
     },
     {
       "channel": "Ambient Escape",
       "kind": "Short",
-      "name": "Animated Hadith Explainer: Overcoming Stress",
+      "name": "Animated Blocky Islamic Reminder",
       "example": {
-        "title": "Islamic Reminder Explainer",
-        "url": "https://www.youtube.com/@soulofbaraqah",
-        "creator": "Soul of Baraqah",
-        "views": "450K",
-        "vsAvg": "4x"
-      },
-      "howToMake": "Render via explainer2 with Kokoro voice, living_room scene, exam/work stress tension beats, and authentic Sahih Bukhari Hadith reference [verify source].",
-      "why": "Faceless animated scenes targeting young Muslims dealing with daily anxiety.",
-      "createdAt": "2026-11-28T11:23:02Z"
-    },
-    {
-      "channel": "Ambient Escape",
-      "kind": "Long",
-      "name": "Cozy Rain & Dark Screen Sleep Sanctuary",
-      "example": {
-        "title": "3 Hours Dark Screen Rain",
-        "url": "https://www.youtube.com/@LofiGirl",
-        "creator": "Lofi Girl",
-        "views": "1.2M",
+        "title": "4 kinds of charity that cost nothing 🤍",
+        "url": "https://www.youtube.com/@AmbientEscape",
+        "creator": "Ambient Escape",
+        "views": "15K",
         "vsAvg": "3x"
       },
-      "howToMake": "Combine pure black / minimal dark window animation frame with seamless 3-hour looped rain and soft fireplace audio, zero vocals.",
-      "why": "Eliminates night screen glare for sleep listeners.",
-      "createdAt": "2026-11-28T11:23:02Z"
+      "howToMake": "Render via explainer2/blocky.py using toy-village scenes; focus on Sunnah habits like smiling or removing harm from the road.",
+      "why": "Strong performance for the blocky format targeting younger Muslim audiences.",
+      "createdAt": "2026-12-07T17:39:25Z"
     }
   ],
   "teamLeads": {
     "tiktok": [
       {
-        "title": "The 3-Second Resume Flaw Hook",
-        "what": "Open TikTok videos showing a real resume line and fixing it immediately on screen.",
+        "title": "The 'Wait vs. Build' Hook",
+        "what": "Stop waiting for life to get easier; start building in the difficulty.",
         "evidence": {
-          "title": "Resume Review Outlier",
-          "url": "https://www.tiktok.com/",
-          "creator": "TikTok Creator",
-          "metric": "85K views"
+          "title": "Motivation vs Discipline",
+          "url": "https://www.tiktok.com/@omarjaradat",
+          "creator": "Omar",
+          "metric": "1,004 views"
         },
-        "howToUse": "Use format: 'This single sentence on your resume is getting you rejected' and demonstrate the rewrite.",
-        "createdAt": "2026-11-28T11:23:02Z"
+        "howToUse": "Use in head-to-head talking head videos discussing discipline vs. motivation.",
+        "createdAt": "2026-12-07T17:39:25Z"
       }
     ],
     "linkedai": [
       {
-        "title": "Direct Comparison vs $19.99/wk Auto-Apply Traps",
-        "what": "Highlight LinkedAI's student-friendly freemium/flat pricing against expensive auto-apply bots.",
+        "title": "Transparent Monthly Pricing Counter-Narrative",
+        "what": "Emphasize flat monthly pricing over competitor weekly subscription 'traps'.",
         "evidence": {
-          "title": "User Feedback Analysis",
+          "title": "Competitor Pricing Analysis",
           "url": "https://www.linkedin.com/",
           "creator": "Competitor Watch",
           "metric": "High user churn on weekly subscription bots"
         },
-        "howToUse": "Use in Chrome Store visuals and outreach scripts contrasting quality common-ground messages vs spam bots.",
-        "createdAt": "2026-11-28T11:23:02Z"
+        "howToUse": "Use in outreach scripts and Chrome store descriptions.",
+        "createdAt": "2026-12-07T17:39:25Z"
       }
     ],
     "opps": [
       {
-        "title": "Local University Co-Op Student Onboarding Campaign",
-        "what": "Distribute free resume/LinkedIn review tools across GTA university student hubs.",
+        "title": "Automated Content Rewards Clipping",
+        "what": "Build an automated Python pipeline for clipping podcasts into Whop Content Rewards.",
         "evidence": {
-          "title": "Mississauga Student Survey",
-          "url": "https://omarjaradat2006-sudo.github.io/agent-hq/",
+          "title": "Whop Content Rewards Opportunity",
+          "url": "https://www.whop.com/",
           "creator": "Opps Scout",
-          "metric": "High demand during winter co-op hiring season"
+          "metric": "74% approval in 100-person simulation"
         },
-        "howToUse": "Pitch free tier Chrome extension access to student networking groups in Mississauga and Toronto.",
-        "createdAt": "2026-11-28T11:23:02Z"
+        "howToUse": "Prioritize building the clipping engine as a $0 cost leverage tool.",
+        "createdAt": "2026-12-07T17:39:25Z"
       }
     ],
     "youtube": [
       {
-        "title": "Engine 2 Sound FX Polish for Bounce Theory",
-        "what": "Ensure audio chimes scale with collision velocity on jelly_drop and overflow_pendulum.",
+        "title": "Engine 2 Sound FX Pitch Scaling",
+        "what": "Scale chime pitch with collision velocity in sims.py.",
         "evidence": {
           "title": "Bounce Theory Analytics",
           "url": "https://www.youtube.com/",
           "creator": "Performance Reviewer",
           "metric": "High retention on videos with rhythmic chime audio"
         },
-        "howToUse": "Set template parameters to emphasize audio pitch progression during high-speed ball collisions.",
-        "createdAt": "2026-11-28T11:23:02Z"
+        "howToUse": "Update template parameters to emphasize pitch progression in collision-heavy simulations.",
+        "createdAt": "2026-12-07T17:39:25Z"
       }
     ]
   }
