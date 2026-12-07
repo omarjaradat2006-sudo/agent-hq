@@ -522,154 +522,903 @@
    "id": "in-20261205-x1sw",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/Df48ttBjsdK/? B cnvx=MTc4ZjQyN3BkdnpwNg==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-x1sw.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:12:19Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "exponential_gear_train",
+    "summary": "A vertical chain of interlocking gears where each subsequent gear rotates 10x slower, panning down across cosmic timescales until the final gear outlives every star in the universe.",
+    "physics": "Exponential gear reduction: each successive gear in the mesh has a 10:1 ratio relative to the driver before it. While gear 1 spins in 1 second, gear 10 takes 32 years, gear 19 outlives the Sun (32 billion years), and the 23rd gear takes 317 trillion years for a single revolution.",
+    "hook": "Top gear spinning rapidly with text 'EACH GEAR 10x SLOWER: started today: when does it turn once?' and a rotating clock hand.",
+    "pacing": "Starts at the top with rapid ticks and human timescales (seconds, minutes, hours), then smoothly scrolls downward through deep time milestones as a glowing highlight ring highlights milestone gears, culminating in a cosmic scale reveal and dramatic finish screen.",
+    "colours": "Dark blue-gray grid background (#0a0d14), cyan/blue illuminated gears at top fading through purple to dull bronze/gold at the bottom, crisp white and bright yellow milestone typography.",
+    "length_s": 21,
+    "sound": "Rhythmic high-frequency mechanical gear click/tick synchronized to the top gear rotation, deepening into a low cosmic rumble and heavy sub-bass thud at the finale.",
+    "graphics": [
+     "Interlocking 2D gear vectors with outer teeth and internal clock hands",
+     "Pulsing glowing target ring focusing on active milestone gear",
+     "Connecting gear axles and meshing teeth animation",
+     "Subtle background engineering coordinate grid",
+     "Text overlays for gear numbers, duration labels, and cosmic extinction events"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "Canvas 1080x1920. Render a vertical zig-zag stack of 23 meshed compound gears (radius 110px, central pin, hand pointer). Driver gear 1 at top rotates at 1 rev/sec (omega = 2*pi rad/s). Each successive gear rotates at omega_i = omega_(i-1) / 10. Smooth camera track pans vertically downward from Y=300 to Y=3200 over 18 seconds. Overlay text markers appear beside each gear: Gear 1 (1 SECOND), Gear 2 (10 SECONDS), Gear 3 (1.7 MIN), Gear 4 (17 MIN), Gear 5 (2.8 HOURS), Gear 6 (TOMORROW), Gear 7 (IN 12 DAYS), Gear 8 (IN 4 MONTHS), Gear 9 (IN 3 YEARS), Gear 10 (IN 32 YEARS), Gear 11 (IN 317 YEARS), Gear 12 (YEAR 5196), Gear 13 (YEAR 33,715), Gear 14 (IN 317,000 YRS), Gear 15 (IN 3.2M YRS), Gear 16 (IN 32M YRS), Gear 17 (IN 317M YRS), Gear 18 (IN 3.2B YRS), Gear 19 (IN 32B YRS), Gear 20 (IN 317B YRS), Gear 21 (IN 3.2T YRS), Gear 22 (IN 32T YRS), Gear 23 (317 TRILLION YEARS). Highlight circle pulses around gears 1, 10, 11, 14, 18, 19, 23 with dramatic status captions. Finale at t=18s: camera stops on gear 23 with large impact title 'IT FINISHES AFTER EVERY STAR DIES'."
+   },
+   "graphics": [
+    "Interlocking 2D gear vectors with outer teeth and internal clock hands",
+    "Pulsing glowing target ring focusing on active milestone gear",
+    "Connecting gear axles and meshing teeth animation",
+    "Subtle background engineering coordinate grid",
+    "Text overlays for gear numbers, duration labels, and cosmic extinction events"
+   ],
+   "kind": "physics",
+   "explain": "A vertical chain of interlocking gears where each subsequent gear rotates 10x slower, panning down across cosmic timescales until the final gear outlives every star in the universe.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-lmyz",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reels/DgSxuOsIyHH/",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-lmyz.mp4",
    "note": "encourages users to pause migth make ppl like",
    "addedAt": "2026-12-05T04:12:45Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "freeze_target_bounce",
+    "summary": "A bouncing pink ball moves inside rotating obstacles, challenging the viewer to pause when aligned with the center target.",
+    "physics": "Ball bounces continuously inside a rotating segmented enclosure; score feedback depends on distance to the center target when motion is frozen.",
+    "hook": "Top banners read 'ONLY 1% CAN DO THIS' and 'FREEZE THE BALL ON THE TARGET' with rapid gameplay below.",
+    "pacing": "Fast continuous bounce attempts showing Miss, Good, and Perfect outcomes with confetti payoff.",
+    "colours": "White background, pink ball, yellow target ring, black barriers, yellow/pink text badges.",
+    "length_s": 8,
+    "sound": "Upbeat arcade chiptune music with clear evaluation chime SFX.",
+    "graphics": [
+     "2D canvas",
+     "bouncing pink ball with trail",
+     "rotating black barrier segments",
+     "yellow target ring",
+     "overlay text badges",
+     "confetti particle burst"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "Canvas 1080x1920 white bg. Target ring (r=35px, yellow) at center (540, 1100). Pink ball (r=25px) bounces with linear velocity inside a circle of radius 350px bounded by 4 rotating black arcs (15px thick, rotating 60 deg/s). Header UI at top: 'ONLY 1% CAN DO THIS' badge, 'FREEZE THE BALL ON THE TARGET' text, and dynamic result pill ('MISS', 'GOOD', 'PERFECT!'). Compute distance d from ball to center on pause: d < 30px trigger 'PERFECT!' + 3 stars + confetti; d < 80px 'GOOD'; d >= 80px 'MISS'. Play arcade synth loop with pop/sparkle sound effects on evaluations."
+   },
+   "graphics": [
+    "2D canvas",
+    "bouncing pink ball with trail",
+    "rotating black barrier segments",
+    "yellow target ring",
+    "overlay text badges",
+    "confetti particle burst"
+   ],
+   "kind": "physics",
+   "explain": "A bouncing pink ball moves inside rotating obstacles, challenging the viewer to pause when aligned with the center target.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-mco5",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DfIxDaVD0uQ/?jplx=MTZ0cjd5azBvYmIwMw==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-mco5.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:12:55Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "sphere_packing_density",
+    "summary": "Three identical boxes are filled with oranges using different packing methods to find the densest arrangement.",
+    "physics": "Compares random filling (~62% density), simple cubic alignment (~52%), and face-centered cubic/staggered packing (~74%, Kepler conjecture limit).",
+    "hook": "Header text asking 'Which box holds the most oranges?' over three pre-filled boxes labeled A, B, and C.",
+    "pacing": "Fast setup, sequential filling of boxes A, B, and C with live tally counters, culminating in the math proof reveal.",
+    "colours": "Dark grey background, bright orange glossy spheres, translucent dark glass containers, white and yellow text.",
+    "length_s": 37,
+    "sound": "Rhythmic sphere dropping and rolling SFX, fast counting ticks, high-pitched chime on record high, subtle bass drop on final stats.",
+    "graphics": [
+     "3D glossy orange spheres",
+     "3D glass box containers",
+     "On-screen digital text counter",
+     "Mathematical formula overlays",
+     "Dark reflection plane"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "Canvas 1080x1920. Render 3 glass boxes side-by-side (width 260px, depth 260px, height 450px). Drop 3D spheres (r=18px): Method A uses rigid-body gravity pour; Method B stacks in aligned grid (x,y,z); Method C uses alternating staggered lattice (Kepler packing). Display animated score counters above each box. Finish with formula 'pi/sqrt(18) ~ 74.05%' and density percentages (62%, 52%, 74%). Sound triggers on sphere impact and score updates."
+   },
+   "graphics": [
+    "3D glossy orange spheres",
+    "3D glass box containers",
+    "On-screen digital text counter",
+    "Mathematical formula overlays",
+    "Dark reflection plane"
+   ],
+   "kind": "physics",
+   "explain": "Three identical boxes are filled with oranges using different packing methods to find the densest arrangement.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-10p8",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DgRspFEySRw/?bqrl=MWsyMW9zNjNrOTk5ZQ==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-10p8.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:13:02Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "fact",
+    "name": "fingernail_bruise_healing",
+    "summary": "Pixel art cross-section showing how a crushed fingernail heals over 12 weeks.",
+    "physics": "Time-lapse visual of internal tissue damage, blood pooling, clotting, macrophage cleanup, and nail matrix growth.",
+    "hook": "Hammer hits a finger, creating an instant dark purple bruise under the nail.",
+    "pacing": "Trauma impact leads into anatomical cross-section, accelerating through days and weeks to nail clipping payoff.",
+    "colours": "Beige wood, skin tones, deep maroon blood, pink tissue, cream bone, white text.",
+    "length_s": 26,
+    "sound": "Retro 8-bit chiptune sound effects, impact thud, time-warp zaps, and UI pop sounds.",
+    "graphics": [
+     "Pixel art hand and hammer",
+     "Anatomical finger cross-section sprite",
+     "Cellular level pixel sprites (platelets, macrophages)",
+     "Text annotations with pointer lines",
+     "Time counter overlay"
+    ],
+    "buildable": false,
+    "why_not": "Requires frame-by-frame pixel art medical animations and specialized sprite sequences.",
+    "spec": "Anatomical pixel-art explainer. 1080x1920 layout. Scene 1: Hammer strikes fingernail, creating bruise. Scene 2: Cut to cross-section (Nail Plate, Nail Bed, Capillaries). Scene 3: Time-lapse showing blood pooling, platelets stopping leaks, macrophages clearing debris, and new nail growth pushing old blood out from Week 1 to 12. End on nail clip."
+   },
+   "graphics": [
+    "Pixel art hand and hammer",
+    "Anatomical finger cross-section sprite",
+    "Cellular level pixel sprites (platelets, macrophages)",
+    "Text annotations with pointer lines",
+    "Time counter overlay"
+   ],
+   "kind": "fact",
+   "explain": "Pixel art cross-section showing how a crushed fingernail heals over 12 weeks.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-iyyr",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/De_oWzmCnuz/?gwpx=eDh1dG0xYnB0bW5j",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-iyyr.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:13:11Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "press_merge_simulation",
+    "summary": "A mechanical press repeatedly compresses cosmic objects inside a flask, merging pairs progressively until forming the Sun.",
+    "physics": "Pairwise particle merging upon vertical compression. Each press cycle halves object count and upgrades cosmic body tier (1024 dust -> 1 Sun).",
+    "hook": "Container filled with 1024 space dust particles and title 'THE PRESS MERGES EVERY PAIR'.",
+    "pacing": "Rhythmic press cycles every 1-2 seconds, accelerating tier upgrades to a glowing Sun finale.",
+    "colours": "Dark starry space background, purple-pink neon flask outline, metallic press plate, realistic planet textures.",
+    "length_s": 17,
+    "sound": "Hydraulic press thud sound effect per press, popping merge sound effect, upbeat victory chime at final Sun form.",
+    "graphics": [
+     "2D circular glass flask with glowing neon outline",
+     "Top piston plate moving vertically",
+     "Text overlays for title, planet names, and particle counters",
+     "Spherical object textures (Dust, Rocks, Asteroids, Moons, Mercury, Mars, Earth, Neptune, Saturn, Jupiter, Sun)"
+    ],
+    "buildable": true,
+    "why_not": "",
+    "spec": "Canvas 1080x1920, dark space background. Centered flask (width 800px, height 1000px). Piston moves down to y=1200px then resets every 1.5s. Spawns 1024 10px dust particles with 2D rigid physics. On press contact, merge pairs into tier+1 objects (512 Rocks -> 256 Asteroids -> 128 Moons -> 64 Mercury -> 32 Mars -> 16 Earth -> 8 Neptune -> 4 Saturn -> 2 Jupiter -> 1 Sun). Play heavy press audio on downstroke and pop chime on merge. Dynamic bottom text updating object name and count."
+   },
+   "graphics": [
+    "2D circular glass flask with glowing neon outline",
+    "Top piston plate moving vertically",
+    "Text overlays for title, planet names, and particle counters",
+    "Spherical object textures (Dust, Rocks, Asteroids, Moons, Mercury, Mars, Earth, Neptune, Saturn, Jupiter, Sun)"
+   ],
+   "kind": "physics",
+   "explain": "A mechanical press repeatedly compresses cosmic objects inside a flask, merging pairs progressively until forming the Sun.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-4m53",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DgXYlJ1hrd2/?evlk=MXBhM2ozNjh4cHZzeQ==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-4m53.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:13:19Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "growing_cog_crusher",
+    "summary": "Balls get crushed between a rotating inner cog and a large outer ring gear, growing the inner cog until it fills the ring completely.",
+    "physics": "An outer stationary ring gear with internal teeth. An inner planetary cog with external teeth rotates eccentrically inside the ring, driven by a planetary orbit. Colorful balls are dropped inside the cavity. When the teeth mesh tightly with the balls, the balls are 'crushed' (destroyed), which increments a counter and increases the radius/size of the inner cog. The simulation continues until the inner cog grows to match the inner diameter of the outer ring gear, completely filling the space, then resets or ends.",
+    "hook": "0:00-0:02: Large outer ring gear on dark grid background with title text 'Every broken ball makes the cog bigger... until it fits perfectly'. A small gear rolls inside.",
+    "pacing": "Starts slow with sparse balls and small cog, builds exponentially as the cog grows larger and crushes thousands of balls rapidly, reaching a dramatic climax when the cog fills the whole ring, followed by a sudden shatter/reset.",
+    "colours": "Background dark grey/black blueprint grid. Ring gear metallic silver. Balls multi-coloured neon spheres (red, green, blue, yellow, purple, cyan). Text and UI elements white/green.",
+    "length_s": 47,
+    "sound": "Subtle mechanical gear grinding and clicking sounds that pitch up and multiply in density as more balls are crushed, ending in a heavy metallic thud/lock.",
+    "graphics": [
+     "dark blueprint grid background",
+     "large outer ring gear with internal teeth (966 px diameter)",
+     "inner planetary cog that grows in size from 121 px to 966 px",
+     "multi-colored bouncing balls (various sizes)",
+     "UI text: 'Cog Size: X / 966 px', 'Balls Crushed: Y'",
+     "Real-time line graph 'Balls over time'"
+    ],
+    "buildable": true,
+    "why_not": "",
+    "spec": "Canvas: 1080x1920 vertical. Outer ring: stationary, radius 483 px centered at (540, 960). Inner cog: orbits and rotates inside, radius starts at 60.5 px and increases by 1 px per crushed ball. Balls: spawned continuously at top, radius 12 px, restitution 0.8, friction 0.1, gravity (0, 980 px/s^2). Collision between cog teeth and balls destroys the ball, increments 'Balls Crushed' counter, and triggers cog radius increment. Win condition: inner cog radius reaches 483 px (fully fills outer ring). Duration: 47 seconds."
+   },
+   "graphics": [
+    "dark blueprint grid background",
+    "large outer ring gear with internal teeth (966 px diameter)",
+    "inner planetary cog that grows in size from 121 px to 966 px",
+    "multi-colored bouncing balls (various sizes)",
+    "UI text: 'Cog Size: X / 966 px', 'Balls Crushed: Y'",
+    "Real-time line graph 'Balls over time'"
+   ],
+   "kind": "physics",
+   "explain": "Balls get crushed between a rotating inner cog and a large outer ring gear, growing the inner cog until it fills the ring completely.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-5wdi",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DgXyRoTCXa4/?avpt=M2l5c2NlcHphZXdi",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-5wdi.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:13:28Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "path_wall_trap",
+    "summary": "A bouncing ball leaves a permanent glowing wall behind its path inside a circle, shrinking the available space until it traps itself.",
+    "physics": "A ball moves at constant velocity inside a circular boundary. Every time it moves, it leaves a trail segment that acts as a solid physical wall. The ball bounces off its own previous trails and the outer circle. The game tracks 'SPACE LEFT' percentage decreasing until 0.0% where it crashes.",
+    "hook": "A circle with a central dividing red line and a bouncing white dot. Text reads 'EVERY PATH BECOMES A WALL' and 'SPACE LEFT: 100%'.",
+    "pacing": "Starts slow with clean wide bounces, rapidly densifies as the space shrinks into smaller polygons, ending in a rapid zigzag trap and explosion sound.",
+    "colours": "Black background, white outer circle border, multi-colored neon trail segments (red, yellow, green, cyan, purple, pink), white text.",
+    "length_s": 19,
+    "sound": "Retro 8-bit blip sound effects on every bounce, accelerating in frequency as the remaining space decreases, ending in a buzzer/crash sound at 0.0%.",
+    "graphics": [
+     "outer circle outline (radius 400px)",
+     "bouncing white dot (radius 10px)",
+     "colored line segments forming trails",
+     "top text overlay (white sans-serif font)",
+     "bottom percentage counter (green/red numbers)"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": {
+     "canvas": {
+      "width": 1080,
+      "height": 1920
+     },
+     "objects": [
+      {
+       "type": "circle",
+       "x": 540,
+       "y": 960,
+       "radius": 450,
+       "border_width": 4,
+       "color": "#FFFFFF"
+      },
+      {
+       "type": "ball",
+       "radius": 12,
+       "color": "#FFFFFF",
+       "speed": 8
+      },
+      {
+       "type": "text",
+       "lines": [
+        {
+         "text": "EVERY PATH",
+         "y": 300,
+         "size": 60,
+         "color": "#FFFFFF"
+        },
+        {
+         "text": "BECOMES A WALL",
+         "y": 370,
+         "size": 60,
+         "color": "#FFFFFF"
+        },
+        {
+         "text": "COMMENT \"PROMPT\" TO MAKE THIS ↓",
+         "y": 450,
+         "size": 32,
+         "color": "#FFCC00"
+        },
+        {
+         "text": "SPACE LEFT: {pct}%",
+         "y": 1600,
+         "size": 55,
+         "color": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "rules": "Ball reflects off circular boundary and all previously generated trail line segments. Each frame appends the movement vector to a static wall list. Area polygon calculation determines SPACE LEFT percentage.",
+     "win_end_condition": "Ends when ball collides with its own recent trail or has zero valid movement area (SPACE LEFT = 0.0%).",
+     "sound_events": [
+      {
+       "time": 0.0,
+       "sound": "bounce_blip"
+      },
+      {
+       "time": 18.0,
+       "sound": "crash_buzzer"
+      }
+     ]
+    }
+   },
+   "graphics": [
+    "outer circle outline (radius 400px)",
+    "bouncing white dot (radius 10px)",
+    "colored line segments forming trails",
+    "top text overlay (white sans-serif font)",
+    "bottom percentage counter (green/red numbers)"
+   ],
+   "kind": "physics",
+   "explain": "A bouncing ball leaves a permanent glowing wall behind its path inside a circle, shrinking the available space until it traps itself.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-mvxk",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DgZt0NVMx1x/?fqnt=MXg2MnFzbXFjb2s2Ng==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-mvxk.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:13:35Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "ball_multiplier_arena",
+    "summary": "A single ball drops into an arena of crystal blocks, multiplying as it hits multipliers until the entire arena is cleared.",
+    "physics": "A central circular arena with concentric rings of crystal block tiles. A single ball is launched from the top-right, hitting circular multiplier gates (x2, x3, x4) that spawn additional balls. The balls bounce around destroying crystal blocks on contact. A percentage counter tracks remaining crystal blocks, dropping to 0% as thousands of balls fill the screen.",
+    "hook": "Title at top: '1 BALL VS 842 CRYSTAL BLOCKS / CAN IT REACH THE X1000?'. First ball drops from top right.",
+    "pacing": "Starts slow with 1 ball breaking initial blocks, accelerates rapidly around 10 seconds as multiplier gates trigger mass ball generation, culminating in a chaotic swarm filling the screen and clearing the 1000x central goal.",
+    "colours": "Dark purple-black background, glowing blue/purple crystal block tiles, yellow/green/pink circular multiplier gates, white trajectory line",
+    "length_s": 18,
+    "sound": "Satisfying glassy shattering clicks that increase in frequency, turning into a continuous high-pitched hum as balls multiply and smash blocks",
+    "graphics": [
+     "dark canvas 1080x1920",
+     "text overlays: title and stats at top",
+     "concentric rings of crystal block grid tiles",
+     "circular multiplier gates with glowing rings and labels (x2, x3, x4, x1000)",
+     "bouncing glowing white balls that duplicate on gate collision",
+     "shattering particle effects on block destruction"
+    ],
+    "buildable": true,
+    "why_not": "",
+    "spec": {
+     "canvas": {
+      "width": 1080,
+      "height": 1920,
+      "background": "#0c0a1a"
+     },
+     "objects": [
+      {
+       "type": "text",
+       "content": "1 BALL VS 842 CRYSTAL BLOCKS\nCAN IT REACH THE X1000?",
+       "position": [
+        540,
+        150
+       ],
+       "font_size": 42,
+       "color": "#ffffff"
+      },
+      {
+       "type": "text",
+       "content": "BALLS: {count}  CRYSTAL LEFT: {percent}%",
+       "position": [
+        540,
+        260
+       ],
+       "font_size": 32,
+       "color": "#ffffff"
+      },
+      {
+       "type": "arena",
+       "position": [
+        540,
+        1050
+       ],
+       "radius": 450,
+       "rings": 4,
+       "block_count": 842
+      },
+      {
+       "type": "multiplier_gates",
+       "items": [
+        {
+         "mult": 2,
+         "pos": [
+          540,
+          350
+         ]
+        },
+        {
+         "mult": 3,
+         "pos": [
+          350,
+          520
+         ]
+        },
+        {
+         "mult": 4,
+         "pos": [
+          730,
+          520
+         ]
+        },
+        {
+         "mult": 1000,
+         "pos": [
+          540,
+          680
+         ]
+        }
+       ]
+      }
+     ],
+     "rules": {
+      "gravity": "none",
+      "restitution": 0.98,
+      "ball_spawn_on_gate": "multiply current ball count by gate value",
+      "block_destruction": "1 hit per block, spawns glass shard particles"
+     },
+     "win_condition": "All 842 blocks destroyed, reaching 0% crystal left and hitting the x1000 central marker",
+     "sound_events": {
+      "block_break": "glass_shatter_pitch_shift",
+      "multiplier_hit": "arcade_chime"
+     },
+     "duration_seconds": 18
+    }
+   },
+   "graphics": [
+    "dark canvas 1080x1920",
+    "text overlays: title and stats at top",
+    "concentric rings of crystal block grid tiles",
+    "circular multiplier gates with glowing rings and labels (x2, x3, x4, x1000)",
+    "bouncing glowing white balls that duplicate on gate collision",
+    "shattering particle effects on block destruction"
+   ],
+   "kind": "physics",
+   "explain": "A single ball drops into an arena of crystal blocks, multiplying as it hits multipliers until the entire arena is cleared.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-hdmn",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DgdPKiMFBQK/?hvrq=MWYxdjZqdTE0amQwYw==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-hdmn.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:13:41Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "magnetic_force_test",
+    "summary": "A rolling magnetic cylinder interacts with varying quantities of small steel balls on a track system.",
+    "physics": "A cylindrical magnet rolls down a curved ramp and encounters a collection of metallic balls in a tray below. The magnetic force value scales up across scenes, causing more balls to leap and cluster around the cylinder.",
+    "hook": "A metal cylinder rolls down a golden rail with large text reading '1000 MAGNET FORCE' at the top.",
+    "pacing": "Rapid-fire clips showing escalating magnet force values (10, 50, 100, 500, 1000) with escalating chaotic ball-attraction physics.",
+    "colours": "Light grey background, metallic silver balls, golden rails and trays",
+    "length_s": 12,
+    "sound": "Metallic clinking, rolling sounds, and sharp magnetic snapping impacts on each scene transition",
+    "graphics": [
+     "Shaded 3D metal cylinder",
+     "Golden raised rail tracks",
+     "Square metal ball-containment trays",
+     "Hundreds of small silver magnetic balls",
+     "Bold sans-serif uppercase text labels showing magnet force values"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": {
+     "canvas": "1080x1920",
+     "objects": [
+      {
+       "type": "cylinder",
+       "radius_px": 120,
+       "width_px": 100,
+       "material": "neodymium_magnet"
+      },
+      {
+       "type": "rail",
+       "width_px": 800,
+       "height_px": 40
+      },
+      {
+       "type": "small_spheres",
+       "radius_px": 15,
+       "count": 400
+      }
+     ],
+     "rules": "Cylinder rolls down gravity ramp; magnetic attraction force increases per clip iteration, pulling spheres upward into cluster formations.",
+     "title_lines": [
+      "10 MAGNET FORCE",
+      "50 MAGNET FORCE",
+      "100 MAGNET FORCE",
+      "500 MAGNET FORCE",
+      "1000 MAGNET FORCE"
+     ],
+     "sound_events": [
+      "rolling_clatter at 0.0s",
+      "magnetic_snap at impact points"
+     ],
+     "end_condition": "Completes full sequence from 10 to 1000 force levels"
+    }
+   },
+   "graphics": [
+    "Shaded 3D metal cylinder",
+    "Golden raised rail tracks",
+    "Square metal ball-containment trays",
+    "Hundreds of small silver magnetic balls",
+    "Bold sans-serif uppercase text labels showing magnet force values"
+   ],
+   "kind": "physics",
+   "explain": "A rolling magnetic cylinder interacts with varying quantities of small steel balls on a track system.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-4jvv",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DgaFp-WkddX/?gwpx=MW1mYjdsc3N0bHlmNw==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-4jvv.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:13:49Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "gear_ball_roller",
+    "summary": "Three interlocking colored gears rotate, each carrying a rolling ball along a track.",
+    "physics": "Interlocking gears rotate continuously in alternating directions, while a small sphere follows a circular track fixed on the surface of the middle gear, passing motion and bouncing.",
+    "hook": "Three pastel-colored gears interlocked vertically on a dark blue background with a white rolling ball.",
+    "pacing": "Consistent rhythmic rotation with mechanical clicking sounds as the gears turn and the ball rolls.",
+    "colours": "Dark blue background, pastel pink, blue, purple and tan gears with white tracks and ball.",
+    "length_s": 12,
+    "sound": "Mechanical ratchet and clicking gear sounds synced with rotation speed.",
+    "graphics": [
+     "three interlocking 3D gears",
+     "curved tracks on gear faces",
+     "small rolling sphere",
+     "dark blue backdrop"
+    ],
+    "buildable": true,
+    "why_not": "",
+    "spec": "Canvas 1080x1920. Three gears of radius 350px aligned vertically, interlocking at tangents. Middle gear rotates at 1 rad/s, top and bottom counter-rotate at 1.5 rad/s. A ball of radius 30px constrained inside a semicircular track of radius 280px on the rotating gear face. Sound plays gear_click.wav on every tooth engagement."
+   },
+   "graphics": [
+    "three interlocking 3D gears",
+    "curved tracks on gear faces",
+    "small rolling sphere",
+    "dark blue backdrop"
+   ],
+   "kind": "physics",
+   "explain": "Three interlocking colored gears rotate, each carrying a rolling ball along a track.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-rc6c",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/Dgc6m5oBtpi/?hvrq=MTRscTBsdWthcWVrcA==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-rc6c.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:14:19Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "pixel_cut_reveal",
+    "summary": "A large block is sliced repeatedly by a knife, increasing the grid density to reveal a pixelated animal picture.",
+    "physics": "A 3D square block is divided by knife cuts along grid lines. With each cut, the grid subdivision doubles, increasing the number of colored pixel blocks (from 2 pixels up to 4096 pixels). Text on screen tracks the number of cuts and pixels. The final image forms a detailed flamingo.",
+    "hook": "First 2 seconds show a 1x2 split block with text 'CAN YOU GUESS THE ANIMAL?' and '1 CUT / 2 PIXELS'.",
+    "pacing": "Fast-paced rhythm matching satisfying ASMR cutting sounds, building up exponentially in grid density until the final reveal and text 'FLAMINGO!' at 15 seconds.",
+    "colours": "Wooden table background, glossy pastel pink and grey-black pixel blocks, white text with black outline.",
+    "length_s": 16,
+    "sound": "Crisp wood-cutting and chopping sound effects synchronized with each blade pass, culminating in a satisfying chime at the end.",
+    "graphics": [
+     "wooden table surface",
+     "rotating knife blade",
+     "grid of colored 3D cubes",
+     "bold uppercase text overlay"
+    ],
+    "buildable": true,
+    "why_not": "",
+    "spec": "1080x1920 canvas. Start with a 1x2 grid of 3D cubes on a wooden table. A knife blade sweeps across to cut the grid at intervals: 1 cut (2px), 3 cuts (6px), 5 cuts (12px), 9 cuts (28px), 13 cuts (56px), 19 cuts (104px), 25 cuts (176px), 33 cuts (304px), 46 cuts (512px), 60 cuts (960px), 72 cuts (1344px), 87 cuts (1824px), 99 cuts (2368px), 114 cuts (3328px), 126 cuts (4096px). Each cube's top surface is colored according to a downscaled pixel-art flamingo image. Text overlays at the top 'CAN YOU GUESS THE ANIMAL?' and at the bottom tracking 'N CUTS / N PIXELS'. Final frame shows 'FLAMINGO!'."
+   },
+   "graphics": [
+    "wooden table surface",
+    "rotating knife blade",
+    "grid of colored 3D cubes",
+    "bold uppercase text overlay"
+   ],
+   "kind": "physics",
+   "explain": "A large block is sliced repeatedly by a knife, increasing the grid density to reveal a pixelated animal picture.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-g7bb",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DghyLClzNAv/?cnvx=MWswMnplc3owdXMxNw==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-g7bb.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:14:25Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "exponential_gear_slowdown",
+    "summary": "A chain of 12 gears where each subsequent gear rotates 4 times slower than the previous one, demonstrating exponential decay in speed.",
+    "physics": "A gear train where the gear ratio between each adjacent pair is 4:1. The angular velocity of gear n is ω_n = ω_1 / 4^(n-1).",
+    "hook": "A chain of 12 colorful gears with the text 'Each gear is 4x slower' and 'Gear 1: 120 RPM - Gear 12: ?'.",
+    "pacing": "Starts with fast rotation on the first gear, gradually slowing down until the final gear is barely moving, ending with a text reveal showing the extreme time scale.",
+    "colours": "Black background, gears in a rainbow gradient (yellow, green, blue, purple, pink), white text.",
+    "length_s": 40,
+    "sound": "A rhythmic, mechanical ticking sound that slows down in frequency as the gears slow down, accompanied by a subtle, pulsing synth background track.",
+    "graphics": [
+     "12 circular gears arranged in a serpentine path",
+     "Numbered labels 1-12 on each gear",
+     "Dynamic text overlay updating 'Gear 1 turns' and 'Gear 12 moved' in real-time",
+     "Final text reveal: '1 TURN = 24 DAYS'"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "Canvas 1080x1920. 12 gears, diameter 200px each. Gear 1 rotates at 120 RPM. Each subsequent gear is connected with a 4:1 gear ratio. Text overlay at the top: 'Each gear is 4x slower'. Bottom text: 'Gear 1 turns: [value]' and 'Gear 12 moved: [value]'. At 36s, replace bottom text with '1 TURN = 24 DAYS'. Sound: Ticking sound synchronized with Gear 1 rotation, pitch-shifted down as the sequence progresses."
+   },
+   "graphics": [
+    "12 circular gears arranged in a serpentine path",
+    "Numbered labels 1-12 on each gear",
+    "Dynamic text overlay updating 'Gear 1 turns' and 'Gear 12 moved' in real-time",
+    "Final text reveal: '1 TURN = 24 DAYS'"
+   ],
+   "kind": "physics",
+   "explain": "A chain of 12 gears where each subsequent gear rotates 4 times slower than the previous one, demonstrating exponential decay in speed.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-vcz8",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DgjG2aLRB0C/?fqnt=dmVyaWo4ZDAwYjEw",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-vcz8.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:14:32Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "wrecking_ball_smash",
+    "summary": "A wrecking ball with exponentially increasing mass swings into a 9x9x9 Rubik's cube structure, destroying more blocks each attempt.",
+    "physics": "Rigid body collision physics where ball momentum (mass * velocity) determines how many structural grid cubes get displaced.",
+    "hook": "Metallic wrecking ball hanging next to a large Rubik's cube with text: 'How heavy a wrecking ball to smash the cube?'",
+    "pacing": "Starts at 1 kg with zero effect, escalates through 10x mass increases, culminating in total destruction at 100,000 kg.",
+    "colours": "Purple studio background, silver metallic sphere, multicolored Rubik's blocks (red, blue, yellow, orange, green, white).",
+    "length_s": 26,
+    "sound": "Pendulum swing sound, block impact clinks growing louder with mass, pop sound for counter updates.",
+    "graphics": [
+     "3D metallic wrecking ball with pendulum line",
+     "9x9x9 block structure with Rubik's cube textures",
+     "Dynamic 3D rigid body physics engine simulation",
+     "Text overlays for mass weight and knocked out count"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "Canvas 1080x1920. 3D physics scene with purple floor/backdrop. Center structure: 9x9x9 grid of small cubes (729 total, each 40x40x40px). Pendulum anchor centered above structure. Mass tiers: 1kg, 10kg, 100kg, 1000kg, 10000kg, 100000kg. Ball scale increases slightly with mass. Each turn swings ball from left at fixed release angle. On impact, calculate impulse across hit cubes. Display on-screen text: Top prompt 'How heavy a wrecking ball to smash the cube?', Current mass weight, and bottom tally 'X of 729 knocked out'."
+   },
+   "graphics": [
+    "3D metallic wrecking ball with pendulum line",
+    "9x9x9 block structure with Rubik's cube textures",
+    "Dynamic 3D rigid body physics engine simulation",
+    "Text overlays for mass weight and knocked out count"
+   ],
+   "kind": "physics",
+   "explain": "A wrecking ball with exponentially increasing mass swings into a 9x9x9 Rubik's cube structure, destroying more blocks each attempt.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261205-71cm",
    "channel": "Ambient Escape",
    "link": "https://vt.tiktok.com/ZSstq1c1H/",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261205-71cm.mp4",
    "note": null,
    "addedAt": "2026-12-05T04:55:12Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "ambient",
+    "name": "sirat_bridge_traverse",
+    "summary": "Cinematic visual portrayal of crossing the Sirat bridge over Hell based on Islamic scriptures.",
+    "physics": "First-person 3D camera moving along a razor-thin beam suspended over a fiery abyss with hanging hooks.",
+    "hook": "Text overlay 'EVERY HUMAN WILL CROSS THIS' over a glowing beam stretching into a fiery red sky.",
+    "pacing": "Escalating tension showing various speeds of crossing, falling into fire, and reaching the bright light of Jannah.",
+    "colours": "Fiery orange, crimson red, dark charcoal silhouettes, bright white neon glow.",
+    "length_s": 69,
+    "sound": "Dramatic ambient pads, fiery rumbles, footstep sound effects, tension risers, and soft synth pads.",
+    "graphics": [
+     "3D razor-thin glowing beam",
+     "Fiery smoke and lava environment",
+     "Hanging iron hooks and chains",
+     "Silhouetted human figures in motion",
+     "Progress bar HUD",
+     "Text overlays with scripture citations"
+    ],
+    "buildable": false,
+    "why_not": "Requires complex 3D environment rendering, character animations, and visual effects.",
+    "spec": "Scene breakdown: 1. Zoom along glowing Sirat line above fiery clouds with text quotes (Quran 19:71, Sahih Muslim 183b). 2. Showcase slippery bridge and hanging hooks grabbing silhouettes. 3. Display varying speeds (lightning, wind, crawling, falling into fire). 4. Transition into dark passage with deed-light (Quran 57:12-13). 5. Reach blinding white glow of Jannah with final question prompt."
+   },
+   "graphics": [
+    "3D razor-thin glowing beam",
+    "Fiery smoke and lava environment",
+    "Hanging iron hooks and chains",
+    "Silhouetted human figures in motion",
+    "Progress bar HUD",
+    "Text overlays with scripture citations"
+   ],
+   "kind": "ambient",
+   "explain": "Cinematic visual portrayal of crossing the Sirat bridge over Hell based on Islamic scriptures.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261207-rtk7",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DfHEPNLNlYo/?fqnt=MTE3MnprcHJuM3JocQ==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261207-rtk7.mp4",
    "note": null,
    "addedAt": "2026-12-07T02:50:25Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "branching_chain_reaction",
+    "summary": "A single ball bounces off a wall and triggers a multi-stage exponential splitting chain reaction.",
+    "physics": "Balls bounce off angled blue paddles back toward paired circular nodes. Each node contact duplicates the ball into two outward paths, scaling ball count exponentially (1 -> 2 -> 4 -> 8 -> 16 -> 32).",
+    "hook": "Title text 'The perfect chain reaction' and 'moving: 1' with a glowing yellow ball moving toward a paddle.",
+    "pacing": "Starts slow with a single ball, accelerates rapidly as splits multiply, reaches peak count, then cascades back.",
+    "colours": "Dark navy background with neon yellow, pink, purple, cyan, and orange glowing elements.",
+    "length_s": 20,
+    "sound": "Percussive clicks and pops timed precisely to each bounce and split event, forming a rhythmic acceleration.",
+    "graphics": [
+     "2D glowing balls with light trails",
+     "Cyan neon paddle line segments",
+     "Pink/purple/orange circular split nodes",
+     "Text overlays for title and moving ball counter"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "Canvas: 1080x1920 dark navy. Title: 'The perfect chain reaction' top centered, subtext 'moving: {count}'. Node layout: Fractal tree structure expanding rightward. Level 0: 1 start ball (yellow, radius 12px) launching left at 600px/s to paddle (cyan, x=100). Level 1: Bounce back to 2 pink nodes (x=400), spawning 2 magenta balls towards angled paddles. Level 2-5: Subsequent pairs of nodes double ball count per tier. Physics: Pure kinematic linear motion with reflection angles off paddles and fixed-angle emission from nodes. Audio: Trigger click sample on every collision/spawn."
+   },
+   "graphics": [
+    "2D glowing balls with light trails",
+    "Cyan neon paddle line segments",
+    "Pink/purple/orange circular split nodes",
+    "Text overlays for title and moving ball counter"
+   ],
+   "kind": "physics",
+   "explain": "A single ball bounces off a wall and triggers a multi-stage exponential splitting chain reaction.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261207-01b8",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DenIbpYiLFi/?evlk=MWM2ZG55ZWxkcmxwaA==",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261207-01b8.mp4",
    "note": null,
    "addedAt": "2026-12-07T02:50:33Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "fact",
+    "name": "geometry_mechanism_explainer",
+    "summary": "An animated engineering breakdown of how a Reuleaux triangle drill bit cuts an almost perfect square hole.",
+    "physics": "Kinematic geometry: a curve of constant width (Reuleaux triangle) rotating inside a square while its geometric center traces an eccentric path of four elliptical arcs.",
+    "hook": "Close-up of a triangular metallic bit spinning inside a square slot with metal sparks flying: 'Spinning bit, square hole. Almost. How does it reach the corners?'",
+    "pacing": "Hook with physical animation -> Geometric construction breakdown (equilateral triangle to arcs) -> Caliper test proving constant width -> Center point trajectory tracking -> Zoom-in on corner imperfection -> Mathematical area calculation payoff.",
+    "colours": "Dark navy background (#111625), brushed gunmetal plates, cyan glowing geometric overlays (#38BDF8), orange accent contact points (#F59E0B), clean white typography",
+    "length_s": 32,
+    "sound": "Muffled metallic grinding and cutting sound at the start, technical UI clicks, swooshes for geometric transitions, clockwork ticking during rotation tracking, subtle bass thud on final stat reveal.",
+    "graphics": [
+     "Brushed metal textured square plate with rounded cutout",
+     "2D shaded metallic Reuleaux triangle drill bit with central indentation",
+     "Particle emitter for metallic grinding sparks at contact points",
+     "Cyan vector lines showing geometric construction and arcs",
+     "Digital caliper jaw graphic measuring rotating shape width",
+     "Animated path tracer showing the 4-lobed orbital path of the bit's center",
+     "Dynamic metric counters (jaw width, bit turns, center laps, area percentage)",
+     "Close-up macro inset showing corner gap curvature"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": {
+     "topic": "Geometric mechanics / How things work",
+     "scenes": [
+      {
+       "t_range": "0-6s",
+       "title": "Spinning bit, square hole. Almost.\nHow does it reach the corners?",
+       "visual": "A 3D-shaded Reuleaux triangle bit orbits and spins inside a square aperture, throwing sparks whenever tips graze corners."
+      },
+      {
+       "t_range": "6-11s",
+       "title": "EQUILATERAL TRIANGLE -> ARCS OF RADIUS s -> REULEAUX TRIANGLE",
+       "visual": "Bit pauses; cyan geometric overlay traces an equilateral triangle of side s, draws circular arcs centered on opposite vertices to form the Reuleaux curve."
+      },
+      {
+       "t_range": "11-17s",
+       "title": "WIDTH BETWEEN THE JAWS\n1.000000 s",
+       "visual": "A set of parallel caliper jaws clamps the shape and rotates around it, displaying a constant 1.000000s measurement, contrasted briefly with a plain triangle showing fluctuating width."
+      },
+      {
+       "t_range": "17-22s",
+       "title": "BIT TURNS vs CENTRE LAPS",
+       "visual": "The bit spins inside the square while a reticle and trail track the center point moving backwards along 4 elliptic arcs at 3:1 ratio."
+      },
+      {
+       "t_range": "22-32s",
+       "title": "98.77% of the square gets cut",
+       "visual": "Zoom into a single corner showing the red shaded 'never cut' area, followed by zoom out highlighting all 4 corners and the exact mathematical formula."
+      }
+     ]
+    }
+   },
+   "graphics": [
+    "Brushed metal textured square plate with rounded cutout",
+    "2D shaded metallic Reuleaux triangle drill bit with central indentation",
+    "Particle emitter for metallic grinding sparks at contact points",
+    "Cyan vector lines showing geometric construction and arcs",
+    "Digital caliper jaw graphic measuring rotating shape width",
+    "Animated path tracer showing the 4-lobed orbital path of the bit's center",
+    "Dynamic metric counters (jaw width, bit turns, center laps, area percentage)",
+    "Close-up macro inset showing corner gap curvature"
+   ],
+   "kind": "fact",
+   "explain": "An animated engineering breakdown of how a Reuleaux triangle drill bit cuts an almost perfect square hole.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   },
   {
    "id": "in-20261207-781t",
    "channel": "Bounce Theory",
    "link": "https://www.instagram.com/reel/DgjJ9g3oIbn/?jplx=bmV0amZlcmNpcGI2",
-   "file": null,
+   "file": "data/youtube/inspo_files/in-20261207-781t.mp4",
    "note": null,
    "addedAt": "2026-12-07T02:50:40Z",
-   "status": "new"
+   "status": "analyzed",
+   "startedAt": "2026-12-07T14:47:02-05:00",
+   "analysis": {
+    "kind": "physics",
+    "name": "pyraminx_solver_sim",
+    "summary": "A 3D 100x100 Pyraminx puzzle simulation auto-solves across 90,000+ moves.",
+    "physics": "A 100x100 Pyraminx puzzle auto-solves via programmatically simulated slice twists, tracking move count alongside variable synth audio pitch.",
+    "hook": "Title text 'Solving a 100x100 pyraminx' above a hyper-complex scrambled 3D pyramid.",
+    "pacing": "Rapidly accelerates move count and pitch, concluding at 90,177 moves with a full solve presentation.",
+    "colours": "Black background; scrambled colorful stickers sorting into solid yellow, red, green, and blue faces.",
+    "length_s": 61,
+    "sound": "Continuous pitch-modulated synth tone matching solve rate, finishing with a triumph chime.",
+    "graphics": [
+     "3D rendered Pyraminx model",
+     "Text overlays for title, sticker count, and move counter",
+     "Synthesizer tone pitch-modulated by solve progress"
+    ],
+    "buildable": true,
+    "why_not": null,
+    "spec": "Canvas 1080x1920 black background. Draw 3D Pyraminx model center. Top text: 'Solving a 100x100 pyraminx', subtext '40,000 stickers'. Bottom text: live move counter. Increment moves from 1 to 90,177 while twisting slices and modulating pitch synth audio. Turn counter green and play victory chime upon completion."
+   },
+   "graphics": [
+    "3D rendered Pyraminx model",
+    "Text overlays for title, sticker count, and move counter",
+    "Synthesizer tone pitch-modulated by solve progress"
+   ],
+   "kind": "physics",
+   "explain": "A 3D 100x100 Pyraminx puzzle simulation auto-solves across 90,000+ moves.",
+   "updatedAt": "2026-12-07T14:47:02-05:00"
   }
  ]
 }
