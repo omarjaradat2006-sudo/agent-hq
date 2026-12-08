@@ -169,6 +169,32 @@ def drop_repeat_ideas(patch, state):
     print(f"new ideas kept {len(keep)}, dropped as repeats {dropped}", flush=True)
 
 
+def normalize_lineup(raw):
+    """Gemini sometimes returns a channel as {"Shorts": [...], "Longs": [...]} or even {"Shorts": 24, "Longs": 2}
+    (Dec 8: the servers then found 'no lineup' and made nothing). Flatten the first shape; report whether every
+    channel ended up as a real list of slots."""
+    L = raw.get("lineup") if isinstance(raw, dict) else None
+    if not isinstance(L, dict):
+        return False
+    chans = L.get("channels") if isinstance(L.get("channels"), dict) else None
+    if not chans:
+        return False
+    good = True
+    for ch, v in list(chans.items()):
+        if isinstance(v, dict):
+            flat = []
+            for kind, lst in v.items():
+                if isinstance(lst, list):
+                    for it in lst:
+                        if isinstance(it, dict):
+                            it.setdefault("kind", "Long" if "long" in kind.lower() else "Short")
+                            flat.append(it)
+            chans[ch] = v = flat
+        if not (isinstance(v, list) and len([x for x in v if isinstance(x, dict) and x.get("title")]) >= 10):
+            good = False
+    return good
+
+
 def check_idea_slots(patch, state):
     """Keep ideaId only on slots that use a real, approved, buildable idea of the same channel, once each."""
     L = patch.get("lineup")
@@ -419,12 +445,17 @@ Include every key listed above."""
         try:
             text, _ = G.generate(prompt, system, json_out=True, temperature=0.7)
             raw = G.parse_json(text)
+            if isinstance(raw, dict) and job == "youtube" and not normalize_lineup(raw):
+                print("lineup came back without real slots (e.g. just counts); asking again", flush=True)
+                prompt += ("\n\nIMPORTANT: last time \"lineup\" had no slots. lineup.channels[\"Bounce Theory\"] and "
+                           "lineup.channels[\"Ambient Escape\"] must each be a LIST of slot objects (S01..S24 then L1, L2), never counts.")
+                continue
             if isinstance(raw, dict):
                 break
         except Exception as e:
             print("retrying:", e, flush=True)
-    if not isinstance(raw, dict):
-        raise RuntimeError("Gemini didn't return usable JSON 3 times")
+    if not isinstance(raw, dict) or (job == "youtube" and not normalize_lineup(raw)):
+        raise RuntimeError("Gemini didn't return a usable lineup 3 times")
     patch = {"team": cfg["state"], "at": ISO, "log": [], "agents": {}}
     for k in cfg["keys"]:
         if k in raw and raw[k] not in (None, "", []):
