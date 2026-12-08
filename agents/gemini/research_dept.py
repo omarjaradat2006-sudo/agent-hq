@@ -649,6 +649,20 @@ def channel_flat(st, ref, why):
     return [item] + [video_item(v, why, {"title": next((r.get("title", "") for r in rows if r["id"] == v), "")}) for v in top]
 
 
+def social_preview(url):
+    """Instagram/Facebook/X show their public preview (caption, cover image) to link-preview bots even when they block downloads."""
+    for ua in ("facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)", "Twitterbot/1.0", UA):
+        try:
+            raw = fetch(url, timeout=20, limit=600000, headers={"User-Agent": ua})
+        except Exception:
+            continue
+        meta = lambda k: H.unescape((re.search(r'<meta[^>]+(?:property|name)="%s"[^>]+content="([^"]*)"' % k, raw) or [None, ""])[1]).strip()
+        text = meta("og:description") or meta("description")
+        if len(text) > 20:
+            return {"title": meta("og:title")[:200], "text": text[:4000], "image": meta("og:image")}
+    return None
+
+
 def free_search(desk, q, n=8):
     for name, fn in (("mojeek", G._engine_mojeek), ("bing", G._engine_bing), ("duckduckgo-lite", G._engine_ddg_lite)):
         try:
@@ -731,8 +745,10 @@ def expand_link(st, url, why):
         acct = re.search(r"@([\w.\-]+)", url).group(1)
         return [{"t": "item", "kind": "tiktok", "id": "tt:" + e["id"], "url": f"https://www.tiktok.com/@{acct}/video/{e['id']}",
                  "title": e.get("title") or "", "why": why, "ttid": e["id"]} for e in ents[:3]]
-    if SOCIAL.search(url):
-        return []
+    if SOCIAL.search(url) or re.search(r"threads\.net|vimeo\.com|snapchat\.com", url, re.I):
+        # Instagram reels/posts, X, Facebook...: downloaded with yt-dlp (same as the YouTube Inspo inbox) and watched by Gemini.
+        # If the site refuses the server, the page's public preview (caption, cover image) is read instead.
+        return [{"t": "item", "kind": "social", "id": "so:" + norm_url(url), "url": url, "title": "", "why": why, "ttid": hid(url)}]
     return [{"t": "item", "kind": "page", "id": "url:" + norm_url(url), "url": url, "title": "", "why": why}]
 
 
@@ -757,16 +773,20 @@ def next_item(st, desk, inspo):
     """Inspo first, then our own stats once a day, then the plan's queue, then links found in what we already read."""
     done = st.setdefault("inspoDone", {})
     for x in inspo:
-        if x["id"] in done:
+        if x["id"] in done and not (done[x["id"]].get("status") == "couldn't open" and done[x["id"]].get("v", 1) < 2):
             continue
         items = []
         try:
             items = expand_link(st, x["url"], "inspo")
         except Exception as e:
             say(desk, f"inspo link {x['url'][:80]} failed: {str(e)[:100]}")
+        if x["id"] in done:                       # retry after the Dec 8 fix: forget the failed attempt
+            for i in items:
+                st["seen"].pop(i["id"], None)
+                st.get("fails", {}).pop(i["id"], None)
         items = [i for i in items if not seen_has(st, i["id"])]
         if not items:
-            done[x["id"]] = {"status": "couldn't open", "at": ISO, "url": x["url"]}
+            done[x["id"]] = {"status": "couldn't open", "at": ISO, "url": x["url"], "v": 2}
             st.setdefault("misses", []).append(f"Inspo link couldn't be opened from the server: {x['url']}")
             continue
         first = dict(items[0], inspoId=x["id"], inspoNote=str(x.get("note", ""))[:300])
@@ -855,14 +875,28 @@ def read_item(desk, st, item, max_calls):
                               "visuals and the ending.\n" + ask}]
             extra = {"mediaResolution": "MEDIA_RESOLUTION_LOW"}
             item["read"] = "watched"
-    elif item["kind"] == "tiktok":
+    elif item["kind"] in ("tiktok", "social"):
         import viral_refs
         tmp = tempfile.mkdtemp()
         cleanup = tmp
-        part, _ = viral_refs.video_part({"platform": "tiktok", "id": item["ttid"], "url": item["url"]}, tmp)
-        parts = [part, {"text": "Watch this TikTok closely: hook, structure, pacing, on-screen text, delivery, ending.\n" + ask}]
-        extra = {"mediaResolution": "MEDIA_RESOLUTION_LOW"}
-        item["read"] = "watched"
+        try:
+            part, _ = viral_refs.video_part({"platform": "tiktok", "id": item["ttid"], "url": item["url"]}, tmp)
+            parts = [part, {"text": "Watch this video closely: hook, structure, pacing, on-screen text, delivery, ending.\n" + ask}]
+            extra = {"mediaResolution": "MEDIA_RESOLUTION_LOW"}
+            item["read"] = "watched"
+        except Exception as e:
+            pv = social_preview(item["url"])
+            if not pv:
+                raise RuntimeError(f"the site refused the server and showed no public preview ({str(e)[-120:]})")
+            item["title"] = item.get("title") or pv["title"]
+            parts = [{"text": ask + "\n\nONLY THE PUBLIC PREVIEW COULD BE READ (the video itself was blocked for the server): say so in the "
+                              "summary and judge only from the caption and cover image.\nTitle: " + pv["title"] + "\nCaption: " + pv["text"]}]
+            if pv.get("image"):
+                try:
+                    parts.append({"inline_data": {"mime_type": "image/jpeg", "data": __import__("base64").b64encode(fetch(pv["image"], binary=True, limit=600000)).decode()}})
+                except Exception:
+                    pass
+            item["read"] = "preview only"
     else:
         body = item.get("text", "")
         if item["kind"] == "page" and not body:
@@ -995,11 +1029,12 @@ def chunk(desk):
     except Exception as e:
         fails = st.setdefault("fails", {})
         fails[item["id"]] = fails.get(item["id"], 0) + 1
-        if fails[item["id"]] >= 2 or item["kind"] == "page":
+        if fails[item["id"]] >= 2 or item["kind"] in ("page", "social"):
             st["seen"][item["id"]] = str(TODAY)
             st.setdefault("misses", []).append(f"couldn't read {item['kind']} {item.get('title') or ''} {item.get('url', '')}: {str(e)[:120]}")
             if item.get("inspoId"):
-                st.setdefault("inspoDone", {})[item["inspoId"]] = {"status": "couldn't open", "at": ISO, "url": item.get("url")}
+                st.setdefault("inspoDone", {})[item["inspoId"]] = {"status": "couldn't open", "at": ISO, "url": item.get("url"), "v": 2,
+                                                                   "why": str(e)[:160]}
         else:
             st["queue"] = st.get("queue", []) + [item]
         save_dstate(desk, st)

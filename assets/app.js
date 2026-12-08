@@ -1629,7 +1629,8 @@ Server breakdown (Gemini watched it with sound):
     (ib.inspo || []).slice().reverse().slice(0, 15).forEach(x => { const r = el("div", "row between"); r.style.cssText = "padding:6px 0;border-top:1px solid rgba(255,255,255,.06);gap:10px";
       const l = el("div"); const u = safeUrl(x.url); const a = el(u ? "a" : "span", null, x.url.slice(0, 70)); if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; } l.append(a);
       if (x.note) l.append(el("div", "small muted", x.note)); const st = done[x.id]; if (st && st.copy && st.copy.length) l.append(el("div", "small", "Copy: " + st.copy.join(" · ")));
-      const s2 = id === "trading" ? "Sent to the lab" : st ? (st.status === "studied" ? "Studied" : "Couldn't open") : "Next chunks";
+      const s2 = id === "trading" ? "Sent to the lab" : st ? (st.status === "studied" ? "Studied" : st.v ? "Couldn't open" : "Retrying") : "Next chunks";
+      if (st && st.why) l.append(el("div", "small muted", "Why: " + st.why));
       r.append(l, el("span", "pill s-" + (s2 === "Studied" || s2 === "Sent to the lab" ? "ok" : s2 === "Couldn't open" ? "error" : "waiting"), s2));
       const rm = el("button", "btn", "×"); rm.title = "Remove"; rm.onclick = () => rdSave(t, s3 => { s3.desks[id] = s3.desks[id] || {}; s3.desks[id].inspo = (s3.desks[id].inspo || []).filter(y => y.id !== x.id); }, `Omar: remove ${id} inspo`, "Removed", rm); r.append(rm);
       c.append(r); });
