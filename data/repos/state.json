@@ -1,34 +1,49 @@
 {
   "team": "repos",
   "hired": true,
-  "updatedAt": "2026-12-09T20:37:01Z",
+  "updatedAt": "2026-12-10T20:37:01Z",
   "agents": [
     {
       "id": "lead",
       "name": "Scout Lead",
       "status": "ok",
-      "doing": "Answering GitHub request for B-roll generator and updating state",
-      "lastRun": "2026-12-09T20:37:01Z",
+      "doing": "Evaluating deep research tools and answering the Research Department upgrade request.",
+      "lastRun": "2026-12-10T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "scout",
       "name": "Repo Scout",
       "status": "ok",
-      "doing": "Answering GitHub request for B-roll generator and updating state",
-      "lastRun": "2026-12-09T20:37:01Z",
+      "doing": "Evaluating deep research tools and answering the Research Department upgrade request.",
+      "lastRun": "2026-12-10T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "tester",
       "name": "Fit Checker",
       "status": "ok",
-      "doing": "Answering GitHub request for B-roll generator and updating state",
-      "lastRun": "2026-12-09T20:37:01Z",
+      "doing": "Evaluating deep research tools and answering the Research Department upgrade request.",
+      "lastRun": "2026-12-10T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-10T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Drafted installation prompt for the Research Department's local agent stack."
+    },
+    {
+      "t": "2026-12-10T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Verified wigolo as the best fit for MCP integration and zero-cost operation."
+    },
+    {
+      "t": "2026-12-10T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Scouted 10 deep research repositories and compared against local-first requirements."
+    },
     {
       "t": "2026-12-09T20:37:01Z",
       "agent": "Gemini team",
@@ -569,9 +584,74 @@
       "createdAt": "2026-12-03T20:37:02Z",
       "id": "repo-2026-12-03-2",
       "madeBy": "gemini"
+    },
+    {
+      "title": "wigolo: local-first MCP web research",
+      "hook": "Search and research over MCP with zero API keys or cloud costs.",
+      "why": "It enables Omar's agents to perform rapid web research locally through his existing MCP infrastructure, avoiding web-search API quotas.",
+      "format": "Research Dept · Runs on: Laptop · 5 min setup",
+      "business": "Research Department",
+      "repo": "https://github.com/KnockOutEZ/wigolo",
+      "stars": 5582,
+      "lastCommit": "2026-12-10",
+      "license": "NOASSERTION",
+      "score": 10,
+      "script": "Clone the repo into a local folder, install dependencies with npm, and add the MCP server configuration to your Claude Desktop or Agent HQ config file. It will immediately allow agents to perform research tasks without external API keys. Monitor success by checking if research reports are generated without hitting Gemini web-search limits.",
+      "buildPrompt": "Paste into Omar's Main Chat in the Claude app: Install the wigolo MCP server from https://github.com/KnockOutEZ/wigolo into the Research Department's tools folder and register it in the config to enable local-first web research.",
+      "sources": [
+        {
+          "title": "wigolo repo",
+          "url": "https://github.com/KnockOutEZ/wigolo"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-10T20:37:01Z",
+      "id": "repo-2026-12-10-1",
+      "madeBy": "gemini"
     }
   ],
   "research": [
+    {
+      "date": "2026-12-10",
+      "createdAt": "2026-12-10T20:37:01Z",
+      "items": [
+        {
+          "title": "wigolo",
+          "creator": "KnockOutEZ/wigolo",
+          "url": "https://github.com/KnockOutEZ/wigolo",
+          "metric": "5.5k stars, updated Dec 2026",
+          "whyItWorks": "Local-first, $0 cost, MCP-native search and research engine specifically for AI coding agents."
+        },
+        {
+          "title": "gpt-researcher",
+          "creator": "assafelovic/gpt-researcher",
+          "url": "https://github.com/assafelovic/gpt-researcher",
+          "metric": "31k stars, updated Nov 2026",
+          "whyItWorks": "Industry standard for autonomous deep research, multi-source aggregation, and report generation."
+        },
+        {
+          "title": "khoj",
+          "creator": "khoj-ai/khoj",
+          "url": "https://github.com/khoj-ai/khoj",
+          "metric": "38k stars, updated Aug 2026",
+          "whyItWorks": "Powerful personal AI second brain for deep research and document analysis."
+        },
+        {
+          "title": "deep-searcher",
+          "creator": "zilliztech/deep-searcher",
+          "url": "https://github.com/zilliztech/deep-searcher",
+          "metric": "8.4k stars, updated Sep 2026",
+          "whyItWorks": "Optimized for searching private data and deep reasoning."
+        },
+        {
+          "title": "MiroThinker",
+          "creator": "MiroMindAI/MiroThinker",
+          "url": "https://github.com/MiroMindAI/MiroThinker",
+          "metric": "8.4k stars, updated Nov 2026",
+          "whyItWorks": "Optimized for complex prediction tasks and deep research."
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "createdAt": "2026-12-09T20:37:01Z",
@@ -980,76 +1060,21 @@
           "whyItWorks": "REJECTED. Orchestration agent; lacks local video trimming, silence removal, and Montserrat caption rendering."
         }
       ]
-    },
-    {
-      "date": "2026-11-09",
-      "createdAt": "2026-11-09T21:44:35Z",
-      "items": [
-        {
-          "title": "Pocket TTS: CPU-optimized voice cloning & TTS",
-          "creator": "kyutai-labs/pocket-tts",
-          "url": "https://github.com/kyutai-labs/pocket-tts",
-          "metric": "4.2k stars, updated Oct 2026, MIT",
-          "whyItWorks": "KEPT. Lightweight (100M params), runs 6x real-time on CPU, supports voice cloning and streaming audio."
-        },
-        {
-          "title": "MoneyPrinterTurbo: open-source AI video generator",
-          "creator": "harry0703/MoneyPrinterTurbo",
-          "url": "https://github.com/harry0703/MoneyPrinterTurbo",
-          "metric": "137k stars, updated Sep 2026, MIT",
-          "whyItWorks": "KEPT. Generates vertical videos from text topics on CPU using free stock media (Pexels/Pixabay) and Gemini."
-        },
-        {
-          "title": "Kokoro FastAPI local server",
-          "creator": "remsky/Kokoro-FastAPI",
-          "url": "https://github.com/remsky/Kokoro-FastAPI",
-          "metric": "5.6k stars, updated Nov 2026, Apache-2.0",
-          "whyItWorks": "REJECTED. Good TTS quality but lacks native voice cloning for custom recitation voiceovers."
-        },
-        {
-          "title": "VoxCPM tokenizer-free TTS",
-          "creator": "OpenBMB/VoxCPM",
-          "url": "https://github.com/OpenBMB/VoxCPM",
-          "metric": "3.1k stars, updated Oct 2026, Apache-2.0",
-          "whyItWorks": "REJECTED. Requires complex C++ inference setup (llama.cpp-omni) compared to direct Python setup in Pocket TTS."
-        },
-        {
-          "title": "TikTok AI Video Generator",
-          "creator": "GabrielLaxy/TikTokAIVideoGenerator",
-          "url": "https://github.com/GabrielLaxy/TikTokAIVideoGenerator",
-          "metric": "450 stars, updated Oct 2026, CC0-1.0",
-          "whyItWorks": "REJECTED. Dependent on paid Together AI FLUX API for image generation instead of free stock footage."
-        },
-        {
-          "title": "YouTube Automation Agent",
-          "creator": "darkzOGx/youtube-automation-agent",
-          "url": "https://github.com/darkzOGx/youtube-automation-agent",
-          "metric": "320 stars, updated Sep 2026, MIT",
-          "whyItWorks": "REJECTED. Node.js stack, duplicates existing Agent HQ tracking and orchestration logic."
-        },
-        {
-          "title": "PhysEng 3D physics engine",
-          "creator": "levi2234/PhysEng",
-          "url": "https://github.com/levi2234/PhysEng",
-          "metric": "180 stars, updated Oct 2026, MIT",
-          "whyItWorks": "REJECTED. Requires active OpenGL display window; Bounce Theory already uses lightweight Python 2D scripts with Matplotlib/Pygame render.py."
-        }
-      ]
     }
   ],
   "brief": {
-    "date": "2026-12-09",
-    "createdAt": "2026-12-09T20:37:01Z",
-    "headline": "Evaluated B-roll generation repositories and answered user request",
-    "summary": "Selected sasoder/stockpile as the best local-first tool for automatically sourcing and organizing B-roll footage for TikTok videos.",
+    "date": "2026-12-10",
+    "createdAt": "2026-12-10T20:37:01Z",
+    "headline": "Upgraded research capabilities with local-first MCP tooling",
+    "summary": "Selected wigolo as the best tool for the Research Department because it performs web research locally via MCP without API costs or cloud search quotas. It beats gpt-researcher by being purpose-built for MCP and avoiding external API dependencies.",
     "filmToday": [
-      "stockpile — test local Python script for automated B-roll drop folders"
+      "wigolo — install and register as MCP server"
     ],
     "approvals": [
       "1 repository request answered"
     ],
     "notes": [
-      "stockpile runs locally on CPU using Python, FFmpeg, and a Gemini API key."
+      "wigolo is currently in public beta; monitor its stability for the Research Department's automated weekly reports."
     ]
   },
   "requests": [
@@ -1070,7 +1095,9 @@
     {
       "text": "I want to upgrade my weekly reseaxch departments so find me a repo that is very good as scotuing the internet very quick",
       "at": "2026-12-05T04:15:44Z",
-      "status": "open"
+      "status": "answered",
+      "answer": "Best: KnockOutEZ/wigolo — beat assafelovic/gpt-researcher and khoj-ai/khoj because it is a local-first, MCP-native search tool that requires no API keys or cloud infrastructure, making it perfect for rapid, free agent research.",
+      "answeredAt": "2026-12-10T20:37:01Z"
     },
     {
       "text": "I need a github repo that helps save claude usage",
