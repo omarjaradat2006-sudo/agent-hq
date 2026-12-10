@@ -76,6 +76,24 @@ def regime_on(closes, n=200):
     return bool(m and closes[-1] > m)
 
 
+def cash_mode(closes, n=200, days=None, lookback=150):
+    """Walks the last `lookback` days: cash mode starts after `days` closes in a row under the n-day average and ends
+    after `days` closes in a row over it. Returns (cash_mode, days_below_in_a_row, days_above_in_a_row)."""
+    days = days or C.CASH_MODE_DAYS
+    mode, below, above = False, 0, 0
+    for i in range(max(n - 1, len(closes) - lookback), len(closes)):
+        m = sum(closes[i - n + 1:i + 1]) / n
+        if closes[i] < m:
+            below, above = below + 1, 0
+        else:
+            above, below = above + 1, 0
+        if not mode and below >= days:
+            mode = True
+        elif mode and above >= days:
+            mode = False
+    return mode, below, above
+
+
 def picks(cards, n_stocks, n_coins):
     """The names the trend sleeve should hold. Stocks: William O'Neil's rule (passed the Research Lab): over the
     200-day average and within 10% of the 1-year high, strongest 6-month move first. Coins: uptrending, by score."""
@@ -113,29 +131,36 @@ def build(a, universe):
     btc = [float(b["c"]) for b in bars.get(COIN_REGIME) or []]
     n_s, n_c = C.TREND["stocks"], C.TREND["coins"]
     ps, pc = picks(cards, n_s, n_c)
+    today = now_et().date().isoformat()
+    spy_done = [float(b["c"]) for b in bars.get(REGIME) or [] if b["t"][:10] < today]   # finished days only
+    cm, below, above = cash_mode(spy_done) if len(spy_done) > 200 else (False, 0, 0)
     st = {"builtAt": iso(), "date": now_et().date().isoformat(),
           "regime": {"stocks": regime_on(spy, 200) if spy else None, "coins": regime_on(btc, 50) if btc else None,
                      "spy": spy[-1] if spy else None, "spy200": round(sma(spy, 200), 2) if sma(spy, 200) else None,
-                     "btc": btc[-1] if btc else None, "btc50": round(sma(btc, 50), 2) if sma(btc, 50) else None},
+                     "btc": btc[-1] if btc else None, "btc50": round(sma(btc, 50), 2) if sma(btc, 50) else None,
+                     "cashMode": cm, "spyBelowDays": below, "spyAboveDays": above},
           "picks": {"stocks": ps, "coins": pc}, "ranked": cards[:40], "counted": len(cards),
           "uptrends": sum(1 for c in cards if c["uptrend"]),
           "rules": "Trend: price over 50-day avg over 200-day avg (coins: over 50-day). Momentum: avg 3/6/12-month "
                    "return / volatility. Quality: lower debt ranks higher. New stock buys only while SPY is over its "
                    "200-day avg; coins only while BTC is over its 50-day.",
-          "plain": plain(cards, ps, pc, spy, btc)}
+          "plain": plain(cards, ps, pc, spy, btc, cm)}
     write_json(STUDY_FILE, st)
     log(f"Market study: {st['uptrends']} of {len(cards)} names in uptrends; picks {', '.join(ps + pc) or 'none'}; "
         f"{st['plain']['regime']}", "Market Study")
     return st
 
 
-def plain(cards, ps, pc, spy, btc):
+def plain(cards, ps, pc, spy, btc, cm=False):
     on = regime_on(spy, 200) if spy else None
     con = regime_on(btc, 50) if btc else None
     reg = ("Stock market is in an uptrend (SPY over its 200-day average)" if on else
            "Stock market is in a downtrend (SPY under its 200-day average): no new trend buys in stocks" if on is False
            else "Stock market trend unknown")
     reg += "; coins " + ("in an uptrend" if con else "in a downtrend, no new coin buys" if con is False else "unknown")
+    if cm:
+        reg = ("CASH MODE: SPY has closed under its 200-day average 3+ days in a row, so the bot holds cash (core, trend "
+               "and dip holdings sold) until SPY closes back over it 3 days in a row. " + reg)
     by = {c["symbol"]: c for c in cards}
     lines = [f"{s}: {by[s]['r6']:+.0f}% in 6 months, {abs(by[s].get('fromHighPct') or 0):.0f}% below its 1-year high"
              if by[s].get("r6") is not None else f"{s}: above its averages" for s in ps + pc]

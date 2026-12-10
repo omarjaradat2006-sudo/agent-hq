@@ -99,7 +99,23 @@ CRYPTO_CURRICULUM = [
     ("topic", "cryptocurrency technical trading rules", "paper"), ("topic", "crypto weekend effect returns", "paper"),
     ("topic", "cryptocurrency volatility managed portfolio", "paper"), ("topic", "bitcoin moving average trading rule", "paper"),
 ]
-FOCUS = {"general": CURRICULUM, "crypto": CRYPTO_CURRICULUM}
+# "Beat the S&P in up AND down markets" (Omar, Dec 10 2026). Halal: no shorting, margin or interest-paying bonds,
+# so the down-market tools are cash, sukuk ETFs (e.g. SPSK), gold, defensive sectors and short dip-buying trades.
+BEAT_MARKET_CURRICULUM = [
+    ("person", "Meb Faber 200 day moving average market timing", "quant"), ("person", "Gary Antonacci dual momentum", "quant"),
+    ("person", "Paul Tudor Jones 200 day moving average rule", "macro"), ("person", "Ray Dalio all weather portfolio", "macro"),
+    ("person", "Larry Connors RSI-2 buying pullbacks", "stocks"), ("person", "sector rotation relative strength strategy", "stocks"),
+    ("person", "defensive stocks in bear markets consumer staples healthcare", "stocks"),
+    ("person", "gold as a hedge in stock market crashes", "macro"), ("person", "sukuk ETF SPSK halal fixed income", "investing"),
+    ("person", "volatility targeting position sizing", "quant"), ("person", "Mark Minervini bear market rules", "stocks"),
+    ("person", "William O'Neil follow-through day market direction", "stocks"), ("person", "Stan Weinstein stage analysis", "stocks"),
+    ("person", "how hedge funds beat the S&P 500", "investing"), ("person", "why most funds fail to beat the S&P 500", "investing"),
+    ("topic", "trend following market timing moving average S&P 500", "paper"), ("topic", "dual momentum", "paper"),
+    ("topic", "volatility managed portfolios", "paper"), ("topic", "short-term reversal bear market", "paper"),
+    ("topic", "sector momentum rotation", "paper"), ("topic", "low volatility anomaly", "paper"),
+    ("topic", "gold safe haven stock market", "paper"),
+]
+FOCUS = {"general": CURRICULUM, "crypto": CRYPTO_CURRICULUM, "beat-market": BEAT_MARKET_CURRICULUM}
 
 RULE_SPEC = """When a lesson is an exact, testable trading rule, also give "rule" in this format (otherwise null):
 {"name": short name, "universe": "stocks"|"crypto"|"both", "max_positions": 1-20,

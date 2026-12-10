@@ -1028,3 +1028,34 @@ def test_falling_market_blocks_new_news_buys(monkeypatch, tmpdirs):
     b.cycle()
     assert not [p for p in fake.placed if p[0] in ("bracket", "market")]
     assert any("downtrend" in (d.get("why") or "") for d in b.ledger["decisions"])
+
+
+def test_cash_mode_needs_3_days_each_way():
+    from trading_bot import study as S
+    base = [100.0] * 250
+    assert S.cash_mode(base + [90, 90])[0] is False                        # 2 days under: not yet
+    assert S.cash_mode(base + [90, 90, 90]) == (True, 3, 0)                # 3 days under: cash
+    assert S.cash_mode(base + [90, 90, 90, 120, 120])[0] is True           # 2 days back over: still cash
+    assert S.cash_mode(base + [90, 90, 90, 120, 120, 120])[0] is False     # 3 days over: invested again
+
+
+def test_cash_mode_sells_core_trend_dip_and_blocks_their_buys(monkeypatch, tmpdirs):
+    from trading_bot import study as S
+    import trading_bot.risk as RK
+    fake = FakeAlpaca()
+    B = wire(monkeypatch, fake, [])
+    monkeypatch.setattr(RK, "stock_entry_window_open", lambda clock, now=None: (True, ""))
+    util.write_json(S.STUDY_FILE, {"date": util.now_et().date().isoformat(), "regime": {"stocks": False, "cashMode": True}})
+    b = B.Bot(); b.universe = {"stocks": {"SPUS": {}, "HLAL": {}}, "crypto": {}}
+    for sym, strat in (("SPUS", "core"), ("MRK", "trend"), ("UMMA", "dip"), ("XOM", None)):
+        b.ledger["trades"].insert(0, {"id": sym, "symbol": sym, "asset": "stock", "status": "open", "strategy": strat,
+                                      "qty": 10, "cost": 1000, "entryPrice": 100, "stop": 92, "target": 120, "openedAt": T(NOW)})
+    sold = []
+    monkeypatch.setattr(b, "close", lambda t, why: sold.append(t["symbol"]))
+    b.cash_mode_exits({"is_open": True})
+    assert sorted(sold) == ["MRK", "SPUS", "UMMA"]                         # news trade XOM keeps its own stop
+    monkeypatch.setenv("CORE_PCT", "30"); monkeypatch.setenv("TREND_PCT", "50")
+    acct = {"equity": "100000", "last_equity": "100000", "cash": "100000"}
+    n = len(fake.placed)
+    b.core_buys(acct, {"is_open": True}); b.trend_sleeve(acct, {"is_open": True}); b.dip_buys(acct, {"is_open": True})
+    assert len(fake.placed) == n                                           # nothing bought back while in cash mode

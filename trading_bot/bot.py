@@ -109,6 +109,7 @@ class Bot:
         watch.update(self.s, self.s["events"])
         # 6. new trades
         self.market_study(clock)
+        self.cash_mode_exits(clock)
         if not self.ledger.get("killed"):
             self.core_buys(acct, clock)        # budget order: core first, then the trend sleeve, then news trades
             self.trend_sleeve(acct, clock)
@@ -132,13 +133,26 @@ class Bot:
             log(f"Coach review failed: {str(ex)[:150]}", "Coach")
             event("error", "coach", ex)
 
+    def cash_mode(self):
+        from . import study
+        return bool((study.load().get("regime") or {}).get("cashMode"))
+
+    def cash_mode_exits(self, clock):
+        """Cash mode on: sell the core, trend and dip holdings once (in market hours). News trades keep their own stops."""
+        from . import risk
+        ok, _ = risk.stock_entry_window_open(clock)
+        if not ok or not self.cash_mode():
+            return
+        for t in [t for t in self.open_trades() if t["status"] == "open" and t.get("strategy") in ("core", "trend", "dip")]:
+            self.close(t, "cash mode: SPY closed under its 200-day average 3 days in a row")
+
     def core_buys(self, acct, clock):
         """Keep CORE_PCT of the invested budget in the halal market ETFs (SPUS, HLAL). Tops up when below 80% of
         target, at most once a day. No stop-loss or time limit: it rides the market; only the -10% kill switch sells it."""
         from . import risk
         share, today = C.core_share(), now_et().date().isoformat()
         ok, _ = risk.stock_entry_window_open(clock)
-        if share <= 0 or not ok or self.s.get("coreDate") == today or risk.daily_halt_hit(acct):
+        if share <= 0 or not ok or self.s.get("coreDate") == today or risk.daily_halt_hit(acct) or self.cash_mode():
             return
         etfs = [s for s in C.CORE_ETFS if s in ((self.universe or {}).get("stocks") or {})]
         if not etfs:
@@ -221,7 +235,7 @@ class Bot:
         from . import risk, study, halal
         share, today = C.trend_share(), now_et().date().isoformat()
         ok, _ = risk.stock_entry_window_open(clock)
-        if share <= 0 or not ok or self.s.get("trendDate") == today:
+        if share <= 0 or not ok or self.s.get("trendDate") == today or self.cash_mode():
             return
         st = study.load()
         if st.get("date") != today:
@@ -286,7 +300,7 @@ class Bot:
         from . import risk
         D, today = C.DIP, now_et().date().isoformat()
         ok, _ = risk.stock_entry_window_open(clock)
-        if not ok or self.s.get("dipDate") == today or risk.daily_halt_hit(acct):
+        if not ok or self.s.get("dipDate") == today or risk.daily_halt_hit(acct) or self.cash_mode():
             return
         try:
             bars = self.a.stock_bars([C.BENCHMARK], "1Day", iso(now_utc() - timedelta(days=8))).get(C.BENCHMARK) or []

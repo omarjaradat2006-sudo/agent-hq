@@ -154,6 +154,11 @@ def core_share():
 # Coins: 0 until the crypto study week tests a crypto rule that passes.
 TREND = {"stocks": 10, "coins": 0, "trail_pct": 0, "stop_pct": 8, "target_pct": 20, "near_high_pct": 10}
 
+# Cash mode (Faber / Paul Tudor Jones 200-day rule, "cash is a position" in the Research Lab): when SPY closes under
+# its 200-day average CASH_MODE_DAYS days in a row, sell the core, trend and dip holdings and hold cash; buy again
+# after SPY closes back over it CASH_MODE_DAYS days in a row (3 days so one noisy day doesn't flip it).
+CASH_MODE_DAYS = 3
+
 # Only news about the company itself sells a stock. Fed / oil / "market" headlines sold good holdings all week.
 NEWS_SELL_CATEGORIES = ("company_bad_news", "earnings_miss")
 
