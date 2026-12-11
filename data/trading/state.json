@@ -1,13 +1,13 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $8,863.16 since start · 70 trades · holding: XOM, OXY",
+  "line": "Down $8,872.22 since start · 70 trades · holding: XOM, OXY",
   "rulesMode": "ultra",
-  "top": "Down $8,863.16 since start (-8.86%) · just holding SPY would be -6.22%",
+  "top": "Down $8,872.22 since start (-8.87%) · just holding SPY would be -6.23%",
   "up": false,
   "holding": [
-   "XOM: 16 shares worth $2,446.24, down $155.20 (sells at $195.08 or stops at $149.56)",
-   "OXY: 30 shares worth $1,512.00, down $117.90 (sells at $65.19 or stops at $49.98)"
+   "XOM: 16 shares worth $2,445.28, down $156.16 (sells at $195.08 or stops at $149.56)",
+   "OXY: 30 shares worth $1,503.90, down $126.00 (sells at $65.19 or stops at $49.98)"
   ],
   "today": [
    "Sold UMMA (cash mode: SPY closed under its 200-day average 3 days in a row): lost $1.48.",
@@ -23,15 +23,15 @@
    "Sold PANW (cash mode: SPY closed under its 200-day average 3 days in a row): lost $163.03.",
    "Sold HLAL (cash mode: SPY closed under its 200-day average 3 days in a row): lost $887.76.",
    "Sold SPUS (cash mode: SPY closed under its 200-day average 3 days in a row): lost $922.20.",
-   "Scanned the news 113 times today: read 5552 headlines, found 152 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Scanned the news 114 times today: read 5631 headlines, found 153 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
    "Passed on ABT, AVGO, COP, COST, DVN: market in a downtrend (SPY under its 200-day average): no new buys.",
    "Passed on BTC/USD, SOL/USD: market in a downtrend (BTC under its 50-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 70 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-11T21:16:08Z"
+  "lastScan": "2026-12-11T21:31:25Z"
  },
  "hired": true,
- "updatedAt": "2026-12-11T21:16:22Z",
+ "updatedAt": "2026-12-11T21:31:35Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -39,8 +39,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 99 new headlines/posts, 1 market-moving stories",
-   "lastRun": "2026-12-11T21:16:21Z"
+   "doing": "Read 79 new headlines/posts, 1 market-moving stories",
+   "lastRun": "2026-12-11T21:31:33Z"
   },
   {
    "id": "analyst",
@@ -78,9 +78,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
+   "status": "working",
    "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2026-12-11T19:03:34Z"
+   "lastRun": "2026-12-11T21:16:25Z"
   },
   {
    "id": "coins",
@@ -100,6 +100,21 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-11T21:31:33Z",
+   "agent": "Coach",
+   "msg": "Coach review failed: '<' not supported between instances of 'NoneType' and 'float'"
+  },
+  {
+   "t": "2026-12-11T21:31:33Z",
+   "agent": "News Scout",
+   "msg": "Read 79 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-11T21:16:25Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-11T21:16:21Z",
    "agent": "News Scout",
@@ -834,43 +849,28 @@
    "t": "2026-12-10T23:20:52Z",
    "agent": "News Scout",
    "msg": "Read 72 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-10T23:05:35Z",
-   "agent": "News Scout",
-   "msg": "Read 175 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-10T22:50:20Z",
-   "agent": "News Scout",
-   "msg": "Read 58 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-10T22:35:09Z",
-   "agent": "News Scout",
-   "msg": "Read 200 new headlines/posts, 1 market-moving stories"
   }
  ],
  "brief": {
   "date": "Fri Dec 11",
-  "createdAt": "2026-12-11T21:16:22Z",
-  "headline": "Paper account -$281 today (-0.31%), -8.86% total vs SPY -6.22% · 2 open",
+  "createdAt": "2026-12-11T21:31:35Z",
+  "headline": "Paper account -$290 today (-0.32%), -8.87% total vs SPY -6.23% · 2 open",
   "summary": "13 trade(s) closed today, 22/68 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 91136.84,
+  "equity": 91127.78,
   "cash": 87178.6,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": -280.53,
-  "dayPct": -0.31,
-  "totalPnl": -8863.16,
-  "totalPct": -8.86,
-  "spyPct": -6.22,
-  "vsSpyPct": -2.64
+  "dayPnl": -289.59,
+  "dayPct": -0.32,
+  "totalPnl": -8872.22,
+  "totalPct": -8.87,
+  "spyPct": -6.23,
+  "vsSpyPct": -2.65
  },
  "status": {
   "killed": false,
@@ -878,7 +878,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-11T21:16:16Z",
+   "at": "2026-12-11T21:31:30Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -886,15 +886,15 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-11T21:16:16Z",
+    "at": "2026-12-11T21:31:30Z",
     "tickers": 50,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-11T21:16:17Z",
+    "at": "2026-12-11T21:31:30Z",
     "tickers": 200,
-    "items": 0,
+    "items": 1,
     "problems": []
    }
   },
@@ -942,8 +942,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 152.89,
-   "unrealizedPct": -5.97
+   "lastPrice": 152.83,
+   "unrealizedPct": -6.0
   },
   {
    "id": "ahq-OXY-20261204180405",
@@ -982,8 +982,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 50.11,
-   "unrealizedPct": -7.77
+   "lastPrice": 50.13,
+   "unrealizedPct": -7.73
   }
  ],
  "charts": {
@@ -1575,11 +1575,23 @@
     ],
     [
      "2026-12-11T21:10:00Z",
-     91127.5
+     91136.2
     ],
     [
      "2026-12-11T21:15:00Z",
-     91128.14
+     91136.84
+    ],
+    [
+     "2026-12-11T21:20:00Z",
+     91138.6
+    ],
+    [
+     "2026-12-11T21:25:00Z",
+     91135.34
+    ],
+    [
+     "2026-12-11T21:30:00Z",
+     91127.78
     ]
    ],
    "1W": [
@@ -3082,6 +3094,10 @@
     [
      "2026-12-11T21:15:00Z",
      91129.94
+    ],
+    [
+     "2026-12-11T21:30:00Z",
+     91127.78
     ]
    ]
   },
@@ -4092,7 +4108,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-11T20:58:28Z",
+  "updatedAt": "2026-12-11T21:28:28Z",
   "startedAt": "2026-12-02T22:11:44Z",
   "endsAt": "2026-12-13T13:30:00Z",
   "done": false,
@@ -5925,8 +5941,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 152.89,
-   "unrealizedPct": -5.97
+   "lastPrice": 152.83,
+   "unrealizedPct": -6.0
   },
   {
    "id": "ahq-OXY-20261204180405",
@@ -5965,8 +5981,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 50.11,
-   "unrealizedPct": -7.77
+   "lastPrice": 50.13,
+   "unrealizedPct": -7.73
   },
   {
    "id": "ahq-MSFT-20261204151508",
@@ -9791,11 +9807,6 @@
  ],
  "equity": [
   {
-   "t": "2026-12-03T05:33:36Z",
-   "equity": 95731.89,
-   "spy": 738.11
-  },
-  {
    "t": "2026-12-03T06:03:57Z",
    "equity": 95656.82,
    "spy": 738.11
@@ -11789,6 +11800,11 @@
    "t": "2026-12-11T20:50:54Z",
    "equity": 91128.59,
    "spy": 705.89
+  },
+  {
+   "t": "2026-12-11T21:31:33Z",
+   "equity": 91127.78,
+   "spy": 705.85
   }
  ],
  "watch": [
@@ -11804,7 +11820,7 @@
    "entry": 0.762577,
    "high": 0.779085,
    "low": 0.716408,
-   "last": 0.744472
+   "last": 0.744191
   }
  ],
  "watchSummary": {
@@ -11814,72 +11830,6 @@
   "avgPct": null
  },
  "events": [
-  {
-   "summary": "Brent crude falls to its lowest since August due to geopolitical de-escalation and declining risk premiums.",
-   "category": "deescalation",
-   "firstSeen": "2026-12-11T19:58:33Z",
-   "publishers": [
-    "Barchart.com",
-    "CNBC",
-    "MarketForces Africa",
-    "Oil & Gas 360",
-    "Startup Fortune"
-   ],
-   "assets": {
-    "OXY": {
-     "direction": "down",
-     "confidence": 0.85,
-     "why": "Crude oil prices plunging to 4-month lows on geopolitical de-escalation heavily pressures oil stocks."
-    },
-    "XOM": {
-     "direction": "down",
-     "confidence": 0.85,
-     "why": "Crude oil prices plunging to 4-month lows on geopolitical de-escalation heavily pressures oil stocks."
-    }
-   },
-   "sources": [
-    {
-     "id": "6fbe82620ea07e49",
-     "publisher": "CNBC",
-     "kind": "news",
-     "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-     "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
-     "time": "2026-12-11T19:58:33Z"
-    },
-    {
-     "id": "de98aeaf28b66fa3",
-     "publisher": "MarketForces Africa",
-     "kind": "news",
-     "title": "Oil Prices Sink, Brent Hits 4-Month Low As US Moves To Halt Iran War",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZGRaejFtWmpWUnRuTjU2cUlwaXBzaDA4cEljWFE2OVJRLVZXNi1zaVJvcXZCQ05oRWYySGduR1JaRFRfaXFKOWNSNjB2ZFZqend5YWVkTEdTUUczSHJHVmhQZlYwem42b1VBV1QzX0ROeHFzT0dobTJCcTBfclRjSVZaY1pkMkdfVF9pX1lvS2lrUzZhX1pmQi1n?oc=5",
-     "time": "2026-12-11T20:44:25Z"
-    },
-    {
-     "id": "47b56749a3ab50b0",
-     "publisher": "Oil & Gas 360",
-     "kind": "news",
-     "title": "Oil falls as U.S. House vote on Iran war and Netanyahu ouster ease supply concerns",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORTB0Rmo4ajVmUDFaUGpDVlhFX2lpYkRCT1d5TGd4b0VHNmxybm5wT3d0a0I2RUhtSkxSdDRERHdla3p4cFY4OFpzV1RaUndnalV1aS0yNTVEMzZaM2RMRGJvWHh6ZFRObXJ4Um1FUDZ5U00xU0hQTjFINXJUNlA2UE5XdzlBbC1GdUlWVlpacVl1MlZuOUFpWEVDMHQxYWU5dTJUUDlfZGhVbXN1dnFWVA?oc=5",
-     "time": "2026-12-11T20:40:03Z"
-    },
-    {
-     "id": "18fc49792aedf4d9",
-     "publisher": "Barchart.com",
-     "kind": "news",
-     "title": "Crude Prices Plunge to 4-Month Low as Traders Assess 2027 Oil Surplus",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdERBUVMzaTlPSHpGZG1OaTRqZENWRmlvbkdsTjduNFdmNUZuS2E1RGZvM3NkZmw5RllCcm9IUmNzb2JvZzlyd0RpV0drX0E2cGx3Yng2OFhmSXlEQlF1S1NlaG1mXzZxcUVtQXdZRDZldGR4aGU4Z3BUZ20ySWh1MEhvYUpuMnhsSlR5bDRBME80ZFRacW9xNWpTWmtUQ3NOWlRzWmlHVDhVVzF4ZWxPTmNQRQ?oc=5",
-     "time": "2026-12-11T20:36:16Z"
-    },
-    {
-     "id": "a5f2324d0f44bc8e",
-     "publisher": "Startup Fortune",
-     "kind": "news",
-     "title": "Brent crude falls to lowest since August",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBfeU9wbmd0RkJiaHNSNW1jcVVNV3BXNUgwVEFYWWpWVHI1bUtKMGdXQTI0NmdSRVQ1S19rSC1lU2RVYzdIVWtOaEQ5c1hHdzRwa2Z3cmV1bnB1dHR1NEh5MkVEd1g5N3JLNEx0YUpyMmx5azZSb21rT09BSTk?oc=5",
-     "time": "2026-12-11T20:56:27Z"
-    }
-   ]
-  },
   {
    "summary": "Russia and Ukraine agreed to a holiday ceasefire following discussions between Trump and Putin.",
    "category": "deescalation",
@@ -11892,6 +11842,7 @@
     "Barchart.com",
     "BreakingNews.ie",
     "Breakingthenews.net",
+    "Euronews.com",
     "Forbes Middle East",
     "France 24",
     "Honolulu Star-Advertiser",
@@ -11903,6 +11854,7 @@
     "RNZ",
     "TRT World",
     "The Independent",
+    "The Sun",
     "The Washington Post",
     "UNITED24 Media",
     "WSJ",
@@ -11960,6 +11912,96 @@
      "title": "Trump and Putin agree to Ukraine war holiday ceasefires and major prisoner swap",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOX3JRQ1JPbVRJZTRCS0JpbWVlQ1dVck5IVjh1X3NrZEhPOXk2TEdHQmpoeXVTTEVrUzNSdHpPN2JjcmhwQmlsTS1ILXdsT2Job0ZYUGZOR1FwQXpwbWF1Z1M5Y0J0dFQxbEV5Z05JcnFzNkpxREM5cjV2SndIaVNIc3BGSnAzd3IzbWQtVmVkM09SdTdzOGx0T2Fuc21MZmhp?oc=5",
      "time": "2026-12-11T18:18:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Crude oil prices continued to fall to multi-month lows as geopolitical de-escalation and easing Middle East supply fears reduced risk premiums.",
+   "category": "deescalation",
+   "firstSeen": "2026-12-11T19:58:33Z",
+   "publishers": [
+    "AgroLatam",
+    "Barchart.com",
+    "CNBC",
+    "Chosunbiz",
+    "GuruFocus",
+    "MarketForces Africa",
+    "Oil & Gas 360",
+    "Rigzone",
+    "Startup Fortune",
+    "marketscreener.com"
+   ],
+   "assets": {
+    "OXY": {
+     "direction": "down",
+     "confidence": 0.85,
+     "why": "Crude oil prices plunging to 4-month lows on geopolitical de-escalation heavily pressures oil stocks."
+    },
+    "XOM": {
+     "direction": "down",
+     "confidence": 0.85,
+     "why": "Crude oil prices plunging to 4-month lows on geopolitical de-escalation heavily pressures oil stocks."
+    }
+   },
+   "sources": [
+    {
+     "id": "6fbe82620ea07e49",
+     "publisher": "CNBC",
+     "kind": "news",
+     "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+     "url": "https://www.cnbc.com/2026/12/11/oil-price-today-wti-brent.html",
+     "time": "2026-12-11T19:58:33Z"
+    },
+    {
+     "id": "de98aeaf28b66fa3",
+     "publisher": "MarketForces Africa",
+     "kind": "news",
+     "title": "Oil Prices Sink, Brent Hits 4-Month Low As US Moves To Halt Iran War",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZGRaejFtWmpWUnRuTjU2cUlwaXBzaDA4cEljWFE2OVJRLVZXNi1zaVJvcXZCQ05oRWYySGduR1JaRFRfaXFKOWNSNjB2ZFZqend5YWVkTEdTUUczSHJHVmhQZlYwem42b1VBV1QzX0ROeHFzT0dobTJCcTBfclRjSVZaY1pkMkdfVF9pX1lvS2lrUzZhX1pmQi1n?oc=5",
+     "time": "2026-12-11T20:44:25Z"
+    },
+    {
+     "id": "47b56749a3ab50b0",
+     "publisher": "Oil & Gas 360",
+     "kind": "news",
+     "title": "Oil falls as U.S. House vote on Iran war and Netanyahu ouster ease supply concerns",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORTB0Rmo4ajVmUDFaUGpDVlhFX2lpYkRCT1d5TGd4b0VHNmxybm5wT3d0a0I2RUhtSkxSdDRERHdla3p4cFY4OFpzV1RaUndnalV1aS0yNTVEMzZaM2RMRGJvWHh6ZFRObXJ4Um1FUDZ5U00xU0hQTjFINXJUNlA2UE5XdzlBbC1GdUlWVlpacVl1MlZuOUFpWEVDMHQxYWU5dTJUUDlfZGhVbXN1dnFWVA?oc=5",
+     "time": "2026-12-11T20:40:03Z"
+    },
+    {
+     "id": "18fc49792aedf4d9",
+     "publisher": "Barchart.com",
+     "kind": "news",
+     "title": "Crude Prices Plunge to 4-Month Low as Traders Assess 2027 Oil Surplus",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdERBUVMzaTlPSHpGZG1OaTRqZENWRmlvbkdsTjduNFdmNUZuS2E1RGZvM3NkZmw5RllCcm9IUmNzb2JvZzlyd0RpV0drX0E2cGx3Yng2OFhmSXlEQlF1S1NlaG1mXzZxcUVtQXdZRDZldGR4aGU4Z3BUZ20ySWh1MEhvYUpuMnhsSlR5bDRBME80ZFRacW9xNWpTWmtUQ3NOWlRzWmlHVDhVVzF4ZWxPTmNQRQ?oc=5",
+     "time": "2026-12-11T20:36:16Z"
+    },
+    {
+     "id": "a5f2324d0f44bc8e",
+     "publisher": "Startup Fortune",
+     "kind": "news",
+     "title": "Brent crude falls to lowest since August",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBfeU9wbmd0RkJiaHNSNW1jcVVNV3BXNUgwVEFYWWpWVHI1bUtKMGdXQTI0NmdSRVQ1S19rSC1lU2RVYzdIVWtOaEQ5c1hHdzRwa2Z3cmV1bnB1dHR1NEh5MkVEd1g5N3JLNEx0YUpyMmx5azZSb21rT09BSTk?oc=5",
+     "time": "2026-12-11T20:56:27Z"
+    }
+   ]
+  },
+  {
+   "summary": "RH shares sank 23% following a weak guidance cut and warnings of a sudden industry downturn.",
+   "category": "earnings_miss",
+   "firstSeen": "2026-12-11T21:30:43Z",
+   "publishers": [
+    "TIKR.com"
+   ],
+   "assets": {},
+   "sources": [
+    {
+     "id": "a328aac579e3e3bf",
+     "publisher": "TIKR.com",
+     "kind": "news",
+     "title": "RH Sinks 23% on Guidance Cut as CEO Warns of “Sharp and Sudden Downturn”",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNa3FiWjd4Tm5Xd3VYMEtjVnZHVDhmdnphazk4LWRUWFhiMmROZFhKRHlzT1FUUXVSUXYzT3RTRk9KdERyU1R2aHRaX0E0ZEhsTGNzNHh5WWRMS2pRZGNTNDROS01qYmQ0UExkaFJkR05TRUdjaU0zNjdBbEpvNW9ncVNicVgwbGZHSE1LYWwxNnRwVG9scDkzVmtYOA?oc=5",
+     "time": "2026-12-11T21:30:43Z"
     }
    ]
   },
@@ -12475,31 +12517,6 @@
      "title": "Bitcoin Price Forecast — BTC-USD ($48,324) $55,100 Upside Target on Fed Hike and $809M ETF Inflows",
      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOHUyQUtUdWxTV1h0clhRcG5pV19oc21ZaG5TTjRHYTNhZS1rQ3pscmd1dHE1U1BHSE9XVlNSTGRsNFZvY2doODNfVHlMSEpLXzUzZWtvbENHMEk3d1E1TkNDZ0cxUnJTSkFEbVcyWGZYX2duckQwU0o5ODdGaHU1aDB2bWxYdDhfVS01Nm5kZnhJdk91cUZtUEsxVV9UQ3Zmeko3WGlJaFdETlBrQlc2ZlBrMXpzUzdOMjVaMFJTajA?oc=5",
      "time": "2026-12-11T17:11:54Z"
-    }
-   ]
-  },
-  {
-   "summary": "A proposed NYC bill, the Delivery Protection Act, could impose new licensing requirements on Amazon's distribution facilities and warehouses.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-12-11T18:15:00Z",
-   "publishers": [
-    "Yahoo Finance"
-   ],
-   "assets": {
-    "AMZN": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "New municipal licensing requirements for distribution centers could increase operational costs and regulatory friction."
-    }
-   },
-   "sources": [
-    {
-     "id": "7827d7956a9109fe",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "NYC Mayor Mamdani and council agree on landmark bill that could upend Amazon's delivery model nationwide",
-     "url": "https://finance.yahoo.com/economy/policy/articles/nyc-mayor-mamdani-council-agree-181500705.html?.tsrc=rss",
-     "time": "2026-12-11T18:15:00Z"
     }
    ]
   }
