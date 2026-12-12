@@ -10,15 +10,15 @@
    "OXY: 30 shares worth $1,503.30, down $126.60 (sells at $65.19 or stops at $49.98)"
   ],
   "today": [
-   "Scanned the news 49 times today: read 2490 headlines, found 69 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Scanned the news 57 times today: read 2982 headlines, found 75 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
    "Passed on AVGO, CVX, OXY, XOM: market in a downtrend (SPY under its 200-day average): no new buys.",
    "Passed on BTC/USD: market in a downtrend (BTC under its 50-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 70 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-12T17:13:00Z"
+  "lastScan": "2026-12-12T21:27:16Z"
  },
  "hired": true,
- "updatedAt": "2026-12-12T17:13:06Z",
+ "updatedAt": "2026-12-12T21:28:21Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -26,8 +26,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 48 new headlines/posts, 1 market-moving stories",
-   "lastRun": "2026-12-12T17:13:05Z"
+   "doing": "Read 216 new headlines/posts, 1 market-moving stories",
+   "lastRun": "2026-12-12T21:27:24Z"
   },
   {
    "id": "analyst",
@@ -65,9 +65,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
-   "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2026-12-12T14:57:02Z"
+   "status": "working",
+   "doing": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 0 https://paper-api.alpaca.markets/v2/account: <urlopen error timed out>",
+   "lastRun": "2026-12-12T21:10:44Z"
   },
   {
    "id": "coins",
@@ -87,6 +87,91 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-12T21:27:24Z",
+   "agent": "News Scout",
+   "msg": "Read 216 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-12T21:10:44Z",
+   "agent": "Trader",
+   "msg": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 0 https://paper-api.alpaca.markets/v2/account: <urlopen error timed out>"
+  },
+  {
+   "t": "2026-12-12T20:54:05Z",
+   "agent": "Trader",
+   "msg": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 0 https://paper-api.alpaca.markets/v2/account: <urlopen error timed out>"
+  },
+  {
+   "t": "2026-12-12T20:37:26Z",
+   "agent": "Trader",
+   "msg": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 0 https://paper-api.alpaca.markets/v2/account: <urlopen error timed out>"
+  },
+  {
+   "t": "2026-12-12T20:20:47Z",
+   "agent": "Trader",
+   "msg": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 0 https://paper-api.alpaca.markets/v2/account: <urlopen error timed out>"
+  },
+  {
+   "t": "2026-12-12T20:04:07Z",
+   "agent": "Trader",
+   "msg": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 0 https://paper-api.alpaca.markets/v2/account: <urlopen error timed out>"
+  },
+  {
+   "t": "2026-12-12T19:47:28Z",
+   "agent": "Trader",
+   "msg": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 0 https://paper-api.alpaca.markets/v2/account: <urlopen error timed out>"
+  },
+  {
+   "t": "2026-12-12T19:30:49Z",
+   "agent": "Trader",
+   "msg": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 0 https://paper-api.alpaca.markets/v2/account: <urlopen error timed out>"
+  },
+  {
+   "t": "2026-12-12T19:14:09Z",
+   "agent": "Trader",
+   "msg": "Cycle error (will retry): trading_bot.util.HttpError: HTTP 503 https://paper-api.alpaca.markets/v2/account: {\"message\": \"service temporary unavailable.\"}"
+  },
+  {
+   "t": "2026-12-12T18:58:59Z",
+   "agent": "News Scout",
+   "msg": "Read 28 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-12T18:43:52Z",
+   "agent": "News Scout",
+   "msg": "Read 39 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-12T18:28:45Z",
+   "agent": "News Scout",
+   "msg": "Read 43 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-12T18:13:37Z",
+   "agent": "News Scout",
+   "msg": "Read 54 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-12T17:58:30Z",
+   "agent": "News Scout",
+   "msg": "Read 34 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-12T17:43:23Z",
+   "agent": "News Scout",
+   "msg": "Read 31 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-12T17:28:15Z",
+   "agent": "News Scout",
+   "msg": "Read 47 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-12T17:13:08Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-12T17:13:05Z",
    "agent": "News Scout",
@@ -751,96 +836,11 @@
    "t": "2026-12-11T16:34:57Z",
    "agent": "News Scout",
    "msg": "Read 59 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T16:29:45Z",
-   "agent": "News Scout",
-   "msg": "Read 46 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T16:24:28Z",
-   "agent": "News Scout",
-   "msg": "Read 4 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T16:19:24Z",
-   "agent": "News Scout",
-   "msg": "Read 1 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T16:14:19Z",
-   "agent": "News Scout",
-   "msg": "Read 66 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T16:09:09Z",
-   "agent": "News Scout",
-   "msg": "Read 8 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T16:04:04Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:58:57Z",
-   "agent": "News Scout",
-   "msg": "Read 46 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:48:38Z",
-   "agent": "News Scout",
-   "msg": "Read 1 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:43:33Z",
-   "agent": "News Scout",
-   "msg": "Read 55 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:38:08Z",
-   "agent": "News Scout",
-   "msg": "Read 5 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:33:02Z",
-   "agent": "News Scout",
-   "msg": "Read 10 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:27:56Z",
-   "agent": "News Scout",
-   "msg": "Read 51 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:22:37Z",
-   "agent": "News Scout",
-   "msg": "Read 4 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:17:33Z",
-   "agent": "News Scout",
-   "msg": "Read 4 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:12:28Z",
-   "agent": "News Scout",
-   "msg": "Read 63 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:07:14Z",
-   "agent": "News Scout",
-   "msg": "Read 3 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-11T15:02:10Z",
-   "agent": "News Scout",
-   "msg": "Read 3 new headlines/posts, 1 market-moving stories"
   }
  ],
  "brief": {
   "date": "Sat Dec 12",
-  "createdAt": "2026-12-12T17:13:06Z",
+  "createdAt": "2026-12-12T21:28:21Z",
   "headline": "Paper account +$0 today (+0.00%), -8.88% total vs SPY -6.23% · 2 open",
   "summary": "0 trade(s) closed today, 22/68 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
@@ -865,7 +865,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-12T17:13:04Z",
+   "at": "2026-12-12T21:27:19Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -873,13 +873,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-12T17:13:04Z",
-    "tickers": 34,
+    "at": "2026-12-12T21:27:19Z",
+    "tickers": 40,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-12T17:13:04Z",
+    "at": "2026-12-12T21:27:20Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -3316,66 +3316,6 @@
    "XOM": {
     "bars": [
      [
-      "2026-12-09T17:15:00Z",
-      163.7
-     ],
-     [
-      "2026-12-09T17:30:00Z",
-      163.445
-     ],
-     [
-      "2026-12-09T17:45:00Z",
-      163.26
-     ],
-     [
-      "2026-12-09T18:00:00Z",
-      163.23
-     ],
-     [
-      "2026-12-09T18:15:00Z",
-      162.82
-     ],
-     [
-      "2026-12-09T18:30:00Z",
-      162.81
-     ],
-     [
-      "2026-12-09T18:45:00Z",
-      162.99
-     ],
-     [
-      "2026-12-09T19:00:00Z",
-      162.66
-     ],
-     [
-      "2026-12-09T19:15:00Z",
-      162.305
-     ],
-     [
-      "2026-12-09T19:30:00Z",
-      162.305
-     ],
-     [
-      "2026-12-09T19:45:00Z",
-      162.265
-     ],
-     [
-      "2026-12-09T20:00:00Z",
-      162.31
-     ],
-     [
-      "2026-12-09T20:15:00Z",
-      161.82
-     ],
-     [
-      "2026-12-09T20:30:00Z",
-      162.54
-     ],
-     [
-      "2026-12-09T20:45:00Z",
-      163.3
-     ],
-     [
       "2026-12-10T14:30:00Z",
       162.98
      ],
@@ -3592,66 +3532,6 @@
    },
    "OXY": {
     "bars": [
-     [
-      "2026-12-09T17:15:00Z",
-      54.49
-     ],
-     [
-      "2026-12-09T17:30:00Z",
-      54.39
-     ],
-     [
-      "2026-12-09T17:45:00Z",
-      54.565
-     ],
-     [
-      "2026-12-09T18:00:00Z",
-      54.55
-     ],
-     [
-      "2026-12-09T18:15:00Z",
-      54.455
-     ],
-     [
-      "2026-12-09T18:30:00Z",
-      54.52
-     ],
-     [
-      "2026-12-09T18:45:00Z",
-      54.52
-     ],
-     [
-      "2026-12-09T19:00:00Z",
-      54.41
-     ],
-     [
-      "2026-12-09T19:15:00Z",
-      54.265
-     ],
-     [
-      "2026-12-09T19:30:00Z",
-      54.26
-     ],
-     [
-      "2026-12-09T19:45:00Z",
-      54.26
-     ],
-     [
-      "2026-12-09T20:00:00Z",
-      54.22
-     ],
-     [
-      "2026-12-09T20:15:00Z",
-      54.005
-     ],
-     [
-      "2026-12-09T20:30:00Z",
-      54.19
-     ],
-     [
-      "2026-12-09T20:45:00Z",
-      54.4
-     ],
      [
       "2026-12-10T14:30:00Z",
       54.24
@@ -4231,7 +4111,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-12T16:58:39Z",
+  "updatedAt": "2026-12-12T20:58:40Z",
   "startedAt": "2026-12-02T22:11:44Z",
   "endsAt": "2026-12-13T13:30:00Z",
   "done": false,
@@ -9664,6 +9544,20 @@
  ],
  "decisions": [
   {
+   "t": "2026-12-12T17:58:30Z",
+   "symbol": "OXY",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "An oil tanker carrying Indian crew was attacked in the Strait of Hormuz, heightening oil supply disruption concerns."
+  },
+  {
+   "t": "2026-12-12T17:58:30Z",
+   "symbol": "XOM",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "An oil tanker carrying Indian crew was attacked in the Strait of Hormuz, heightening oil supply disruption concerns."
+  },
+  {
    "t": "2026-12-12T17:13:05Z",
    "symbol": "AVGO",
    "outcome": "skipped",
@@ -10068,43 +9962,9 @@
    "outcome": "skipped",
    "why": "market in a downtrend (SPY under its 200-day average): no new buys",
    "event": "AMD expects 80% revenue growth in 2027 despite supply constraints."
-  },
-  {
-   "t": "2026-12-09T20:16:55Z",
-   "symbol": "TSLA",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "The German Transport Minister signaled potential EU approval for Tesla's Full Self-Driving system."
-  },
-  {
-   "t": "2026-12-09T19:13:11Z",
-   "symbol": "SHOP",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "Shopify designated Zamp as a preferred partner for managed sales tax solutions."
   }
  ],
  "equity": [
-  {
-   "t": "2026-12-04T02:23:00Z",
-   "equity": 94407.31,
-   "spy": 739.22
-  },
-  {
-   "t": "2026-12-04T02:53:21Z",
-   "equity": 94177.43,
-   "spy": 739.22
-  },
-  {
-   "t": "2026-12-04T03:23:47Z",
-   "equity": 94192.95,
-   "spy": 739.22
-  },
-  {
-   "t": "2026-12-04T03:54:04Z",
-   "equity": 94232.06,
-   "spy": 739.22
-  },
   {
    "t": "2026-12-04T04:24:35Z",
    "equity": 93995.53,
@@ -12084,6 +11944,26 @@
    "t": "2026-12-12T17:13:05Z",
    "equity": 91121.28,
    "spy": 705.85
+  },
+  {
+   "t": "2026-12-12T17:43:23Z",
+   "equity": 91121.28,
+   "spy": 705.85
+  },
+  {
+   "t": "2026-12-12T18:13:37Z",
+   "equity": 91121.28,
+   "spy": 705.85
+  },
+  {
+   "t": "2026-12-12T18:43:52Z",
+   "equity": 91121.28,
+   "spy": 705.85
+  },
+  {
+   "t": "2026-12-12T21:27:24Z",
+   "equity": 91121.28,
+   "spy": 705.85
   }
  ],
  "watch": [
@@ -12099,7 +11979,7 @@
    "entry": 0.762577,
    "high": 0.779085,
    "low": 0.716408,
-   "last": 0.739217
+   "last": 0.738127
   }
  ],
  "watchSummary": {
@@ -12110,41 +11990,75 @@
  },
  "events": [
   {
-   "summary": "Broadcom reported a massive surge in AI semiconductor revenue for fiscal Q4 2026, boosting related tech equities.",
-   "category": "earnings_beat",
-   "firstSeen": "2026-12-12T17:00:00Z",
+   "summary": "Yemeni Houthis claimed attacks on Saudi oil infrastructure and regional ports, raising renewed oil supply disruption fears in the Strait of Hormuz.",
+   "category": "oil_supply",
+   "firstSeen": "2026-12-12T17:42:02Z",
    "publishers": [
-    "Crypto Briefing",
-    "Seeking Alpha"
+    "Deccan Herald",
+    "Middle East Eye",
+    "Pakistan Today",
+    "Roya News",
+    "The Libya Observer",
+    "X",
+    "شبكة تواصل الإخبارية"
    ],
    "assets": {
-    "AVGO": {
+    "XOM": {
      "direction": "up",
-     "confidence": 0.9,
-     "why": "Broadcom reported robust fiscal Q4 AI revenue surging 245% beating expectations"
+     "confidence": 0.75,
+     "why": "Strait of Hormuz tanker attack raises oil supply disruption fears, lifting oil and gas stocks."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Strait of Hormuz tanker attack raises oil supply disruption fears, lifting oil and gas stocks."
     }
    },
    "sources": [
     {
-     "id": "6594770851aa24ca",
-     "publisher": "Crypto Briefing",
+     "id": "de7a8b70b2b4446d",
+     "publisher": "Deccan Herald",
      "kind": "news",
-     "title": "Broadcom’s AI semiconductor revenue surges 245% in fiscal Q4 2026",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5STzBqRkNXaGU2LVBKR2puZTNWN0tJU25LQ2p1cDNGaFpvTVdDLV9EVzdWTzlpLTdKdF9GMlVfSDJhbUZtbUl0MDNMRllwbDNZZVZ0X1BOc05zV3BrSlloMXBpN19pOWo5cnlCWG5tdHRGdlhmOXpzRy1tOEw?oc=5",
-     "time": "2026-12-12T17:06:02Z"
+     "title": "Oil tanker with 19 Indian crew attacked in Strait of Hormuz: Sarbananda Sonowal",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNblI3bHNsbTFXZDBtcnJiMmlkM2FOSHJXX0lVT2RrUlQ0V3FxbUhtN0NMNnFLdFg0Y1Y5d2RCR3NLdlJrQk5EMEZNbXFNMzhlZjNCX2tzbllPZ0Q5M2IwRlpJY2loQndPRC13dDg2MERoYm5hX1UwZDJiVy04eHp0Tzd2RXJyRWRNOUxTYmhNSUhiVmZQa0tIaldaeEo0SmVUa012Z0w1U050TU1PckRsR20xLVpPNkJwamxlekF3?oc=5",
+     "time": "2026-12-12T17:42:02Z"
     },
     {
-     "id": "9524bf616c41d95e",
-     "publisher": "Seeking Alpha",
+     "id": "5a963da737fd04ad",
+     "publisher": "شبكة تواصل الإخبارية",
      "kind": "news",
-     "title": "Broadcom: Brace For A Bigger 2027 (NASDAQ:AVGO)",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZGp0YlJscUNmYjhVRzJtN1ZxTlhRcjNFMGVKZG5uTUp1bThqWk9oLUJEckJRNEQwWWVheU94dnlEQXV0U2drWXMzMkF6YXR6OGM1b0xxM056RkZtQU5aaWtkRmxnRXlObnRWZE1rWmJIRmVZbzJEM3p0MnJCNXp5Y3dBc09TVk9NWnBqVl9odW1hZ0RFNTJ5MmJmeldzUHp3MUMw?oc=5",
-     "time": "2026-12-12T17:00:00Z"
+     "title": "Tehran Residents Feel the Chill of Wartime Energy Crunch",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE51cnF2ZlBMbmFQWXJ3RXNDX3BkQUFweTZtMm8teVZzOThmMXFBekcxWFQxRlZxbUI0NHBTMzVjc2dGZHpnNzN0eWxqeDV6TXBFRGM0?oc=5",
+     "time": "2026-12-12T18:27:30Z"
+    },
+    {
+     "id": "7d7c622c97dd5a07",
+     "publisher": "X",
+     "kind": "news",
+     "title": "🇮🇷🇺🇸 The war with Iran may be entering a period in which the political survival of the leaders involved becomes an obstacle to ending it America's offer of up to $300 million in medical aid to Iran in exchange for a 72-hour halt to attacks on shipping reflects Tru",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1kYUdmV0VvSVhIdnUwd1VBLVpkd0tMajFhWFY5TFoxM2x6RHBfbC11RTJCNUxJSm5OaGFnU1FjREIyVDNJbzM2VTdtbDZWQTZ2OFlLWVVuSTdSZl9wQ3pSQUQySDc4eEtiMTdOTQ?oc=5",
+     "time": "2026-12-12T18:14:28Z"
+    },
+    {
+     "id": "92bcfdd7bc99d2ef",
+     "publisher": "Pakistan Today",
+     "kind": "news",
+     "title": "Hormuz tensions rise as tankers come under attack, Iran face",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVUxVb0JENnFUTFJjVWdIeEkwamRTVVRXRlYyaWRWZWZlRTJ2UmRlWk1zeVdBQk1SWmZ2VUZkT3FETWVkT09xR2VHT0dNZ3JDMDJwMFc0cHpOMlE1Tk9va3hyRDMzV2FTaE5xTTJwOVhLU29ZSGx3UWx4LUdkQklid0xERlh5UWctVlFfQ01jQ1NEYzMzQmJJQ21POWdMYUQxeE1BdW9aUGRWYWpoT1luWmNDQ0NmcnJMOW9TU2hVZ2V2blpmYk1faHVn?oc=5",
+     "time": "2026-12-12T18:55:31Z"
+    },
+    {
+     "id": "b43559c692c963ca",
+     "publisher": "The Libya Observer",
+     "kind": "news",
+     "title": "Decline in Libyan oil production contributes to a drop in OPEC supplies",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNS21kNmtWUDdCWkdjV01uS2wwMkFoMnJQc2ZWZW5DbjNZcnI0cThIc0l4RGl1WVZFTjZUNEpURVFoMS1VUXlpSTZNc1FicGdmbmlDdWVoLWlsb0FBOXJIR2FsZ05WeHdNX0MzLVduVUk1bjVGa3RIbnVDX3E5N3BobUlkNXFLbm55Z0F0QkhfREcwMF80WlJrQQ?oc=5",
+     "time": "2026-12-12T18:43:03Z"
     }
    ]
   },
   {
-   "summary": "An oil tanker was targeted by a projectile attack in the Strait of Hormuz, heightening oil supply disruption fears.",
+   "summary": "An oil tanker carrying Indian seafarers was hit by an unknown projectile in the Strait of Hormuz, heightening oil supply disruption concerns.",
    "category": "war_escalation",
    "firstSeen": "2026-12-12T11:37:57Z",
    "publishers": [
@@ -12159,16 +12073,20 @@
     "Hiru News",
     "Inshorts",
     "IntelliNews",
+    "Investing.com",
     "LBCI Lebanon",
     "Mehr News Agency",
     "Middle East Monitor",
+    "Moneycontrol.com",
     "News18",
     "News9live",
     "Ommcom News",
+    "Rediff MoneyWiz",
     "Sharjah24",
     "Social News XYZ",
     "SuaraGarut.ID",
     "The Financial Express",
+    "The Hans India",
     "The Times of India",
     "The Week",
     "TodayPress.tv",
@@ -12181,13 +12099,13 @@
    "assets": {
     "XOM": {
      "direction": "up",
-     "confidence": 0.75,
-     "why": "Oil supply disruption threats in the Middle East drive oil prices higher, benefiting oil producers."
+     "confidence": 0.8,
+     "why": "Escalating shipping attacks in the Middle East heighten oil supply disruption concerns, supporting crude prices and oil stocks."
     },
     "OXY": {
      "direction": "up",
-     "confidence": 0.75,
-     "why": "Strait of Hormuz tanker attack and declining Russian output increase geopolitical risk premiums for crude."
+     "confidence": 0.8,
+     "why": "Escalating shipping attacks in the Middle East heighten oil supply disruption concerns, supporting crude prices and oil stocks."
     },
     "CVX": {
      "direction": "down",
@@ -12239,11 +12157,12 @@
    ]
   },
   {
-   "summary": "Russian President Putin has agreed to a temporary holiday ceasefire in Ukraine following diplomatic talks.",
+   "summary": "President Trump announced and the Kremlin confirmed that Putin agreed to a temporary holiday ceasefire in Ukraine.",
    "category": "deescalation",
    "firstSeen": "2026-12-12T16:04:45Z",
    "publishers": [
-    "GV Wire"
+    "GV Wire",
+    "La Voce di New York"
    ],
    "assets": {},
    "sources": [
@@ -12254,6 +12173,48 @@
      "title": "Russia's Putin Agrees to a Holiday Ceasefire in Ukraine",
      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOdC1rTnFIVEVmUFdCQ0NYd3ZTV3NWS25zM05GalY1TzFRdVk5ZGZ0eF9RRGJkTi1EQk45WjBGWmpCeW9SYmZaSFVEM0lRb2c0dnAtYXdWc0JTU1NUa2owbmJlX3ZCNVMwX25VclVvTE9GRFIyMkF0aUpUeE5wT2w5ay1Ya0dRaHRIS0FTLVBR?oc=5",
      "time": "2026-12-12T16:04:45Z"
+    },
+    {
+     "id": "cff237cbc1321f15",
+     "publisher": "La Voce di New York",
+     "kind": "news",
+     "title": "Trump Says Putin Agreed to Holiday Ceasefire in Ukraine, Kremlin confirms",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUDA5LWNUbGh4Zll0RjQ0YTJnZi1KUzNJeE8xdkltUkxtSzZlTlY2ZWsydkhiSmdXd0FmYV9XT3E4bklQQ3FBRS1XMlBmVmFmWTZGN2VtQ20wWDFNWGFSVTdYWlVjZ0IxM3NuSkoyTHpWazdzWHdnYjBwNElIZk1EVUdBemxfLVFPamhUZ2RmUWVPVTFzX01pbUgxWDNNU09rSnNQRHhRTzJhU2x3WWx5V19VbnZTWDhiemhQNA?oc=5",
+     "time": "2026-12-12T17:25:19Z"
+    }
+   ]
+  },
+  {
+   "summary": "Broadcom reported a massive surge in AI semiconductor revenue for fiscal Q4 2026, boosting related tech equities.",
+   "category": "earnings_beat",
+   "firstSeen": "2026-12-12T17:00:00Z",
+   "publishers": [
+    "Crypto Briefing",
+    "Seeking Alpha"
+   ],
+   "assets": {
+    "AVGO": {
+     "direction": "up",
+     "confidence": 0.9,
+     "why": "Broadcom reported robust fiscal Q4 AI revenue surging 245% beating expectations"
+    }
+   },
+   "sources": [
+    {
+     "id": "6594770851aa24ca",
+     "publisher": "Crypto Briefing",
+     "kind": "news",
+     "title": "Broadcom’s AI semiconductor revenue surges 245% in fiscal Q4 2026",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5STzBqRkNXaGU2LVBKR2puZTNWN0tJU25LQ2p1cDNGaFpvTVdDLV9EVzdWTzlpLTdKdF9GMlVfSDJhbUZtbUl0MDNMRllwbDNZZVZ0X1BOc05zV3BrSlloMXBpN19pOWo5cnlCWG5tdHRGdlhmOXpzRy1tOEw?oc=5",
+     "time": "2026-12-12T17:06:02Z"
+    },
+    {
+     "id": "9524bf616c41d95e",
+     "publisher": "Seeking Alpha",
+     "kind": "news",
+     "title": "Broadcom: Brace For A Bigger 2027 (NASDAQ:AVGO)",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZGp0YlJscUNmYjhVRzJtN1ZxTlhRcjNFMGVKZG5uTUp1bThqWk9oLUJEckJRNEQwWWVheU94dnlEQXV0U2drWXMzMkF6YXR6OGM1b0xxM056RkZtQU5aaWtkRmxnRXlObnRWZE1rWmJIRmVZbzJEM3p0MnJCNXp5Y3dBc09TVk9NWnBqVl9odW1hZ0RFNTJ5MmJmeldzUHp3MUMw?oc=5",
+     "time": "2026-12-12T17:00:00Z"
     }
    ]
   },
@@ -12667,88 +12628,6 @@
      "title": "Occidental Petroleum stock: Oxy expands oil rights in Oman Block 62 - ad-hoc-news.de",
      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQS191TmdSQmVCOVp6UXpuR3ZLcTVQZVFLR2F2bGxHQ2dUN3o2QkdteVE3UkRaMVF0UlZIbDdhLUxKQ29welJnWjZvc2dDY0FkT2VTY0k4Wlc0STZmeVdFS18zRzA0ZjJ1WVhRNzlnSW9HS2E1cXAwQS1WVFh2bWxYSDM1SlBoclRuSW5PX0MteVZPTkdJWHpIV2o0WUJwS3ZOcEh4OWF1M0M3ckdCRUwzd1Bzdjh6bGFWX2ZxZzZJZGRINEpFaF9tdw?oc=5",
      "time": "2026-12-12T10:44:58Z"
-    }
-   ]
-  },
-  {
-   "summary": "Crude oil prices continue to drop below $85 due to geopolitical de-escalation and easing Middle East risk premiums.",
-   "category": "oil_supply",
-   "firstSeen": "2026-12-12T09:03:37Z",
-   "publishers": [
-    "24 News HD",
-    "Arise News",
-    "AzerNews",
-    "Dainik Jagran MP CG",
-    "Dunya News",
-    "MTV Lebanon",
-    "NDTV Profit",
-    "PressTV",
-    "Wisevoter",
-    "streamlinefeed.co.ke",
-    "سانا"
-   ],
-   "assets": {
-    "OXY": {
-     "direction": "down",
-     "confidence": 0.8,
-     "why": "Geopolitical de-escalation and supply surplus fears are driving oil prices lower."
-    },
-    "XOM": {
-     "direction": "down",
-     "confidence": 0.8,
-     "why": "Geopolitical de-escalation and supply surplus fears are driving oil prices lower."
-    },
-    "COP": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Lower oil prices reduce revenue expectations for upstream oil producers."
-    },
-    "CVX": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Broad crude price declines negatively impact integrated oil companies."
-    }
-   },
-   "sources": [
-    {
-     "id": "0466cbafb1b9b2c9",
-     "publisher": "PressTV",
-     "kind": "news",
-     "title": "Iran restores half of gas production facilities damaged during US-Israeli aggression",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOeGZkbzliMGZsWWFIYV9OaEMtVjhKdjJxR2lZZEJSNGdfWWFDcEVPYm1LM2U2VDk2TmdUY2RfX1EtTjBCYnJGdGFwc1pGV2tKcnNlMEVodENZa2R5Ql9kUlpfTDlHdHZzMXFrTlFLeWh2RXFaRUZKeXBiR19mWG9GLUVzdDRWVk9FbmhTNnNSdEVfcGxRUDFEdG5NR0VlSVBQN1hTRHpiTHhNQ3hqMHlOd2pTTWxJRmViTXVCS2xhLXZtWTFLQzBJ?oc=5",
-     "time": "2026-12-12T09:18:36Z"
-    },
-    {
-     "id": "e071afd31c4d9be1",
-     "publisher": "Arise News",
-     "kind": "news",
-     "title": "Oil Prices Plunge More Than 5% As Supply Glut Fears And Geopolitical Developments Weigh On Markets",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQkpSc25mbFNaSHZ1eWZhb1FzdlR5dXI4cVB1Zm5FWFltUEREaFJON19IRV80MGtrTnJrUHM2X29vZmZQYUJjN2I1aGsxemJoYTlIRU5QN1pnd0N2UVBQSEZMTnZ5amZfaHZXSzJpblNWVURBODdtQkwzcW1WUnVDRXpkaVhIem0zd3hrN0loSUoyUURaRzQ3N1ItOGNjcXZ4SW5ObUdhdmZxalR2bklFX3BrNzZ3dF9FeGtF?oc=5",
-     "time": "2026-12-12T09:13:50Z"
-    },
-    {
-     "id": "9733e8c0d076c9dc",
-     "publisher": "MTV Lebanon",
-     "kind": "news",
-     "title": "Iranian army: Fire breaks out aboard an oil tanker after it strikes a mine in the restricted area east of the Strait of Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1CUUQ0ZkQ1VXZxd1BIVjM1WUJIV3ZmUXV5bjlpWXI5UmM1bmtlUWdOb3djZ2lJTTR1blpZYkJZd2ZwZFcyNEtpdGYwRVNhbk0?oc=5",
-     "time": "2026-12-12T09:07:30Z"
-    },
-    {
-     "id": "cdf844ae95e9b717",
-     "publisher": "streamlinefeed.co.ke",
-     "kind": "news",
-     "title": "Oil Slides Toward Four-Month Low Days Ahead of EPRA Fuel Review",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObS1aOHJ5T0pmWTZXRHZQdVhBNUR2SERNS1hONWM0dGtzaWtrR2l6dUlVX3RQRzQ2QWxycGVIbm1rczZKZy1hc2xBWGx2b2JmTlY4WFpJT2NwdWVkWkNJRWhoVmp5SnlWTDRDdUZYZmFrUnFETDl4RFNKa19nYl9lMElMM3BjSmtzTWFRcGtmdHhHRzhjbnBKd2E5ZGxpdw?oc=5",
-     "time": "2026-12-12T09:03:37Z"
-    },
-    {
-     "id": "47f5dca41dbe4d14",
-     "publisher": "AzerNews",
-     "kind": "news",
-     "title": "Azeri Light oil price falls by more than 5%",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9iWkVyR2pPQ2RTcU10dDQyZnNQa0JtMTVXNjFNSGR5OWFDdEo5cnhLU2NoUk5YTGVVYmVrZnVSLTU5T2RyMzZEMnY3aFdsNVVBSEZ4dzM5eFFyeWs?oc=5",
-     "time": "2026-12-12T09:35:00Z"
     }
    ]
   }
