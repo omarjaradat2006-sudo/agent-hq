@@ -12,7 +12,7 @@ Goal: work out WHY some of Omar's videos beat his average and others flopped, th
 
 ## Method
 1. Only judge videos older than 48 hours. Use the last ~20 (TikTok) or last ~30 per channel (YouTube; Shorts and longs separately).
-2. Baseline = median views of that set. For YouTube Shorts also use avgViewPct (retention is the main Shorts signal; >80% is strong, <50% weak). For longs use avgViewSec and subsGained.
+2. Baseline = median views of that set. Also work out shares per 1,000 views for each video (TikTok and YouTube): shares are the strongest reach signal we have. Flag any TikTok with fewer than 2 shares as a hook/topic to check. For YouTube Shorts also use avgViewPct (retention is the main Shorts signal; >80% is strong, <50% weak). For longs use avgViewSec and subsGained.
 3. Winners = top 3 by views ÷ median (YouTube: per channel). Losers = bottom 3.
 4. Match each to the plan: TikTok → a filmed idea whose title/caption/hook matches; YouTube → the lineup slot or idea with the same title, giving its format name. If matched, judge the real hook line / format.
 5. For each winner/loser write `why`: hook family, topic pillar, length, opening line, format, title style, posting time. One or two sentences, honest, no invented causes. If the sample is too small to tell, say so.

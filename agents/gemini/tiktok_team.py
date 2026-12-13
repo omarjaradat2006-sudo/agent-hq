@@ -47,6 +47,7 @@ KPIs: {kpis}
 Videos (newest/top, with views etc.): {top}
 Scripts he filmed from this site: {json.dumps(done)[:3000]}
 Previous review headline: {(state.get('review') or {}).get('headline','')}
+Also judge shares per 1,000 views (shares are the strongest reach signal in the data we have; flag posts under 2 shares), and compare posts whose caption begs ('Follow for more', 'Comment X for the guide') with posts that don't, using the real medians.
 
 Return JSON: {{"date":"{TODAY}","createdAt":"{ISO}","headline":"<12 words","summary":"2-3 plain sentences to 'you' with real numbers",
 "winners":[{{"title":"","url":"","views":0,"why":""}}] (top 3-5 real ones from the data),

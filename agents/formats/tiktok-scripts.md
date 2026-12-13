@@ -10,7 +10,10 @@ Regular guy giving advice, not a guru. A student who works, still building, not 
 - Never fabricate. No invented stats, studies, stories, quotes or names. Real, named sources only; if a line needs Omar's own story or number, write `[fill in: your real story]`.
 - Faith content: never invent or paraphrase-as-quote an ayah or hadith; real reference only, plus `[verify source]`. No rulings.
 - The hook may never promise more than the payoff delivers.
-- One CTA max, preferably a comment-provoking question or a loop back to the hook.
+- No begging CTAs anywhere (script, on-screen text, caption): never "Follow for more", "follow for part 2", "like if...", or gated asks like "Comment 'skill' for the guide". Give the full value in the video. Close on a loop back to the hook, a hard last line, or at most one specific comment question. (Same rule as his content-scripts skill. His gated "Comment down 'skill'" post got 267 views vs a ~690 median.)
+- Write the payoff/last line first, then build the hook toward it, so the ending pays off exactly what the hook promised.
+- Link lines with "but" / "so" / "which means", not "and then" / "also" / "next": each line should create or answer a tension.
+- Never name controversial influencers (e.g. Andrew Tate) or touch adult topics: it risks reduced reach and doesn't fit the page.
 - Put a re-hook line ("but here's the part nobody mentions...") around the middle, where attention dips.
 
 ## Structure (store in the idea as JSON)
