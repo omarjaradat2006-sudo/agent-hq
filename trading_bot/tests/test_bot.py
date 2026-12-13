@@ -1030,6 +1030,19 @@ def test_falling_market_blocks_new_news_buys(monkeypatch, tmpdirs):
     assert any("downtrend" in (d.get("why") or "") for d in b.ledger["decisions"])
 
 
+def test_news_buys_need_stock_and_spy_over_50_day(monkeypatch, tmpdirs):
+    from trading_bot import study as S
+    monkeypatch.setenv("PER_TRADE_PCT", "5")
+    for st, why in (({"stocks": True, "coins": True, "spy50": True}, {"XOM": False}), ({"stocks": True, "coins": True, "spy50": False}, {})):
+        fake = FakeAlpaca()
+        B = wire(monkeypatch, fake, [{"symbol": "XOM", "direction": "up", "confidence": 0.9, "why": "big contract"}])
+        util.write_json(S.STUDY_FILE, {"date": "x", "regime": st, "above50": why})
+        b = B.Bot(); b.s["studyDate"] = util.now_et().date().isoformat()
+        b.cycle()
+        assert not [p for p in fake.placed if p[0] in ("bracket", "market")]
+        assert any("50-day" in (d.get("why") or "") for d in b.ledger["decisions"])
+
+
 def test_cash_mode_needs_3_days_each_way():
     from trading_bot import study as S
     base = [100.0] * 250

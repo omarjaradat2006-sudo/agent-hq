@@ -138,7 +138,11 @@ def build(a, universe):
           "regime": {"stocks": regime_on(spy, 200) if spy else None, "coins": regime_on(btc, 50) if btc else None,
                      "spy": spy[-1] if spy else None, "spy200": round(sma(spy, 200), 2) if sma(spy, 200) else None,
                      "btc": btc[-1] if btc else None, "btc50": round(sma(btc, 50), 2) if sma(btc, 50) else None,
-                     "cashMode": cm, "spyBelowDays": below, "spyAboveDays": above},
+                     "cashMode": cm, "spyBelowDays": below, "spyAboveDays": above,
+                     "spy50": regime_on(spy, 50) if spy else None},
+          # Dec 13 2026 Research Lab post-mortem: 55 of 68 news trades were in names under their 50-day average and lost
+          # -$7.1k, and all 68 came while SPY was under its 50-day. News buys now need both over their 50-day.
+          "above50": {c["symbol"]: c["price"] > c["ma50"] for c in cards},
           "picks": {"stocks": ps, "coins": pc}, "ranked": cards[:40], "counted": len(cards),
           "uptrends": sum(1 for c in cards if c["uptrend"]),
           "rules": "Trend: price over 50-day avg over 200-day avg (coins: over 50-day). Momentum: avg 3/6/12-month "

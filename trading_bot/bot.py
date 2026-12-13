@@ -568,6 +568,12 @@ class Bot:
                     self.decide(key, sym, "skipped", "market in a downtrend (" + ("BTC under its 50-day average" if "/" in sym
                                 else "SPY under its 200-day average") + "): no new buys", e)
                     continue
+                if "/" not in sym and regime.get("spy50") is False:
+                    self.decide(key, sym, "skipped", "market in a short-term downtrend (SPY under its 50-day average): no new news buys", e)
+                    continue
+                if (study.load().get("above50") or {}).get(sym) is False:
+                    self.decide(key, sym, "skipped", "in a downtrend (under its 50-day average): no news buys", e)
+                    continue
                 av = (C.coach().get("avoid") or {}).get(sym)
                 if av and parse_time(av) > now_utc():
                     self.decide(key, sym, "skipped", f"Coach: lost its last 3 trades, avoiding until {av[:10]}", e)

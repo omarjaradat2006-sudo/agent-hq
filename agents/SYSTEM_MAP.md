@@ -49,6 +49,7 @@ Last updated: 2026-12-13 (by Claude, from the real setup and the first Sunday re
 
 ## TIKTOK (Omar's main page, filmed by him)
 - Sit-down talking videos, self-improvement for young guys + living life the Islamic way (most NOT about Islam).
+- **No job / resume / career / LinkedAI topics (Omar, Dec 13 2026).** The 77K-view resume video (Nov 6 2026) was PAID PROMOTION, not organic: never treat it as an outlier or as proof career topics work. Keep the 3 fixed hashtags (#fyppppppppppppppppppppppp #viral #fyp) + 2 niche ones; that is Omar's choice, don't re-pitch removing them.
 - Pipeline on his laptop, one double-click "TikTok GO": OneDrive inbox -> **SmartEditor** (faster-whisper transcription, AI edit plan, silence/retake cuts that KEEP his stutters and natural pauses but trim the stop-recording bit, zooms at pauses, opening shake, flashes, word-by-word highlighted captions) -> AI caption + 5 hashtags -> uploads to TikTok DRAFTS via the official API (he adds sound and posts himself; never auto-post) -> caption to his phone via ntfy -> backup to OneDrive.
 - Full details: `agents/context/tiktok-editing.md`. Captions, fonts, zooms, silence cuts, highlighted subtitles, auto captions, phone delivery are DONE: never pitch them.
 
@@ -75,7 +76,7 @@ Real upgrade areas: getting installs and paid conversions (store listing, review
 NBA same-game parlays daily (+100 / +500 / +1000 targets), UFC parlays + underdog picks Fridays 8 PM, DWCS Tuesdays, results graded every morning, record tab. FanDuel and DraftKings only, Bet365 excluded. Research only: never places bets, never logs into sportsbooks, no budget/deposit advice.
 
 ## TRADING DESK
-News-driven paper trading bot (`agenthq-trading` service): news scout -> Gemini triage -> confirmation -> deep analysis (max 5 a day) -> risk officer -> Alpaca PAPER orders; halal screen; meme coins watch-only. Never live money without Omar's explicit authorization.
+News-driven paper trading bot (`agenthq-trading` service): news scout -> Gemini triage -> confirmation -> deep analysis (max 5 a day) -> risk officer -> Alpaca PAPER orders; halal screen; meme coins watch-only. Since Dec 13 2026 news buys also need the stock (or coin) over its 50-day average and, for stocks, SPY over its 50-day (Research Lab post-mortem). Already built: -8% stop / +20% target, 20-day max hold, SPY 200-day cash mode, O'Neil trend sleeve. Never live money without Omar's explicit authorization.
 
 ## HARD RULES FOR EVERY IDEA
 - Free or near-free. No paid service or API without showing Omar the cost and getting his yes.

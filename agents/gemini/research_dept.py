@@ -50,7 +50,8 @@ DESKS = {
         brief=("Omar's TikTok: sit-down talking videos on self-improvement and discipline for young guys and living life the "
                "Islamic way (most NOT about Islam). Study the TOP creators in this niche: how they went viral, their own advice "
                "on growing, hook / structure / retention psychology, research papers on attention and virality, and why Omar's "
-               "own videos underperform (from his TikTok metrics)."),
+               "own videos underperform (from his TikTok metrics). The 77K-view resume video (Nov 6 2026) was paid promotion: ignore it. "
+               "No job / resume / career topics (Omar's rule)."),
         seeds=dict(yt_search=["how I went viral on TikTok talking head self improvement", "discipline motivation creator explains how he grew",
                               "muslim self improvement content creator advice", "short form video hook retention breakdown",
                               "TikTok algorithm retention explained creator"],

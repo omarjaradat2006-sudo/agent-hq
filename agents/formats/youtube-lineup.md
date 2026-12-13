@@ -59,6 +59,7 @@ Bounce Theory is rendered automatically on the server at 7 AM from your lineup. 
 - **L1** (marble run): `{"template": "<a Long marble_run_* template>"}` plus `"titleOptions": [3 titles]` on the item. The server fits the course to about 10 minutes.
 - **L2** ("Clips for Edits", no text): `{"clips": ["<template>", "<template>", "<template>"]}`: three Short templates from his top formats; the server renders 10 clips of each with new colours (about 5-6 min). Add `"minutes": N` (max 60) to loop it longer. A title must never promise more than the video is: no "10 Hours" titles; the server skips a long whose title claims over 60 min.
 - A format that is NOT in the menu needs a build: don't put it in the lineup. Write it as a Producer idea (title starting "Needs build:", with the full spec) so Omar can build it in Claude Code; once built it appears in the menu by itself. Test slots must also use menu templates (a new combination of knobs counts as a test).
+- Never use `brick_cage`: no seed lands inside a Short's length, so its slot gets dropped (Omar, Dec 13 2026: leave it out rather than fix it).
 - Bad or missing settings never stop the batch: the server falls back to the closest template in the slot's family and reports it in data/youtube/bounce_report.json. Read yesterday's report and fix whatever fell back.
 
 ## Long videos (L1, L2)
