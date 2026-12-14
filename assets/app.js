@@ -44,7 +44,8 @@
     const hasR = CFG.teams.some(t => t.id === "research-dept");
     const rdin = hasR ? await getJSON("data/research-dept/inbox.json") : null;
     const lab = hasR ? await getJSON("data/trading/lab/lab.json") : null;
-    const sig = JSON.stringify([res, bt && bt.ranAt, wk && wk.updatedAt, USAGE && USAGE.at, camp && camp.updatedAt, dec, inspo, rdin, lab && lab.updatedAt]); if (sig === raw) return false; raw = sig;
+    const adst = hasR ? await getJSON("data/research-dept/ad-study/status.json") : null;
+    const sig = JSON.stringify([res, bt && bt.ranAt, wk && wk.updatedAt, USAGE && USAGE.at, camp && camp.updatedAt, dec, inspo, rdin, lab && lab.updatedAt, adst]); if (sig === raw) return false; raw = sig;
     const teams = {};
     res.forEach(([id, st, mt]) => {
       const cfg = CFG.teams.find(t => t.id === id); const s = st || {}; const hired = !!s.hired;
@@ -59,7 +60,7 @@
       teams[id] = { cfg, hired, state: s, metrics: mt, agents, log };
     });
     if (teams.trading) { teams.trading.backtest = bt; teams.trading.week = wk; }
-    if (teams["research-dept"]) { teams["research-dept"].inbox = rdin || { desks: {} }; teams["research-dept"].lab = lab; }
+    if (teams["research-dept"]) { teams["research-dept"].inbox = rdin || { desks: {} }; teams["research-dept"].lab = lab; teams["research-dept"].adStudy = adst; }
     if (teams.youtube) { teams.youtube.camp = camp; teams.youtube.dec = dec || {}; teams.youtube.inspo = inspo || { items: [] }; }
     M = { teams };
     return true;
@@ -493,9 +494,10 @@
     "run_rd.sh publish": "Research Dept: progress to the site", "run_rd.sh publish trading": "Research Dept: Trading lab's Sunday report (lab ends 8:30)",
     "run_rd.sh report tiktok": "Research Dept: TikTok desk Sunday report", "run_rd.sh report bounce": "Research Dept: Bounce Theory desk Sunday report",
     "run_rd.sh report ambient": "Research Dept: Ambient Escape desk Sunday report", "run_rd.sh report linkedai": "Research Dept: LinkedAI desk Sunday report",
-    "run_rd.sh report missing": "Research Dept: retry any Sunday report that failed" };
+    "run_rd.sh report missing": "Research Dept: retry any Sunday report that failed",
+    "run_ad_study.sh daily": "Meta Ad Study (Growth Architect): daily ads pull", "run_ad_study.sh formulas": "Meta Ad Study: weekly winning formulas" };
   // Weekly delivery runs: 2-3 ideas with evidence, built from the week's research notes (drawn with a bold outline)
-  const DELIVERY = new Set(["run_rd.sh report", "run_rd.sh publish trading", "run_team.sh lab", "run_team.sh opps", "run_team.sh linkedai", "run_team.sh repos", "run_team.sh tiktok-ideas", "run_team.sh youtube-ideas"]);
+  const DELIVERY = new Set(["run_ad_study.sh formulas", "run_rd.sh report", "run_rd.sh publish trading", "run_team.sh lab", "run_team.sh opps", "run_team.sh linkedai", "run_team.sh repos", "run_team.sh tiktok-ideas", "run_team.sh youtube-ideas"]);
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   function cronField(f, lo, hi) { if (f === "*") return null; const out = new Set();
     f.split(",").forEach(part => { const [r, st] = part.split("/"); const step = +(st || 1); let a = lo, b = hi;
@@ -526,7 +528,7 @@
     return (day === 0 ? "Today" : day === 1 ? "Tomorrow" : DOW[d.getDay()] + " " + d.toLocaleDateString([], { month: "short", day: "numeric" })) + " · " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
   function jobTeam(j) { const c = j.cmd || ""; const m = c.match(/run_team\.sh ([\w-]+)/);
     if (m) return { chief: "hq", promo: "linkedai", "tiktok-ideas": "tiktok", "youtube-ideas": "youtube" }[m[1]] || m[1];
-    if (/run_rd\.sh/.test(c)) return "research-dept";
+    if (/run_rd\.sh|run_ad_study\.sh/.test(c)) return "research-dept";
     const rs = c.match(/run_research\.sh (\w+)/); if (rs) return rs[1]; if (/promo/.test(c)) return "linkedai"; if (/fight/.test(c)) return "fight"; if (/run_refs/.test(c)) return "tiktok"; if (/cheap_growth/.test(c)) return "linkedai"; if (/trading/.test(c)) return "trading"; return "youtube"; }
   async function loadCron() { if (!CRON) { try { const r = await fetch(ROOT + "scripts/server/crontab.txt?t=" + Date.now(), { cache: "no-store" }); CRON = r.ok ? parseCron(await r.text()) : []; } catch { CRON = []; } } return CRON; }
   let calWeek = 0;
@@ -1593,8 +1595,24 @@ Server breakdown (Gemini watched it with sound):
     c.append(el("div", "why", "Reports land Sunday by 9 AM. Copy this, paste it into Claude, and Claude reads every desk's report and upgrades your system."));
     const b = el("button", "btn primary", "Copy Sunday prompt for Claude"); b.onclick = copyText(RD_PROMPT, c, "Copied. Paste it into Claude."); c.append(b); body.append(c);
   }
+  function rdAdStudyCard(t, body) {
+    const a = t.adStudy; const c = el("div", "card"); const top = el("div", "row between");
+    top.append(el("strong", null, "Meta Ad Study (Growth Architect)")); top.append(pill(!a ? "idle" : a.finished ? "ok" : "working")); c.append(top);
+    c.append(el("div", "small muted", "Daily 4:23 AM: real Meta ads by category (EU/UK reach only), scored by how long they run. Winning formulas every Sunday 5:23 AM."));
+    if (!a) { c.append(el("div", "small", "First run tomorrow at 4:23 AM.")); body.append(c); return; }
+    const k = el("div", "kpis"); k.append(tk(String(a.pulled || 0), "Ads pulled " + (a.day || ""), (a.newAds || 0) + " new"));
+    k.append(tk(String(a.winners || 0), "Winners stored", (a.newWinners || 0) + " new today")); k.append(tk(`${a.geminiUsed || 0}/${a.geminiCap || 20}`, "Gemini calls today"));
+    k.append(tk(String(a.tokenDaysLeft), "Token days left", "expires Feb 11 2027")); c.append(k);
+    if (a.tokenWarning) c.append(el("div", "small", "Warning: the Meta token expires soon. Make a new one and replace META_ADLIB_TOKEN on the server."));
+    (a.errors || []).slice(-2).forEach(e => c.append(el("div", "small muted", "Error: " + e)));
+    const row = el("div", "row"); const st = el("a", "btn", "Status"); st.href = ROOT + "data/research-dept/ad-study/status.md"; st.target = "_blank"; st.rel = "noopener"; row.append(st);
+    if (a.formulasAt) { const f = el("a", "btn primary", "Formulas " + a.formulasAt); f.href = ROOT + "data/research-dept/ad-study/formulas.md"; f.target = "_blank"; f.rel = "noopener"; row.append(f); }
+    else row.append(el("span", "small muted", "First formulas: Sunday 5:23 AM"));
+    c.append(row); body.append(c);
+  }
   function vRDOverview(t, body) {
     rdPromptCard(body);
+    rdAdStudyCard(t, body);
     const ds = t.state.desks || {};
     RD_DESKS.forEach(id => { const d = ds[id] || {}; const c = el("div", "card"); const top = el("div", "row between");
       top.append(el("strong", null, RD_NAME[id] + " desk")); const a = t.agents.find(x => x.id === id); top.append(pill(a ? a.status : "idle")); c.append(top);
