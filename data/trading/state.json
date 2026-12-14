@@ -1,24 +1,24 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $8,918.52 since start · 70 trades · holding: XOM, OXY",
+  "line": "Down $8,926.98 since start · 70 trades · holding: XOM, OXY",
   "rulesMode": "ultra",
-  "top": "Down $8,918.52 since start (-8.92%) · just holding SPY would be -7.42%",
+  "top": "Down $8,926.98 since start (-8.93%) · just holding SPY would be -7.42%",
   "up": false,
   "holding": [
-   "XOM: 16 shares worth $2,425.44, down $176.00 (sells at $195.08 or stops at $149.56)",
-   "OXY: 30 shares worth $1,478.70, down $151.20 (sells at $65.19 or stops at $49.98)"
+   "XOM: 16 shares worth $2,421.60, down $179.84 (sells at $195.08 or stops at $149.56)",
+   "OXY: 30 shares worth $1,474.08, down $155.82 (sells at $65.19 or stops at $49.98)"
   ],
   "today": [
-   "Scanned the news 114 times today: read 5270 headlines, found 199 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
-   "Passed on ABBV, AVAV, AVGO, COP, CVX: market in a downtrend (SPY under its 200-day average): no new buys.",
+   "Scanned the news 115 times today: read 5374 headlines, found 201 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Passed on ABBV, AMD, AVAV, AVGO, COP: market in a downtrend (SPY under its 200-day average): no new buys.",
    "Passed on BTC/USD, ETH/USD: market in a downtrend (BTC under its 50-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-14T21:19:12Z"
+  "lastScan": "2026-12-14T21:34:28Z"
  },
  "hired": true,
- "updatedAt": "2026-12-14T21:19:25Z",
+ "updatedAt": "2026-12-14T21:34:41Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -26,8 +26,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 90 new headlines/posts, 0 market-moving stories",
-   "lastRun": "2026-12-14T21:19:24Z"
+   "doing": "Read 104 new headlines/posts, 2 market-moving stories",
+   "lastRun": "2026-12-14T21:34:40Z"
   },
   {
    "id": "analyst",
@@ -65,9 +65,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
+   "status": "working",
    "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2026-12-14T19:01:03Z"
+   "lastRun": "2026-12-14T21:19:27Z"
   },
   {
    "id": "coins",
@@ -87,6 +87,21 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-14T21:34:40Z",
+   "agent": "Coach",
+   "msg": "Coach review failed: '<' not supported between instances of 'NoneType' and 'float'"
+  },
+  {
+   "t": "2026-12-14T21:34:40Z",
+   "agent": "News Scout",
+   "msg": "Read 104 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-14T21:19:27Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-14T21:19:24Z",
    "agent": "News Scout",
@@ -821,43 +836,28 @@
    "t": "2026-12-13T21:24:07Z",
    "agent": "Trader",
    "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-12-13T21:24:03Z",
-   "agent": "News Scout",
-   "msg": "Read 47 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-13T21:08:55Z",
-   "agent": "News Scout",
-   "msg": "Read 55 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-13T20:53:39Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 1 market-moving stories"
   }
  ],
  "brief": {
   "date": "Mon Dec 14",
-  "createdAt": "2026-12-14T21:19:25Z",
-  "headline": "Paper account -$40 today (-0.04%), -8.92% total vs SPY -7.42% · 2 open",
+  "createdAt": "2026-12-14T21:34:41Z",
+  "headline": "Paper account -$48 today (-0.05%), -8.93% total vs SPY -7.42% · 2 open",
   "summary": "0 trade(s) closed today, 22/68 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 91081.48,
+  "equity": 91073.02,
   "cash": 87177.34,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": -39.8,
-  "dayPct": -0.04,
-  "totalPnl": -8918.52,
-  "totalPct": -8.92,
+  "dayPnl": -48.26,
+  "dayPct": -0.05,
+  "totalPnl": -8926.98,
+  "totalPct": -8.93,
   "spyPct": -7.42,
-  "vsSpyPct": -1.49
+  "vsSpyPct": -1.5
  },
  "status": {
   "killed": false,
@@ -865,7 +865,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-14T21:19:16Z",
+   "at": "2026-12-14T21:34:35Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -873,13 +873,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-14T21:19:16Z",
+    "at": "2026-12-14T21:34:35Z",
     "tickers": 50,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-14T21:19:17Z",
+    "at": "2026-12-14T21:34:36Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -929,8 +929,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 151.59,
-   "unrealizedPct": -6.77
+   "lastPrice": 151.35,
+   "unrealizedPct": -6.91
   },
   {
    "id": "ahq-OXY-20261204180405",
@@ -969,8 +969,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 49.29,
-   "unrealizedPct": -9.28
+   "lastPrice": 49.136,
+   "unrealizedPct": -9.56
   }
  ],
  "charts": {
@@ -1567,6 +1567,18 @@
     [
      "2026-12-14T21:15:00Z",
      91078.12
+    ],
+    [
+     "2026-12-14T21:20:00Z",
+     91076.86
+    ],
+    [
+     "2026-12-14T21:25:00Z",
+     91073.82
+    ],
+    [
+     "2026-12-14T21:30:00Z",
+     91073.82
     ]
    ],
    "1W": [
@@ -2809,6 +2821,10 @@
     [
      "2026-12-14T21:15:00Z",
      91078.12
+    ],
+    [
+     "2026-12-14T21:30:00Z",
+     91073.82
     ]
    ]
   },
@@ -5397,8 +5413,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 151.59,
-   "unrealizedPct": -6.77
+   "lastPrice": 151.35,
+   "unrealizedPct": -6.91
   },
   {
    "id": "ahq-OXY-20261204180405",
@@ -5437,8 +5453,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 49.29,
-   "unrealizedPct": -9.28
+   "lastPrice": 49.136,
+   "unrealizedPct": -9.56
   },
   {
    "id": "ahq-MSFT-20261204151508",
@@ -8841,6 +8857,13 @@
  ],
  "decisions": [
   {
+   "t": "2026-12-14T21:34:40Z",
+   "symbol": "AMD",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "Advanced Micro Devices agreed to a new partnership with neurotech startup Sabi to develop consumer brain-computer interface hardware powered by Ryzen AI chips."
+  },
+  {
    "t": "2026-12-14T19:42:16Z",
    "symbol": "AVGO",
    "outcome": "skipped",
@@ -9252,13 +9275,6 @@
    "outcome": "skipped",
    "why": "market in a downtrend (SPY under its 200-day average): no new buys",
    "event": "Broadcom is reportedly engaged in an AI chip partnership with xAI for SpaceX."
-  },
-  {
-   "t": "2026-12-13T00:45:56Z",
-   "symbol": "ETH/USD",
-   "outcome": "skipped",
-   "why": "market in a downtrend (BTC under its 50-day average): no new buys",
-   "event": "Spot crypto ETFs record strong inflows, bolstering market sentiment."
   }
  ],
  "equity": [
@@ -11276,7 +11292,7 @@
    "entry": 0.762577,
    "high": 0.844513,
    "low": 0.716408,
-   "last": 0.744902
+   "last": 0.748301
   }
  ],
  "watchSummary": {
@@ -11286,6 +11302,143 @@
   "avgPct": null
  },
  "events": [
+  {
+   "summary": "Ukraine and Russia confirm a holiday ceasefire over the end-of-year holidays.",
+   "category": "deescalation",
+   "firstSeen": "2026-12-14T15:45:48Z",
+   "publishers": [
+    "ABC News - Breaking News, Latest News and Videos",
+    "ANI News",
+    "Arab News",
+    "Egyptian Gazette",
+    "Florida’s Voice",
+    "Fox News",
+    "KEYE",
+    "Kyiv Post",
+    "La Voce di New York",
+    "Politico",
+    "Tampa Free Press",
+    "The Senior",
+    "WRAL",
+    "شبكة تواصل الإخبارية"
+   ],
+   "assets": {
+    "OXY": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Ceasefire and de-escalation news removes geopolitical risk premium from oil."
+    },
+    "XOM": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Ceasefire and de-escalation news removes geopolitical risk premium from oil."
+    }
+   },
+   "sources": [
+    {
+     "id": "c34763dc3ff57b66",
+     "publisher": "Politico",
+     "kind": "news",
+     "title": "Russia says it is on board with Trump's Christmas ceasefire plan",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNeFd2anZTZWtMVkZXejVjc3lDNllaQ2o5a2p0OHpQU3dGNUZUNmRxaUJoQjQwUVdiazZVX1YzckZQZXV6cUxPN1Nya1h0ZWhNYlUtUTdWZXdWdzgzS2x6UnJXTk1pY1VfUU4wZ3Y2aU1kNEN0TC1KeWhIR0FTYmdyemVIeDdOMkFGNDM1SDlyWERHQmVPc0xLc3Bn?oc=5",
+     "time": "2026-12-14T15:50:00Z"
+    },
+    {
+     "id": "0b43c405d649365b",
+     "publisher": "Egyptian Gazette",
+     "kind": "news",
+     "title": "‘Russia will observe Ukraine ceasefire for Western Christmas’",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQSXI1OXcybnAzTnY0RWJzWjBtaV9IQlRMYVdkSi1pbFdjVUs1U01oZkZfVHl0eWJkTWMzS3gtd3laQkZValgteVkxZFl6RVk1dWtnbHpPZk8wQVBTREN1LXBNb2pKdGFaa2lRbVI2ZHpoVWhCRGRRdXctVzZLN3dRVlN0VnhaRVZCU3JWbElFSWhiLXRfbWxvT2REVQ?oc=5",
+     "time": "2026-12-14T15:45:48Z"
+    },
+    {
+     "id": "87d3acd174f7fdba",
+     "publisher": "Kyiv Post",
+     "kind": "news",
+     "title": "Trump Says Russia, Ukraine Agree on 3-Day Christmas Truce",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ocTFOSUVqS0Jlb3I0Z0VUcjA5M0NWc0c0cGdTTEprUDRTWnhjUHUtSmJyVWU4cEFMOWY3bjZNek44RE52RFpEdzdfUQ?oc=5",
+     "time": "2026-12-14T18:04:05Z"
+    },
+    {
+     "id": "4e0117addf08de26",
+     "publisher": "شبكة تواصل الإخبارية",
+     "kind": "news",
+     "title": "Trump announces three ceasefire agreements reached between Russia and Ukraine",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1jY01xbkZxZzY5MUh0MlVIMUM1dDFnQWtxRXRUTFlKZnFZc3hTcFJVZU9kaHl2R1VPRU9weWNSMDV2WmpWbTRNSllRODUtV2tVWkw4?oc=5",
+     "time": "2026-12-14T18:02:08Z"
+    },
+    {
+     "id": "33b4a5d2c20385ba",
+     "publisher": "La Voce di New York",
+     "kind": "news",
+     "title": "Trump Announces Christmas Ceasefire in Ukraine War as G20 Summit Opens in Miami",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcGE0dnhXYkZCZkMzWXZ1LUtJZVFkVTluRWMyTEFyOThvSzNXTi1mUkdZRXpGWmlCRFUybDdjMmJEMmp0VVNhXzc5SmRyZGk5MGR2SEZ5cHpaVEJvZDcyX3BPZVE3T3R0TFFLZDBQa2pmLWd2ZHpESi1tOUFNRUtISUtnb1JQOXhjUVV4RXNHaWVGT1FSVmtBTFJuNGtPQk84bk4xWWtXWEFJRWxTZDVsME45T1F5eUZqQmVmWWlFcDQzUXh3d0E?oc=5",
+     "time": "2026-12-14T19:25:09Z"
+    }
+   ]
+  },
+  {
+   "summary": "Oracle reported strong fiscal Q2 2027 financial results featuring a 38% increase in revenue and significant cloud growth.",
+   "category": "earnings_beat",
+   "firstSeen": "2026-12-14T21:29:52Z",
+   "publishers": [
+    "MarketWatch",
+    "Nacionale",
+    "fiscal.ai"
+   ],
+   "assets": {},
+   "sources": [
+    {
+     "id": "5c2285a0fcd48fd2",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "Oracle Reports Fiscal Q2 2027 Financial Results",
+     "url": "https://www.prnewswire.com/news-releases/oracle-announces-strong-q2-results-beating-revenue-guidance-by-nearly-1-billion-302966986.html",
+     "time": "2026-12-14T21:31:35Z"
+    },
+    {
+     "id": "35ab684a731c5791",
+     "publisher": "MarketWatch",
+     "kind": "news",
+     "title": "Oracle’s shares jump after earnings beat and new cloud deals",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUG40N0JwdjdhUmp0MEtMVExsYXNOS1pra1hReFNVUGtQclRkRXhBMDcyaTVkUE9vMjVpQWhRZm5iZDNjcmVVVDR4MmRlQXlkVUZFcllhZXZKWnAwN29yellHNTFuRHVzbkE3OHl4Ym1vaF9XWlhQX3ZqQWlPUXFiNHlyOUNfNUNXRE53WEVLdURGV3cyUnpGaFJUbWxWYnFja2g3eTZTT04wQ2IyR3I2TnA0bmNXRElmd2RmV1I5Rl96dw?oc=5",
+     "time": "2026-12-14T21:30:00Z"
+    },
+    {
+     "id": "fcfa93ca1a1062ba",
+     "publisher": "Nacionale",
+     "kind": "news",
+     "title": "Did Oracle beat earnings? Yes, revenue and profit topped forecasts, but spending ran far higher",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPLWd5R3UtbFVpZ3RBUlpTV05JX1pXajVxVTUycjM5OVZGaHJRSExESTdyXzJFVnhBZWNpMEk5V2JtVFR2U1JYYnR6ZXBuVnFYNmpNa3ZDVHh3a0Q4VnhmV3JGRktwaTdybHZQZjRwTFVwdEtPWF9ucWpfR1dUOTA1YVFhcHBMbkxqOGJzOEZKS3F3cHI4VUx6N180R2dOcUtLSWRIZ2VQUUo?oc=5",
+     "time": "2026-12-14T21:29:52Z"
+    }
+   ]
+  },
+  {
+   "summary": "Advanced Micro Devices agreed to a new partnership with neurotech startup Sabi to develop consumer brain-computer interface hardware powered by Ryzen AI chips.",
+   "category": "contract",
+   "firstSeen": "2026-12-14T21:10:09Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "AMD": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Partnership and product collaboration for AI-powered hardware serves as positive growth news."
+    }
+   },
+   "sources": [
+    {
+     "id": "782b58b2dfa74d7d",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Advanced Micro Devices (AMD) Pushes Brain Interface Hardware And Joins AI Rules Fight",
+     "url": "https://finance.yahoo.com/technology/ai/articles/advanced-micro-devices-amd-pushes-211009762.html?.tsrc=rss",
+     "time": "2026-12-14T21:10:09Z"
+    }
+   ]
+  },
   {
    "summary": "Iran claims a drone attack on a Kuwaiti air base used by the US military, further escalating Middle East tensions and oil supply risks.",
    "category": "war_escalation",
@@ -11389,78 +11542,6 @@
      "title": "Saudi Crude Output Fell in November Amid Escalating Attacks -- Commodities Roundup",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNQ0I0N3FMUnJHX1p3bkk5UWdiWG5SZVdJVFo5el9LVWNZWW9LUFVaSWppUDkxejJ2MHhOZE9uSWxHUFFzTnozV201ZzBja3FiUjBYSkFHdXc0WTZxNVFYMDhRMHQ1bVU1b3gtXzJTQzlsNDBKWDg0cDZRSk5IN3NNcjhWWUFORGlVd2lLM1dLNVhySTdHOTJkRkxfOVdrbWlhUm9ZRGR0Q3dMOE1mNS1aUGRyeUlReGs4UmFIazNmOUZSWHE1TjF3V1YweFQ?oc=5",
      "time": "2026-12-14T15:10:47Z"
-    }
-   ]
-  },
-  {
-   "summary": "World leaders and Russia confirm a holiday ceasefire agreement for the Russia-Ukraine war.",
-   "category": "deescalation",
-   "firstSeen": "2026-12-14T15:45:48Z",
-   "publishers": [
-    "ABC News - Breaking News, Latest News and Videos",
-    "ANI News",
-    "Egyptian Gazette",
-    "Fox News",
-    "KEYE",
-    "Kyiv Post",
-    "La Voce di New York",
-    "Politico",
-    "Tampa Free Press",
-    "The Senior",
-    "شبكة تواصل الإخبارية"
-   ],
-   "assets": {
-    "OXY": {
-     "direction": "down",
-     "confidence": 0.5,
-     "why": "Potential de-escalation in conflict zones reduces geopolitical risk premiums in oil."
-    },
-    "XOM": {
-     "direction": "down",
-     "confidence": 0.5,
-     "why": "Potential de-escalation in conflict zones reduces geopolitical risk premiums in oil."
-    }
-   },
-   "sources": [
-    {
-     "id": "c34763dc3ff57b66",
-     "publisher": "Politico",
-     "kind": "news",
-     "title": "Russia says it is on board with Trump's Christmas ceasefire plan",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNeFd2anZTZWtMVkZXejVjc3lDNllaQ2o5a2p0OHpQU3dGNUZUNmRxaUJoQjQwUVdiazZVX1YzckZQZXV6cUxPN1Nya1h0ZWhNYlUtUTdWZXdWdzgzS2x6UnJXTk1pY1VfUU4wZ3Y2aU1kNEN0TC1KeWhIR0FTYmdyemVIeDdOMkFGNDM1SDlyWERHQmVPc0xLc3Bn?oc=5",
-     "time": "2026-12-14T15:50:00Z"
-    },
-    {
-     "id": "0b43c405d649365b",
-     "publisher": "Egyptian Gazette",
-     "kind": "news",
-     "title": "‘Russia will observe Ukraine ceasefire for Western Christmas’",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQSXI1OXcybnAzTnY0RWJzWjBtaV9IQlRMYVdkSi1pbFdjVUs1U01oZkZfVHl0eWJkTWMzS3gtd3laQkZValgteVkxZFl6RVk1dWtnbHpPZk8wQVBTREN1LXBNb2pKdGFaa2lRbVI2ZHpoVWhCRGRRdXctVzZLN3dRVlN0VnhaRVZCU3JWbElFSWhiLXRfbWxvT2REVQ?oc=5",
-     "time": "2026-12-14T15:45:48Z"
-    },
-    {
-     "id": "87d3acd174f7fdba",
-     "publisher": "Kyiv Post",
-     "kind": "news",
-     "title": "Trump Says Russia, Ukraine Agree on 3-Day Christmas Truce",
-     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ocTFOSUVqS0Jlb3I0Z0VUcjA5M0NWc0c0cGdTTEprUDRTWnhjUHUtSmJyVWU4cEFMOWY3bjZNek44RE52RFpEdzdfUQ?oc=5",
-     "time": "2026-12-14T18:04:05Z"
-    },
-    {
-     "id": "4e0117addf08de26",
-     "publisher": "شبكة تواصل الإخبارية",
-     "kind": "news",
-     "title": "Trump announces three ceasefire agreements reached between Russia and Ukraine",
-     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1jY01xbkZxZzY5MUh0MlVIMUM1dDFnQWtxRXRUTFlKZnFZc3hTcFJVZU9kaHl2R1VPRU9weWNSMDV2WmpWbTRNSllRODUtV2tVWkw4?oc=5",
-     "time": "2026-12-14T18:02:08Z"
-    },
-    {
-     "id": "33b4a5d2c20385ba",
-     "publisher": "La Voce di New York",
-     "kind": "news",
-     "title": "Trump Announces Christmas Ceasefire in Ukraine War as G20 Summit Opens in Miami",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcGE0dnhXYkZCZkMzWXZ1LUtJZVFkVTluRWMyTEFyOThvSzNXTi1mUkdZRXpGWmlCRFUybDdjMmJEMmp0VVNhXzc5SmRyZGk5MGR2SEZ5cHpaVEJvZDcyX3BPZVE3T3R0TFFLZDBQa2pmLWd2ZHpESi1tOUFNRUtISUtnb1JQOXhjUVV4RXNHaWVGT1FSVmtBTFJuNGtPQk84bk4xWWtXWEFJRWxTZDVsME45T1F5eUZqQmVmWWlFcDQzUXh3d0E?oc=5",
-     "time": "2026-12-14T19:25:09Z"
     }
    ]
   },
@@ -11789,56 +11870,6 @@
      "title": "Bristol-Myers Squibb's Milvexian Phase 3 Stroke Miss an 'Efficacy Disappointment' Despite Reassuring Bleeding Profile, Truist Says",
      "url": "https://finance.yahoo.com/healthcare/articles/bristol-myers-squibb-apos-milvexian-180030732.html?.tsrc=rss",
      "time": "2026-12-14T18:00:30Z"
-    }
-   ]
-  },
-  {
-   "summary": "Amazon shares are rising on positive analyst outlooks for 2027 AWS cloud growth.",
-   "category": "earnings_beat",
-   "firstSeen": "2026-12-14T17:50:59Z",
-   "publishers": [
-    "Yahoo Finance"
-   ],
-   "assets": {
-    "AMZN": {
-     "direction": "up",
-     "confidence": 0.5,
-     "why": "Strong analyst projections for cloud revenue growth."
-    }
-   },
-   "sources": [
-    {
-     "id": "2caf4f04b9c7c655",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "Amazon Stocks Move Higher as Stifel Models 42% AWS Growth for 2027",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-stocks-move-higher-stifel-175059030.html?.tsrc=rss",
-     "time": "2026-12-14T17:50:59Z"
-    }
-   ]
-  },
-  {
-   "summary": "Alphabet shares rose after being named a top 2027 internet pick by JPMorgan with strong revenue growth forecasts.",
-   "category": "earnings_beat",
-   "firstSeen": "2026-12-14T17:50:44Z",
-   "publishers": [
-    "Yahoo Finance"
-   ],
-   "assets": {
-    "GOOGL": {
-     "direction": "up",
-     "confidence": 0.5,
-     "why": "Positive analyst sentiment and strong revenue growth forecast."
-    }
-   },
-   "sources": [
-    {
-     "id": "727334338f549b71",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "Alphabet Stocks Rise 1.53% After JPMorgan Names It a Top 2027 Internet Pick",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-stocks-rise-1-53-175044613.html?.tsrc=rss",
-     "time": "2026-12-14T17:50:44Z"
     }
    ]
   }
