@@ -1,34 +1,54 @@
 {
   "team": "repos",
   "hired": true,
-  "updatedAt": "2026-12-10T20:37:01Z",
+  "updatedAt": "2026-12-14T20:37:02Z",
   "agents": [
     {
       "id": "lead",
       "name": "Scout Lead",
       "status": "ok",
-      "doing": "Evaluating deep research tools and answering the Research Department upgrade request.",
-      "lastRun": "2026-12-10T20:37:01Z",
+      "doing": "GitHub Scout: answered ElevenLabs alternative request with VoiceStudio and finalized research entry.",
+      "lastRun": "2026-12-14T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "scout",
       "name": "Repo Scout",
       "status": "ok",
-      "doing": "Evaluating deep research tools and answering the Research Department upgrade request.",
-      "lastRun": "2026-12-10T20:37:01Z",
+      "doing": "GitHub Scout: answered ElevenLabs alternative request with VoiceStudio and finalized research entry.",
+      "lastRun": "2026-12-14T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "tester",
       "name": "Fit Checker",
       "status": "ok",
-      "doing": "Evaluating deep research tools and answering the Research Department upgrade request.",
-      "lastRun": "2026-12-10T20:37:01Z",
+      "doing": "GitHub Scout: answered ElevenLabs alternative request with VoiceStudio and finalized research entry.",
+      "lastRun": "2026-12-14T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-14T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Updated state with answered request and prepared brief"
+    },
+    {
+      "t": "2026-12-14T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Selected debpalash/VoiceStudio as the winner over GPT-SoVITS and OpenVoice"
+    },
+    {
+      "t": "2026-12-14T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Evaluated 10 candidate repos for ElevenLabs alternative request"
+    },
+    {
+      "t": "2026-12-14T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Pulled repo and checked state"
+    },
     {
       "t": "2026-12-12T04:55:02Z",
       "agent": "Omar",
@@ -617,6 +637,47 @@
   ],
   "research": [
     {
+      "date": "2026-12-14",
+      "createdAt": "2026-12-14T20:37:02Z",
+      "items": [
+        {
+          "title": "VoiceStudio",
+          "creator": "debpalash/VoiceStudio",
+          "url": "https://github.com/debpalash/VoiceStudio",
+          "metric": "127.8k stars, updated Dec 2026",
+          "whyItWorks": "Provides a comprehensive, local ElevenLabs alternative with voice cloning, design, and dubbing."
+        },
+        {
+          "title": "GPT-SoVITS",
+          "creator": "bilibili/GPT-SoVITS",
+          "url": "https://github.com/bilibili/GPT-SoVITS",
+          "metric": "64.6k stars, updated Nov 2026",
+          "whyItWorks": "Powerful few-shot voice conversion and text-to-speech WebUI requiring minimal audio data."
+        },
+        {
+          "title": "OpenVoice",
+          "creator": "myshell-ai/OpenVoice",
+          "url": "https://github.com/myshell-ai/OpenVoice",
+          "metric": "38.4k stars, updated Apr 2025",
+          "whyItWorks": "Accurate tone color cloning with granular voice style control."
+        },
+        {
+          "title": "VoxCPM",
+          "creator": "OpenBMB/VoxCPM",
+          "url": "https://github.com/OpenBMB/VoxCPM",
+          "metric": "44.1k stars, updated Nov 2026",
+          "whyItWorks": "Tokenizer-free multilingual speech generation and voice cloning."
+        },
+        {
+          "title": "Real-Time-Voice-Cloning",
+          "creator": "CorentinJ/Real-Time-Voice-Cloning",
+          "url": "https://github.com/CorentinJ/Real-Time-Voice-Cloning",
+          "metric": "60.2k stars, updated Mar 2026",
+          "whyItWorks": "Classic implementation of SV2TTS transfer learning for voice cloning."
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "createdAt": "2026-12-10T20:37:01Z",
       "items": [
@@ -1024,69 +1085,30 @@
           "whyItWorks": "REJECTED. Audio synthesis model requiring C++ build environment; lacks video editing capabilities."
         }
       ]
-    },
-    {
-      "date": "2026-11-13",
-      "createdAt": "2026-11-13T20:37:02Z",
-      "items": [
-        {
-          "title": "TikTok AI Video Generator",
-          "creator": "GabrielLaxy/TikTokAIVideoGenerator",
-          "url": "https://github.com/GabrielLaxy/TikTokAIVideoGenerator",
-          "metric": "450 stars, updated Oct 2026, CC0-1.0",
-          "whyItWorks": "REJECTED for editor request. Generates AI clips via paid Together AI FLUX API; does not edit talking head video or replace SmartEditor."
-        },
-        {
-          "title": "MoneyPrinterTurbo",
-          "creator": "harry0703/MoneyPrinterTurbo",
-          "url": "https://github.com/harry0703/MoneyPrinterTurbo",
-          "metric": "137k stars, updated Sep 2026, MIT",
-          "whyItWorks": "REJECTED for editor request. Automates faceless b-roll video generation from text; does not edit raw talking head footage or provide jumpcuts."
-        },
-        {
-          "title": "Kokoro FastAPI local server",
-          "creator": "remsky/Kokoro-FastAPI",
-          "url": "https://github.com/remsky/Kokoro-FastAPI",
-          "metric": "5.6k stars, updated Nov 2026, Apache-2.0",
-          "whyItWorks": "REJECTED. Audio TTS server only; does not handle video editing, cuts, or caption generation."
-        },
-        {
-          "title": "VoxCPM tokenizer-free TTS",
-          "creator": "OpenBMB/VoxCPM",
-          "url": "https://github.com/OpenBMB/VoxCPM",
-          "metric": "3.1k stars, updated Oct 2026, Apache-2.0",
-          "whyItWorks": "REJECTED. TTS model requiring complex C++ setup; no video editing or captioning functionality."
-        },
-        {
-          "title": "YouTube Automation Agent",
-          "creator": "darkzOGx/youtube-automation-agent",
-          "url": "https://github.com/darkzOGx/youtube-automation-agent",
-          "metric": "320 stars, updated Sep 2026, MIT",
-          "whyItWorks": "REJECTED. Orchestration agent; lacks local video trimming, silence removal, and Montserrat caption rendering."
-        }
-      ]
     }
   ],
   "brief": {
-    "date": "2026-12-10",
-    "createdAt": "2026-12-10T20:37:01Z",
-    "headline": "Upgraded research capabilities with local-first MCP tooling",
-    "summary": "Selected wigolo as the best tool for the Research Department because it performs web research locally via MCP without API costs or cloud search quotas. It beats gpt-researcher by being purpose-built for MCP and avoiding external API dependencies.",
+    "date": "2026-12-14",
+    "createdAt": "2026-12-14T20:37:02Z",
+    "headline": "Answered ElevenLabs alternative request with VoiceStudio",
+    "summary": "Selected debpalash/VoiceStudio as the best open-source ElevenLabs clone because it offers fully local voice cloning, design, and dubbing across 646 languages without cloud API fees.",
     "filmToday": [
-      "wigolo — install and register as MCP server"
+      "VoiceStudio — clone repo and install dependencies in virtual environment"
     ],
     "approvals": [
       "1 repository request answered"
     ],
     "notes": [
-      "wigolo is currently in public beta; monitor its stability for the Research Department's automated weekly reports."
+      "VoiceStudio uses AGPL-3.0 licence; check compliance if distributing modifications."
     ]
   },
   "requests": [
     {
       "text": "I need a repo that actually is a basic clone of eleven labs with all the very smooth voices that can be used for my new youtube channel",
       "at": "2026-12-12T04:55:02Z",
-      "status": "open"
+      "status": "answered",
+      "answer": "Best: debpalash/VoiceStudio — beat bilibili/GPT-SoVITS, myshell-ai/OpenVoice, OpenBMB/VoxCPM, and CorentinJ/Real-Time-Voice-Cloning because it provides an all-in-one local studio experience with voice cloning, design, dubbing, and transcription across 646 languages without external API dependency. Licence: AGPL-3.0. Runs on Laptop CPU (with optional GPU acceleration). First setup step: Clone repository and set up a Python virtual environment.",
+      "answeredAt": "2026-12-14T20:37:02Z"
     },
     {
       "text": "I need a repo that can add broll to my tiktok videos that are animated",
