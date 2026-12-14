@@ -49,6 +49,7 @@ Last updated: 2026-12-13 (by Claude, from the real setup and the first Sunday re
 
 ## TIKTOK (Omar's main page, filmed by him)
 - Sit-down talking videos, self-improvement for young guys + living life the Islamic way (most NOT about Islam).
+- **Goal (Omar, Dec 13 2026): 3 "10 out of 10" videos a week, not 7 average ones.** A 10/10 = the highest retention (watched to the end, rewatched) and a clear reason to follow. Quality over consistency.
 - **No job / resume / career / LinkedAI topics (Omar, Dec 13 2026).** The 77K-view resume video (Nov 6 2026) was PAID PROMOTION, not organic: never treat it as an outlier or as proof career topics work. Keep the 3 fixed hashtags (#fyppppppppppppppppppppppp #viral #fyp) + 2 niche ones; that is Omar's choice, don't re-pitch removing them.
 - Pipeline on his laptop, one double-click "TikTok GO": OneDrive inbox -> **SmartEditor** (faster-whisper transcription, AI edit plan, silence/retake cuts that KEEP his stutters and natural pauses but trim the stop-recording bit, zooms at pauses, opening shake, flashes, word-by-word highlighted captions) -> AI caption + 5 hashtags -> uploads to TikTok DRAFTS via the official API (he adds sound and posts himself; never auto-post) -> caption to his phone via ntfy -> backup to OneDrive.
 - Full details: `agents/context/tiktok-editing.md`. Captions, fonts, zooms, silence cuts, highlighted subtitles, auto captions, phone delivery are DONE: never pitch them.

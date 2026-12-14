@@ -984,7 +984,13 @@ def chunk(desk):
     if LOCAL.weekday() == 6 and LOCAL.hour < 9 and st.get("lastReport") != str(TODAY):
         say(desk, "Sunday before 9 AM: the weekly report goes first")
         return
-    topic, inspo = desk_inbox(inbox(), desk)
+    ib = inbox()
+    topic, inspo = desk_inbox(ib, desk)
+    # Omar can queue NEXT week's topic (inbox desks.<desk>.nextTopic): it takes over once the current topic is used up.
+    nxt = ((ib.get("desks") or {}).get(desk) or {}).get("nextTopic") or {}
+    if isinstance(nxt, dict) and str(nxt.get("text", "")).strip() and nxt.get("at") not in st.get("topicsUsed", []) \
+            and (not topic or topic.get("at") in st.get("topicsUsed", [])):
+        topic = nxt
     need_plan = not st.get("plan")
     if topic and topic.get("at") != st.get("topicId") and topic.get("at") not in st.get("topicsUsed", []):
         st["topicId"] = topic["at"]
