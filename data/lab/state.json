@@ -1,15 +1,15 @@
 {
   "team": "lab",
   "hired": true,
-  "updatedAt": "2026-12-07T17:39:25Z",
+  "updatedAt": "2026-12-14T17:23:01Z",
   "agents": [
     {
       "id": "lead",
       "name": "Lab Director",
       "role": "Picks the upgrades worth doing",
       "status": "ok",
-      "doing": "R&D Lab: Scaling free-tier Gemini usage and improving failure monitoring.",
-      "lastRun": "2026-12-07T17:39:25Z",
+      "doing": "Upgrading System reliability with exponential backoff and reviewing research for Bounce Theory.",
+      "lastRun": "2026-12-14T17:23:01Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -17,8 +17,8 @@
       "name": "Tool Scout",
       "role": "New AI tools, models and APIs",
       "status": "ok",
-      "doing": "R&D Lab: Scaling free-tier Gemini usage and improving failure monitoring.",
-      "lastRun": "2026-12-07T17:39:25Z",
+      "doing": "Upgrading System reliability with exponential backoff and reviewing research for Bounce Theory.",
+      "lastRun": "2026-12-14T17:23:01Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -26,8 +26,8 @@
       "name": "Format Hunter",
       "role": "What makes rival videos more engaging",
       "status": "ok",
-      "doing": "R&D Lab: Scaling free-tier Gemini usage and improving failure monitoring.",
-      "lastRun": "2026-12-07T17:39:25Z",
+      "doing": "Upgrading System reliability with exponential backoff and reviewing research for Bounce Theory.",
+      "lastRun": "2026-12-14T17:23:01Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -35,12 +35,32 @@
       "name": "Upgrade Engineer",
       "role": "Turns finds into build plans",
       "status": "ok",
-      "doing": "R&D Lab: Scaling free-tier Gemini usage and improving failure monitoring.",
-      "lastRun": "2026-12-07T17:39:25Z",
+      "doing": "Upgrading System reliability with exponential backoff and reviewing research for Bounce Theory.",
+      "lastRun": "2026-12-14T17:23:01Z",
       "nextRun": "2026-11-05T11:23:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-14T17:23:01Z",
+      "agent": "Gemini team",
+      "msg": "Verified all teamLeads and formatLeads against current system constraints."
+    },
+    {
+      "t": "2026-12-14T17:23:01Z",
+      "agent": "Gemini team",
+      "msg": "Scouted new arXiv papers for Bounce Theory improvements in physics and audio."
+    },
+    {
+      "t": "2026-12-14T17:23:01Z",
+      "agent": "Gemini team",
+      "msg": "Mapped internal job failures to HTTP 503/429 bottlenecks; developed retry logic upgrade."
+    },
+    {
+      "t": "2026-12-14T17:23:01Z",
+      "agent": "Gemini team",
+      "msg": "Analyzed 49 research notes; prioritized system reliability over new features."
+    },
     {
       "t": "2026-12-14T04:27:20Z",
       "agent": "Omar",
@@ -1156,6 +1176,33 @@
   ],
   "research": [
     {
+      "date": "2026-12-14",
+      "createdAt": "2026-12-14T17:23:01Z",
+      "items": [
+        {
+          "title": "Gemini API 503/429 Error Patterns",
+          "creator": "Agent HQ Internal Logs",
+          "url": "our-own-data",
+          "metric": "96 refusals/day",
+          "whyItWorks": "Identifies critical points where automated jobs fail, justifying the need for exponential backoff and load balancing."
+        },
+        {
+          "title": "SoPhy: Physically Plausible Video Generation",
+          "creator": "arXiv",
+          "url": "http://arxiv.org/abs/2612.17344v1",
+          "metric": "N/A",
+          "whyItWorks": "Provides a framework for physically accurate simulations that could enhance Bounce Theory visual realism."
+        },
+        {
+          "title": "SoundingBoxes: Audio-Visual Synchronization",
+          "creator": "arXiv",
+          "url": "http://arxiv.org/abs/2612.17343v1",
+          "metric": "N/A",
+          "whyItWorks": "Could automate the alignment of sound effects to physics collisions in sims.py, replacing manual pitch mapping."
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "createdAt": "2026-12-07T17:39:25Z",
       "items": [
@@ -1760,15 +1807,15 @@
     }
   ],
   "brief": {
-    "date": "2026-12-07",
-    "createdAt": "2026-12-07T17:39:25Z",
-    "headline": "System reliability focus: OpenGem gateway and automated voice alerts",
-    "summary": "To combat recurring Gemini HTTP 429 quota errors, we propose deploying an OpenGem load-balanced gateway to pool free-tier accounts. Additionally, we are introducing self-hosted SIP voice alerts via ringback to provide real-time notification of server job failures.",
+    "date": "2026-12-14",
+    "createdAt": "2026-12-14T17:23:01Z",
+    "headline": "Stabilizing the core: API retry logic and physics-driven audio",
+    "summary": "We are prioritizing system reliability by implementing exponential backoff for Gemini API calls to fix the 96+ daily failures. We also identified physics-plausible video and audio-sync research that will refine Bounce Theory's output.",
     "filmToday": [
-      "System: Set up OpenGem load-balanced gateway — Paste build prompt into Omar's Main Chat in the Claude app"
+      "System: Implement exponential backoff for Gemini API calls — Paste build prompt into Omar's Main Chat in the Claude app"
     ],
     "approvals": [
-      "2 upgrades to review",
+      "4 upgrades waiting in the Lab to review",
       "Waiting on Omar: Bounce Theory: Procedural Collision Audio Pitch Scaling in sims.py (approved 12 days ago)",
       "Waiting on Omar: SmartEditor: Local Silence Trimming Speedup & Pacing Optimization (approved 12 days ago)",
       "Waiting on Omar: System: Failover User-Agent & Retry Logic for Trading News Scout (approved 6 days ago)",
@@ -1776,9 +1823,9 @@
       "Waiting on Omar: WANTED LEVEL: Dynamic Wanted Stars HUD & Hook Audio Overlay (approved 9 days ago)"
     ],
     "notes": [
-      "Growth Architect remains strictly paused; zero mentions or leads generated.",
-      "All religious content in Ambient Escape formatLeads adheres strictly to authentic Hadith collection standards [verify source].",
-      "System disk cleanup guard successfully reduced render buffer bloat in testing."
+      "Growth Architect remains strictly paused.",
+      "Internal logs confirm Gemini 503/429 errors are the primary bottleneck for all automated jobs.",
+      "Verify all Quran and hadith references in Ambient Escape before use [verify source]."
     ]
   },
   "processedIssues": [],
@@ -1786,89 +1833,74 @@
     {
       "channel": "Bounce Theory",
       "kind": "Short",
-      "name": "High-Speed Harmonic Pendulum Wave",
+      "name": "Physically Plausible 'Chaos' Simulation",
       "example": {
-        "title": "38 PENDULUMS IN A GOLDEN & CYAN HARMONIC WAVE",
-        "url": "https://www.youtube.com/@BounceTheory",
-        "creator": "Bounce Theory",
-        "views": "31K",
-        "vsAvg": "5x"
+        "title": "SoPhy Plausible Physics Drop",
+        "url": "http://arxiv.org/abs/2612.17344v1",
+        "creator": "arXiv/SoPhy",
+        "views": "N/A",
+        "vsAvg": "N/A"
       },
-      "howToMake": "Configure sims.py pendulum template to oscillate at increasing harmonic frequencies using gold/cyan color gradients.",
-      "why": "High retention visual pattern that triggers repeat watch-to-end behavior.",
-      "createdAt": "2026-12-07T17:39:25Z"
-    },
-    {
-      "channel": "Ambient Escape",
-      "kind": "Short",
-      "name": "Animated Blocky Islamic Reminder",
-      "example": {
-        "title": "4 kinds of charity that cost nothing 🤍",
-        "url": "https://www.youtube.com/@AmbientEscape",
-        "creator": "Ambient Escape",
-        "views": "15K",
-        "vsAvg": "3x"
-      },
-      "howToMake": "Render via explainer2/blocky.py using toy-village scenes; focus on Sunnah habits like smiling or removing harm from the road.",
-      "why": "Strong performance for the blocky format targeting younger Muslim audiences.",
-      "createdAt": "2026-12-07T17:39:25Z"
+      "howToMake": "Use SoPhy distillation methods to generate more realistic collision behaviors in sims.py.",
+      "why": "Increases visual dopamine by making physics interactions feel more grounded and less 'floaty'.",
+      "createdAt": "2026-12-14T17:23:01Z"
     }
   ],
   "teamLeads": {
     "tiktok": [
       {
-        "title": "The 'Wait vs. Build' Hook",
-        "what": "Stop waiting for life to get easier; start building in the difficulty.",
+        "title": "The 'Mirror Test' Value Hook",
+        "what": "Focus on self-reflection hooks that challenge the viewer's current social environment.",
         "evidence": {
-          "title": "Motivation vs Discipline",
+          "title": "Mirror Test for Relationships",
           "url": "https://www.tiktok.com/@omarjaradat",
           "creator": "Omar",
-          "metric": "1,004 views"
+          "metric": "444 views"
         },
-        "howToUse": "Use in head-to-head talking head videos discussing discipline vs. motivation.",
-        "createdAt": "2026-12-07T17:39:25Z"
+        "howToUse": "Use as a hook for talking-head content about social circles and personal growth.",
+        "createdAt": "2026-12-14T17:23:01Z"
       }
     ],
     "linkedai": [
       {
-        "title": "Transparent Monthly Pricing Counter-Narrative",
-        "what": "Emphasize flat monthly pricing over competitor weekly subscription 'traps'.",
+        "title": "Lightweight Chrome Extension UX",
+        "what": "Emphasize speed and zero-server-dependency to attract users tired of heavy, slow competitors.",
         "evidence": {
-          "title": "Competitor Pricing Analysis",
+          "title": "Competitor Analysis",
           "url": "https://www.linkedin.com/",
           "creator": "Competitor Watch",
-          "metric": "High user churn on weekly subscription bots"
+          "metric": "High churn on slow bots"
         },
-        "howToUse": "Use in outreach scripts and Chrome store descriptions.",
-        "createdAt": "2026-12-07T17:39:25Z"
+        "howToUse": "Update Chrome Web Store description to highlight 'No server wait' and 'Client-side processing'.",
+        "createdAt": "2026-12-14T17:23:01Z"
       }
     ],
     "opps": [
       {
-        "title": "Automated Content Rewards Clipping",
-        "what": "Build an automated Python pipeline for clipping podcasts into Whop Content Rewards.",
+        "title": "Make.com Trade Lead Follow-up",
+        "what": "Automated response system for local contractors to capture emergency calls while off-site.",
         "evidence": {
-          "title": "Whop Content Rewards Opportunity",
-          "url": "https://www.whop.com/",
+          "title": "Simulated Panel Results",
+          "url": "our-own-data",
           "creator": "Opps Scout",
-          "metric": "74% approval in 100-person simulation"
+          "metric": "77% approval"
         },
-        "howToUse": "Prioritize building the clipping engine as a $0 cost leverage tool.",
-        "createdAt": "2026-12-07T17:39:25Z"
+        "howToUse": "Package as a 90-second demo video and pitch to Mississauga contractors.",
+        "createdAt": "2026-12-14T17:23:01Z"
       }
     ],
     "youtube": [
       {
-        "title": "Engine 2 Sound FX Pitch Scaling",
-        "what": "Scale chime pitch with collision velocity in sims.py.",
+        "title": "Auto-Sync Sound Effects",
+        "what": "Align collision SFX with visual impact points using SoundingBoxes logic.",
         "evidence": {
-          "title": "Bounce Theory Analytics",
-          "url": "https://www.youtube.com/",
-          "creator": "Performance Reviewer",
-          "metric": "High retention on videos with rhythmic chime audio"
+          "title": "SoundingBoxes Research",
+          "url": "http://arxiv.org/abs/2612.17343v1",
+          "creator": "arXiv",
+          "metric": "N/A"
         },
-        "howToUse": "Update template parameters to emphasize pitch progression in collision-heavy simulations.",
-        "createdAt": "2026-12-07T17:39:25Z"
+        "howToUse": "Incorporate automated visual-to-audio sync points in sims.py render engine.",
+        "createdAt": "2026-12-14T17:23:01Z"
       }
     ]
   }
