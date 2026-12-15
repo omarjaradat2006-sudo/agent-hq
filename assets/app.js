@@ -256,7 +256,7 @@
 
   /* ---------------- panel ---------------- */
   let tab = "overview", agentSel = null, ideaFilter = "pending", statSel = null;
-  function tabForKind(t, kind) { if (/^rd-/.test(kind || "")) return kind.slice(3); return ["viral", "stats", "research", "ideas", "review", "competitors", "swarm", "positions", "trades", "news", "coins", "picks", "underdogs", "record", "books", "cheapgrowth", "promo"].includes(kind) ? kind : "overview"; }
+  function tabForKind(t, kind) { if (/^rd-/.test(kind || "")) return kind.slice(3); return ["viral", "stats", "research", "ideas", "review", "competitors", "swarm", "positions", "trades", "news", "coins", "picks", "underdogs", "record", "books", "cheapgrowth", "promo", "approve", "posted", "campaigns"].includes(kind) ? kind : "overview"; }
   function focusTeam(id, tb, agentId) {
     if (!M.teams[id]) return; focused = id; tab = tb || "overview"; agentSel = agentId || null; statSel = null; ideaFilter = id === "youtube" ? "approved" : "pending";
     $("#panel").classList.add("open"); renderPanel(); syncTeambar();
@@ -271,6 +271,7 @@
     if (t.cfg.paused) return [["overview", "Paused"]];
     if (t.cfg.id === "research-dept") return [["overview", "Desks"], ...RD_DESKS.map(d => [d, RD_NAME[d]]), ["activity", "Activity"]];
     if (t.cfg.id === "fight") return [["overview", "NBA"], ["ufc", "UFC"], ["record", "Record"], ["books", "Odds & cost"], ["activity", "Activity"]];
+    if (t.cfg.id === "tooldrop") return [["approve", "Approve"], ["posted", "Posted"], ["campaigns", "Campaigns"], ["activity", "Activity"]];
     if (t.cfg.id === "trading") return [["overview", "Overview"], ["positions", "Positions"], ["trades", "Trades"], ["pnl", "P&L vs SPY"], ["week", "7-day test"], ["news", "News desk"], ["coins", "Coin watch"], ["backtest", "Backtest"], ["activity", "Activity"]];
     const out = [["overview", "Overview"], ["ideas", t.cfg.ideaWord || "Ideas"]];
     if (t.metrics) out.push(["stats", "Stats"]);
@@ -299,6 +300,7 @@
       if (k === "positions") b.append(el("span", "n", String((t.state.positions || []).length)));
       if (k === "upgrades") b.append(el("span", "n", String(labView(x => UPG[t.cfg.id].includes(x)).state.ideas.filter(i => effectiveStatus(i).status === "pending").length)));
       if (k === "ideas") b.append(el("span", "n", String((t.cfg.id === "lab" ? labView(isSystem).state.ideas : (t.state.ideas || [])).filter(i => t.cfg.id === "youtube" ? ["pending", "approved"].includes(effectiveStatus(i).status) : effectiveStatus(i).status === "pending").length)));
+      if (k === "approve") b.append(el("span", "n", String((t.state.queue || []).filter(q => q.status === "ready").length)));
       if (k === "viral") b.append(el("span", "n", String(((t.state.viralRefs || {}).items || []).length)));
       if (k === "shots") b.append(el("span", "n", String((t.state.footage || []).filter(f => f.status === "ready").length)));
       b.onclick = () => { tab = k; renderPanel(); }; tabs.append(b); });
@@ -306,7 +308,7 @@
     const body = el("div", "pb"); p.append(body);
     if (t.cfg.paused) { vPaused(t, body); return; }
     if (t.cfg.id === "research-dept" && tab !== "activity") { (tab === "overview" ? vRDOverview : tab === "trading" ? vRDTrading : vRDDesk)(t, body); return; }
-    ({ viral: vViral, schedule: vSchedule, promo: vPromo, overview: vOverview, ideas: vIdeas, upgrades: vUpgrades, review: vReview, competitors: vCompetitors, cheapgrowth: vCheapGrowth, swarm: vSwarm, leads: vLeads, lineup: vLineup, inspo: vInspo, picks: vFToday, ufc: vFUfc, record: vFRecord, books: vFBooks, positions: vTPositions, trades: vTTrades, pnl: vTPnl, news: vTNews, coins: vTCoins, backtest: vTBacktest, week: vTWeek, shots: vShots, clips: vClips, stats: vStats, trending: vTrending, research: vResearch, activity: vActivity, ...(t.cfg.id === "fight" && !agentSel ? { overview: vFToday } : {}) }[tab] || vOverview)(t, body);
+    ({ approve: vTDApprove, posted: vTDPosted, campaigns: vTDCampaigns, viral: vViral, schedule: vSchedule, promo: vPromo, overview: vOverview, ideas: vIdeas, upgrades: vUpgrades, review: vReview, competitors: vCompetitors, cheapgrowth: vCheapGrowth, swarm: vSwarm, leads: vLeads, lineup: vLineup, inspo: vInspo, picks: vFToday, ufc: vFUfc, record: vFRecord, books: vFBooks, positions: vTPositions, trades: vTTrades, pnl: vTPnl, news: vTNews, coins: vTCoins, backtest: vTBacktest, week: vTWeek, shots: vShots, clips: vClips, stats: vStats, trending: vTrending, research: vResearch, activity: vActivity, ...(t.cfg.id === "fight" && !agentSel ? { overview: vFToday } : {}) }[tab] || vOverview)(t, body);
   }
   function pill(s) { return el("span", "pill s-" + (s || "idle"), ST[s] || s || "Idle"); }
   function empty(title, text) { const e = el("div", "empty"); e.append(el("strong", null, title)); e.append(el("span", null, text)); return e; }
@@ -315,7 +317,7 @@
     r.append(nm, pill(a.status)); c.append(r);
     if (a.doing) c.append(el("div", null, a.doing));
     c.append(el("div", "small", (a.lastRun ? "Last run " + ago(a.lastRun) : "Hasn't run yet") + (a.nextRun ? " · next " + until(a.nextRun) : "")));
-    const k = tabForKind(t, a.kind); if (k !== "overview") { const b = el("button", "btn primary", { viral: "See the viral references", stats: "See the stats", promo: "See the promo lab", research: "See what they found", review: "See the review", competitors: "See the competitors", cheapgrowth: "See this week's plan", swarm: "See the debate", positions: "See open positions", trades: "See every trade", news: "See the news desk", coins: "See coin watch", picks: "See today's slips", record: "See the record", books: "See odds and cost" }[k] || "See what they wrote"); b.onclick = () => { tab = k; renderPanel(); }; c.append(b); }
+    const k = tabForKind(t, a.kind); if (k !== "overview") { const b = el("button", "btn primary", { viral: "See the viral references", stats: "See the stats", promo: "See the promo lab", approve: "See videos to approve", posted: "See posted links", campaigns: "See the campaigns", research: "See what they found", review: "See the review", competitors: "See the competitors", cheapgrowth: "See this week's plan", swarm: "See the debate", positions: "See open positions", trades: "See every trade", news: "See the news desk", coins: "See coin watch", picks: "See today's slips", record: "See the record", books: "See odds and cost" }[k] || "See what they wrote"); b.onclick = () => { tab = k; renderPanel(); }; c.append(b); }
     return c;
   }
   function ideaLine(t, body) {   // YouTube tab: how the board is being worked through
@@ -1133,6 +1135,73 @@ Server breakdown (Gemini watched it with sound):
       s.append(el("div", "m", [x.channel, x.views != null ? fmt(x.views) + " views" : null, x.age].filter(Boolean).join(" · "))); c.append(s); }); body.append(c);
   }
   /* LinkedAI Promo lab: the Promo Studio's style profile + the real videos it studied (links come only from research files). */
+
+  /* ToolDrop: server makes videos, Omar approves, server posts them spaced out and sends the links back. */
+  function tdSave(t, mutate, msg, done) {
+    return async () => {
+      if (!LS.get("hq.ghToken")) { openSettings("Connect GitHub once so your ToolDrop buttons save by themselves."); return; }
+      toast("Saving…");
+      try { const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+        const st = await commitState("tooldrop", s => { mutate(s, now); }, "Omar: " + msg);
+        t.state = st; toast(done); renderPanel(); renderHUD(); }
+      catch (e) { toast(e.message === "token" ? "GitHub token expired: open settings" : e.message === "access" ? "Token can't write to agent-hq." : e.message === "busy" ? "The server was saving at the same moment. Try again." : "Couldn't save, try again"); }
+    };
+  }
+  function tdItem(s, id) { return (s.queue || []).find(q => q.id === id); }
+  const TD_PLAT = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" };
+  function tdCard(t, q) {
+    const c = el("div", "card"); const top = el("div", "row between");
+    const nm = el("div"); nm.append(el("h3", null, q.title || q.hook || q.id));
+    nm.append(el("div", "muted", (q.paid ? "Paid · " + (q.campaign || "campaign") : "Free · " + (q.format || "")) + " · made " + ago(q.madeAt)));
+    top.append(nm, el("span", "pill s-" + ({ ready: "waiting", approved: "working", posted: "ok", skipped: "off", failed: "error" }[q.status] || "idle"),
+      { ready: "Waiting on you", approved: q.slot ? "Posts " + whenLabel(new Date(q.slot)) + " " + new Date(q.slot).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "Approved", posted: "Posted", skipped: "Skipped", failed: "Failed" }[q.status] || q.status));
+    c.append(top);
+    if (q.preview && q.status !== "posted") { const v = el("video"); v.src = ROOT + q.preview; v.controls = true; v.preload = "metadata"; v.playsInline = true;
+      v.style.width = "100%"; v.style.maxWidth = "320px"; v.style.borderRadius = "14px"; v.style.margin = "10px 0"; v.style.background = "#000"; c.append(v); }
+    if (q.hook) c.append(el("div", null, "Hook: " + q.hook));
+    if (q.note) c.append(el("div", "small", q.note));
+    return c;
+  }
+  function vTDApprove(t, body) {
+    const s = t.state || {}; const set = s.settings || {};
+    const tog = el("div", "card brief"); tog.append(el("div", "label", "How it works"));
+    tog.append(el("div", "why", "The server makes the videos while you're away. Tap Approve and it posts them at least 3 hours apart (9 AM to 10 PM), then sends the links to your phone. TikTok arrives as a draft: open TikTok and post it."));
+    const tb = el("button", "btn", set.autoFree ? "Free videos: post without asking (tap to ask me first)" : "Free videos: ask me first (tap to auto-post)");
+    tb.onclick = tdSave(t, s2 => { s2.settings = { ...(s2.settings || {}), autoFree: !set.autoFree }; }, "ToolDrop auto-post " + (!set.autoFree ? "on" : "off"), "Saved");
+    tog.append(tb); body.append(tog);
+    const ready = (s.queue || []).filter(q => q.status === "ready"), appr = (s.queue || []).filter(q => q.status === "approved");
+    if (!ready.length && !appr.length) body.append(empty("Nothing to approve", "New videos show up here as soon as the server finishes them."));
+    if (ready.length > 1) { const all = el("button", "btn primary", `Approve all ${ready.length}`);
+      all.onclick = tdSave(t, (s2, now) => { (s2.queue || []).forEach(q => { if (q.status === "ready") { q.status = "approved"; q.decidedAt = now; } }); s2.log = [{ t: now, agent: "Omar", msg: `Approved ${ready.length} videos` }, ...(s2.log || [])].slice(0, 100); }, "approve all", "Saved · the server posts them spaced out"); body.append(all); }
+    [...ready, ...appr].forEach(q => { const c = tdCard(t, q);
+      if (q.status === "ready") { const r = el("div", "row"); r.style.gap = "8px";
+        const a = el("button", "btn primary", "Approve"); a.onclick = tdSave(t, (s2, now) => { const x = tdItem(s2, q.id); if (x) { x.status = "approved"; x.decidedAt = now; } s2.log = [{ t: now, agent: "Omar", msg: "Approved " + (q.title || q.id) }, ...(s2.log || [])].slice(0, 100); }, "approve " + q.id, "Saved · it gets a posting time in a few minutes");
+        const k = el("button", "btn", "Skip"); k.onclick = tdSave(t, (s2, now) => { const x = tdItem(s2, q.id); if (x) { x.status = "skipped"; x.decidedAt = now; } s2.log = [{ t: now, agent: "Omar", msg: "Skipped " + (q.title || q.id) }, ...(s2.log || [])].slice(0, 100); }, "skip " + q.id, "Saved · skipped");
+        r.append(a, k); c.append(r); }
+      body.append(c); });
+  }
+  function vTDPosted(t, body) {
+    const s = t.state || {}; const done = (s.queue || []).filter(q => q.status === "posted" || q.status === "failed").sort((a, b) => (b.postedAt || "").localeCompare(a.postedAt || ""));
+    if (!done.length) { body.append(empty("Nothing posted yet", "After you approve, posted videos land here with every link.")); return; }
+    done.slice(0, 30).forEach(q => { const c = tdCard(t, q); c.append(el("div", "small", "Posted " + ago(q.postedAt)));
+      Object.entries(q.links || {}).forEach(([p, u]) => { const r = el("div", "row between"); r.append(el("span", null, TD_PLAT[p] || p));
+        const url = safeUrl(u); if (url) { const a = el("a", "btn", "Open"); a.href = url; a.target = "_blank"; a.rel = "noopener"; const cp = el("button", "btn", "Copy link"); cp.onclick = copyText(url, c, "Link copied"); r.append(a, cp); }
+        else r.append(el("span", "muted", u)); c.append(r); });
+      if (q.captions && q.captions.tiktok) { const cp = el("button", "btn", "Copy TikTok caption"); cp.onclick = copyText(q.captions.tiktok, c, "TikTok caption copied"); c.append(cp); }
+      if (q.paid) { const r = el("div", "row"); r.style.gap = "8px";
+        if (safeUrl(q.submitUrl)) { const a = el("a", "btn primary", "Submit on Content Rewards"); a.href = q.submitUrl; a.target = "_blank"; a.rel = "noopener"; r.append(a); }
+        const b = el("button", "btn", q.submitted ? "Submitted ✓ (tap to undo)" : "Mark submitted"); b.onclick = tdSave(t, (s2, now) => { const x = tdItem(s2, q.id); if (x) x.submitted = !q.submitted; }, "submitted " + q.id, "Saved"); r.append(b); c.append(r); }
+      body.append(c); });
+  }
+  function vTDCampaigns(t, body) {
+    const cs = (t.state || {}).campaigns || [];
+    if (!cs.length) { body.append(empty("No campaigns set up yet", "Campaign rules land here once the server's recipes are in.")); return; }
+    cs.forEach(cp => { const c = el("div", "card"); const r = el("div", "row between"); r.append(el("h3", null, cp.name), el("span", "pill s-" + (cp.active ? "ok" : "off"), cp.active ? "Active" : "Off")); c.append(r);
+      c.append(el("div", "muted", [cp.rate, (cp.platforms || []).join(", ")].filter(Boolean).join(" · ")));
+      const ul = el("ul"); (cp.rules || []).forEach(x => ul.append(el("li", null, x))); c.append(ul);
+      if (safeUrl(cp.url)) { const a = el("a", "btn", "Open campaign"); a.href = cp.url; a.target = "_blank"; a.rel = "noopener"; c.append(a); }
+      body.append(c); });
+  }
   function vPromo(t, body) {
     const st = t.state.styleProfile, lib = t.state.adLibrary || [], pr = t.state.promoResearch || {};
     const intro = el("div", "why", "Promo Studio: studies your TikToks and how AI tools market on TikTok, Reels and Shorts in small chunks every night (3:37-8:37 AM), then writes 2 promo videos in your style Mon/Wed/Fri. The scripts are in the Content tab.");

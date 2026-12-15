@@ -80,6 +80,11 @@ window.HQ_CONFIG = {
         { id: "ambient", name: "Ambient Escape desk", role: "Ambient, sleep and Islamic reminder channels", kind: "rd-ambient" },
         { id: "linkedai", name: "LinkedAI desk", role: "How AI tools and job-search apps market and make money", kind: "rd-linkedai" },
         { id: "trading", name: "Trading desk", role: "The trading Research Lab's weekly reports + your topic", kind: "rd-trading" } ] },
+    { id: "tooldrop", name: "ToolDrop", color: "#C8F03C", grid: [3, 2], tagline: "Faceless AI-tools channel: approve, it posts, submit the links", ideaWord: "Videos",
+      agents: [
+        { id: "maker", name: "Video Maker", role: "Makes the videos while you're away", kind: "approve" },
+        { id: "poster", name: "Poster", role: "Posts what you approve, spaced through the day", kind: "posted" },
+        { id: "campaigns", name: "Campaign Desk", role: "Content Rewards rules and links to submit", kind: "campaigns" } ] },
     { id: "lab", name: "R&D Lab", color: "#2ee6d6", grid: [1, 2], tagline: "Upgrades the whole system: faster, cheaper, more reliable. Business upgrades go to each floor's Upgrades tab", ideaWord: "Upgrades",
       agents: [
         { id: "lead", name: "Lab Director", role: "Picks the upgrades worth doing", kind: "brief" },
