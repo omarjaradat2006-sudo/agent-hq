@@ -1,24 +1,24 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $9,018.66 since start · 70 trades · holding: XOM, OXY",
+  "line": "Down $9,024.87 since start · 70 trades · holding: XOM, OXY",
   "rulesMode": "ultra",
-  "top": "Down $9,018.66 since start (-9.02%) · just holding SPY would be -7.42%",
+  "top": "Down $9,024.87 since start (-9.02%) · just holding SPY would be -7.51%",
   "up": false,
   "holding": [
-   "XOM: 16 shares worth $2,352.00, down $249.44 (sells at $195.08 or stops at $149.56)",
+   "XOM: 16 shares worth $2,345.79, down $255.65 (sells at $195.08 or stops at $149.56)",
    "OXY: 30 shares worth $1,452.00, down $177.90 (sells at $65.19 or stops at $49.98)"
   ],
   "today": [
-   "Scanned the news 113 times today: read 4851 headlines, found 253 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Scanned the news 114 times today: read 4924 headlines, found 257 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
    "Passed on AAPL, AMD, AMZN, AVAV, CAT: market in a downtrend (SPY under its 200-day average): no new buys.",
    "Passed on BTC/USD: market in a downtrend (BTC under its 50-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-16T21:15:35Z"
+  "lastScan": "2026-12-16T21:30:50Z"
  },
  "hired": true,
- "updatedAt": "2026-12-16T21:15:48Z",
+ "updatedAt": "2026-12-16T21:31:03Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -26,8 +26,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 100 new headlines/posts, 5 market-moving stories",
-   "lastRun": "2026-12-16T21:15:47Z"
+   "doing": "Read 73 new headlines/posts, 4 market-moving stories",
+   "lastRun": "2026-12-16T21:31:02Z"
   },
   {
    "id": "analyst",
@@ -65,9 +65,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
+   "status": "working",
    "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2026-12-16T19:02:58Z"
+   "lastRun": "2026-12-16T21:15:50Z"
   },
   {
    "id": "coins",
@@ -87,6 +87,21 @@
   }
  ],
  "log": [
+  {
+   "t": "2026-12-16T21:31:02Z",
+   "agent": "Coach",
+   "msg": "Coach review failed: '<' not supported between instances of 'NoneType' and 'float'"
+  },
+  {
+   "t": "2026-12-16T21:31:02Z",
+   "agent": "News Scout",
+   "msg": "Read 73 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-16T21:15:50Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-16T21:15:47Z",
    "agent": "News Scout",
@@ -821,43 +836,28 @@
    "t": "2026-12-15T21:20:17Z",
    "agent": "News Scout",
    "msg": "Read 83 new headlines/posts, 5 market-moving stories"
-  },
-  {
-   "t": "2026-12-15T21:05:00Z",
-   "agent": "News Scout",
-   "msg": "Read 52 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-15T20:59:52Z",
-   "agent": "News Scout",
-   "msg": "Read 2 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-15T20:49:45Z",
-   "agent": "News Scout",
-   "msg": "Read 51 new headlines/posts, 2 market-moving stories"
   }
  ],
  "brief": {
   "date": "Wed Dec 16",
-  "createdAt": "2026-12-16T21:15:48Z",
-  "headline": "Paper account +$22 today (+0.02%), -9.02% total vs SPY -7.42% · 2 open",
+  "createdAt": "2026-12-16T21:31:03Z",
+  "headline": "Paper account +$16 today (+0.02%), -9.02% total vs SPY -7.51% · 2 open",
   "summary": "0 trade(s) closed today, 22/68 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 90981.34,
+  "equity": 90975.13,
   "cash": 87177.34,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": 22.42,
+  "dayPnl": 16.21,
   "dayPct": 0.02,
-  "totalPnl": -9018.66,
+  "totalPnl": -9024.87,
   "totalPct": -9.02,
-  "spyPct": -7.42,
-  "vsSpyPct": -1.6
+  "spyPct": -7.51,
+  "vsSpyPct": -1.51
  },
  "status": {
   "killed": false,
@@ -865,7 +865,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-16T21:15:38Z",
+   "at": "2026-12-16T21:30:55Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -873,13 +873,13 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-16T21:15:39Z",
+    "at": "2026-12-16T21:30:55Z",
     "tickers": 50,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-16T21:15:39Z",
+    "at": "2026-12-16T21:30:55Z",
     "tickers": 200,
     "items": 0,
     "problems": []
@@ -929,8 +929,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 147.0,
-   "unrealizedPct": -9.59
+   "lastPrice": 146.6116,
+   "unrealizedPct": -9.83
   },
   {
    "id": "ahq-OXY-20261204180405",
@@ -1567,6 +1567,18 @@
     [
      "2026-12-16T21:15:00Z",
      90981.34
+    ],
+    [
+     "2026-12-16T21:20:00Z",
+     90977.94
+    ],
+    [
+     "2026-12-16T21:25:00Z",
+     90973.33
+    ],
+    [
+     "2026-12-16T21:30:00Z",
+     90973.33
     ]
    ],
    "1W": [
@@ -2809,6 +2821,10 @@
     [
      "2026-12-16T21:15:00Z",
      90981.34
+    ],
+    [
+     "2026-12-16T21:30:00Z",
+     90973.33
     ]
    ]
   },
@@ -5813,8 +5829,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 147.0,
-   "unrealizedPct": -9.59
+   "lastPrice": 146.6116,
+   "unrealizedPct": -9.83
   },
   {
    "id": "ahq-OXY-20261204180405",
@@ -9257,6 +9273,20 @@
  ],
  "decisions": [
   {
+   "t": "2026-12-16T21:31:02Z",
+   "symbol": "AAPL",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "Micron Technology secured a major $8.5 billion contract to supply memory chips to Apple."
+  },
+  {
+   "t": "2026-12-16T21:31:02Z",
+   "symbol": "MU",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "Micron Technology secured a major $8.5 billion contract to supply memory chips to Apple."
+  },
+  {
    "t": "2026-12-16T21:15:47Z",
    "symbol": "XOM",
    "outcome": "skipped",
@@ -9661,28 +9691,9 @@
    "outcome": "skipped",
    "why": "market in a downtrend (SPY under its 200-day average): no new buys",
    "event": "Tesla shares rose following EU regulatory approval for its assisted driving system."
-  },
-  {
-   "t": "2026-12-15T10:15:42Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "Oil tankers were hit by mines near the Strait of Hormuz, increasing regional supply risks."
-  },
-  {
-   "t": "2026-12-15T10:15:42Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "Oil tankers were hit by mines near the Strait of Hormuz, increasing regional supply risks."
   }
  ],
  "equity": [
-  {
-   "t": "2026-12-08T05:02:13Z",
-   "equity": 93085.34,
-   "spy": 721.1
-  },
   {
    "t": "2026-12-08T05:38:16Z",
    "equity": 93084.37,
@@ -11677,6 +11688,11 @@
    "t": "2026-12-16T20:50:26Z",
    "equity": 90970.28,
    "spy": 696.87
+  },
+  {
+   "t": "2026-12-16T21:31:02Z",
+   "equity": 90975.13,
+   "spy": 696.18
   }
  ],
  "watch": [
@@ -11692,7 +11708,7 @@
    "entry": 0.762577,
    "high": 0.844513,
    "low": 0.716408,
-   "last": 0.782791
+   "last": 0.785047
   }
  ],
  "watchSummary": {
@@ -11703,7 +11719,7 @@
  },
  "events": [
   {
-   "summary": "Bitcoin faces continued selling pressure due to significant ETF outflows and market instability.",
+   "summary": "Bitcoin and Solana face continued selling pressure due to significant ETF outflows and negative market sentiment.",
    "category": "crypto_negative",
    "firstSeen": "2026-12-16T19:35:37Z",
    "publishers": [
@@ -11711,6 +11727,7 @@
     "Bitcoin News",
     "Investor's Business Daily",
     "Latest news from Azerbaijan",
+    "TradingNEWS",
     "bloomingbit",
     "www.thestreet.com"
    ],
@@ -11718,7 +11735,12 @@
     "BTC/USD": {
      "direction": "down",
      "confidence": 0.7,
-     "why": "Heavy ETF outflows and negative sentiment."
+     "why": "Persistent ETF outflows and bearish sentiment."
+    },
+    "SOL/USD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Market-wide crypto weakness and ETF bleed."
     }
    },
    "sources": [
@@ -11765,12 +11787,16 @@
    ]
   },
   {
-   "summary": "Explosions aboard oil tankers in the Strait of Hormuz and production cuts are driving oil prices significantly higher.",
+   "summary": "Ongoing tanker attacks in the Strait of Hormuz and inventory draws continue to tighten global oil supply.",
    "category": "oil_supply",
    "firstSeen": "2026-12-16T20:52:24Z",
    "publishers": [
     "Breitbart",
+    "FXLeaders",
+    "International Business Times",
     "MTV Lebanon",
+    "New York Post",
+    "Newsweek",
     "صحيفة سبق الإلكترونية",
     "وكالة سبأ"
    ],
@@ -11826,6 +11852,98 @@
      "title": "IRGC reports explosions aboard four oil tankers in Strait of Hormuz",
      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1ZM0J2dml0X0tDZHl1QTVfNFZGMy15NUp3X2kycWhoWHhPLWVTOUZqSTlkLUIxQ3VhNTVTVHRCNHFJVFFYRVY2cnJ1RDBveHM?oc=5",
      "time": "2026-12-16T20:52:24Z"
+    }
+   ]
+  },
+  {
+   "summary": "Micron Technology secured a major $8.5 billion contract to supply memory chips to Apple.",
+   "category": "contract",
+   "firstSeen": "2026-12-16T21:21:28Z",
+   "publishers": [
+    "Invezz",
+    "Yahoo Finance",
+    "파이낸셜뉴스"
+   ],
+   "assets": {
+    "MU": {
+     "direction": "up",
+     "confidence": 0.9,
+     "why": "Major $8.5 billion supply contract with Apple."
+    },
+    "AAPL": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Securing domestic memory supply chain."
+    }
+   },
+   "sources": [
+    {
+     "id": "470a5439ab5aea32",
+     "publisher": "Invezz",
+     "kind": "news",
+     "title": "Nasdaq closes 1.4% higher as chipmakers rally, Micron jumps on Apple deal",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUWo4em0zb3NZSjhIUVN6RVE5U1oyNGZyb2NCaUFadERDb2dySFBzY21EQmFTOFlkWk4zQzN2R08yTTlwQ3VCanRZR2tQRVRfNGNDRHVlQV96TENWV0x1dm15bTB6ckNRblJYR2praktYZTdYZVRIaVh6N1JRbFlPNlJYR1JGMFFCSE0tSGxrZzJpcnlQOG9wMDZpbS12dHZabzBESGEzRVlGdmstTXV0R1JnRHMzZEU?oc=5",
+     "time": "2026-12-16T21:28:36Z"
+    },
+    {
+     "id": "91d4be085d0ca6f9",
+     "publisher": "파이낸셜뉴스",
+     "kind": "news",
+     "title": "Chip Stocks Surge on Tailwinds From Apple and Trump ... Nasdaq Up 1.44%",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE0yOW83Mm1TYW9rMnQ3ZFFZNGUzemlrSGhkenMtS2xjR0ZXcE5HUWlEdjN5Vm9qelU5WXZDclF6d2FtZENWd1J6QnFheUp5cllrNGp0MktWblI?oc=5",
+     "time": "2026-12-16T21:22:43Z"
+    },
+    {
+     "id": "9075f25d4ae16ff9",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Micron Stock Jumps On $8.5 Billion Apple Supply Deal",
+     "url": "https://finance.yahoo.com/m/e68b2754-b72d-3a04-8eb8-e2749c93cf6b/micron-stock-jumps-on-%248.5.html?.tsrc=rss",
+     "time": "2026-12-16T21:21:28Z"
+    }
+   ]
+  },
+  {
+   "summary": "MillerKnoll stock dropped 17% following an earnings miss and weak guidance.",
+   "category": "earnings_miss",
+   "firstSeen": "2026-12-16T21:27:00Z",
+   "publishers": [
+    "Investing.com Canada"
+   ],
+   "assets": {},
+   "sources": [
+    {
+     "id": "4494f931b1078471",
+     "publisher": "Investing.com Canada",
+     "kind": "news",
+     "title": "MillerKnoll stock sinks 17% on weak guidance and earnings miss By Investing.com",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZ3ZzY0N4c2ozbktCZGV5UER4bWNROHlnR0FlUzNnS0F3VnhKYmFicjQ4ei1TSkhKUlA3ZWhQMUdmbVZPZm54LUpvd1k0STV6QTVxbElvUkVpV3hkSHhPalgwVUJNTFg3aHZDYmJYTno2WUI3RUVYUW5rV21ic1FKNlRKbWlUWklqRl9XdEpBZlJqSzRlcFdvSHRiQURUaXVDWW1pWUhtdUl3Mklx?oc=5",
+     "time": "2026-12-16T21:27:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Analyst commentary suggests Alphabet's custom AI chip business represents a significant growth catalyst for the stock.",
+   "category": "other",
+   "firstSeen": "2026-12-16T21:05:44Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "GOOGL": {
+     "direction": "up",
+     "confidence": 0.4,
+     "why": "Potential for significant growth from custom AI chip business as highlighted by market analysis."
+    }
+   },
+   "sources": [
+    {
+     "id": "dee5fd8421bec5a7",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Alphabet’s AI Chip Business Could Send GOOGL Stock Back Above $400",
+     "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-ai-chip-business-could-210544139.html?.tsrc=rss",
+     "time": "2026-12-16T21:05:44Z"
     }
    ]
   },
@@ -12132,116 +12250,6 @@
      "title": "Barron's drops Nvidia Buy call: 'I'd like to see Jensen go'",
      "url": "https://finance.yahoo.com/video/barrons-drops-nvidia-buy-call-id-like-to-see-jensen-go-143115335.html?.tsrc=rss",
      "time": "2026-12-16T14:31:15Z"
-    }
-   ]
-  },
-  {
-   "summary": "Bitcoin continues to face selling pressure as ETF outflows mount and prices drop below $43,000.",
-   "category": "crypto_negative",
-   "firstSeen": "2026-12-16T13:37:12Z",
-   "publishers": [
-    "Anadolu Ajansı",
-    "Benzinga",
-    "Bitcoin News",
-    "Coindoo",
-    "Coinpaper",
-    "Crypto Briefing",
-    "Crypto Economy",
-    "Cryptonews.net",
-    "Decrypt",
-    "ETF Database",
-    "Hokanews",
-    "Pluang",
-    "TechJuice",
-    "The Crypto Times",
-    "The Market Periodical",
-    "TradingNEWS"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.8,
-     "why": "Persistent ETF outflows and negative market sentiment."
-    }
-   },
-   "sources": [
-    {
-     "id": "6c7bc43fdf4a56b0",
-     "publisher": "Crypto Economy",
-     "kind": "news",
-     "title": "Bitcoin ETFs Extend Withdrawal Streak, Shedding $782M in Four Sessions",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5FbTg2QlRGRWJLWk5WRWRyMXk3WkZfNG5yN0g0VkZBUTJELWg2UHVrTldRRVRRZUw0WjRDLVl2TU40Q09mQVdPS1hqT3lLd2lXQm8wQXlrNVpyM2dFWDVha25LYnZhMGJlRHVCcTFUZDJ0OHF3bjNLb3JnOA?oc=5",
-     "time": "2026-12-16T13:46:36Z"
-    },
-    {
-     "id": "98c95e3b85ed9091",
-     "publisher": "Bitcoin News",
-     "kind": "news",
-     "title": "Bitcoin Below $30,000 Could Mean a 'Path to Zero,' Cryptoquant CEO Says",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOd0E4d3NoRjRwWEdGajlEQTdtM19KNjJZRXoyV1JzQ2F1UXowWndhR2VPVEMyRkxNdGlIZGI0YVVMTUI1NlJEVHdTcXltai1pRWwzZEIyR3RueXNCRFBCckVXVWlZNmJIdVExcEFCOVozcTBZU0gzQm9vYTF4NV9tcWhib25EYnNWSWpwMnp5aFdoOHd6dENvLTBvT29PcXZHRmhtX244NFIxMWN2ZXBobA?oc=5",
-     "time": "2026-12-16T13:37:12Z"
-    },
-    {
-     "id": "90e9ccfe659bf2a4",
-     "publisher": "Coinpaper",
-     "kind": "news",
-     "title": "Bitcoin Falls Below $43,000 as ETFs Erase 96% of Last Week's $809 Million Inflows",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbXpZXzNQbi1TT3pTUkRkWG1NcURZOG4zZ1FqcWg0RFIxbU5UV2dBYTRyaFFuMTN3RlM3d1R6LUJtZ3BCWWt3NmxOWHd3Ul92aXhtSDd0S2tCdU1QR2pDMmxKaV9TeC1lN2ZHVFFzU1ZNX0Q2WWNHOXBUb05WRUNZem15RnQ5NTNsRlZMN2RFbkI3RDA1bFZZMmJuUTV5dml2QXd3RzBfZkFWc0U?oc=5",
-     "time": "2026-12-16T16:02:57Z"
-    },
-    {
-     "id": "807a28a0dd0e0908",
-     "publisher": "Crypto Briefing",
-     "kind": "news",
-     "title": "Bitcoin slides to December lows as ETF outflows pile up",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9RdlFlcVZneVhCV2VsaUVkTDlxRy1DZDYtNTRRVTh3LWxvSWppMm5MdWUzQmdOd1ZLQXFack1GSHdmU3U5MTR1amRsUVcybWF0QjB0aDdJQi10Y2IwR0wxM2lqVUMydE1sUWRZcU4wMA?oc=5",
-     "time": "2026-12-16T15:59:11Z"
-    },
-    {
-     "id": "c22e814bcf1bdfa2",
-     "publisher": "Pluang",
-     "kind": "news",
-     "title": "Bitcoin fell below $43,000 as U.S. spot Bitcoin ETFs recorded $778 million in outflows over four days.",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaXA2V2ZuckVLWWFWQkhaVkVxWjR3M0JMenlMMHBqX3llME45NzU3c2xXYUZvMjEzVHpQMjE2YWhaMGJjNzRkcmJOVlk2TU9LRVo4M2M1TUVrZHV2S3c2Q3g0bkhycFFSOEdPR2VZSk9SUEg1RS1VaHJRbVdoblhoeFh1VVl4SFpfMnh1VWFSTVNjQ0JhNDRSaDhvX1ktY3V1ajF4M0xaU2Y?oc=5",
-     "time": "2026-12-16T16:25:55Z"
-    }
-   ]
-  },
-  {
-   "summary": "Axsome Therapeutics commercial chief resigned, leading to a decline in stock price.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-12-16T19:02:43Z",
-   "publishers": [
-    "fiscal.ai"
-   ],
-   "assets": {},
-   "sources": [
-    {
-     "id": "c40a496762444d26",
-     "publisher": "fiscal.ai",
-     "kind": "news",
-     "title": "Axsome Therapeutics Commercial Chief Resigns",
-     "url": "https://www.finanznachrichten.de/nachrichten-branche/pharma.htm",
-     "time": "2026-12-16T19:02:43Z"
-    }
-   ]
-  },
-  {
-   "summary": "The Toro Company reported record fourth-quarter and full-year fiscal 2026 financial results.",
-   "category": "earnings_beat",
-   "firstSeen": "2026-12-16T19:02:39Z",
-   "publishers": [
-    "fiscal.ai"
-   ],
-   "assets": {},
-   "sources": [
-    {
-     "id": "6755f7a827e9af65",
-     "publisher": "fiscal.ai",
-     "kind": "news",
-     "title": "The Toro Company Reports Record Fourth-Quarter and Full-Year Fiscal 2026 Financial Results",
-     "url": "https://www.businesswire.com/newsroom/subject/earnings",
-     "time": "2026-12-16T19:02:39Z"
     }
    ]
   }
