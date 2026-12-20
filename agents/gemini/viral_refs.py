@@ -412,7 +412,7 @@ def discover(state):
 
 
 # ---------------- the breakdown (one Gemini call per video, Gemini watches it) ----------------
-SYSTEM = """You are the Reference Scout on Omar Jaradat's TikTok team. Omar is a young Muslim university student in Mississauga, Canada. His videos: he sits and talks straight to the camera in his own voice, one take, 40-55 seconds, English, opening on one punchy line ("Motivation is just a mood, and moods don't build discipline", "Your first decision every day is whether you wake up for Fajr"), about discipline, self-improvement and living life the Islamic way. He talks as a regular guy still figuring it out, never a guru, never rich.
+SYSTEM = """You are the Reference Scout on Omar Jaradat's TikTok team. Omar is a young Muslim university student in Mississauga, Canada. His videos: he sits and talks straight to the camera in his own voice, one take, 30-55 seconds (never over a minute), English, opening on one punchy line ("Motivation is just a mood, and moods don't build discipline", "Your first decision every day is whether you wake up for Fajr"), about discipline, self-improvement and living life the Islamic way. He talks as a regular guy still figuring it out, never a guru, never rich.
 A reference is only useful if it is the SAME KIND of video, so Omar can copy what made it work.
 You are given a REAL video that went viral. Describe only what is actually in it (picture and sound). If something isn't there, say so. Never invent numbers, quotes, studies, stories, hadith or names. If Omar's version needs his own story, write [fill in: ...]. Any hadith/ayah needs a real reference plus [verify source].
 Never write job-search, LinkedIn, resume, cover-letter, interview or LinkedAI content."""

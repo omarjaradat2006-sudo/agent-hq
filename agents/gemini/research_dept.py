@@ -311,11 +311,15 @@ def own_stats(desk):
             out.append(f"Last {len(vids)} videos: median views {med}, best {views[-1]}, worst {views[0]}.")
             by_len = {}
             for v in vids:
-                b = "under 30s" if (v.get("duration") or 0) < 30 else "30-60s" if v.get("duration", 0) <= 60 else "over 60s"
+                d = v.get("duration") or 0
+                b = "under 30s" if d < 30 else "30-45s" if d <= 45 else "46-60s" if d <= 60 else "over 60s"
                 by_len.setdefault(b, []).append(v.get("views", 0))
             out.append("Views by length: " + "; ".join(f"{b}: {len(x)} videos, median {sorted(x)[len(x) // 2]}" for b, x in by_len.items()))
             top = sorted(vids, key=lambda v: -v.get("views", 0))
-            row = lambda v: (f"{v.get('views')} views, {v.get('likes')} likes, {v.get('shares')} shares, {v.get('duration')}s, "
+            # Omar, Dec 13 2026: the Nov 6 2026 resume video was PAID promotion, so label it for the desk.
+            paid = lambda v: " [PAID PROMOTION, not organic: ignore as evidence]" if (str(v.get("createTime") or v.get("published") or "")[:10] == "2026-11-06"
+                                                                                  and "resume" in str(v.get("title") or v.get("description") or "").lower()) else ""
+            row = lambda v: (f"{v.get('views')} views{paid(v)}, {v.get('likes')} likes, {v.get('shares')} shares, {v.get('duration')}s, "
                              f"{str(v.get('createTime') or v.get('published') or '')[:10]}: {str(v.get('title') or v.get('description') or '')[:110]}")
             out.append("Best 6:\n" + "\n".join(row(v) for v in top[:6]))
             out.append("Worst 6:\n" + "\n".join(row(v) for v in top[-6:]))

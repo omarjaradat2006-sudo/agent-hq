@@ -50,6 +50,7 @@ TOPICS = [
     ("creators", "Micro-creators", "Where to hire micro-creators (1k-20k followers) on TikTok, Instagram, LinkedIn and YouTube Shorts to post about an app for about $10-50 per post in 2026: Fiverr/UGC gigs, Collabstr, Whop Content Rewards (pay per view campaigns), TikTok Creator Marketplace/TikTok One, Insense, Billo, career-tok creators who take small deals, and how to brief them. Include real current prices."),
     ("ads", "Small ad tests", "How to run a $10-30 ad test for a free Chrome extension in 2026: Reddit Ads minimum budgets and targeting by subreddit, Google Ads search for extension keywords, TikTok Promote, Meta/Instagram boost, LinkedIn ads minimums, Microsoft Ads, and which give the cheapest install for job-seeker audiences. Include real minimum spends."),
     ("partners", "Affiliates, partners and free listings", "Affiliate and partner deals for a small SaaS/Chrome extension in 2026: free affiliate platforms (e.g. Rewardful/FirstPromoter/Lemon Squeezy/Stripe-based options, revenue-share deals), career coaches and resume writers who might recommend tools, job boards and bootcamps that list free tools, alternativeto.net/SaaSHub/G2/Capterra free listings, 'best LinkedIn tools' listicle bloggers who accept submissions, and student-startup programs with free perks."),
+    ("freetool", "Free mini-tool and comparison pages", "Engineering-as-marketing for a small Chrome extension in 2026: ONE tiny free web tool LinkedAI could host on its existing Firebase site (e.g. a LinkedIn headline or About-section checker, a profile score) that people search for and that links to the extension; what similar free tools rank for and how much traffic they get where public; plus honest 'LinkedAI vs <tool>' / 'alternative to <tool>' pages for the main LinkedIn AI tools (what searchers want on them, how to stay factual). Research and plan only: name the exact page to build and the search phrase it targets."),
 ]
 
 # Free web searches per topic (DuckDuckGo, no quota). Gemini then reads the results without its paid/limited Search tool.
@@ -64,6 +65,7 @@ QUERIES = {
     "creators": ["hire micro influencer TikTok $50 app promotion", "Whop Content Rewards pay per view campaign how it works", "Collabstr cheapest creators price"],
     "ads": [f"Reddit ads minimum budget {Y}", "cheapest way advertise chrome extension installs", "TikTok Promote minimum budget Canada"],
     "partners": ["free affiliate program software for small SaaS", "submit tool to AlternativeTo SaaSHub free listing", "best LinkedIn tools listicle submit your tool"],
+    "freetool": ["free tool marketing chrome extension side project traffic", "LinkedIn headline generator free tool SEO traffic", "\"alternative to\" comparison page SaaS SEO small startup"],
 }
 
 STYLE = """Writing rules for every post/message you write for Omar: plain, human, like a real student founder talking.
@@ -208,7 +210,10 @@ def store_stats():
     try:
         req = urllib.request.Request(STORE_URL + "?hl=en", headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/130 Safari/537.36", "Accept-Language": "en"})
         html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
-        users = re.search(r"([\d,]+)\s+users", html)
+        # The page renders the count as "12users" (number and word in separate tags, no space since early Dec 2026),
+        # so strip tags/&nbsp; first and allow no space; "1,000+ users" and "1 user" also match.
+        text = re.sub(r"<[^>]+>", " ", html).replace("&nbsp;", " ").replace("\xa0", " ")
+        users = re.search(r"([\d,]+)\+?\s*users?\b", text) or re.search(r"([\d,]+)\s*users", html)
         rating = re.search(r"([0-5](?:\.\d)?)\s*out of 5", html) or re.search(r'"ratingValue"\s*:\s*"?([0-5](?:\.\d+)?)', html)
         count = re.search(r"([\d,]+)\s+ratings?", html)
         return {"at": ISO, "users": int(users.group(1).replace(",", "")) if users else None,

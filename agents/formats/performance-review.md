@@ -16,7 +16,8 @@ Goal: work out WHY some of Omar's videos beat his average and others flopped, th
 3. Winners = top 3 by views ÷ median (YouTube: per channel). Losers = bottom 3.
 4. Match each to the plan: TikTok → a filmed idea whose title/caption/hook matches; YouTube → the lineup slot or idea with the same title, giving its format name. If matched, judge the real hook line / format.
 5. For each winner/loser write `why`: hook family, topic pillar, length, opening line, format, title style, posting time. One or two sentences, honest, no invented causes. If the sample is too small to tell, say so.
-6. Patterns: 3-5 things the winners share that the losers don't. Score formats/hook families if there are enough data points: `formatScores: [{name, videos, medianViews, vsAvg}]`.
+6. Trend check (YouTube; Research Dept, Dec 20 2026): compare each channel's 28-day views, watch hours and average view seconds with the numbers in the previous review (`reviewHistory`). Call it a trend only when the 28-day numbers move; never react to one day's spike or drop. Ambient's 28-day watch hours fell from about 463 to 290 between early and mid December: say each review whether that is still falling.
+7. Patterns: 3-5 things the winners share that the losers don't. Score formats/hook families if there are enough data points: `formatScores: [{name, videos, medianViews, vsAvg}]`.
 
 ## Output: `review` in data/<team>/state.json (replace the old one)
 ```
