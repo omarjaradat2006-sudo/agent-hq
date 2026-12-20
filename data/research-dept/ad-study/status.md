@@ -9,7 +9,7 @@ Token days left: 53 (expires 2027-02-11).
 - Ads pulled today: 11800 (5366 new), Graph API requests: 118
 - Dropped as off-topic today: 3290
 - New winners broken down today: 8
-- Gemini calls used today: 10 / 20 (GEMINI_API_KEY (shared))
+- Gemini calls used today: 13 / 20 (GEMINI_API_KEY (shared))
 - All ads stored: 40839. By score: LIKELY LOSER 414, MIDDLE 13, OFF-TOPIC 25305, TOO NEW 929, UNCHECKED 12488, WINNER 1690
 - Winners by category: apparel 143, beauty 147, food 57, home 252, jewelry 213, pets 34, sports gear 354, supplements 272, tech 218
 
