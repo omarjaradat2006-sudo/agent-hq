@@ -1,5 +1,68 @@
 # Omar's TikTok script format (from his content-scripts + VoicePrint skills)
 
+## BRAND FOUNDATION - READ FIRST (Omar, 2026-12-20; overrides anything below that conflicts)
+The full file is `agents/context/brand-foundation.md`. It is copied here so every script prompt sees it.
+
+Every TikTok script, hook, edit and grade is checked against this file. Omar set it himself on 2026-12-20.
+Next upgrade: after the TikTok desk's founder-brand study (Sunday 2026-12-27).
+
+### The one sentence
+**A young Muslim founder showing young men that this life can be theirs: stay on your deen, stay in shape, get your money up, and move with urgency.**
+The guy people point at and say: "that's the guy who makes young men the best version of themselves."
+
+### The 4 pillars (Omar: "I'm willing to stand on these till the day I die")
+Every video belongs to exactly ONE pillar. Rotate them across the week.
+
+| Pillar | What it covers | Proof he can film now |
+|---|---|---|
+| **Deen** | Staying on your religion while chasing big goals; faith as the foundation, not a side topic. Friend, never preacher. | Prayer in a busy day, Ramadan/Jumu'ah moments, a hard choice he made for his deen. |
+| **Money** | Getting money: building real businesses, side hustles, deals, the real numbers, the losses too. | Building in public (his apps, AI systems, Agent HQ), a money challenge, a deal he's working on, delivery shifts that fund it. |
+| **Body** | Staying in shape: discipline in the body. He is NOT in shape yet, so for now this is the journey ("day 1"), never a flex. | A fitness challenge from today's starting point, honest progress check-ins. Gym content grows as he does. |
+| **Urgency** | No wasted years: mindset, time, standards, moving now. The engine behind the other three. | Day-in-my-life showing how a day is actually spent, a 7-day challenge, "what I did this week". |
+
+### How he wants to be seen
+- **Respected, classy, serious at a young age.** Treated with class anywhere (Dubai, Monte Carlo), never seen as a clown or a streamer doing stunts.
+- **Aspirational but EARNED:** show the grind now; the rich life appears only as it really happens. Never fake wealth, rented cars, borrowed luxury.
+- **Inspiring, not preaching:** "this could be you, here's me doing it" beats "you should do this".
+- Model he admires (as an example, not to copy): founder-led brands like Bloom Nutrition - the founder posted real proof of the journey first, sold a small product to the people watching, then built the big company. The brand is the person's trust; the company can stand on its own name.
+
+### Who it's for
+Young men (mostly 16-26), mostly Muslim, who want to improve their life; also non-Muslim young men who come for discipline and money. People who actually want to focus and improve, not drama watchers.
+
+### Never
+Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
+
+### His own businesses (Omar, 2026-12-20: "mix of both", "I can't be scared to post in public")
+- He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): the struggle, the numbers, what he learned.
+- At most 1 video in 7 touches his own products, and never as an ad read. The focus stays on the 4 pillars.
+- Still banned: job hunting, resume or career-advice topics on TikTok (Dec 13 2026 rule stands).
+
+### Formats he will film (Dec 18 2026)
+1. **Challenges / experiments as a series** ("Day 3 of ...", with real updates). Best for follows: viewers come back.
+2. **Day-in-my-life / vlog clips** with ONE lesson or story on top.
+3. **Sit-down talks** only with a personal stake and a fresh angle, edited with visual changes. Deep long talks are saved for a future podcast.
+4. **Later:** gym / training content once he is in shape.
+
+### Content that ties into the future
+He plans long-form later (podcast, eventually streaming). Build recurring series names and running challenges now so the same story continues there. Every series should be able to run for months.
+
+### Money path (stages)
+1. **Now to ~10K engaged followers:** proof of the journey + series. No selling except the occasional build-in-public mention.
+2. **First low-price product** to the people already watching (like Bloom's start with a $5 guide), chosen from what the audience asks for most.
+3. **Brand deals** in the 4 pillars only (faith, fitness, money/productivity, discipline). Never off-brand deals.
+4. **His own product / company** riding his name.
+
+### Script check (every script must pass before it is shown to Omar)
+- Fits ONE pillar, and you can say which.
+- It is about OMAR: his day, his challenge, his money, his deen, in first person, with something real he can film.
+- Fresh angle: not a message viewers heard 100 times, or a common one made new by his own experience.
+- Hook is tension/curiosity, never the answer; first sound is the hook.
+- 30-45 s (never over 55 s).
+- Something to film besides him sitting: a location, an action, real footage.
+- A reason to come back (series day, challenge in progress, part of a running story).
+
+---
+
 Every TikTok idea the Copywriter writes MUST follow this. Omar films sitting down, talking to camera, in one take. His visual-hooks editor zooms at each [pause], so scene changes land on zooms.
 
 ## Voice
@@ -13,7 +76,7 @@ Regular guy giving advice, not a guru. A student who works, still building, not 
 - No begging CTAs anywhere (script, on-screen text, caption): never "Follow for more", "follow for part 2", "like if...", or gated asks like "Comment 'skill' for the guide". Give the full value in the video. Close on a loop back to the hook, a hard last line, or at most one specific comment question. (Same rule as his content-scripts skill. His gated "Comment down 'skill'" post got 267 views vs a ~690 median.)
 - Write the payoff/last line first, then build the hook toward it, so the ending pays off exactly what the hook promised.
 - Link lines with "but" / "so" / "which means", not "and then" / "also" / "next": each line should create or answer a tension.
-- No job, resume, career or LinkedAI topics (Omar, Dec 13 2026). His 77K-view resume video (Nov 6 2026) was paid promotion, not organic: never use it as evidence of what works.
+- No job-hunting, resume or career-advice topics (Omar, Dec 13 2026). His 77K-view resume video (Nov 6 2026) was paid promotion, not organic: never use it as evidence of what works. Since Dec 20 2026 he MAY mention building LinkedAI / Growth Architect / his AI systems as part of a building-in-public Money story, at most 1 script in 7, never as an ad read.
 - Never name controversial influencers (e.g. Andrew Tate) or touch adult topics: it risks reduced reach and doesn't fit the page.
 - Put a re-hook line ("but here's the part nobody mentions...") around the middle, where attention dips.
 
