@@ -1,34 +1,54 @@
 {
   "team": "repos",
   "hired": true,
-  "updatedAt": "2026-12-23T20:48:31Z",
+  "updatedAt": "2026-12-24T20:37:01Z",
   "agents": [
     {
       "id": "lead",
       "name": "Scout Lead",
       "status": "ok",
-      "doing": "Answering GitHub Scout request for b-roll and rendering repos.",
-      "lastRun": "2026-12-23T20:48:31Z",
+      "doing": "Selecting best LLM optimizer and answering the Claude efficiency request.",
+      "lastRun": "2026-12-24T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "scout",
       "name": "Repo Scout",
       "status": "ok",
-      "doing": "Answering GitHub Scout request for b-roll and rendering repos.",
-      "lastRun": "2026-12-23T20:48:31Z",
+      "doing": "Selecting best LLM optimizer and answering the Claude efficiency request.",
+      "lastRun": "2026-12-24T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "tester",
       "name": "Fit Checker",
       "status": "ok",
-      "doing": "Answering GitHub Scout request for b-roll and rendering repos.",
-      "lastRun": "2026-12-23T20:48:31Z",
+      "doing": "Selecting best LLM optimizer and answering the Claude efficiency request.",
+      "lastRun": "2026-12-24T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-24T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Answered the request and prepared the repo idea for Omar."
+    },
+    {
+      "t": "2026-12-24T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Verified NadirClaw runs on local CPU and supports standard OpenAI-compatible clients like Claude Code."
+    },
+    {
+      "t": "2026-12-24T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Selected NadirClaw for its proactive routing and cost-saving verification."
+    },
+    {
+      "t": "2026-12-24T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Researched 10 candidates for AI cost optimization and efficiency."
+    },
     {
       "t": "2026-12-23T20:48:31Z",
       "agent": "Gemini team",
@@ -759,9 +779,74 @@
       "createdAt": "2026-12-17T20:37:02Z",
       "id": "repo-2026-12-17-2",
       "madeBy": "gemini"
+    },
+    {
+      "title": "NadirClaw: self-hosted LLM cost optimizer",
+      "hook": "Routes prompts to the cheapest model, saving money on every Claude Code request.",
+      "why": "It beats Nadir Code and generic proxies by being self-hosted and verifying model output reliability, ensuring Omar doesn't overpay for simple tasks.",
+      "format": "Agent HQ · Runs on: Laptop · 15 min setup",
+      "business": "Agent HQ",
+      "repo": "https://github.com/NadirRouter/NadirClaw",
+      "stars": 666,
+      "lastCommit": "2026-12-23",
+      "license": "PolyForm Noncommercial 1.0.0",
+      "score": 10,
+      "script": "Clone the repository, configure your API keys in the YAML file, and point your Claude Code or Cursor proxy settings to the local NadirClaw server address. It will automatically route tasks to the cheapest model, monitor savings, and verify responses.",
+      "buildPrompt": "Paste into Omar's Main Chat in the Claude app: Install NadirClaw from https://github.com/NadirRouter/NadirClaw in a local folder, configure it as a proxy for my Claude Code session, and set it to route simple tasks to Gemini Flash to save costs.",
+      "sources": [
+        {
+          "title": "repo",
+          "url": "https://github.com/NadirRouter/NadirClaw"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-24T20:37:01Z",
+      "id": "repo-2026-12-24-1",
+      "madeBy": "gemini"
     }
   ],
   "research": [
+    {
+      "date": "2026-12-24",
+      "createdAt": "2026-12-24T20:37:01Z",
+      "items": [
+        {
+          "title": "NadirClaw",
+          "creator": "NadirRouter/NadirClaw",
+          "url": "https://github.com/NadirRouter/NadirClaw",
+          "metric": "666 stars, updated Dec 2026",
+          "whyItWorks": "Self-hosted, source-available proxy that routes prompts to the cheapest reliable model, directly saving costs on Claude Code and other agents."
+        },
+        {
+          "title": "claude-lean",
+          "creator": "JacobTheJacobs/claude-lean",
+          "url": "https://github.com/JacobTheJacobs/claude-lean",
+          "metric": "508 stars, updated Dec 2026",
+          "whyItWorks": "Optimizes Claude Code by reducing unnecessary background requests and prompt overhead."
+        },
+        {
+          "title": "entroly",
+          "creator": "juyterman1000/entroly",
+          "url": "https://github.com/juyterman1000/entroly",
+          "metric": "497 stars, updated Dec 2026",
+          "whyItWorks": "Local-first efficiency layer that helps agents recover context and resume work, minimizing redundant re-processing."
+        },
+        {
+          "title": "bladebro",
+          "creator": "dondai44423/bladebro",
+          "url": "https://github.com/dondai44423/bladebro",
+          "metric": "578 stars, updated Dec 2026",
+          "whyItWorks": "Agentic browser driver with high token efficiency and full session control across calls."
+        },
+        {
+          "title": "prompt-optimizer",
+          "creator": "linshenkx/prompt-optimizer",
+          "url": "https://github.com/linshenkx/prompt-optimizer",
+          "metric": "44k stars, updated Dec 2026",
+          "whyItWorks": "Comprehensive tool for refining prompts to get better, more efficient model outputs."
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "createdAt": "2026-12-23T20:48:31Z",
@@ -1266,26 +1351,21 @@
           "whyItWorks": "Too basic and lacked stellar community validation compared to FinTwit-Bot."
         }
       ]
-    },
-    {
-      "date": "2026-11-25",
-      "createdAt": "2026-11-25T20:37:02Z",
-      "items": []
     }
   ],
   "brief": {
-    "date": "2026-12-23",
-    "createdAt": "2026-12-23T20:48:31Z",
-    "headline": "Answered B-roll and rendering request with vocaloid-style-mv-pipeline",
-    "summary": "Compared video rendering and generation candidates, choosing EGSECDA/vocaloid-style-mv-pipeline for its robust Canvas2D and WebGL2 headless rendering capabilities.",
+    "date": "2026-12-24",
+    "createdAt": "2026-12-24T20:37:01Z",
+    "headline": "Optimizing Claude usage with self-hosted routing",
+    "summary": "NadirClaw is the best solution for saving on Claude usage by routing requests to the cheapest viable model. It outperforms manual prompt tuning by automating the cost-benefit analysis of every interaction.",
     "filmToday": [
-      "vocaloid-style-mv-pipeline — review repository for deterministic rendering and vertical video layout setup"
+      "NadirClaw — first step: clone repository and configure proxy"
     ],
     "approvals": [
-      "1 request answered"
+      "1 repository idea to review"
     ],
     "notes": [
-      "Ensure Node.js and FFmpeg are installed locally before executing headless browser frame captures."
+      "NadirClaw is source-available under a non-commercial license; ensure this fits your usage."
     ]
   },
   "requests": [
@@ -1306,7 +1386,9 @@
     {
       "text": "I need a repo that optimizes my claude CHAT AND COWORK be smarter and more effeicent so i can save weekly usage",
       "at": "2026-12-19T03:47:37Z",
-      "status": "open"
+      "status": "answered",
+      "answer": "Best: NadirRouter/NadirClaw — beat JacobTheJacobs/claude-lean and juyterman1000/entroly because it proactively routes tasks to the cheapest reliable model, providing a self-hosted proxy that saves money on every request. Licence: PolyForm Noncommercial 1.0.0. Runs on Laptop CPU. First setup step: Clone the repository and configure it as your proxy in Claude Code.",
+      "answeredAt": "2026-12-24T20:37:01Z"
     },
     {
       "text": "I need a repo that actually is a basic clone of eleven labs with all the very smooth voices that can be used for my new youtube channel",
