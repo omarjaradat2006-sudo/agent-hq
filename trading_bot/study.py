@@ -133,7 +133,7 @@ def build(a, universe):
     ps, pc = picks(cards, n_s, n_c)
     today = now_et().date().isoformat()
     spy_done = [float(b["c"]) for b in bars.get(REGIME) or [] if b["t"][:10] < today]   # finished days only
-    cm, below, above = cash_mode(spy_done) if len(spy_done) > 200 else (False, 0, 0)
+    cm, below, above = cash_mode(spy_done) if len(spy_done) > 200 and C.CASH_MODE_DAYS else (False, 0, 0)
     st = {"builtAt": iso(), "date": now_et().date().isoformat(),
           "regime": {"stocks": regime_on(spy, 200) if spy else None, "coins": regime_on(btc, 50) if btc else None,
                      "spy": spy[-1] if spy else None, "spy200": round(sma(spy, 200), 2) if sma(spy, 200) else None,

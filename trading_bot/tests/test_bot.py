@@ -1043,8 +1043,9 @@ def test_news_buys_need_stock_and_spy_over_50_day(monkeypatch, tmpdirs):
         assert any("50-day" in (d.get("why") or "") for d in b.ledger["decisions"])
 
 
-def test_cash_mode_needs_3_days_each_way():
+def test_cash_mode_needs_3_days_each_way(monkeypatch):
     from trading_bot import study as S
+    monkeypatch.setattr(C, "CASH_MODE_DAYS", 3)
     base = [100.0] * 250
     assert S.cash_mode(base + [90, 90])[0] is False                        # 2 days under: not yet
     assert S.cash_mode(base + [90, 90, 90]) == (True, 3, 0)                # 3 days under: cash
@@ -1054,6 +1055,7 @@ def test_cash_mode_needs_3_days_each_way():
 
 def test_cash_mode_sells_core_trend_dip_and_blocks_their_buys(monkeypatch, tmpdirs):
     from trading_bot import study as S
+    monkeypatch.setattr(C, "CASH_MODE_DAYS", 3)
     import trading_bot.risk as RK
     fake = FakeAlpaca()
     B = wire(monkeypatch, fake, [])
@@ -1072,3 +1074,11 @@ def test_cash_mode_sells_core_trend_dip_and_blocks_their_buys(monkeypatch, tmpdi
     n = len(fake.placed)
     b.core_buys(acct, {"is_open": True}); b.trend_sleeve(acct, {"is_open": True}); b.dip_buys(acct, {"is_open": True})
     assert len(fake.placed) == n                                           # nothing bought back while in cash mode
+
+
+def test_cash_mode_is_off_by_default(monkeypatch, tmpdirs):
+    from trading_bot import study as S
+    fake = FakeAlpaca()
+    B = wire(monkeypatch, fake, [])
+    util.write_json(S.STUDY_FILE, {"date": "x", "regime": {"stocks": False, "cashMode": True}})
+    assert C.CASH_MODE_DAYS == 0 and B.Bot().cash_mode() is False

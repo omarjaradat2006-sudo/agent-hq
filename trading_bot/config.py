@@ -157,7 +157,10 @@ TREND = {"stocks": 10, "coins": 0, "trail_pct": 0, "stop_pct": 8, "target_pct": 
 # Cash mode (Faber / Paul Tudor Jones 200-day rule, "cash is a position" in the Research Lab): when SPY closes under
 # its 200-day average CASH_MODE_DAYS days in a row, sell the core, trend and dip holdings and hold cash; buy again
 # after SPY closes back over it CASH_MODE_DAYS days in a row (3 days so one noisy day doesn't flip it).
-CASH_MODE_DAYS = 3
+# Dec 25 2026: OFF (0). Lab test on ~3 years: holding SPUS+HLAL +47% (worst -22%); with 3-day cash mode +26% (worst
+# -17%, and worse in the last 60 days); O'Neil picks +70% without it vs +38% with it. It sold the Dec 11 low and missed
+# the rebound. Set to a number of days only if a later Lab test shows it beats staying invested.
+CASH_MODE_DAYS = 0
 
 # Only news about the company itself sells a stock. Fed / oil / "market" headlines sold good holdings all week.
 NEWS_SELL_CATEGORIES = ("company_bad_news", "earnings_miss")

@@ -135,6 +135,8 @@ class Bot:
 
     def cash_mode(self):
         from . import study
+        if not C.CASH_MODE_DAYS:
+            return False                     # switched off Dec 25 2026 (lost to staying invested in the Lab test)
         return bool((study.load().get("regime") or {}).get("cashMode"))
 
     def cash_mode_exits(self, clock):
