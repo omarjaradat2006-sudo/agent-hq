@@ -424,12 +424,12 @@ def prompt_for(c, fmt):
 Watch the WHOLE video, picture and sound.
 
 STEP 0, the style check (be strict):
-- formatMatch: true ONLY if, for most of the video, ONE real person talks directly to the camera in their own voice, in fluent natural English, like Omar does (sitting, standing, walking or in a car is fine). FALSE if it is a podcast or interview clip, a famous speaker or celebrity, a lecture or khutbah clip, a voiceover over footage / stock clips / AI images / slideshow, an AI voice, text-only, a skit with several people, a sports or gym edit, or not in English.
+- formatMatch: true ONLY if, for most of the video, ONE real person talks directly to the camera in their own voice, in fluent natural English, like Omar does (sitting, standing, walking or in a car is fine). FALSE if it is a podcast or interview clip, a famous speaker or celebrity, a lecture or khutbah clip, a voiceover over footage / stock clips / AI images / slideshow, an animation or cartoon, Quran recitation or verses on screen, a nasheed or music edit, an AI voice, text-only, a skit with several people, a sports or gym edit with no one talking, or not in English. A person filming his own day while talking to the camera (vlog style) counts as TRUE.
 - formatWhy: one short line saying what the video actually is (e.g. "guy talking to camera in his car", "podcast clip of a famous speaker").
 If formatMatch is false, still fill everything else briefly, it won't be shown.
 
 PART 1, the breakdown (plain words, talking to Omar, 1-3 sentences each):
-- fitsNiche: true only if it's about self-improvement / discipline / mindset for young guys, living life the Islamic way, or AI/business. false for jobs, resumes, LinkedIn, interviews, anything mocking or arguing against Islam or any religion, or anything else.
+- fitsNiche: true only if it fits one of Omar's 4 pillars for young guys: Deen (staying religious, salah, Fajr), Money (building a business, side hustles, young entrepreneurs, money lessons), Body (gym, training discipline, weight-loss transformation), Urgency (discipline, mindset, not wasting your youth, hard truths). false for jobs, resumes, LinkedIn, interviews, anything mocking or arguing against Islam or any religion, or anything else.
 - hook: what happens in the first 2 seconds: the exact first words said (quote them), what's on screen, and why a scroller stops.
 - pacing: how fast it moves: cuts per ~10 seconds, how fast they talk, where the pauses or zooms are.
 - onScreenText: the text shown and when (quote it). Say "none" if there isn't any.
