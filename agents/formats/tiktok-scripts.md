@@ -16,7 +16,7 @@ Every video belongs to exactly ONE pillar. Rotate them across the week.
 | Pillar | What it covers | Proof he can film now |
 |---|---|---|
 | **Deen** | Staying on your religion while chasing big goals; faith as the foundation, not a side topic. Friend, never preacher. | Prayer in a busy day, Ramadan/Jumu'ah moments, a hard choice he made for his deen. |
-| **Money** | Getting money: building real businesses, side hustles, deals, the real numbers, the losses too. | Building in public (his apps, AI systems, Agent HQ), a money challenge, a deal he's working on, delivery shifts that fund it. |
+| **Money** | Getting money: building real businesses, side hustles, deals, the real numbers, the losses too. | Building in public (his apps, AI systems, Agent HQ), a money challenge, a deal he's working on. |
 | **Body** | Staying in shape: discipline in the body. He has been getting in shape for months and has lost a lot of weight (Omar, Dec 24 2026). Show the earned progress and the work, never a flex. | His transformation story (before vs now), training clips, honest progress check-ins. |
 | **Urgency** | No wasted years: mindset, time, standards, moving now. The engine behind the other three. | Day-in-my-life showing how a day is actually spent, a 7-day challenge, "what I did this week". |
 
@@ -30,7 +30,7 @@ Every video belongs to exactly ONE pillar. Rotate them across the week.
 Young men (mostly 16-26), mostly Muslim, who want to improve their life; also non-Muslim young men who come for discipline and money. People who actually want to focus and improve, not drama watchers.
 
 ### Never
-Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
+Mentioning his delivery / gig work (Uber Eats, DoorDash, Instacart) in any script - Omar keeps that private until he is successful (Dec 25 2026). Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
 
 ### His own businesses (Omar, 2026-12-20: "mix of both", "I can't be scared to post in public")
 - He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): the struggle, the numbers, what he learned.

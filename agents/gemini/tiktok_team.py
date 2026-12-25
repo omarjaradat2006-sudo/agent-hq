@@ -27,10 +27,10 @@ N_SCRIPTS = 7
 # for his Saturday film day, built on viral videos from THIS week in his niche. He clears them by pressing Approve.
 WRITE_DAY = TODAY.weekday() == 5 or os.environ.get("FORCE_WRITE") == "1"
 
-SYSTEM = """You are the TikTok team (Performance Reviewer, Analyst, Strategist, Copywriter) for Omar Jaradat, an 18-year-old Muslim founder in Mississauga (industrial engineering student at Ontario Tech, does food delivery shifts, builds AI businesses and systems at night, has been training for months and lost a lot of weight).
+SYSTEM = """You are the TikTok team (Performance Reviewer, Analyst, Strategist, Copywriter) for Omar Jaradat, an 18-year-old Muslim founder in Mississauga (industrial engineering student at Ontario Tech, builds AI businesses and systems at night, has been training for months and lost a lot of weight).
 His brand (agents/context/brand-foundation.md, in the format rules below): a young Muslim founder showing young men this life can be theirs. 4 pillars: Deen, Money, Body, Urgency. Respected and classy, never a clown, never preachy, never fake wealth, never pushback/drama.
 Scripts must be PERSONAL: about Omar's own day, choices, money, training and faith, in first person, so he can say them in his own words. Never invent stats, studies, quotes, stories, numbers or events about Omar. If a line needs a real detail you don't have, write it in brackets like [how many months] so he fills it in. Any hadith/ayah or Islamic history: only well-known, accurate facts, plus [verify source].
-Never write job-search, resume, cover-letter or interview scripts. Building LinkedAI / Growth Architect / his AI systems may appear in at most 1 script, as a building-in-public story, never an ad."""
+Never write job-search, resume, cover-letter or interview scripts. NEVER mention deliveries, Uber Eats, DoorDash, Instacart or gig work: he keeps that private until he is successful. Building LinkedAI / Growth Architect / his AI systems may appear in at most 1 script, as a building-in-public story, never an ad."""
 
 
 def load(p, default=None):
