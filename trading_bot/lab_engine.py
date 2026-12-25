@@ -29,7 +29,7 @@ CONDITIONS = {
     "top_momentum": {"days": (20, 260), "top": (1, 30)},
 }
 EXITS = {"stop_pct": (0.5, 50), "trail_pct": (0.5, 50), "atr_stop": (0.5, 6), "target_pct": (1, 500),
-         "exit_below_sma": (5, 300), "max_days": (1, 400)}
+         "exit_below_sma": (5, 300), "max_days": (1, 400), "regime_exit_days": (1, 30)}
 RANKS = ("momentum_126", "momentum_63", "momentum_252", "rsi_low", "volume_surge")
 REGIMES = ("none", "spy_above_200", "spy_above_50", "btc_above_200", "btc_above_50")
 COST = 0.0005
@@ -67,7 +67,7 @@ def validate(rule):
         try:
             if v is not None:
                 ex[k] = max(lo, min(hi, float(v)))
-                if k in ("exit_below_sma", "max_days"):
+                if k in ("exit_below_sma", "max_days", "regime_exit_days"):
                     ex[k] = int(round(ex[k]))
         except (TypeError, ValueError):
             pass
@@ -78,13 +78,18 @@ def validate(rule):
         mp = int(max(1, min(20, float(rule.get("max_positions") or 5))))
     except (TypeError, ValueError):
         mp = 5
-    return {"name": str(rule.get("name") or "unnamed")[:80], "universe": uni, "max_positions": mp,
+    syms = [str(x).upper()[:12] for x in (rule.get("symbols") or []) if isinstance(x, str)][:20]
+    if ex.get("regime_exit_days") and rule.get("regime") not in REGIMES[1:]:
+        rule = {**rule, "regime": "spy_above_200"}          # a market exit needs a market filter to watch
+    return {"name": str(rule.get("name") or "unnamed")[:80], "universe": uni, "max_positions": mp, **({"symbols": syms} if syms else {}),
             "regime": rule.get("regime") if rule.get("regime") in REGIMES else "none",
             "entry": ent, "rank": rule.get("rank") if rule.get("rank") in RANKS else "momentum_126", "exit": ex}
 
 
 def rule_id(rule):
     core = {k: rule[k] for k in ("universe", "max_positions", "regime", "entry", "rank", "exit")}
+    if rule.get("symbols"):
+        core["symbols"] = sorted(rule["symbols"])
     core["entry"] = sorted(core["entry"], key=lambda c: json.dumps(c, sort_keys=True))
     return hashlib.sha1(json.dumps(core, sort_keys=True).encode()).hexdigest()[:10]
 
@@ -231,6 +236,9 @@ def simulate(rule, data, start, end):
     btc = data.get(COIN_BENCH)
     dates = [d for d in spy.d if start <= d <= end]
     syms = [s for s in data if s != BENCH and (rule["universe"] == "both" or (rule["universe"] == "crypto") == ("/" in s))]
+    if rule.get("symbols"):
+        syms = [s for s in syms if s in rule["symbols"]]
+    good = bad = 0                                # market filter: days in a row it held / failed (for regime_exit_days)
     ex, mp = rule["exit"], rule["max_positions"]
     tops = [c for c in rule["entry"] if c["f"] == "top_momentum"]
     cash, pos, trades, curve = 1.0, {}, [], []
@@ -291,6 +299,18 @@ def simulate(rule, data, start, end):
         value = cash + sum(p["qty"] * data[k].c[p["last"]] for k, p in pos.items())
         curve.append(value)
         # 3. today's close: new signals
+        n_ex = ex.get("regime_exit_days")
+        if n_ex:
+            ref = btc if rule["regime"].startswith("btc") else data.get(BENCH)
+            k = bisect.bisect_right(ref.d, d) - 1 if ref else -1
+            ok_m = k >= 0 and cond(ref, {"f": "close_above_sma", "n": 200 if rule["regime"].endswith("200") else 50}, k, {})
+            good, bad = (good + 1, 0) if ok_m else (0, bad + 1)
+            if bad >= n_ex:                       # cash mode: sell everything at the next open, buy nothing
+                for sym in pos:
+                    sells.add(sym); pos[sym]["why"] = "market exit"
+                continue
+            if good < n_ex:
+                continue                          # wait for n days in a row back over the average
         if rule["regime"] != "none":
             ref = btc if rule["regime"].startswith("btc") else data.get(BENCH)
             ri = None

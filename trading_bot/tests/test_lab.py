@@ -175,3 +175,19 @@ def test_new_week_keeps_tested_rules_and_read_sources():
     new = L.fresh_state(7, "crypto", old)
     assert new["focus"] == "crypto" and new["week"] == 2 and list(new["rules"]) == ["a"] and new["doneSources"] == ["vid1"]
     assert any("TJR" in q["about"] for q in new["queue"])
+
+
+def test_cash_mode_rules_and_symbol_lists():
+    n = 800
+    up = [100 * (1.001 ** i) for i in range(500)]
+    crash = [up[-1] * (0.99 ** i) for i in range(1, 151)]
+    back = [crash[-1] * (1.003 ** i) for i in range(1, n - 650 + 1)]
+    spy = up + crash + back
+    data = E.load_series({"SPY": daily(spy), "SPUS": daily(spy), "OTHER": daily([p * 2 for p in spy])})
+    hold = E.validate({"name": "h", "max_positions": 1, "symbols": ["SPUS"], "entry": [{"f": "return_above", "days": 2, "pct": -50}],
+                       "exit": {"max_days": 400}})
+    cash = E.validate({"name": "c", "max_positions": 1, "symbols": ["SPUS"], "entry": [{"f": "return_above", "days": 2, "pct": -50}],
+                       "exit": {"max_days": 400, "regime_exit_days": 3}})
+    assert cash["regime"] == "spy_above_200" and hold["symbols"] == ["SPUS"] and E.rule_id(hold) != E.rule_id(cash)
+    a, b = E.simulate(hold, data, data["SPY"].d[260], data["SPY"].d[-1]), E.simulate(cash, data, data["SPY"].d[260], data["SPY"].d[-1])
+    assert b["maxDrawdownPct"] > a["maxDrawdownPct"]                 # cash mode sidestepped most of the long crash
