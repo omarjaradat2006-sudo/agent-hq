@@ -17,7 +17,7 @@ Every video belongs to exactly ONE pillar. Rotate them across the week.
 |---|---|---|
 | **Deen** | Staying on your religion while chasing big goals; faith as the foundation, not a side topic. Friend, never preacher. | Prayer in a busy day, Ramadan/Jumu'ah moments, a hard choice he made for his deen. |
 | **Money** | Getting money: building real businesses, side hustles, deals, the real numbers, the losses too. | Building in public (his apps, AI systems, Agent HQ), a money challenge, a deal he's working on, delivery shifts that fund it. |
-| **Body** | Staying in shape: discipline in the body. He is NOT in shape yet, so for now this is the journey ("day 1"), never a flex. | A fitness challenge from today's starting point, honest progress check-ins. Gym content grows as he does. |
+| **Body** | Staying in shape: discipline in the body. He has been getting in shape for months and has lost a lot of weight (Omar, Dec 24 2026). Show the earned progress and the work, never a flex. | His transformation story (before vs now), training clips, honest progress check-ins. |
 | **Urgency** | No wasted years: mindset, time, standards, moving now. The engine behind the other three. | Day-in-my-life showing how a day is actually spent, a 7-day challenge, "what I did this week". |
 
 ### How he wants to be seen
@@ -41,7 +41,7 @@ Clowning, cheap drama, rage-bait, arguing with people for views, only pushing ba
 1. **Challenges / experiments as a series** ("Day 3 of ...", with real updates). Best for follows: viewers come back.
 2. **Day-in-my-life / vlog clips** with ONE lesson or story on top.
 3. **Sit-down talks** only with a personal stake and a fresh angle, edited with visual changes. Deep long talks are saved for a future podcast.
-4. **Later:** gym / training content once he is in shape.
+4. **Gym / training content:** ready now - he has been training for months (Dec 24 2026).
 
 ### Content that ties into the future
 He plans long-form later (podcast, eventually streaming). Build recurring series names and running challenges now so the same story continues there. Every series should be able to run for months.
