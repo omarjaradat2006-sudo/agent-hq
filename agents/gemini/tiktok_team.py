@@ -23,9 +23,9 @@ TAGS = "#fyppppppppppppppppppppppp #viral #fyp"
 FAITH = re.compile(r"\b(allah|quran|qur'an|salah|salat|prayer|pray|islam|muslim|hadith|deen|dua|prophet|sunnah|ayah|jannah|iman)\b", re.I)
 LETTERS = "ABCDEFG"
 N_SCRIPTS = 7
-# Omar (Dec 25 2026): 7 new scripts once a week, ready for his Saturday film day. Written on the Friday run.
-# He clears them by pressing Approve after filming. No new scripts on other days.
-WRITE_DAY = TODAY.weekday() == 4 or os.environ.get("FORCE_WRITE") == "1"
+# Omar (Dec 25 2026): 7 new scripts once a week, ready Saturday morning (the server run at 9:41 AM Toronto time)
+# for his Saturday film day, built on viral videos from THIS week in his niche. He clears them by pressing Approve.
+WRITE_DAY = TODAY.weekday() == 5 or os.environ.get("FORCE_WRITE") == "1"
 
 SYSTEM = """You are the TikTok team (Performance Reviewer, Analyst, Strategist, Copywriter) for Omar Jaradat, an 18-year-old Muslim founder in Mississauga (industrial engineering student at Ontario Tech, does food delivery shifts, builds AI businesses and systems at night, has been training for months and lost a lot of weight).
 His brand (agents/context/brand-foundation.md, in the format rules below): a young Muslim founder showing young men this life can be theirs. 4 pillars: Deen, Money, Body, Urgency. Respected and classy, never a clown, never preachy, never fake wealth, never pushback/drama.
@@ -91,7 +91,7 @@ KEEP IT SHORT AND PERSONAL: 3 hooks to test, then only 3-5 short body lines he c
 
 Latest review: headline: {rev.get('headline','')}; doMore: {rev.get('doMore')}; stopDoing: {rev.get('stopDoing')}
 Latest research: {json.dumps(res.get('items', []))[:3500]}
-This week's viral references in his niche (use their angles and structure, never copy): {json.dumps(state.get('refsForWriter', []))[:2500]}
+This week's viral videos in his niche (posted in the last 7 days, so this is what people want right now). Base most scripts on one of these: copy the angle, hook style and structure, then make it Omar's own personal version on one of his 4 pillars. Never copy their words or claim their story: {json.dumps(state.get('refsForWriter', []))[:2500]}
 Recent ideas (don't repeat; lean toward what he approved/did, avoid what he skipped): {json.dumps(recent)}
 
 His format rules (follow exactly):
@@ -213,7 +213,7 @@ def main():
     pending = sum(1 for i in state["ideas"] if i.get("status", "pending") == "pending")
     write_now = WRITE_DAY and pending < N_SCRIPTS
     if not write_now:
-        ideas, raw = [], {"strategy": "No new scripts today: 7 come every Friday for Saturday film day" + (f" ({pending} still pending)" if pending else "")}
+        ideas, raw = [], {"strategy": "No new scripts today: 7 come every Saturday morning for film day" + (f" ({pending} still pending)" if pending else "")}
         rd = "Waiting for Friday"
     elif False and refs:   # old daily path: scripts built straight from viral refs (kept for reference) the old web research + plain scripts (saves 2 Gemini calls)
         patch["research"] = {"date": str(TODAY), "createdAt": ISO, "items": [

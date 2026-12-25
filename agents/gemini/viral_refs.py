@@ -276,7 +276,7 @@ def youtube_candidates():
 def tiktok_candidates():
     """ONE Gemini web-search call for TikTok video links in the niche. Gemini only gives links; every link is then opened
     and its numbers read from TikTok itself. Free-tier search is limited, so a failure here just means no TikTok finds today."""
-    prompt = f"""Today is {TODAY}. Use Google Search to find individual TikTok VIDEOS (not profiles, not hashtag pages, not articles) that went viral in the last 60 days in this niche: {CFG['tiktok_search_topics']}.
+    prompt = f"""Today is {TODAY}. Use Google Search to find individual TikTok VIDEOS (not profiles, not hashtag pages, not articles) that went viral in the last {CFG.get('max_age_days', 60)} days (trending THIS week) in this niche: {CFG['tiktok_search_topics']}.
 Prefer one person talking to the camera. Skip anything about jobs, resumes, LinkedIn or interviews.
 List up to 12, one per line: the exact video URL as it appears in the search results (https://www.tiktok.com/@username/video/NUMBER) | creator | 5-word description.
 Only list URLs you actually saw in the results. Do not write view counts or any other numbers; those get checked separately."""
