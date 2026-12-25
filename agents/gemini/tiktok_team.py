@@ -21,10 +21,16 @@ TODAY = NOW.astimezone(TZ).date()
 RESEARCH_DAY = TODAY.weekday() in (0, 2, 4) or os.environ.get("FORCE_RESEARCH") == "1"
 TAGS = "#fyppppppppppppppppppppppp #viral #fyp"
 FAITH = re.compile(r"\b(allah|quran|qur'an|salah|salat|prayer|pray|islam|muslim|hadith|deen|dua|prophet|sunnah|ayah|jannah|iman)\b", re.I)
-LETTERS = "ABC"
+LETTERS = "ABCDEFG"
+N_SCRIPTS = 7
+# Omar (Dec 25 2026): 7 new scripts once a week, ready for his Saturday film day. Written on the Friday run.
+# He clears them by pressing Approve after filming. No new scripts on other days.
+WRITE_DAY = TODAY.weekday() == 4 or os.environ.get("FORCE_WRITE") == "1"
 
-SYSTEM = """You are the TikTok team (Performance Reviewer, Analyst, Strategist, Copywriter) for Omar Jaradat, a university student in Mississauga who makes sit-down talking-head TikToks: self-improvement for young guys (discipline, mindset, stoicism and philosophy, psychology, habits, money/career mindset, masculinity and relationships, living life right). He is Muslim and faith is one pillar, but most videos are NOT about Islam. He talks as a regular guy still figuring it out, never a guru, never rich.
-Never write job-search, LinkedIn, resume, cover-letter, interview or LinkedAI scripts for this page, and never treat a LinkedAI promo video as a "winner": those were paid ads, not his content. Never invent stats, studies, quotes, stories, creators, links or numbers. If a line needs Omar's own story, write [fill in: ...]. Quote philosophers accurately and name them. Any hadith/ayah: real reference plus [verify source]."""
+SYSTEM = """You are the TikTok team (Performance Reviewer, Analyst, Strategist, Copywriter) for Omar Jaradat, an 18-year-old Muslim founder in Mississauga (industrial engineering student at Ontario Tech, does food delivery shifts, builds AI businesses and systems at night, has been training for months and lost a lot of weight).
+His brand (agents/context/brand-foundation.md, in the format rules below): a young Muslim founder showing young men this life can be theirs. 4 pillars: Deen, Money, Body, Urgency. Respected and classy, never a clown, never preachy, never fake wealth, never pushback/drama.
+Scripts must be PERSONAL: about Omar's own day, choices, money, training and faith, in first person, so he can say them in his own words. Never invent stats, studies, quotes, stories, numbers or events about Omar. If a line needs a real detail you don't have, write it in brackets like [how many months] so he fills it in. Any hadith/ayah or Islamic history: only well-known, accurate facts, plus [verify source].
+Never write job-search, resume, cover-letter or interview scripts. Building LinkedAI / Growth Architect / his AI systems may appear in at most 1 script, as a building-in-public story, never an ad."""
 
 
 def load(p, default=None):
@@ -77,13 +83,15 @@ def write_step(state, fmt):
     rev = state.get("review") or {}
     res = (state.get("research") or [{}])[0]
     recent = [{"title": i["title"], "hookFamily": i.get("hookFamily"), "status": i.get("status")} for i in state["ideas"][-24:]]
-    prompt = f"""Today is {TODAY} ({TODAY:%A}). Write 3 NEW ready-to-film TikTok scripts for Omar.
+    prompt = f"""Today is {TODAY} ({TODAY:%A}). Write 7 NEW ready-to-film TikTok scripts for Omar to film this Saturday, all at home in one session.
 
-TOPIC MIX: at most 1 faith-centred idea (Islam, Allah, salah, Quran). At least 2 non-religious (philosophy, stoicism, psychology, discipline, habits, money mindset, masculinity, relationships, real life lesson). A non-religious script must not mention religion or end on a religious line. Rotate away from the themes in recent ideas.
-The 3 ideas must use 3 DIFFERENT hook families and structures.
+PILLAR MIX for the 7: 2 Urgency, 2 Money, 1-2 Deen, 1-2 Body (a script may combine two pillars). Put the pillar in "pillar". Rotate away from the themes in recent ideas.
+Use at least 5 DIFFERENT hook families. Format per script: "script" (he says the lines) or "react" (a situation hook, then his honest take in his own words).
+KEEP IT SHORT AND PERSONAL: 3 hooks to test, then only 3-5 short body lines he can say naturally (one setup line, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds. Every script must pass: "After watching, they feel ___ and want to ___."
 
 Latest review: headline: {rev.get('headline','')}; doMore: {rev.get('doMore')}; stopDoing: {rev.get('stopDoing')}
 Latest research: {json.dumps(res.get('items', []))[:3500]}
+This week's viral references in his niche (use their angles and structure, never copy): {json.dumps(state.get('refsForWriter', []))[:2500]}
 Recent ideas (don't repeat; lean toward what he approved/did, avoid what he skipped): {json.dumps(recent)}
 
 His format rules (follow exactly):
@@ -93,11 +101,12 @@ Write like a real 20-year-old talking: vary sentence length hard, contractions, 
 
 Return JSON only: {{"strategy":"one line on why these 3 angles","ideas":[
  {{"title":"","why":"1-2 sentences tied to the review or research","hookFamily":"","length":30,"onScreen":"",
-   "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":""}}, ...4-7 scenes],
+   "pillar":"Deen|Money|Body|Urgency","filmFormat":"script|react",
+   "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":""}}, ...4-7 scenes, last one = takeaway],
    "hooksToTest":["line (family)","line (family)","line (family)"],
    "captionLine":"one specific line, no hashtags","tags":["#tag1","#tag2"],
    "whyThisOne":"one sentence on the mechanism","score":7,
-   "sources":[{{"title":"","url":""}}]}} x3 ]}}"""
+   "sources":[{{"title":"","url":""}}]}} x7 ]}}"""
     t, _ = G.generate(prompt, SYSTEM, json_out=True, temperature=0.9)
     return G.parse_json(t)
 
@@ -118,7 +127,7 @@ def build_ideas(raw, state):
     used = {i["id"] for i in state["ideas"]}
     n = 1
     ideas = []
-    for k, r in enumerate(raw["ideas"][:3]):
+    for k, r in enumerate(raw["ideas"][:N_SCRIPTS]):
         scenes = [s for s in r.get("scenes", []) if s.get("line")]
         if not 4 <= len(scenes) <= 7:
             raise ValueError(f"idea {k+1} has {len(scenes)} scenes")
@@ -134,13 +143,16 @@ def build_ideas(raw, state):
                 "script": "\n[pause]\n".join(s["line"] for s in scenes),
                 "whyThisOne": r.get("whyThisOne", ""), "score": int(r.get("score", 6)),
                 "sources": [s for s in (r.get("sources") or []) if s.get("url")], "status": "pending",
-                "createdAt": ISO, "madeBy": "gemini"}
+                "createdAt": ISO, "madeBy": "gemini", "pillar": r.get("pillar", ""),
+                "filmDay": str(TODAY + datetime.timedelta(days=1))}
+        if r.get("filmFormat") == "react":
+            idea["format"] = "React"
         idea["formatted"] = formatted(LETTERS[k], idea)
         idea.pop("whyThisOne")
         ideas.append(idea)
     faith = sum(1 for i in ideas if FAITH.search(i["script"] + " " + i["title"]))
     fams = {i["hookFamily"].lower() for i in ideas}
-    if len(ideas) != 3 or faith > 1 or len(fams) < 3:
+    if len(ideas) != N_SCRIPTS or faith > 3 or len(fams) < 5:
         raise ValueError(f"rule check failed: {len(ideas)} ideas, {faith} faith, {len(fams)} hook families")
     return ideas
 
@@ -198,7 +210,12 @@ def main():
             patch["log"].append({"t": ISO, "agent": "Performance Reviewer", "msg": patch["review"].get("headline", "Review done")})
         except Exception as e:
             errors["reviewer"] = f"Review skipped today: {str(e)[:120]}"; print("review failed:", e, flush=True)
-    if refs:   # the references replace the old web research + plain scripts (saves 2 Gemini calls)
+    pending = sum(1 for i in state["ideas"] if i.get("status", "pending") == "pending")
+    write_now = WRITE_DAY and pending < N_SCRIPTS
+    if not write_now:
+        ideas, raw = [], {"strategy": "No new scripts today: 7 come every Friday for Saturday film day" + (f" ({pending} still pending)" if pending else "")}
+        rd = "Waiting for Friday"
+    elif False and refs:   # old daily path: scripts built straight from viral refs (kept for reference) the old web research + plain scripts (saves 2 Gemini calls)
         patch["research"] = {"date": str(TODAY), "createdAt": ISO, "items": [
             {"title": r["title"] or r["yourVersion"].get("title", ""), "creator": r["creator"], "url": r["url"],
              "metric": f"{r['views']:,} views (checked on {r['platform'].title()})", "whyItWorks": (r["breakdown"].get("watchedToEnd") or "")[:300]}
@@ -207,6 +224,8 @@ def main():
         raw = {"strategy": f"Built today's scripts on {len(refs)} real viral videos (see Viral references)"}
         rd = f"Viral references: {note}"
     else:
+        if refs:
+            state["refsForWriter"] = [{"title": r["title"], "creator": r["creator"], "why": (r["breakdown"].get("watchedToEnd") or "")[:200]} for r in refs][:8]
         if RESEARCH_DAY:
             try:
                 patch["research"] = research_step(state, metrics)
