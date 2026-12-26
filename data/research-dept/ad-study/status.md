@@ -1,17 +1,28 @@
-# Meta Ad Study: daily status 2026-12-25
+# Meta Ad Study: daily status 2026-12-26
 
 _Data limit: Meta's Ad Library API only returns commercial ads that reached the EU/UK, so every search here uses ad_reached_countries FR, DE, NL, IE, ES, IT, SE. Ads shown only in North America are not visible. Meta gives no spend or sales for commercial ads: run length (and the same creative reused) is the only winner signal._
 
-Token days left: 48 (expires 2027-02-11).
+Token days left: 47 (expires 2027-02-11).
 
-- Run: finished 2026-12-25 04:32
+- Run: finished 2026-12-26 04:36
 - Keywords searched today: 118 of 118
-- Ads pulled today: 11800 (5217 new), Graph API requests: 118
-- Dropped as off-topic today: 3806
-- New winners broken down today: 0
-- Gemini calls used today: 19 / 20 (GEMINI_API_KEY (shared))
-- All ads stored: 65308. By score: LIKELY LOSER 571, MIDDLE 23, OFF-TOPIC 41467, TOO NEW 1797, UNCHECKED 18407, WINNER 3043
-- Winners by category: apparel 1000, beauty 147, food 57, home 253, jewelry 213, pets 148, sports gear 735, supplements 272, tech 218
+- Ads pulled today: 11800 (5352 new), Graph API requests: 118
+- Dropped as off-topic today: 3697
+- New winners broken down today: 8
+- Gemini calls used today: 20 / 20 (GEMINI_API_KEY (shared))
+- All ads stored: 70660. By score: LIKELY LOSER 618, MIDDLE 36, OFF-TOPIC 45164, TOO NEW 2055, UNCHECKED 19355, WINNER 3432
+- Winners by category: apparel 1000, beauty 536, food 57, home 253, jewelry 213, pets 148, sports gear 735, supplements 272, tech 218
+
+## New winners today
+
+- [INA KESS](https://www.facebook.com/ads/library/?id=28334066382951475) | apparel / shirt | same creative used in 10 ads by this brand | hook: Everything you need to know about the ORLOV Shirt.
+- [INA KESS](https://www.facebook.com/ads/library/?id=1714864489613216) | apparel / trench coat | same creative used in 9 ads by this brand | hook: Forest green, quiet depth, stretch fabric that moves with you.
+- [INA KESS](https://www.facebook.com/ads/library/?id=4700382080217570) | apparel / trench coat | same creative used in 9 ads by this brand | hook: Forest green, quiet depth, stretch fabric that moves with you.
+- [INA KESS](https://www.facebook.com/ads/library/?id=1387344290281508) | apparel / trench coat | same creative used in 9 ads by this brand | hook: Forest green, quiet depth, stretch fabric that moves with you.
+- [INA KESS](https://www.facebook.com/ads/library/?id=2129962327632456) | apparel / trench coat | same creative used in 9 ads by this brand | hook: Forest green, quiet depth, stretch fabric that moves with you.
+- [proSan](https://www.facebook.com/ads/library/?id=1136651392063898) | supplements / multivitamin supplements | same creative used in 6 ads by this brand | hook: Mittlerweile bist du schon nach einem halben Brötchen satt.
+- [INA KESS](https://www.facebook.com/ads/library/?id=2160761601145187) | apparel / shirt | same creative used in 10 ads by this brand | hook: Everything you need to know about the ORLOV Shirt.
+- [INA KESS](https://www.facebook.com/ads/library/?id=1664042268411728) | apparel / shirt | same creative used in 10 ads by this brand | hook: Everything you need to know about the ORLOV Shirt.
 
 ## Errors
 
