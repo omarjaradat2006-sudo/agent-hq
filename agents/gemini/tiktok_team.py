@@ -14,6 +14,7 @@ STATE = os.path.join(ROOT, "data", "tiktok", "state.json")
 METRICS = os.path.join(ROOT, "data", "tiktok", "metrics.json")
 FORMAT = os.path.join(ROOT, "agents", "formats", "tiktok-scripts.md")
 OUT = os.path.join(ROOT, "out", "tiktok_patch.json")
+LESSONS = os.path.join(ROOT, "data", "tiktok", "lessons.json")      # written every week by TikTok GO on Omar's laptop from his REAL retention numbers
 TZ = ZoneInfo("America/Toronto")
 NOW = datetime.datetime.now(datetime.timezone.utc)
 ISO = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -108,6 +109,19 @@ def sunday_report():
     return "\n\n".join(s[:keep[s[0]]] for s in re.split(r"(?m)^## ", t)[1:] if s[0] in keep and s[1:2] == ".")
 
 
+def lessons_text():
+    """What his real videos taught (data/tiktok/lessons.json). The writer must obey it: KEEP / STOP / TRY NEXT, each backed by a number of videos."""
+    L = load(LESSONS) or {}
+    if not L:
+        return "(no weekly lessons yet: use the review and the research)"
+
+    def show(items):
+        return "\n".join(f"  - {x}" for x in items) or "  (none yet)"
+    vids = "\n".join(f"  - {v.get('title')}: avg watched {v.get('avg_watch_pct')}%, still watching at 3s {v.get('ret_3s_pct')}%, people left at ~{v.get('drop_s')}s, likely cause: {v.get('cause')}" for v in (L.get("videos") or [])[:12])
+    return (f"updated {L.get('updated')}\nKEEP (it worked; use it in most of the 7 scripts):\n{show(L.get('keep') or [])}\nSTOP (it failed; never repeat it the same way):\n{show(L.get('stop') or [])}\n"
+            f"TRY NEXT (only for the 1-2 TEST scripts):\n{show(L.get('try_next') or [])}\nHIS LAST VIDEOS:\n{vids or '  (none)'}")
+
+
 def write_step(state, fmt):
     rev = state.get("review") or {}
     res = (state.get("research") or [{}])[0]
@@ -118,6 +132,10 @@ PILLARS: every script must clearly belong to one of his 4 pillars (Deen, Money, 
 Use at least 5 DIFFERENT hook families. Format per script: "script" (he says the lines) or "react" (a situation hook, then his honest take in his own words).
 VALUE IN THE HOOK (Omar, Dec 26): he isn't famous yet, so nobody watches for him. The first line must promise the VIEWER something useful or a payoff they want; Omar's story is only the proof. KEEP IT SHORT AND PERSONAL: ONE hook (no alternatives; TikTok GO handles extra versions later), then only 3-5 short body lines he can say naturally (one setup line, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds. Every script must pass: "After watching, they feel ___ and want to ___."
 STORYTELLING (Omar's biggest complaint, Dec 26: "everything doesn't really add up to the next"): the lines are ONE story, not a list of points. Between every two lines you must be able to say "because", "but" or "so"; if only "and then" fits, rewrite it. Order: hook, why it matters to the viewer (the tension), what happened, the turn, the answer to the hook, the takeaway. Never repeat the hook in other words. The takeaway must finish the thought. Read it once as a stranger: if any line makes you ask "why are you telling me this?", fix that line.
+
+WHAT HIS REAL RETENTION NUMBERS TAUGHT (TikTok GO, from his own videos; OBEY it, it outranks the viral videos and the research below):
+{lessons_text()}
+MOSTLY PROVEN, A LITTLE NEW: at least 5 of the 7 scripts must lean on the KEEP list (hooks, structure, topics that held people). Exactly 1 or 2 scripts are experiments from TRY NEXT (or your own idea if TRY NEXT is empty): set "test": true and "testing": "one sentence: what this video tests". Something on the STOP list, or anything that clearly failed twice, is never repeated the same way. All other scripts have "test": false.
 
 Latest review: headline: {rev.get('headline','')}; doMore: {rev.get('doMore')}; stopDoing: {rev.get('stopDoing')}
 Latest research: {json.dumps(res.get('items', []))[:3500]}
@@ -136,7 +154,7 @@ Return JSON only: {{"strategy":"one line on why these 3 angles","ideas":[
    "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":""}}, ...4-7 scenes, last one = takeaway],
    "hooksToTest":["line (family)","line (family)","line (family)"],
    "captionLine":"one specific line, no hashtags","tags":["#tag1","#tag2"],
-   "whyThisOne":"one sentence on the mechanism","score":7,
+   "whyThisOne":"one sentence on the mechanism","score":7,"test":false,"testing":"only when test is true: what this video tests",
    "sources":[{{"title":"","url":""}}]}} x7 ]}}"""
     t, _ = G.generate(prompt, SYSTEM, json_out=True, temperature=0.9)
     return G.parse_json(t)
@@ -175,7 +193,9 @@ def build_ideas(raw, state):
                 "whyThisOne": r.get("whyThisOne", ""), "score": int(r.get("score", 6)),
                 "sources": [s for s in (r.get("sources") or []) if s.get("url")], "status": "pending",
                 "createdAt": ISO, "madeBy": "gemini", "pillar": r.get("pillar", ""), "hooksToTest": [],
-                "filmDay": str(TODAY)}
+                "filmDay": str(TODAY), "test": bool(r.get("test")) and sum(1 for q in raw["ideas"][:k] if q.get("test")) < 2, "testing": str(r.get("testing") or "")[:200]}
+        if idea["test"]:
+            idea["why"] = f"TEST - {idea['testing'] or 'something new'}. " + idea["why"]
         if r.get("filmFormat") == "react":
             idea["format"] = "React"
         idea["formatted"] = formatted(LETTERS[k], idea)
