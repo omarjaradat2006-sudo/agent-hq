@@ -323,6 +323,9 @@ def own_stats(desk):
                              f"{str(v.get('createTime') or v.get('published') or '')[:10]}: {str(v.get('title') or v.get('description') or '')[:110]}")
             out.append("Best 6:\n" + "\n".join(row(v) for v in top[:6]))
             out.append("Worst 6:\n" + "\n".join(row(v) for v in top[-6:]))
+        les = rjson(os.path.join(ROOT, "data/tiktok/lessons.json"), {}) or {}   # his real retention, from TikTok GO
+        if les.get("videos"):
+            out.append(f"His real retention (from TikTok GO, updated {les.get('updated')}): " + json.dumps(les["videos"][:12], ensure_ascii=False)[:2500])
     elif desk in ("bounce", "ambient"):
         word = "Bounce" if desk == "bounce" else "Ambient"
         out.append("Channel now: " + kp(rjson(os.path.join(ROOT, "data/youtube/metrics.json"), {}), lambda l: word.lower() in l.lower()))
