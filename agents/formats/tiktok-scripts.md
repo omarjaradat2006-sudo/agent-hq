@@ -4,7 +4,7 @@
 The full file is `agents/context/brand-foundation.md`. It is copied here so every script prompt sees it.
 
 Every TikTok script, hook, edit and grade is checked against this file. Omar set it himself on 2026-12-20.
-Next upgrade: after the TikTok desk's founder-brand study (Sunday 2026-12-27).
+Next upgrade: after the TikTok desk's value-first study (Sunday 2027-01-03).
 
 ### The one sentence
 **A young Muslim founder showing young men that this life can be theirs: stay on your deen, stay in shape, get your money up, and move with urgency.**
@@ -16,7 +16,7 @@ Every video belongs to exactly ONE pillar. Rotate them across the week.
 | Pillar | What it covers | Proof he can film now |
 |---|---|---|
 | **Deen** | Staying on your religion while chasing big goals; faith as the foundation, not a side topic. Friend, never preacher. | Prayer in a busy day, Ramadan/Jumu'ah moments, a hard choice he made for his deen. |
-| **Money** | Getting money: building real businesses, side hustles, deals, the real numbers, the losses too. | Building in public (his apps, AI systems, Agent HQ), a money challenge, a deal he's working on. |
+| **Money** | Getting money: how real, known people actually made it (breakdowns with facts you are sure of), building real businesses, side hustles, deals. | Building in public (his apps, AI systems, Agent HQ), a money challenge, a deal he's working on. |
 | **Body** | Staying in shape: discipline in the body. He has been getting in shape for months and has lost a lot of weight (Omar, Dec 24 2026). Show the earned progress and the work, never a flex. | His transformation story (before vs now), training clips, honest progress check-ins. |
 | **Urgency** | No wasted years: mindset, time, standards, moving now. The engine behind the other three. | Day-in-my-life showing how a day is actually spent, a 7-day challenge, "what I did this week". |
 
@@ -33,7 +33,7 @@ Young men (mostly 16-26), mostly Muslim, who want to improve their life; also no
 Money or success lessons from his own wins or failures, since he isn't successful yet (Dec 26 2026); use breakdowns of how a real known person made it instead. Mentioning his delivery / gig work (Uber Eats, DoorDash, Instacart) in any script - Omar keeps that private until he is successful (Dec 25 2026). Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
 
 ### His own businesses (Omar, 2026-12-20: "mix of both", "I can't be scared to post in public")
-- He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): the struggle, the numbers, what he learned.
+- He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): what he is building and testing, never a success or failure lesson (Dec 26 2026).
 - At most 1 video in 7 touches his own products, and never as an ad read. The focus stays on the 4 pillars.
 - Still banned: job hunting, resume or career-advice topics on TikTok (Dec 13 2026 rule stands).
 
@@ -56,7 +56,7 @@ He plans long-form later (podcast, eventually streaming). Build recurring series
 - Fits ONE pillar, and you can say which.
 - The hook promises the viewer value (something useful, or a payoff they want). He isn't famous yet, so nobody watches for him; his story is the proof, not the point (Omar, Dec 26 2026).
 - Gives the viewer a payoff they can feel (seen, fired up, smarter, or wanting to send it to someone). Test: "After watching this, they feel ___ and want to ___." Strangers care about what they get; Omar's life is the proof, not the point.
-- It is about OMAR: his day, his challenge, his money, his deen, in first person, with something real he can film.
+- It is personal: his day, his challenge, his deen, his training, in first person, as the PROOF behind the value. Exception: a breakdown of how a known person made it, told in his own words.
 - Fresh angle: not a message viewers heard 100 times, or a common one made new by his own experience.
 - Hook is tension/curiosity, never the answer; first sound is the hook.
 - 30-45 s (never over 55 s).
@@ -290,7 +290,7 @@ Regular guy giving advice, not a guru. A student who works, still building, not 
 ```
 "hookFamily": "Curiosity loop" | "Story / progressive reveal" | "Call-out" | "Calm hard truth" | "Debate line" | "Vulnerable admission" | ...,
 "length": 35,                      // seconds
-"onScreen": "short text shown in the first 3-5s that ADDS to the spoken hook, never repeats it",
+"onScreen": "the spoken hook squeezed into 3-8 words, max 2 lines, readable in 3s with the sound off",
 "scenes": [
   {"label": "Hook", "time": "0-3s", "line": "exact spoken words", "delivery": "lean in, flat and serious"},
   {"label": "Context lean", "time": "3-8s", "line": "...", "delivery": "..."},
@@ -299,7 +299,7 @@ Regular guy giving advice, not a guru. A student who works, still building, not 
   {"label": "Payoff", "time": "...", "line": "...", "delivery": "..."},
   {"label": "Last line / loop", "time": "...", "line": "...", "delivery": "how it loops into the hook, if it does"}
 ],
-"hooksToTest": ["3 alternative first lines, each from a different hook family, so he can film 2-3 openings in one sitting"],
+"hooksToTest": [],                 // leave empty: ONE hook per script (Omar, Dec 26 2026); TikTok GO makes other versions. LinkedAI promos still give 3.
 "caption": "one specific line + exactly 5 hashtags: #fyppppppppppppppppppppppp #viral #fyp + 2 for this video"
 ```
 Also keep `script` as the full spoken script with `[pause]` between scenes (for copying).
@@ -310,7 +310,7 @@ Each idea is ONE version, written EXACTLY in his content-scripts output format (
 ```
 **VERSION A - Curiosity loop (~35s)**
 - **Why this one:** one sentence on the mechanism (what tension it creates).
-- **On-screen text (first 3-5s):** a short line that adds to the spoken hook, never repeats it.
+- **On-screen text (first 3-5s):** the spoken hook squeezed into 3-8 words (max 2 lines), so it works with the sound off.
 
 **Scene 1 - Hook (0-3s)**
 > exact spoken line(s)
@@ -330,15 +330,11 @@ Each idea is ONE version, written EXACTLY in his content-scripts output format (
 
 **Last line:** "the last spoken line" (and how it loops into Scene 1, if it does)
 
-- **Hooks to test:**
-  - alternative first line 1 (hook family)
-  - alternative first line 2 (hook family)
-  - alternative first line 3 (hook family)
 - **Caption:** one line + exactly 5 hashtags
 ```
-Use VERSION A / B / C across the 3 ideas of a run (one per idea). Spoken lines in `formatted` must be word-for-word the same as `scenes[].line` and `script`. Never output paragraphs instead of scenes. If `formatted` doesn't match this layout, rewrite it before saving.
+Use VERSION A to G across the 7 weekly scripts (one per script). Spoken lines in `formatted` must be word-for-word the same as `scenes[].line` and `script`. Never output paragraphs instead of scenes. If `formatted` doesn't match this layout, rewrite it before saving.
 
-Typical scene jobs: hook, context lean, re-hook / tension, value or clues, reveal, payoff, loop/close. 4-7 scenes. Version lengths: curiosity loop 25-40s, story 40-55s, hard truth / call-out 20-35s. **Never over 55s** (about 135 spoken words at 2.5 words a second): his own numbers (last 60 videos, Dec 20 2026): over 60s median 309 views (3 videos) vs 599 for 30-45s (36), 738 for 46-60s (16) and 682 under 30s (5). So the only clear loser is going past a minute; don't shorten a script that needs its length. If a script runs long, cut a value line, never the payoff. The 3 daily ideas must use 3 different hook families AND structures, not just different wording.
+Typical scene jobs: hook, context lean, re-hook / tension, value or clues, reveal, payoff, loop/close. 4-7 scenes. Version lengths: curiosity loop 25-40s, story 40-55s, hard truth / call-out 20-35s. **Never over 55s** (about 135 spoken words at 2.5 words a second): his own numbers (last 60 videos, Dec 20 2026): over 60s median 309 views (3 videos) vs 599 for 30-45s (36), 738 for 46-60s (16) and 682 under 30s (5). So the only clear loser is going past a minute; don't shorten a script that needs its length. If a script runs long, cut a value line, never the payoff. The 7 weekly scripts must use at least 5 different hook families AND different structures, not just different wording. Default 25-40s.
 
 ## VoicePrint pass (always, after drafting, before writing `formatted`)
 Load the content-scripts skill (Skill tool) for hooks and structure, then run each script through the voiceprint skill (register: Casual → Social post; freedom: "Keep the structure too, sentences only"), so it sounds like Omar, not AI. If the skill isn't available, do it by hand:
@@ -348,7 +344,7 @@ Load the content-scripts skill (Skill tool) for hooks and structure, then run ea
 - Keep every scene, every fact and every [pause] where it is.
 
 ## Optional hook family: "Cliché vs Islamic principle"
-For the ONE faith-centred idea a day may hold (never forced on the others): open by naming a popular self-improvement cliché, then contrast it with the Islamic principle behind real self-discipline (tazkiyah, niyyah, sabr, shukr), e.g. "Everyone says 'do it for yourself'. Islam says something harder." Same faith rules: real references with [verify source], no rulings. (Research Dept, Dec 20 2026: framing self-improvement around spiritual intention, not worldly gain, is the white space in this niche; his faith-and-discipline posts are his best organic ones.)
+For ONE of the week's faith-centred scripts (never forced on the others): open by naming a popular self-improvement cliché, then contrast it with the Islamic principle behind real self-discipline (tazkiyah, niyyah, sabr, shukr), e.g. "Everyone says 'do it for yourself'. Islam says something harder." Same faith rules: real references with [verify source], no rulings. (Research Dept, Dec 20 2026: framing self-improvement around spiritual intention, not worldly gain, is the white space in this niche; his faith-and-discipline posts are his best organic ones.)
 
 ## Self-check before saving
 1. Read only the first line: would a stranger need the next 3 seconds?
@@ -356,6 +352,8 @@ For the ONE faith-centred idea a day may hold (never forced on the others): open
 3. Does every line add something new? Cut any that don't.
 4. Does the payoff fully pay off the hook?
 5. Is anything invented? Replace with [fill in].
-6. Are the 3 ideas different in structure, not just reworded?
+6. Are the 7 scripts different in structure, not just reworded?
 7. Could Omar say every line honestly as a regular guy still figuring it out?
 8. Is it 55 seconds or less (count the spoken words: max ~135)?
+9. Hear only the first line with no context: can a stranger answer both "what is this about?" and "what do I get if I stay?" If not, rewrite it. (Research Dept, Dec 27 2026: two separate hook teachers name these same two questions.)
+10. Does something the viewer can SEE prove the hook by second 5-8 (a clip, a number, a screenshot, a change of place)? Most of his viewers leave in the first seconds.

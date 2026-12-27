@@ -29,7 +29,7 @@ RETRY_MIN = 50          # a topic that failed is retried by the next hourly run,
 BUDGET = 50             # Omar's starting budget in USD
 STORE_URL = "https://chromewebstore.google.com/detail/linkedai-%E2%80%94-smart-linkedin/pjbdjikbmncplbhiljcdipkhoidklngp"
 
-PRODUCT = """LinkedAI: a free Chrome extension (Chrome Web Store, live) by Omar Jaradat, a university student in Ontario, Canada.
+PRODUCT = """LinkedAI: a free Chrome extension (Chrome Web Store, live) by a solo founder in Canada.
 It works on LinkedIn: reads a profile and summarizes the person; writes outreach/connection messages that find real
 common ground between the user's profile and the other person's (3 tones); reads a LinkedIn job post and writes a
 tailored resume + cover letter (9 designs, downloadable, discounted bundle); profile tips; human-sounding writing.
@@ -45,8 +45,8 @@ TOPICS = [
     ("reddit", "Reddit and communities", "Which subreddits, Discord servers, Facebook groups and forums job seekers use right now to ask for LinkedIn, resume and job-search help (e.g. r/jobs, r/resumes, r/careerguidance, r/linkedin, r/cscareerquestions, r/csMajors, r/jobsearchhacks, r/forhire, Canadian ones like r/askTO/r/PersonalFinanceCanada career threads), their member counts and CURRENT self-promotion rules, and how indie Chrome extension makers have successfully shared tools there without being banned."),
     ("launch", "Launch sites and directories", "Free or cheap places to launch and list a Chrome extension / AI tool in 2026: Product Hunt (how launches work now, best day, what gets featured), free AI tool directories (There's An AI For That, Futurepedia, Toolify, AI tool lists), extension directories, Hacker News Show HN, BetaList, Uneed, Microlaunch, Peerlist, Indie Hackers. Include current submission costs (free vs paid) and which ones actually send traffic."),
     ("newsletters", "Newsletters", "Job-search, career, student and AI-tools newsletters that feature new tools for free or take cheap sponsorships (under $50) in 2026, how to get featured, and their audience size and price where public."),
-    ("students", "Students and campuses", "Free ways to reach university and college students in Canada (Ontario especially, e.g. Ontario Tech, UofT, TMU, York, Waterloo, McMaster) with a job-search tool: career centres, co-op offices, student clubs and societies, campus Discord servers, student ambassador programs, LinkedIn-for-students workshops, student deal sites (e.g. student discount listings), and how student founders got their first users this way."),
-    ("linkedin", "LinkedIn itself", "Organic LinkedIn strategies in 2026 for a solo founder to promote a LinkedIn productivity tool: what post formats get reach now (build in public, carousels/document posts, before/after examples), commenting strategy, LinkedIn groups, LinkedIn newsletters, and any LinkedIn rules about promoting third-party extensions."),
+    ("students", "Students and campuses", "Free ways to reach students and new grads ONLINE with a job-search tool, without using any single campus: national or worldwide new-grad and internship communities, student deal and discount listing sites, internship spreadsheets and newsletters, and how other tools got their first student users this way. NOT Ontario campuses, clubs or career centres (Omar's rule)."),
+    ("linkedin", "LinkedIn itself", "How a LinkedIn productivity tool can get seen on LinkedIn WITHOUT the founder's personal profile (Omar's rule): a LinkedIn company page for the product, what page post formats get reach in 2026 (document posts, before/after examples), other people posting about it, and any LinkedIn rules about promoting third-party extensions."),
     ("creators", "Micro-creators", "Where to hire micro-creators (1k-20k followers) on TikTok, Instagram, LinkedIn and YouTube Shorts to post about an app for about $10-50 per post in 2026: Fiverr/UGC gigs, Collabstr, Whop Content Rewards (pay per view campaigns), TikTok Creator Marketplace/TikTok One, Insense, Billo, career-tok creators who take small deals, and how to brief them. Include real current prices."),
     ("ads", "Small ad tests", "How to run a $10-30 ad test for a free Chrome extension in 2026: Reddit Ads minimum budgets and targeting by subreddit, Google Ads search for extension keywords, TikTok Promote, Meta/Instagram boost, LinkedIn ads minimums, Microsoft Ads, and which give the cheapest install for job-seeker audiences. Include real minimum spends."),
     ("partners", "Affiliates, partners and free listings", "Affiliate and partner deals for a small SaaS/Chrome extension in 2026: free affiliate platforms (e.g. Rewardful/FirstPromoter/Lemon Squeezy/Stripe-based options, revenue-share deals), career coaches and resume writers who might recommend tools, job boards and bootcamps that list free tools, alternativeto.net/SaaSHub/G2/Capterra free listings, 'best LinkedIn tools' listicle bloggers who accept submissions, and student-startup programs with free perks."),
@@ -60,8 +60,8 @@ QUERIES = {
     "reddit": ["subreddits for job seekers LinkedIn resume help", "promote chrome extension on reddit without getting banned", "r/resumes self promotion rules"],
     "launch": [f"free AI tool directories submit {Y}", f"Product Hunt launch tips {Y} solo founder", "where to launch a chrome extension free"],
     "newsletters": ["job search newsletter sponsorship price", "AI tools newsletter submit tool free feature", "career newsletter for students sponsor"],
-    "students": ["Ontario Tech career centre students tools", "how student founders got first users campus clubs", "Canadian university student discount listing startup"],
-    "linkedin": [f"LinkedIn algorithm {Y} what posts get reach", "build in public LinkedIn founder post examples", "LinkedIn carousel document post reach"],
+    "students": ["new grad internship communities online job search tools", "submit tool student discount listing site", "internship newsletter submit free tool"],
+    "linkedin": [f"LinkedIn algorithm {Y} what posts get reach", "LinkedIn company page reach small product", "LinkedIn carousel document post reach"],
     "creators": ["hire micro influencer TikTok $50 app promotion", "Whop Content Rewards pay per view campaign how it works", "Collabstr cheapest creators price"],
     "ads": [f"Reddit ads minimum budget {Y}", "cheapest way advertise chrome extension installs", "TikTok Promote minimum budget Canada"],
     "partners": ["free affiliate program software for small SaaS", "submit tool to AlternativeTo SaaSHub free listing", "best LinkedIn tools listicle submit your tool"],
@@ -71,7 +71,12 @@ QUERIES = {
 STYLE = """Writing rules for every post/message you write for Omar: plain, human, like a real student founder talking.
 No emojis. No em dashes. No hype words (revolutionary, game-changer, unlock, supercharge, elevate, seamless).
 Short sentences. For Reddit and communities: say honestly he made it, give real value first, follow that
-community's self-promo rule. Never suggest fake reviews, fake accounts, buying reviews, vote rings or spam."""
+community's self-promo rule. Never suggest fake reviews, fake accounts, buying reviews, vote rings or spam.
+HARD RULES FROM OMAR (Dec 2026), no exceptions:
+- Never promote LinkedAI on his personal LinkedIn, or anywhere tied to his own school or local campuses: no Ontario university
+  or college subreddits, Discord servers, clubs, career centres or co-op offices. General job-seeker communities are fine.
+- Never put his name, school, city, age or personal email in a post, message or page. Say "I made this", nothing more about him.
+- Never call it automation or a bot: it writes drafts that the person reviews and sends."""
 
 
 def load(p, d=None):

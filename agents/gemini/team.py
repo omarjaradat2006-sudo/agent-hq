@@ -384,9 +384,9 @@ def main(job):
         return
     cfg = TEAMS[job]
     state = load(os.path.join(ROOT, "data", cfg["state"], "state.json"), {})
-    fmts = "\n\n".join(f"### {f}\n" + open(os.path.join(ROOT, "agents", "formats", f), encoding="utf-8").read()[:14000] for f in cfg["formats"])
+    fmts = "\n\n".join(f"### {f}\n" + open(os.path.join(ROOT, "agents", "formats", f), encoding="utf-8").read()[:40000] for f in cfg["formats"])   # 14,000 cut off the second half of youtube-lineup.md until Dec 27 2026
     runbook = open(os.path.join(ROOT, "agents", "RUNBOOK.md"), encoding="utf-8").read()[:5000]
-    sysmap = open(os.path.join(ROOT, "agents", "SYSTEM_MAP.md"), encoding="utf-8").read()[:14000]
+    sysmap = open(os.path.join(ROOT, "agents", "SYSTEM_MAP.md"), encoding="utf-8").read()[:40000]   # must fit the WHOLE map: the LinkedAI list and hard rules are at the end
     system = f"You are an Agent HQ team working for Omar.\n{OMAR}\n\n{RULES}"
     notes, sources = "", []
     found = {}

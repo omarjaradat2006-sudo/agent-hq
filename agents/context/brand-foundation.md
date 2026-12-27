@@ -1,7 +1,7 @@
 # Omar's Brand Foundation (O Hustle) - v1, 2026-12-20
 
 Every TikTok script, hook, edit and grade is checked against this file. Omar set it himself on 2026-12-20.
-Next upgrade: after the TikTok desk's founder-brand study (Sunday 2026-12-27).
+Next upgrade: after the TikTok desk's value-first study (Sunday 2027-01-03).
 
 ## The one sentence
 **A young Muslim founder showing young men that this life can be theirs: stay on your deen, stay in shape, get your money up, and move with urgency.**
@@ -13,7 +13,7 @@ Every video belongs to exactly ONE pillar. Rotate them across the week.
 | Pillar | What it covers | Proof he can film now |
 |---|---|---|
 | **Deen** | Staying on your religion while chasing big goals; faith as the foundation, not a side topic. Friend, never preacher. | Prayer in a busy day, Ramadan/Jumu'ah moments, a hard choice he made for his deen. |
-| **Money** | Getting money: building real businesses, side hustles, deals, the real numbers, the losses too. | Building in public (his apps, AI systems, Agent HQ), a money challenge, a deal he's working on. |
+| **Money** | Getting money: how real, known people actually made it (breakdowns with facts you are sure of), building real businesses, side hustles, deals. | Building in public (his apps, AI systems, Agent HQ), a money challenge, a deal he's working on. |
 | **Body** | Staying in shape: discipline in the body. He has been getting in shape for months and has lost a lot of weight (Omar, Dec 24 2026). Show the earned progress and the work, never a flex. | His transformation story (before vs now), training clips, honest progress check-ins. |
 | **Urgency** | No wasted years: mindset, time, standards, moving now. The engine behind the other three. | Day-in-my-life showing how a day is actually spent, a 7-day challenge, "what I did this week". |
 
@@ -30,7 +30,7 @@ Young men (mostly 16-26), mostly Muslim, who want to improve their life; also no
 Money or success lessons from his own wins or failures, since he isn't successful yet (Dec 26 2026); use breakdowns of how a real known person made it instead. Mentioning his delivery / gig work (Uber Eats, DoorDash, Instacart) in any script - Omar keeps that private until he is successful (Dec 25 2026). Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
 
 ## His own businesses (Omar, 2026-12-20: "mix of both", "I can't be scared to post in public")
-- He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): the struggle, the numbers, what he learned.
+- He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): what he is building and testing, never a success or failure lesson (Dec 26 2026).
 - At most 1 video in 7 touches his own products, and never as an ad read. The focus stays on the 4 pillars.
 - Still banned: job hunting, resume or career-advice topics on TikTok (Dec 13 2026 rule stands).
 
@@ -53,7 +53,7 @@ He plans long-form later (podcast, eventually streaming). Build recurring series
 - Fits ONE pillar, and you can say which.
 - The hook promises the viewer value (something useful, or a payoff they want). He isn't famous yet, so nobody watches for him; his story is the proof, not the point (Omar, Dec 26 2026).
 - Gives the viewer a payoff they can feel (seen, fired up, smarter, or wanting to send it to someone). Test: "After watching this, they feel ___ and want to ___." Strangers care about what they get; Omar's life is the proof, not the point.
-- It is about OMAR: his day, his challenge, his money, his deen, in first person, with something real he can film.
+- It is personal: his day, his challenge, his deen, his training, in first person, as the PROOF behind the value. Exception: a breakdown of how a known person made it, told in his own words.
 - Fresh angle: not a message viewers heard 100 times, or a common one made new by his own experience.
 - Hook is tension/curiosity, never the answer; first sound is the hook.
 - 30-45 s (never over 55 s).

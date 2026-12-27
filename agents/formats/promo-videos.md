@@ -19,6 +19,7 @@ Same script format as tiktok-scripts.md + promo-scripts.md. On top of that:
 - **Skit / POV**: two characters he plays himself, or "POV: you finally message the recruiter right".
 - **Reaction**: he reacts to what LinkedAI wrote ("wait, it found that we both worked retail?").
 - **Before vs after**: the message he used to send vs the one LinkedAI writes.
+- **Real stopwatch** (Research Dept, Dec 27 2026): one boring task done by hand and then with LinkedAI, one take each, a timer on screen. Only the times really recorded go in the script: write [fill in: real time by hand] and [fill in: real time with LinkedAI], never a made-up "45 minutes to 30 seconds".
 
 ## Screen recordings ("shots")
 Concrete, filmable steps, e.g. "Open a recruiter's LinkedIn profile, click the LinkedAI icon, pick Friendly tone, let the common-ground message appear". Only features listed in SYSTEM_MAP.md's LinkedAI section. 3-5 per video, each tied to a scene.

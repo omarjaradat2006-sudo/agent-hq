@@ -295,7 +295,7 @@ def library():
 def linkedai_features():
     m = open(os.path.join(ROOT, "agents", "SYSTEM_MAP.md"), encoding="utf-8").read()
     s = m.split("## LINKEDAI", 1)[-1].split("\n## ", 1)[0]
-    return s[:3500]
+    return s[:6000]
 
 
 def fmt_md(letter, i, model):
@@ -322,7 +322,7 @@ def build():
     lstate = load(os.path.join(ROOT, "data", "linkedai", "state.json"), {}) or {}
     prev = [i for i in lstate.get("ideas", []) if str(i.get("format", "")).startswith("Promo video")][-12:]
     used_models = [i.get("modeledOn", {}).get("url") for i in prev]
-    fmt = "\n\n".join(open(os.path.join(ROOT, "agents", "formats", f), encoding="utf-8").read()[:9000]
+    fmt = "\n\n".join(open(os.path.join(ROOT, "agents", "formats", f), encoding="utf-8").read()[:40000]
                       for f in ("tiktok-scripts.md", "promo-scripts.md", "promo-videos.md"))
     brief_lib = {k: {x: v.get(x) for x in ("whose", "platform", "account", "title", "views", "viewsChecked", "format", "hook", "beats",
                                            "screenShots", "whatHappens", "whyItWorks", "copyForLinkedAI", "duration", "promo", "caption") if v.get(x)}

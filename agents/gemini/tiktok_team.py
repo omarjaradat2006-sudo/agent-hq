@@ -140,7 +140,7 @@ MOSTLY PROVEN, A LITTLE NEW: at least 5 of the 7 scripts must lean on the KEEP l
 Latest review: headline: {rev.get('headline','')}; doMore: {rev.get('doMore')}; stopDoing: {rev.get('stopDoing')}
 Latest research: {json.dumps(res.get('items', []))[:3500]}
 This week's viral videos in his niche (posted in the last 7 days, so this is what people want right now). Base most scripts on one of these: copy the angle, hook style and structure, then make it Omar's own personal version on one of his 4 pillars. Never copy their words or claim their story: {json.dumps(state.get('refsForWriter', []), ensure_ascii=False)[:9000]}
-This week's Sunday research report (use its findings about hooks, psychology, structure and what to film; if it conflicts with the rules above, the rules win): {sunday_report()}
+This week's Sunday research report (use its findings about hooks, psychology, structure and what to film; if it conflicts with the rules above, the rules win. Its film ideas often break his rules: never copy a "Comment X" / "Follow" call to action, a command hook ("Stop doing X"), or a brain/science claim it took from a YouTube video; leave the science out or write [verify source]): {sunday_report()}
 Recent ideas (don't repeat; lean toward what he approved/did, avoid what he skipped): {json.dumps(recent)}
 
 His format rules (follow exactly):
@@ -152,7 +152,6 @@ Return JSON only: {{"strategy":"one line on why these 3 angles","ideas":[
  {{"title":"","why":"1-2 sentences tied to the review or research","hookFamily":"","length":30,"onScreen":"",
    "pillar":"Deen|Money|Body|Urgency","filmFormat":"script|react",
    "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":""}}, ...4-7 scenes, last one = takeaway],
-   "hooksToTest":["line (family)","line (family)","line (family)"],
    "captionLine":"one specific line, no hashtags","tags":["#tag1","#tag2"],
    "whyThisOne":"one sentence on the mechanism","score":7,"test":false,"testing":"only when test is true: what this video tests",
    "sources":[{{"title":"","url":""}}]}} x7 ]}}"""
@@ -166,8 +165,9 @@ def formatted(letter, idea):
            f"- **On-screen text (first 3-5s):** {idea['onScreen']}", ""]
     for n, s in enumerate(idea["scenes"], 1):
         out += [f"**Scene {n} - {s['label']} ({s['time']})**", f"> {s['line']}", "", f"*Delivery:* {s['delivery']}", "", "[pause]", ""]
-    out += [f"**Last line:** \"{idea['scenes'][-1]['line']}\"", "", "- **Hooks to test:**"]
-    out += [f"  - {h}" for h in idea["hooksToTest"][:3]]
+    out += [f"**Last line:** \"{idea['scenes'][-1]['line']}\"", ""]
+    if idea.get("hooksToTest"):   # Omar wants ONE hook per script (Dec 26 2026): no empty heading when there are none
+        out += ["- **Hooks to test:**"] + [f"  - {h}" for h in idea["hooksToTest"][:3]]
     out += [f"- **Caption:** {idea['caption']}"]
     return "\n".join(out)
 
