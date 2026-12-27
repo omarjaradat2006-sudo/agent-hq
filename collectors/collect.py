@@ -323,7 +323,7 @@ def run_refs():
             good_ch += [got[0]["id"]] if got else []
         except Exception as e:
             print("refs handle failed:", h, str(e)[:100])
-    after = (NOW - datetime.timedelta(days=rc.get("max_age_days", 60))).strftime("%Y-%m-%dT%H:%M:%SZ")
+    after = (NOW - datetime.timedelta(days=rc.get("search_age_days", rc.get("max_age_days", 60)))).strftime("%Y-%m-%dT%H:%M:%SZ")
     found = {}
     for q in rc.get("youtube_queries", []):
         try:

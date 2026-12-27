@@ -350,7 +350,10 @@ def pick(cands, mem=None):
     mem = mem or creators_mem()
     seen = rjson(SEEN, {})
     cutoff = (TODAY - datetime.timedelta(days=int(CFG.get("repeat_after_days", 30)))).isoformat()
-    oldest = (TODAY - datetime.timedelta(days=int(CFG.get("max_age_days", 45)) * 2)).isoformat()
+    # Omar (Dec 25 2026) wants what is trending THIS week. Few talking-head videos go viral in 7 days, so this week's come
+    # first and older ones (up to search_age_days) only fill the empty spots.
+    fresh = (TODAY - datetime.timedelta(days=int(CFG.get("max_age_days", 7)))).isoformat()
+    oldest = (TODAY - datetime.timedelta(days=int(CFG.get("search_age_days", 30)))).isoformat()
     ok, by_key = [], {}
     for c in cands:
         if c.get("status") == "failed":
@@ -373,16 +376,18 @@ def pick(cands, mem=None):
         by_key[k] = c
         ok.append(c)
     live = sorted([c for c in ok if c.get("status") != "failed"], key=lambda c: score(c, mem), reverse=True)
-    for floor in (CFG["min_views"], CFG["fallback_min_views"]):
-        pool = [c for c in live if c.get("source") == "your inbox" or c["views"] >= floor]
-        if len(pool) >= PER_DAY:
-            break
+    def tier(c):
+        if c.get("source") == "your inbox":
+            return 0
+        new, big = (c.get("posted") or "") >= fresh, c["views"] >= CFG["min_views"]
+        return (1 if big else 2) if new else (3 if big else 4)
+    pool = sorted([c for c in live if c.get("source") == "your inbox" or c["views"] >= CFG["fallback_min_views"]], key=tier)
     queue, creators, n = [], set(), {"faith": 0, "ai": 0}
     for c in pool:                                            # mix: max 1 per creator, max 2 faith, max 1 AI/business
         if c.get("source") != "your inbox":
             if c["creator"].lower() in creators:
                 continue
-            if c["topic"] == "faith" and n["faith"] >= 3 or c["topic"] == "ai" and n["ai"] >= 1:
+            if c["topic"] == "faith" and n["faith"] >= 3 or c["topic"] == "ai" and n["ai"] >= 3:
                 continue
         creators.add(c["creator"].lower())
         n[c["topic"]] = n.get(c["topic"], 0) + 1

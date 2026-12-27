@@ -79,6 +79,35 @@ Then give exactly 5 findings (at least 3 non-religious) as a JSON array inside a
     return {"date": str(TODAY), "createdAt": ISO, "items": items[:5]}
 
 
+def week_refs(state, refs):
+    """Every verified viral video from this week's daily runs, not only today's."""
+    since = str(TODAY - datetime.timedelta(days=7))
+    sets = [{"date": str(TODAY), "items": refs or []}, state.get("viralRefs") or {}] + (state.get("pastViralRefs") or [])
+    out, seen = [], set()
+    for st in sets:
+        if str(st.get("date", "")) < since:
+            continue
+        for r in st.get("items") or []:
+            k = r.get("url") or r.get("title")
+            if k in seen:
+                continue
+            seen.add(k)
+            b = r.get("breakdown") or {}
+            out.append({"title": r.get("title"), "creator": r.get("creator"), "views": r.get("views"), "posted": r.get("posted"),
+                        **{x: str(b.get(x) or "")[:260] for x in ("hook", "structure", "payoff", "watchedToEnd", "shared")}})
+    return out[:10]
+
+
+def sunday_report():
+    """The parts of the Research Department's Sunday report a script writer can use."""
+    try:
+        t = open(os.path.join(ROOT, "data", "research-dept", "tiktok", "latest.md"), encoding="utf-8").read()
+    except Exception:
+        return ""
+    keep = {"1": 2500, "3": 6000, "4": 4000, "5": 5500}
+    return "\n\n".join(s[:keep[s[0]]] for s in re.split(r"(?m)^## ", t)[1:] if s[0] in keep and s[1:2] == ".")
+
+
 def write_step(state, fmt):
     rev = state.get("review") or {}
     res = (state.get("research") or [{}])[0]
@@ -88,10 +117,12 @@ def write_step(state, fmt):
 PILLAR MIX for the 7: 2 Urgency, 2 Money, 1-2 Deen, 1-2 Body (a script may combine two pillars). Put the pillar in "pillar". Rotate away from the themes in recent ideas.
 Use at least 5 DIFFERENT hook families. Format per script: "script" (he says the lines) or "react" (a situation hook, then his honest take in his own words).
 VALUE IN THE HOOK (Omar, Dec 26): he isn't famous yet, so nobody watches for him. The first line must promise the VIEWER something useful or a payoff they want; Omar's story is only the proof. KEEP IT SHORT AND PERSONAL: ONE hook (no alternatives; TikTok GO handles extra versions later), then only 3-5 short body lines he can say naturally (one setup line, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds. Every script must pass: "After watching, they feel ___ and want to ___."
+STORYTELLING (Omar's biggest complaint, Dec 26: "everything doesn't really add up to the next"): the lines are ONE story, not a list of points. Between every two lines you must be able to say "because", "but" or "so"; if only "and then" fits, rewrite it. Order: hook, why it matters to the viewer (the tension), what happened, the turn, the answer to the hook, the takeaway. Never repeat the hook in other words. The takeaway must finish the thought. Read it once as a stranger: if any line makes you ask "why are you telling me this?", fix that line.
 
 Latest review: headline: {rev.get('headline','')}; doMore: {rev.get('doMore')}; stopDoing: {rev.get('stopDoing')}
 Latest research: {json.dumps(res.get('items', []))[:3500]}
-This week's viral videos in his niche (posted in the last 7 days, so this is what people want right now). Base most scripts on one of these: copy the angle, hook style and structure, then make it Omar's own personal version on one of his 4 pillars. Never copy their words or claim their story: {json.dumps(state.get('refsForWriter', []))[:2500]}
+This week's viral videos in his niche (posted in the last 7 days, so this is what people want right now). Base most scripts on one of these: copy the angle, hook style and structure, then make it Omar's own personal version on one of his 4 pillars. Never copy their words or claim their story: {json.dumps(state.get('refsForWriter', []), ensure_ascii=False)[:9000]}
+This week's Sunday research report (use its findings about hooks, psychology, structure and what to film; if it conflicts with the rules above, the rules win): {sunday_report()}
 Recent ideas (don't repeat; lean toward what he approved/did, avoid what he skipped): {json.dumps(recent)}
 
 His format rules (follow exactly):
@@ -144,7 +175,7 @@ def build_ideas(raw, state):
                 "whyThisOne": r.get("whyThisOne", ""), "score": int(r.get("score", 6)),
                 "sources": [s for s in (r.get("sources") or []) if s.get("url")], "status": "pending",
                 "createdAt": ISO, "madeBy": "gemini", "pillar": r.get("pillar", ""), "hooksToTest": [],
-                "filmDay": str(TODAY + datetime.timedelta(days=1))}
+                "filmDay": str(TODAY)}
         if r.get("filmFormat") == "react":
             idea["format"] = "React"
         idea["formatted"] = formatted(LETTERS[k], idea)
@@ -211,10 +242,11 @@ def main():
         except Exception as e:
             errors["reviewer"] = f"Review skipped today: {str(e)[:120]}"; print("review failed:", e, flush=True)
     pending = sum(1 for i in state["ideas"] if i.get("status", "pending") == "pending")
-    write_now = WRITE_DAY and pending < N_SCRIPTS
+    # New scripts come every Saturday even if last week's were never approved; the check only stops a second set on the same day.
+    write_now = WRITE_DAY and not any(str(i.get("id", "")).startswith(f"tiktok-{TODAY}-") for i in state["ideas"])
     if not write_now:
         ideas, raw = [], {"strategy": "No new scripts today: 7 come every Saturday morning for film day" + (f" ({pending} still pending)" if pending else "")}
-        rd = "Waiting for Friday"
+        rd = "Waiting for Saturday"
     elif False and refs:   # old daily path: scripts built straight from viral refs (kept for reference) the old web research + plain scripts (saves 2 Gemini calls)
         patch["research"] = {"date": str(TODAY), "createdAt": ISO, "items": [
             {"title": r["title"] or r["yourVersion"].get("title", ""), "creator": r["creator"], "url": r["url"],
@@ -224,8 +256,7 @@ def main():
         raw = {"strategy": f"Built today's scripts on {len(refs)} real viral videos (see Viral references)"}
         rd = f"Viral references: {note}"
     else:
-        if refs:
-            state["refsForWriter"] = [{"title": r["title"], "creator": r["creator"], "why": (r["breakdown"].get("watchedToEnd") or "")[:200]} for r in refs][:8]
+        state["refsForWriter"] = week_refs(state, refs)
         if RESEARCH_DAY:
             try:
                 patch["research"] = research_step(state, metrics)
@@ -233,7 +264,8 @@ def main():
                 patch["log"].append({"t": ISO, "agent": "Analyst", "msg": f"Found {len(patch['research']['items'])} things working right now"})
             except Exception as e:
                 errors["analyst"] = f"Research skipped today: {str(e)[:120]}"; print("research failed:", e, flush=True)
-        rd = "No verified references today, so these are plain fallback scripts"
+        n_refs = len(state["refsForWriter"])
+        rd = f"Used {n_refs} viral videos from this week's runs and the Sunday research report" if n_refs else "No verified viral videos this week: used the Sunday research report"
         last_err = None
         for _ in range(3):
             try:
