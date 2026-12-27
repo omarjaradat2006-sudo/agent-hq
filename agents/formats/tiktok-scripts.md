@@ -30,7 +30,7 @@ Every video belongs to exactly ONE pillar. Rotate them across the week.
 Young men (mostly 16-26), mostly Muslim, who want to improve their life; also non-Muslim young men who come for discipline and money. People who actually want to focus and improve, not drama watchers.
 
 ### Never
-Mentioning his delivery / gig work (Uber Eats, DoorDash, Instacart) in any script - Omar keeps that private until he is successful (Dec 25 2026). Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
+Money or success lessons from his own wins or failures, since he isn't successful yet (Dec 26 2026); use breakdowns of how a real known person made it instead. Mentioning his delivery / gig work (Uber Eats, DoorDash, Instacart) in any script - Omar keeps that private until he is successful (Dec 25 2026). Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
 
 ### His own businesses (Omar, 2026-12-20: "mix of both", "I can't be scared to post in public")
 - He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): the struggle, the numbers, what he learned.
