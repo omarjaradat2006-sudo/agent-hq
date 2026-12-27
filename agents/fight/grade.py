@@ -50,6 +50,9 @@ def _json(url):
 # ---------------- ESPN (NBA) ----------------
 
 _board_cache, _box_cache = {}, {}
+_espn = {"found": 0, "error": ""}   # did ESPN really answer in this run?
+MAX_NBA_SEARCHES = 20               # sourced searches per run when ESPN is down, so a backlog can't burn the day's quota
+_nba_searches = [0]
 
 
 def espn_game(leg):
@@ -148,7 +151,10 @@ def search(prompt):
     except Exception as e:
         print("result search failed:", e, flush=True)
         return None, None
-    return (A.parse(text) or {}), (src[0][1] if src else None)
+    r = A.parse(text)
+    if isinstance(r, list):   # Gemini sometimes wraps the one result in a list: that crashed the whole run (Dec 26-27 2026)
+        r = r[0] if len(r) == 1 else None   # several results = unclear which one is ours, so leave it open and retry
+    return (r if isinstance(r, dict) else {}), (src[0][1] if src else None)
 
 
 _ufc_cache, _lookups = {}, [0]
@@ -199,6 +205,7 @@ def settle_leg(sport, leg):
     if sport == "nba":
         try:
             g = espn_game(leg)
+            _espn["found"] += bool(g)
             if g and g["postponed"]:
                 return "void", "ESPN: postponed"
             if g and g["completed"]:
@@ -206,9 +213,14 @@ def settle_leg(sport, leg):
                 leg["final"] = f"{leg['away']} {g['away']} - {g['home']} {leg['home']}"
                 return nba_leg(leg, g["home"], g["away"], box), "ESPN box score"
         except Exception as e:
-            print("ESPN failed:", e, flush=True)
+            if not _espn["error"]:
+                print("ESPN failed:", e, flush=True)
+            _espn["error"] = str(e)[:120]
         if _age_h(leg["commence"]) < 30:
             return None, None
+        if _nba_searches[0] >= MAX_NBA_SEARCHES:
+            return None, None
+        _nba_searches[0] += 1
         r, url = nba_search(leg)
         if not r or r.get("status") != "finished":
             return ("void", url) if r and r.get("status") == "postponed" else (None, None)
@@ -258,16 +270,24 @@ def run():
         for leg in b["legs"]:
             if leg.get("status", "open") != "open" or _age_h(leg["commence"]) < SETTLE_AFTER_H:
                 continue
-            res, how = settle_leg(b["sport"], leg)
+            try:
+                res, how = settle_leg(b["sport"], leg)
+            except Exception as e:   # one bad leg must never stop the others: it stays open and retries tomorrow
+                print("couldn't grade a leg:", leg.get("away"), "at", leg.get("home"), str(e)[:150], flush=True)
+                res, how = None, None
             if res:
                 leg.update(status=res, gradedBy=how); n += 1
-            elif _age_h(leg["commence"]) > GIVE_UP_DAYS * 24:
+            elif _age_h(leg["commence"]) > GIVE_UP_DAYS * 24 and (b["sport"] != "nba" or _espn["found"]):   # never give up on a pick because ESPN was down
                 leg["status"] = "unresolved"
         settle_bet(b)
     lg.setdefault("ufcResults", {}).update(_SAVE_RESULTS)
     still = sum(b.get("status") == "open" for b in lg["bets"])
     msg = f"Graded {n} leg(s); {still} bet(s) still waiting on games" if n else f"Nothing final yet ({still} bet(s) open)"
-    S.agent(st, "grader", "ok", msg); S.log(st, "Results Grader", msg)
+    nba_due = any(b["sport"] == "nba" and any(l.get("status", "open") == "open" and _age_h(l["commence"]) >= SETTLE_AFTER_H for l in b["legs"]) for b in open_bets)
+    down = nba_due and not _espn["found"]
+    if down:
+        msg = f"ESPN scores aren't loading ({_espn['error'] or 'no games found'}). " + msg
+    S.agent(st, "grader", "error" if down else "ok", msg); S.log(st, "Results Grader", msg)
     S.save(S.LEDGER, lg)
     report.refresh(st, lg)
     print(msg)
