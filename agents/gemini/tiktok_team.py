@@ -126,12 +126,15 @@ def write_step(state, fmt):
     rev = state.get("review") or {}
     res = (state.get("research") or [{}])[0]
     recent = [{"title": i["title"], "hookFamily": i.get("hookFamily"), "status": i.get("status")} for i in state["ideas"][-24:]]
-    prompt = f"""Today is {TODAY} ({TODAY:%A}). Write 7 NEW ready-to-film TikTok scripts for Omar to film this Saturday, all at home in one session.
+    prompt = f"""Today is {TODAY} ({TODAY:%A}). Write 7 NEW ready-to-film TikTok scripts for Omar to film this Saturday.
 
 PILLARS: every script must clearly belong to one of his 4 pillars (Deen, Money, Body, Urgency). The mix is free and there are no fixed slots or fixed topics: choose what fits this week's research, the viral videos and what has worked for him, but touch all 4 pillars across the week when you can, and make the 7 feel different from each other. One or two may try something new. Put the pillar in "pillar". Rotate away from the themes in recent ideas.
 Use at least 5 DIFFERENT hook families. Format per script: "script" (he says the lines) or "react" (a situation hook, then his honest take in his own words).
-VALUE IN THE HOOK (Omar, Dec 26): he isn't famous yet, so nobody watches for him. The first line must promise the VIEWER something useful or a payoff they want; Omar's story is only the proof. KEEP IT SHORT AND PERSONAL: ONE hook (no alternatives; TikTok GO handles extra versions later), then only 3-5 short body lines he can say naturally (one setup line, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds. Every script must pass: "After watching, they feel ___ and want to ___."
+VALUE IN THE HOOK (Omar, Dec 26): he isn't famous yet, so nobody watches for him. The first line must promise the VIEWER something useful or a payoff they want; Omar's story is only the proof. KEEP IT SHORT AND PERSONAL: ONE hook (no alternatives; TikTok GO handles extra versions later), then only 3-5 short body lines he can say naturally (one setup line, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds (10-25 for a this-vs-that comparison). Every script must pass: "After watching, they feel ___ and want to ___."
 STORYTELLING (Omar's biggest complaint, Dec 26: "everything doesn't really add up to the next"): the lines are ONE story, not a list of points. Between every two lines you must be able to say "because", "but" or "so"; if only "and then" fits, rewrite it. Order: hook, why it matters to the viewer (the tension), what happened, the turn, the answer to the hook, the takeaway. Never repeat the hook in other words. The takeaway must finish the thought. Read it once as a stranger: if any line makes you ask "why are you telling me this?", fix that line.
+
+WHERE TO FILM (Omar, Dec 27: film in more than one place, and use different clothes and corners in his room): pick the place that PROVES the script, following "Where to film" in the format rules. Fill "place", "where", "homeBackup" and "wear" for every script, and "show" for every scene. About 2-3 of the 7 may be outside his room, using at most 2 outside places so it is one trip. The rest are in his room with a different corner, light or shirt each. Scripts filmed outside have shorter lines (under 10 words each) because he can't read or retake as easily there.
+COMPARISONS (Omar, Dec 27): follow "Comparison videos" in the format rules. Until the lessons below include a real result for a comparison video, use the TEST slots for them: one short this-vs-that (like motivation vs discipline) and one popular advice vs what Islam teaches. Those two are examples of the shape, so choose a fresh pair each week. Set "compare": true on them. Once there are real results, the lessons decide.
 
 WHAT HIS REAL RETENTION NUMBERS TAUGHT (TikTok GO, from his own videos; OBEY it, it outranks the viral videos and the research below):
 {lessons_text()}
@@ -150,8 +153,9 @@ Write like a real 20-year-old talking: vary sentence length hard, contractions, 
 
 Return JSON only: {{"strategy":"one line on why these 3 angles","ideas":[
  {{"title":"","why":"1-2 sentences tied to the review or research","hookFamily":"","length":30,"onScreen":"",
-   "pillar":"Deen|Money|Body|Urgency","filmFormat":"script|react",
-   "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":""}}, ...4-7 scenes, last one = takeaway],
+   "pillar":"Deen|Money|Body|Urgency","filmFormat":"script|react","compare":false,
+   "place":"room|gym|masjid|street|car|other","where":"exact spot and what is behind him","homeBackup":"how to film it in his room if he can't go (empty when place is room)","wear":"what to wear",
+   "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":"","show":"what the viewer sees: his face, or a clip he can film himself"}}, ...4-7 scenes (3-7 for a comparison), last one = takeaway],
    "captionLine":"one specific line, no hashtags","tags":["#tag1","#tag2"],
    "whyThisOne":"one sentence on the mechanism","score":7,"test":false,"testing":"only when test is true: what this video tests",
    "sources":[{{"title":"","url":""}}]}} x7 ]}}"""
@@ -162,9 +166,16 @@ Return JSON only: {{"strategy":"one line on why these 3 angles","ideas":[
 def formatted(letter, idea):
     out = [f"**VERSION {letter} - {idea['hookFamily']} (~{idea['length']}s)**",
            f"- **Why this one:** {idea.get('whyThisOne','')}",
-           f"- **On-screen text (first 3-5s):** {idea['onScreen']}", ""]
+           f"- **On-screen text (first 3-5s):** {idea['onScreen']}"]
+    if idea.get("where"):
+        out.append(f"- **Where to film:** {idea['where']}")
+    if idea.get("homeBackup"):
+        out.append(f"- **Can't go there?** {idea['homeBackup']}")
+    if idea.get("wear"):
+        out.append(f"- **Wear:** {idea['wear']}")
+    out.append("")
     for n, s in enumerate(idea["scenes"], 1):
-        out += [f"**Scene {n} - {s['label']} ({s['time']})**", f"> {s['line']}", "", f"*Delivery:* {s['delivery']}", "", "[pause]", ""]
+        out += [f"**Scene {n} - {s['label']} ({s['time']})**", f"> {s['line']}", "", f"*Delivery:* {s.get('delivery', '')}", ""] + ([f"*Show:* {s['show']}", ""] if s.get("show") else []) + ["[pause]", ""]
     out += [f"**Last line:** \"{idea['scenes'][-1]['line']}\"", ""]
     if idea.get("hooksToTest"):   # Omar wants ONE hook per script (Dec 26 2026): no empty heading when there are none
         out += ["- **Hooks to test:**"] + [f"  - {h}" for h in idea["hooksToTest"][:3]]
@@ -172,13 +183,28 @@ def formatted(letter, idea):
     return "\n".join(out)
 
 
+def place_of(r):
+    return str(r.get("place") or "room").strip().lower() or "room"
+
+
+def film_plan(ideas):
+    """One line per place, for the brief: what to film where, in order."""
+    names = {"room": "In your room"}
+    by = {}
+    for i in ideas:
+        by.setdefault(i.get("place") or "room", []).append(i["title"])
+    return [f"{names.get(p, 'At the ' + p if p != 'other' else 'Somewhere else')}: {', '.join(t)}" for p, t in by.items()]
+
+
 def build_ideas(raw, state):
     used = {i["id"] for i in state["ideas"]}
     n = 1
     ideas = []
-    for k, r in enumerate(raw["ideas"][:N_SCRIPTS]):
+    # Same place together, his room first, so the cards are already in filming order.
+    rows = sorted(raw["ideas"][:N_SCRIPTS], key=lambda r: (place_of(r) != "room", place_of(r)))
+    for k, r in enumerate(rows):
         scenes = [s for s in r.get("scenes", []) if s.get("line")]
-        if not 4 <= len(scenes) <= 7:
+        if not (3 if r.get("compare") else 4) <= len(scenes) <= 7:
             raise ValueError(f"idea {k+1} has {len(scenes)} scenes")
         tags = [t if t.startswith("#") else "#" + t for t in (r.get("tags") or [])][:2]
         while f"tiktok-{TODAY}-{n}" in used:
@@ -193,7 +219,13 @@ def build_ideas(raw, state):
                 "whyThisOne": r.get("whyThisOne", ""), "score": int(r.get("score", 6)),
                 "sources": [s for s in (r.get("sources") or []) if s.get("url")], "status": "pending",
                 "createdAt": ISO, "madeBy": "gemini", "pillar": r.get("pillar", ""), "hooksToTest": [],
-                "filmDay": str(TODAY), "test": bool(r.get("test")) and sum(1 for q in raw["ideas"][:k] if q.get("test")) < 2, "testing": str(r.get("testing") or "")[:200]}
+                "filmDay": str(TODAY), "test": bool(r.get("test")) and sum(1 for q in rows[:k] if q.get("test")) < 2, "testing": str(r.get("testing") or "")[:200],
+                "place": place_of(r), "compare": bool(r.get("compare")),
+                **{f: str(r.get(f) or "").strip()[:240] for f in ("where", "homeBackup", "wear")}}
+        if idea["place"] == "room":
+            idea["homeBackup"] = ""
+        elif not idea["homeBackup"]:
+            idea["homeBackup"] = "Film it in your room, standing up, with a different background from the others."
         if idea["test"]:
             idea["why"] = f"TEST - {idea['testing'] or 'something new'}. " + idea["why"]
         if r.get("filmFormat") == "react":
@@ -237,7 +269,7 @@ def brief(state, ideas):
     return {"date": str(TODAY), "createdAt": ISO,
             "headline": (rev.get("headline") or f"{len(ideas)} new scripts for {TODAY:%A}")[:90],
             "summary": f"{rev.get('summary','')} Today's best new idea: {best['title']}.".strip(),
-            "filmToday": [f"{i['title']} — {i['hook']}" for i in approved[:2]] + [f"{best['title']} — {best['hook']}"],
+            "filmToday": film_plan(ideas) if ideas else [f"{i['title']} — {i['hook']}" for i in approved[:2]] + [f"{best['title']} — {best['hook']}"],
             "approvals": [f"{pending} scripts waiting for your review"] + [f"Waiting on Omar: {i['title']}" for i in approved[:5]],
             "notes": ["Written by the Gemini team (free tier), not Claude."]}
 

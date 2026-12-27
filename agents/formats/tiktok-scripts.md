@@ -269,7 +269,7 @@ Full source: agents/context/content-skills/. These are working benchmarks, not T
 ## Before returning each script, check it silently: does line 1 sell line 2, and so on? Is there a number, name or date in place of every vague summary? Does the first real value land by second 5-10? Is a new loop opened at 60-70%? Which objection does this video provoke, and is it disarmed in one line? Rewrite until yes.
 ---
 
-Every TikTok idea the Copywriter writes MUST follow this. Omar films sitting down, talking to camera, in one take. His visual-hooks editor zooms at each [pause], so scene changes land on zooms.
+Every TikTok idea the Copywriter writes MUST follow this. Omar talks to camera, standing when he can, one line at a time. He films on Saturday in his room and in one or two other places (Dec 27 2026). His visual-hooks editor zooms at each [pause], so scene changes land on zooms.
 
 ## Voice
 Regular guy giving advice, not a guru. A student who works, still building, not rich. Speak from the middle of the journey: "we", "guys our age", "here's what I'm trying", "something I noticed". Pass along lessons as someone who found them. Never flex. A calm hard truth beats hype. Casual, direct, short spoken sentences, about 2.5 words per second. If a line sounds like a blog post, rewrite it.
@@ -334,7 +334,26 @@ Each idea is ONE version, written EXACTLY in his content-scripts output format (
 ```
 Use VERSION A to G across the 7 weekly scripts (one per script). Spoken lines in `formatted` must be word-for-word the same as `scenes[].line` and `script`. Never output paragraphs instead of scenes. If `formatted` doesn't match this layout, rewrite it before saving.
 
-Typical scene jobs: hook, context lean, re-hook / tension, value or clues, reveal, payoff, loop/close. 4-7 scenes. Version lengths: curiosity loop 25-40s, story 40-55s, hard truth / call-out 20-35s. **Never over 55s** (about 135 spoken words at 2.5 words a second): his own numbers (last 60 videos, Dec 20 2026): over 60s median 309 views (3 videos) vs 599 for 30-45s (36), 738 for 46-60s (16) and 682 under 30s (5). So the only clear loser is going past a minute; don't shorten a script that needs its length. If a script runs long, cut a value line, never the payoff. The 7 weekly scripts must use at least 5 different hook families AND different structures, not just different wording. Default 25-40s.
+Under the on-screen text, the card also shows **Where to film**, **Can't go there?** (only when it is outside his room) and **Wear**. Under each *Delivery:* it shows *Show:* (what the viewer sees).
+
+Typical scene jobs: hook, context lean, re-hook / tension, value or clues, reveal, payoff, loop/close. 4-7 scenes (a comparison can have 3). Version lengths: curiosity loop 25-40s, story 40-55s, hard truth / call-out 20-35s. **Never over 55s** (about 135 spoken words at 2.5 words a second): his own numbers (last 60 videos, Dec 20 2026): over 60s median 309 views (3 videos) vs 599 for 30-45s (36), 738 for 46-60s (16) and 682 under 30s (5). So the only clear loser is going past a minute; don't shorten a script that needs its length. If a script runs long, cut a value line, never the payoff. The 7 weekly scripts must use at least 5 different hook families AND different structures, not just different wording. Default 25-40s; a this-vs-that comparison is 10-25s.
+
+## Where to film (Omar, Dec 27 2026)
+The place is part of the proof: a stranger should guess the topic with the sound off. These are options, not a fixed list.
+- **Deen:** outside the masjid, or beside his prayer mat. **Body:** the gym, between sets. **Urgency:** his desk late at night, or walking outside. **Money:** at his laptop with the thing he is talking about on screen.
+- His room is fine for most scripts. Make each look different: another corner, lamp on or off, desk or bed edge or standing, a different shirt.
+- Phone at eye level, light on his face, background darker than his face, nothing messy behind him.
+- One place per video for the talking parts, so the cuts match. Extra clips can come from anywhere.
+- Hard to talk in that place? Film 2-3 silent clips there (3-5 seconds each) and say the lines in his room.
+- Outside: short lines, a quiet spot, no strangers' faces, never film people praying or anyone in a gym changing room.
+- Every outside script has a way to film it at home, so bad weather never kills a video.
+
+## Comparison videos (Omar, Dec 27 2026)
+Two things side by side, e.g. "motivation vs discipline". Omar sees this format do well; it is NOT proven on his account yet, so treat it as a test.
+- **This vs that (10-25s, 3-5 scenes):** same situation, two people or two choices. SHOW the difference with actions, not definitions. Example shape: "Motivation is the alarm at 5. Discipline is when it's raining and you're up anyway." Go back and forth once or twice, then one last line that says which one he picks and why. Film each side in a different shirt, light or spot so it reads with the sound off.
+- **Popular advice vs what Islam teaches (20-35s):** say the advice fairly, the way people really say it, then the principle, then one thing to do today. Aim at the advice, never at a person or a group, and never mock. Not every pair is a fight: sometimes Islam agrees and adds something. Use only a well-known ayah or hadith, with its reference and [verify source]. No rulings.
+- The gap between the two sides must surprise. If the viewer can finish the line himself, pick another pair.
+- The "It's not X, it's Y" ban still holds: a comparison shows both sides, it doesn't use that sentence.
 
 ## VoicePrint pass (always, after drafting, before writing `formatted`)
 Load the content-scripts skill (Skill tool) for hooks and structure, then run each script through the voiceprint skill (register: Casual → Social post; freedom: "Keep the structure too, sentences only"), so it sounds like Omar, not AI. If the skill isn't available, do it by hand:

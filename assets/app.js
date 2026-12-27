@@ -1701,7 +1701,7 @@ Server breakdown (Gemini watched it with sound):
     c.append(el("div", "why", hint));
     if (ib.topic && ib.topic.text) { c.append(el("div", null, ib.topic.text)); c.append(el("div", "small muted", "Set " + ago(ib.topic.at) + (d.topicUsed ? " · already covered in a report: set a new one or clear it" : " · the desk spends most of the week on it"))); }
     else c.append(el("div", "small muted", "No topic: AUTO MODE. The desk picks its own focus from your weakest numbers and says why in the report."));
-    const ta = el("textarea"); ta.className = "tokin"; ta.rows = 3; ta.style.width = "100%"; ta.maxLength = 600; ta.placeholder = "e.g. \"How video structures are supposed to work\"";
+    const ta = el("textarea"); ta.className = "tokin"; ta.rows = 6; ta.style.width = "100%"; ta.maxLength = 4000; ta.placeholder = "e.g. \"How video structures are supposed to work\"";
     const row = el("div", "row"); const sv2 = el("button", "btn primary", "Save topic");
     sv2.onclick = () => { const v = ta.value.trim(); if (!v) return; const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
       rdSave(t, st => { st.desks[id] = st.desks[id] || {}; st.desks[id].topic = { text: v, at: now }; }, `Omar: ${id} topic`, "Saved · the desk picks it up within the hour", sv2); };

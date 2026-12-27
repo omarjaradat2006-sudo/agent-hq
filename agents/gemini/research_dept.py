@@ -454,7 +454,7 @@ Only real, well-known names. Never invent URLs (leave page empty if unsure)."""
             tasks.append({"t": k, "q": q, "why": "brief"})
     st["plan"] = {"focus": str(j.get("focus") or (topic or {}).get("text", "") or "standing brief")[:300],
                   "why": str(j.get("why", ""))[:600], "mode": "topic" if topic else "auto", "at": ISO,
-                  "topic": (topic or {}).get("text", "")[:600]}
+                  "topic": (topic or {}).get("text", "")[:4000]}
     st["queue"] = tasks + [t for t in st.get("queue", []) if t.get("t") in ("video", "item")][:30]
     st.setdefault("log", []).insert(0, f"{LOCAL:%m-%d %H:%M} plan: {st['plan']['focus'][:120]}")
     return st["plan"]
