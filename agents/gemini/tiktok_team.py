@@ -87,7 +87,7 @@ def write_step(state, fmt):
 
 PILLAR MIX for the 7: 2 Urgency, 2 Money, 1-2 Deen, 1-2 Body (a script may combine two pillars). Put the pillar in "pillar". Rotate away from the themes in recent ideas.
 Use at least 5 DIFFERENT hook families. Format per script: "script" (he says the lines) or "react" (a situation hook, then his honest take in his own words).
-KEEP IT SHORT AND PERSONAL: 3 hooks to test, then only 3-5 short body lines he can say naturally (one setup line, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds. Every script must pass: "After watching, they feel ___ and want to ___."
+VALUE IN THE HOOK (Omar, Dec 26): he isn't famous yet, so nobody watches for him. The first line must promise the VIEWER something useful or a payoff they want; Omar's story is only the proof. KEEP IT SHORT AND PERSONAL: 3 hooks to test, then only 3-5 short body lines he can say naturally (one setup line, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds. Every script must pass: "After watching, they feel ___ and want to ___."
 
 Latest review: headline: {rev.get('headline','')}; doMore: {rev.get('doMore')}; stopDoing: {rev.get('stopDoing')}
 Latest research: {json.dumps(res.get('items', []))[:3500]}

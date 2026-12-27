@@ -54,6 +54,7 @@ He plans long-form later (podcast, eventually streaming). Build recurring series
 
 ### Script check (every script must pass before it is shown to Omar)
 - Fits ONE pillar, and you can say which.
+- The hook promises the viewer value (something useful, or a payoff they want). He isn't famous yet, so nobody watches for him; his story is the proof, not the point (Omar, Dec 26 2026).
 - Gives the viewer a payoff they can feel (seen, fired up, smarter, or wanting to send it to someone). Test: "After watching this, they feel ___ and want to ___." Strangers care about what they get; Omar's life is the proof, not the point.
 - It is about OMAR: his day, his challenge, his money, his deen, in first person, with something real he can film.
 - Fresh angle: not a message viewers heard 100 times, or a common one made new by his own experience.
