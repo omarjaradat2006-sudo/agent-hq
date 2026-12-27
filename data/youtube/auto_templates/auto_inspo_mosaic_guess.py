@@ -142,7 +142,7 @@ def mosaic_guess(path, seed=1, text=True, dry=False, animal=None, top=13, pace=1
                  l1="GUESS THE ANIMAL", l2=None, cta="Send this to someone who deserves it.", bg=((176, 176, 184), (64, 64, 72))):
     rng = np.random.default_rng(seed)
     kind = animal or ANIMALS[seed % len(ANIMALS)]
-    top = int(min(13, max(8, top))); N = 1 << top
+    top = int(min(13, max(8, float(top)))); N = 1 << top   # float(): the menu can hand "12" over as text
     if l2 is None: l2 = f"BEFORE {N:,}"
     cols, rows, cxi, cyi = _order(top)
     img = _pic_cells(kind, cols, rows)
