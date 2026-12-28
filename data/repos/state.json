@@ -1,34 +1,54 @@
 {
   "team": "repos",
   "hired": true,
-  "updatedAt": "2026-12-24T20:37:01Z",
+  "updatedAt": "2026-12-28T20:37:01Z",
   "agents": [
     {
       "id": "lead",
       "name": "Scout Lead",
       "status": "ok",
-      "doing": "Selecting best LLM optimizer and answering the Claude efficiency request.",
-      "lastRun": "2026-12-24T20:37:01Z",
+      "doing": "GitHub Scout run complete: answered request and updated research",
+      "lastRun": "2026-12-28T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "scout",
       "name": "Repo Scout",
       "status": "ok",
-      "doing": "Selecting best LLM optimizer and answering the Claude efficiency request.",
-      "lastRun": "2026-12-24T20:37:01Z",
+      "doing": "GitHub Scout run complete: answered request and updated research",
+      "lastRun": "2026-12-28T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "tester",
       "name": "Fit Checker",
       "status": "ok",
-      "doing": "Selecting best LLM optimizer and answering the Claude efficiency request.",
-      "lastRun": "2026-12-24T20:37:01Z",
+      "doing": "GitHub Scout run complete: answered request and updated research",
+      "lastRun": "2026-12-28T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-28T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Updated request answer and research entries"
+    },
+    {
+      "t": "2026-12-28T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Selected darkzOGx/youtube-automation-agent as the best fit for automated video generation and MCP integration"
+    },
+    {
+      "t": "2026-12-28T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Compared 10 candidate repos against safety, licence, and CPU/GPU requirements"
+    },
+    {
+      "t": "2026-12-28T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Fetched live GitHub search results for AI video automation, TTS, and video pipelines"
+    },
     {
       "t": "2026-12-24T20:37:01Z",
       "agent": "Gemini team",
@@ -508,11 +528,6 @@
       "t": "2026-11-01T20:38:15Z",
       "agent": "Repo Scout",
       "msg": "Started this week's hunt"
-    },
-    {
-      "t": "2026-11-01T19:40:00Z",
-      "agent": "Scout Lead",
-      "msg": "Floor opened. First repo hunt runs Thursday."
     }
   ],
   "ideas": [
@@ -806,6 +821,47 @@
     }
   ],
   "research": [
+    {
+      "date": "2026-12-28",
+      "createdAt": "2026-12-28T20:37:01Z",
+      "items": [
+        {
+          "title": "youtube-automation-agent",
+          "creator": "darkzOGx/youtube-automation-agent",
+          "url": "https://github.com/darkzOGx/youtube-automation-agent",
+          "metric": "5878 stars, updated Dec 2026",
+          "whyItWorks": "Self-hosted full-stack video generator with built-in MCP server, supporting multi-provider LLMs and automated Shorts creation."
+        },
+        {
+          "title": "ShortGPT",
+          "creator": "RayVentura/ShortGPT",
+          "url": "https://github.com/RayVentura/ShortGPT",
+          "metric": "8300 stars, updated Feb 2025",
+          "whyItWorks": "Well-known automated video creation framework, though slightly older commit history compared to active alternatives."
+        },
+        {
+          "title": "short-video-factory",
+          "creator": "YILS-LIN/short-video-factory",
+          "url": "https://github.com/YILS-LIN/short-video-factory",
+          "metric": "6564 stars, updated Dec 2026",
+          "whyItWorks": "Cross-platform desktop tool for batch short video generation with AGPL-3.0 licence."
+        },
+        {
+          "title": "Kokoro-FastAPI",
+          "creator": "remsky/Kokoro-FastAPI",
+          "url": "https://github.com/remsky/Kokoro-FastAPI",
+          "metric": "5841 stars, updated Dec 2026",
+          "whyItWorks": "OpenAI-compatible Dockerized wrapper for Kokoro-82M TTS supporting multiplatform CPU execution."
+        },
+        {
+          "title": "waoowaoo",
+          "creator": "waooAI/waoowaoo",
+          "url": "https://github.com/waooAI/waoowaoo",
+          "metric": "15144 stars, updated Sep 2026",
+          "whyItWorks": "Comprehensive industrial AI video production platform with canvas workspace, though lacks a clear OSI licence."
+        }
+      ]
+    },
     {
       "date": "2026-12-24",
       "createdAt": "2026-12-24T20:37:01Z",
@@ -1310,62 +1366,22 @@
           "whyItWorks": "Interesting Python CLI, but lacks the community validation and polish of AutoClip."
         }
       ]
-    },
-    {
-      "date": "2026-11-25",
-      "createdAt": "2026-11-25T22:40:45Z",
-      "items": [
-        {
-          "title": "FinTwit-Bot",
-          "creator": "StephanAkkerman/fintwit-bot",
-          "url": "https://github.com/StephanAkkerman/fintwit-bot",
-          "metric": "168 stars, updated Oct 2026",
-          "whyItWorks": "Fits trading social monitoring needs cleanly with active maintenance and MIT licence."
-        },
-        {
-          "title": "FeelsTrader",
-          "creator": "dylee9/feels-trader",
-          "url": "https://github.com/dylee9/feels-trader",
-          "metric": "10 stars, updated Sep 2025",
-          "whyItWorks": "Rejected due to older last commit date and heavy MySQL/TensorFlow requirements."
-        },
-        {
-          "title": "ClawRadar",
-          "creator": "tenlifejosh/clawradar",
-          "url": "https://github.com/tenlifejosh/clawradar",
-          "metric": "4 stars, updated Mar 2026",
-          "whyItWorks": "Focused on AI builder trends rather than core financial market sentiment."
-        },
-        {
-          "title": "Stock Sentiment Tracker",
-          "creator": "jaeger-2601/stock-sentiment-tracker",
-          "url": "https://github.com/jaeger-2601/stock-sentiment-tracker",
-          "metric": "5 stars, updated Mar 2023",
-          "whyItWorks": "Rejected due to outdated last commit over 3 years ago."
-        },
-        {
-          "title": "Social Media Sentiment Analysis",
-          "creator": "Tomeshwari-02/Social-Media-Sentiment-Analysis",
-          "url": "https://github.com/Tomeshwari-02/Social-Media-Sentiment-Analysis",
-          "metric": "1 star, updated Jan 2026",
-          "whyItWorks": "Too basic and lacked stellar community validation compared to FinTwit-Bot."
-        }
-      ]
     }
   ],
   "brief": {
-    "date": "2026-12-24",
-    "createdAt": "2026-12-24T20:37:01Z",
-    "headline": "Optimizing Claude usage with self-hosted routing",
-    "summary": "NadirClaw is the best solution for saving on Claude usage by routing requests to the cheapest viable model. It outperforms manual prompt tuning by automating the cost-benefit analysis of every interaction.",
+    "date": "2026-12-28",
+    "createdAt": "2026-12-28T20:37:01Z",
+    "headline": "Answered video automation request with youtube-automation-agent",
+    "summary": "Compared top AI video automation repositories and selected darkzOGx/youtube-automation-agent as the best fit for generating narrated videos and Shorts locally with MCP support.",
     "filmToday": [
-      "NadirClaw — first step: clone repository and configure proxy"
+      "youtube-automation-agent — first step: clone repository and install dependencies"
     ],
     "approvals": [
-      "1 repository idea to review"
+      "1 repository idea to review",
+      "Waiting on Omar: NadirClaw: self-hosted LLM cost optimizer"
     ],
     "notes": [
-      "NadirClaw is source-available under a non-commercial license; ensure this fits your usage."
+      "Ensure local Node.js and Python environments are active before installation."
     ]
   },
   "requests": [
