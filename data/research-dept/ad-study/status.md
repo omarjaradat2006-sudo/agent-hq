@@ -1,28 +1,28 @@
-# Meta Ad Study: daily status 2026-12-27
+# Meta Ad Study: daily status 2026-12-28
 
 _Data limit: Meta's Ad Library API only returns commercial ads that reached the EU/UK, so every search here uses ad_reached_countries FR, DE, NL, IE, ES, IT, SE. Ads shown only in North America are not visible. Meta gives no spend or sales for commercial ads: run length (and the same creative reused) is the only winner signal._
 
-Token days left: 46 (expires 2027-02-11).
+Token days left: 45 (expires 2027-02-11).
 
-- Run: finished 2026-12-27 04:31
+- Run: finished 2026-12-28 04:34
 - Keywords searched today: 118 of 118
-- Ads pulled today: 11800 (5254 new), Graph API requests: 118
-- Dropped as off-topic today: 3335
+- Ads pulled today: 11800 (5035 new), Graph API requests: 118
+- Dropped as off-topic today: 3664
 - New winners broken down today: 8
-- Gemini calls used today: 14 / 20 (GEMINI_API_KEY (shared))
-- All ads stored: 75914. By score: LIKELY LOSER 632, MIDDLE 387, OFF-TOPIC 48499, TOO NEW 1785, UNCHECKED 21051, WINNER 3560
-- Winners by category: apparel 1000, beauty 536, food 57, home 253, jewelry 213, pets 148, sports gear 735, supplements 272, tech 346
+- Gemini calls used today: 20 / 20 (GEMINI_API_KEY (shared))
+- All ads stored: 80949. By score: LIKELY LOSER 666, MIDDLE 709, OFF-TOPIC 52163, TOO NEW 1639, UNCHECKED 21856, WINNER 3916
+- Winners by category: apparel 1000, beauty 537, food 57, home 253, jewelry 213, pets 148, sports gear 735, supplements 627, tech 346
 
 ## New winners today
 
-- [proSan](https://www.facebook.com/ads/library/?id=2619346388528565) | supplements / multivitamin supplements | same creative used in 6 ads by this brand | hook: Mittlerweile bist du schon nach einem halben Brötchen satt.
-- [INA KESS](https://www.facebook.com/ads/library/?id=1817819176338541) | apparel / trench coat | same creative used in 9 ads by this brand | hook: Forest green, quiet depth, stretch fabric that moves with you.
-- [RedHearts](https://www.facebook.com/ads/library/?id=1476154867905603) | jewelry / heart personalized necklace | same creative used in 10 ads by this brand | hook: Some names deserve to be worn close to your heart. 💗
-- [INA KESS](https://www.facebook.com/ads/library/?id=1748975956363747) | apparel / trench coat | same creative used in 9 ads by this brand | hook: Forest green, quiet depth, stretch fabric that moves with you.
-- [INA KESS](https://www.facebook.com/ads/library/?id=1593442172050357) | apparel / shirt | same creative used in 10 ads by this brand | hook: Everything you need to know about the ORLOV Shirt.
-- [Farmacia Cerilli](https://www.facebook.com/ads/library/?id=1632147765256051) | beauty / mascara | same creative used in 3 ads by this brand | hook: 💄 È il momento giusto per rinnovare il tuo beauty case.
-- [Farmacia Cerilli](https://www.facebook.com/ads/library/?id=2220268535498672) | beauty / mascara | same creative used in 3 ads by this brand | hook: 💄 È il momento giusto per rinnovare il tuo beauty case.
-- [Farmacia Cerilli](https://www.facebook.com/ads/library/?id=2322748745204978) | beauty / mascara | same creative used in 3 ads by this brand | hook: 💄 È il momento giusto per rinnovare il tuo beauty case.
+- [Moreno Parrucchieri Vicenza](https://www.facebook.com/ads/library/?id=2397650971046630) | beauty / hair care products | still running after 30 days | hook: Quest’anno a Natale regala (e regalati) capelli sani e luminosi ✨
+- [Alibaba.com](https://www.facebook.com/ads/library/?id=2060052604667217) | apparel / women's fitness leggings | same creative used in 6 ads by this brand | hook: Custom Breathable Four-Way Stretch Elastic Women's 2-Piece Crisscross Straps V-neck High Waist Fitness Clothing Gym Yoga
+- [The MonoGrip](https://www.facebook.com/ads/library/?id=1166679172804273) | sports gear / golf gloves | same creative used in 26 ads by this brand | hook: They've got enough logo balls.
+- [The MonoGrip](https://www.facebook.com/ads/library/?id=1563188915618395) | sports gear / golf gloves | same creative used in 26 ads by this brand | hook: They've got enough logo balls.
+- [INA KESS](https://www.facebook.com/ads/library/?id=1503216131568276) | apparel / shirt | same creative used in 10 ads by this brand | hook: Everything you need to know about the ORLOV Shirt.
+- [Middo.de](https://www.facebook.com/ads/library/?id=1412052677474989) | sports gear / pilates ring set | same creative used in 16 ads by this brand | hook: Zeit für ein paar Wiederholungen?
+- [Middo](https://www.facebook.com/ads/library/?id=1453581850146055) | sports gear / pilates ring set | same creative used in 20 ads by this brand | hook: Quelques minutes pour bouger entre deux rendez-vous ?
+- [Middo.de](https://www.facebook.com/ads/library/?id=1489259046485572) | sports gear / pilates ring set | same creative used in 16 ads by this brand | hook: Zeit für ein paar Wiederholungen?
 
 ## Errors
 
