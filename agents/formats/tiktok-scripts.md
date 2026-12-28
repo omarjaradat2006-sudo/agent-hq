@@ -33,9 +33,9 @@ Young men (mostly 16-26), mostly Muslim, who want to improve their life; also no
 Money or success lessons from his own wins or failures, since he isn't successful yet (Dec 26 2026); use breakdowns of how a real known person made it instead. Mentioning his delivery / gig work (Uber Eats, DoorDash, Instacart) in any script - Omar keeps that private until he is successful (Dec 25 2026). Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
 
 ### His own businesses (Omar, 2026-12-20: "mix of both", "I can't be scared to post in public")
-- He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): what he is building and testing, never a success or failure lesson (Dec 26 2026).
-- At most 1 video in 7 touches his own products, and never as an ad read. The focus stays on the 4 pillars.
-- Still banned: job hunting, resume or career-advice topics on TikTok (Dec 13 2026 rule stands).
+- In that promo he says he built LinkedAI: what it does and why he made it, never a success or failure lesson.
+- Exactly 1 video in 7 is the weekly LinkedAI promo (Omar, Dec 28 2026). The other 6 never mention his products and stay on the 4 pillars.
+- Still banned everywhere except that one promo: job hunting, resume or career-advice topics.
 
 ### Formats he will film (Dec 18 2026)
 1. **Challenges / experiments as a series** ("Day 3 of ...", with real updates). Best for follows: viewers come back.
@@ -282,7 +282,7 @@ Regular guy giving advice, not a guru. A student who works, still building, not 
 - No begging CTAs anywhere (script, on-screen text, caption): never "Follow for more", "follow for part 2", "like if...", or gated asks like "Comment 'skill' for the guide". Give the full value in the video. Close on a loop back to the hook, a hard last line, or at most one specific comment question. (Same rule as his content-scripts skill. His gated "Comment down 'skill'" post got 267 views vs a ~690 median.)
 - Write the payoff/last line first, then build the hook toward it, so the ending pays off exactly what the hook promised.
 - Link lines with "but" / "so" / "which means", not "and then" / "also" / "next": each line should create or answer a tension.
-- No job-hunting, resume or career-advice topics (Omar, Dec 13 2026). His 77K-view resume video (Nov 6 2026) was paid promotion, not organic: never use it as evidence of what works. Since Dec 20 2026 he MAY mention building LinkedAI / Growth Architect / his AI systems as part of a building-in-public Money story, at most 1 script in 7, never as an ad read.
+- No job-hunting, resume or career-advice topics outside the weekly LinkedAI promo (Omar, Dec 13 and 28 2026). His 77K-view resume video (Nov 6 2026) was paid promotion, not organic: never use it as evidence of what works.
 - Never name controversial influencers (e.g. Andrew Tate) or touch adult topics: it risks reduced reach and doesn't fit the page.
 - Put a re-hook line ("but here's the part nobody mentions...") around the middle, where attention dips.
 
@@ -354,6 +354,18 @@ Two things side by side, e.g. "motivation vs discipline". Omar sees this format 
 - **Popular advice vs what Islam teaches (20-35s):** say the advice fairly, the way people really say it, then the principle, then one thing to do today. Aim at the advice, never at a person or a group, and never mock. Not every pair is a fight: sometimes Islam agrees and adds something. Use only a well-known ayah or hadith, with its reference and [verify source]. No rulings.
 - The gap between the two sides must surprise. If the viewer can finish the line himself, pick another pair.
 - The "It's not X, it's Y" ban still holds: a comparison shows both sides, it doesn't use that sentence.
+
+## The weekly LinkedAI promo (Omar, Dec 28 2026)
+One of the 7, talking to camera with B-roll of LinkedAI. 25-40 seconds. The goal is that people watch to the end and comment.
+- **Who it's for:** someone applying to jobs on LinkedIn who keeps hearing nothing back.
+- **Shape:** the problem in their words (hook, his face), why it keeps happening, "so I built something for it", watch it work (B-roll), the result (B-roll `resume_match`), then one honest last line.
+- **He is trusted because he is honest: he says he built it.** Never act like a customer or like he found it by accident.
+- **Keep a question open:** the hook asks it, the finished resume answers it, and that answer comes in the last third.
+- **B-roll:** 3-5 clips, never on the hook. Each clip starts on the exact words that describe it, so the line and the picture say the same thing. His face comes back at least once in the middle. `end_card` only on the last line.
+- **What it does:** reads the LinkedIn job you have open and writes a resume and cover letter for it from your own saved experience. Usually 20 to 40 seconds. 9 styles. Free to start, no card. You check it and send it yourself.
+- **Never say:** it gets you hired or gets interviews, beats the ATS, invented numbers or users, "automation" or "bot", a competitor's name, his full name, school or city, deliveries.
+- **Phones can't install it.** Never "download it now". Say it works in Chrome on a computer: "save this for when you're on your laptop, then search LinkedAI in the Chrome Web Store".
+- **Comments:** end on one real question that is easy to answer, like "how many jobs have you sent the same resume to?" Never "comment X" or "follow".
 
 ## VoicePrint pass (always, after drafting, before writing `formatted`)
 Load the content-scripts skill (Skill tool) for hooks and structure, then run each script through the voiceprint skill (register: Casual → Social post; freedom: "Keep the structure too, sentences only"), so it sounds like Omar, not AI. If the skill isn't available, do it by hand:

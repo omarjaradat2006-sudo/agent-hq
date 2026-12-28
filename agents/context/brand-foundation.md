@@ -30,9 +30,9 @@ Young men (mostly 16-26), mostly Muslim, who want to improve their life; also no
 Money or success lessons from his own wins or failures, since he isn't successful yet (Dec 26 2026); use breakdowns of how a real known person made it instead. Mentioning his delivery / gig work (Uber Eats, DoorDash, Instacart) in any script - Omar keeps that private until he is successful (Dec 25 2026). Clowning, cheap drama, rage-bait, arguing with people for views, only pushing back against critics of Islam, generic motivation any page could post, begging CTAs ("follow for more"), fake wealth, naming controversial influencers, adult topics.
 
 ## His own businesses (Omar, 2026-12-20: "mix of both", "I can't be scared to post in public")
-- He MAY say he built LinkedAI / Growth Architect / his AI systems when it is part of a building-in-public story (Money pillar): what he is building and testing, never a success or failure lesson (Dec 26 2026).
-- At most 1 video in 7 touches his own products, and never as an ad read. The focus stays on the 4 pillars.
-- Still banned: job hunting, resume or career-advice topics on TikTok (Dec 13 2026 rule stands).
+- In that promo he says he built LinkedAI: what it does and why he made it, never a success or failure lesson.
+- Exactly 1 video in 7 is the weekly LinkedAI promo (Omar, Dec 28 2026). The other 6 never mention his products and stay on the 4 pillars.
+- Still banned everywhere except that one promo: job hunting, resume or career-advice topics.
 
 ## Formats he will film (Dec 18 2026)
 1. **Challenges / experiments as a series** ("Day 3 of ...", with real updates). Best for follows: viewers come back.

@@ -24,6 +24,9 @@ TAGS = "#fyppppppppppppppppppppppp #viral #fyp"
 FAITH = re.compile(r"\b(allah|quran|qur'an|salah|salat|prayer|pray|islam|muslim|hadith|deen|dua|prophet|sunnah|ayah|jannah|iman)\b", re.I)
 LETTERS = "ABCDEFG"
 N_SCRIPTS = 7
+BROLL = os.path.join(ROOT, "agents", "formats", "linkedai-broll.json")   # same list as TikTok GO's clip folder on his laptop
+OWNER = re.compile(r"\bI(?:'ve| have)?\s+(?:actually\s+|just\s+)?(?:built|made|created|been building)\b|\bmy (?:own )?(?:tool|extension|app)\b", re.I)
+PRIVATE = re.compile(r"jaradat|ontario tech|mississauga", re.I)
 # Omar (Dec 25 2026): 7 new scripts once a week, ready Saturday morning (the server run at 9:41 AM Toronto time)
 # for his Saturday film day, built on viral videos from THIS week in his niche. He clears them by pressing Approve.
 WRITE_DAY = TODAY.weekday() == 5 or os.environ.get("FORCE_WRITE") == "1"
@@ -31,7 +34,7 @@ WRITE_DAY = TODAY.weekday() == 5 or os.environ.get("FORCE_WRITE") == "1"
 SYSTEM = """You are the TikTok team (Performance Reviewer, Analyst, Strategist, Copywriter) for Omar Jaradat, a 20-year-old Muslim founder in Mississauga (industrial engineering student at Ontario Tech, builds AI businesses and systems at night, has been training for months and lost a lot of weight).
 His brand (agents/context/brand-foundation.md, in the format rules below): a young Muslim founder showing young men this life can be theirs. 4 pillars: Deen, Money, Body, Urgency. Respected and classy, never a clown, never preachy, never fake wealth, never pushback/drama.
 Scripts must be PERSONAL: about Omar's own day, choices, money, training and faith, in first person, so he can say them in his own words. Never invent stats, studies, quotes, stories, numbers or events about Omar. If a line needs a real detail you don't have, write it in brackets like [how many months] so he fills it in. Any hadith/ayah or Islamic history: only well-known, accurate facts, plus [verify source].
-Never write job-search, resume, cover-letter or interview scripts. Omar is not rich or successful yet, so NO money or success lessons from his own wins or failures (no 'my business failed' stories). Teach money and success through breakdowns of how a real, well-known person made it (only facts you are sure of), with 1-2 such scripts a week. NEVER mention deliveries, Uber Eats, DoorDash, Instacart or gig work: he keeps that private until he is successful. Building LinkedAI / Growth Architect / his AI systems may appear in at most 1 script, as a building-in-public story, never an ad."""
+Never write job-search, resume, cover-letter or interview scripts, except the ONE weekly LinkedAI promo. Omar is not rich or successful yet, so NO money or success lessons from his own wins or failures (no 'my business failed' stories). Teach money and success through breakdowns of how a real, well-known person made it (only facts you are sure of), with 1-2 such scripts a week. NEVER mention deliveries, Uber Eats, DoorDash, Instacart or gig work: he keeps that private until he is successful. Exactly 1 of the 7 scripts each week is the LinkedAI promo (Omar, Dec 28 2026); no other script mentions LinkedAI, Growth Architect or his AI systems."""
 
 
 def load(p, default=None):
@@ -136,6 +139,10 @@ STORYTELLING (Omar's biggest complaint, Dec 26: "everything doesn't really add u
 WHERE TO FILM (Omar, Dec 27: film in more than one place, and use different clothes and corners in his room): pick the place that PROVES the script, following "Where to film" in the format rules. Fill "place", "where", "homeBackup" and "wear" for every script, and "show" for every scene. About 2-3 of the 7 may be outside his room, using at most 2 outside places so it is one trip. The rest are in his room with a different corner, light or shirt each. Scripts filmed outside have shorter lines (under 10 words each) because he can't read or retake as easily there.
 COMPARISONS (Omar, Dec 27): follow "Comparison videos" in the format rules. Until the lessons below include a real result for a comparison video, use the TEST slots for them: one short this-vs-that (like motivation vs discipline) and one popular advice vs what Islam teaches. Those two are examples of the shape, so choose a fresh pair each week. Set "compare": true on them. Once there are real results, the lessons decide.
 
+THE LINKEDAI PROMO (Omar, Dec 28: every week, with B-roll): exactly ONE of the 7 is a proper promo. Set "promo": true, "pillar": "Money", "test": false, and follow "The weekly LinkedAI promo" in the format rules. Every line that has a clip gets "broll" (a clip id) and "brollAt" (the exact 2-5 words of that line where the clip starts). Clips that exist, never invent another id: {json.dumps((load(BROLL) or {}).get('clips', []), ensure_ascii=False)}
+What the LinkedAI research found this week (use a real complaint as the problem only if it is quoted there; never name a competitor): {linkedai_notes()}
+Past promos (use a different problem and a different hook): {json.dumps([{'title': i['title'], 'hook': i.get('hook')} for i in state['ideas'] if i.get('promo')][-6:])}
+
 WHAT HIS REAL RETENTION NUMBERS TAUGHT (TikTok GO, from his own videos; OBEY it, it outranks the viral videos and the research below):
 {lessons_text()}
 MOSTLY PROVEN, A LITTLE NEW: at least 5 of the 7 scripts must lean on the KEEP list (hooks, structure, topics that held people). Exactly 1 or 2 scripts are experiments from TRY NEXT (or your own idea if TRY NEXT is empty): set "test": true and "testing": "one sentence: what this video tests". Something on the STOP list, or anything that clearly failed twice, is never repeated the same way. All other scripts have "test": false.
@@ -153,9 +160,9 @@ Write like a real 20-year-old talking: vary sentence length hard, contractions, 
 
 Return JSON only: {{"strategy":"one line on why these 3 angles","ideas":[
  {{"title":"","why":"1-2 sentences tied to the review or research","hookFamily":"","length":30,"onScreen":"",
-   "pillar":"Deen|Money|Body|Urgency","filmFormat":"script|react","compare":false,
+   "pillar":"Deen|Money|Body|Urgency","filmFormat":"script|react","compare":false,"promo":false,
    "place":"room|gym|masjid|street|car|other","where":"exact spot and what is behind him","homeBackup":"how to film it in his room if he can't go (empty when place is room)","wear":"what to wear",
-   "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":"","show":"what the viewer sees: his face, or a clip he can film himself"}}, ...4-7 scenes (3-7 for a comparison), last one = takeaway],
+   "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":"","show":"what the viewer sees: his face, or a clip he can film himself","broll":"promo only: clip id or empty","brollAt":"promo only: exact words where the clip starts"}}, ...4-7 scenes (3-7 for a comparison), last one = takeaway],
    "captionLine":"one specific line, no hashtags","tags":["#tag1","#tag2"],
    "whyThisOne":"one sentence on the mechanism","score":7,"test":false,"testing":"only when test is true: what this video tests",
    "sources":[{{"title":"","url":""}}]}} x7 ]}}"""
@@ -175,11 +182,13 @@ def formatted(letter, idea):
         out.append(f"- **Wear:** {idea['wear']}")
     out.append("")
     for n, s in enumerate(idea["scenes"], 1):
-        out += [f"**Scene {n} - {s['label']} ({s['time']})**", f"> {s['line']}", "", f"*Delivery:* {s.get('delivery', '')}", ""] + ([f"*Show:* {s['show']}", ""] if s.get("show") else []) + ["[pause]", ""]
+        out += [f"**Scene {n} - {s['label']} ({s['time']})**", f"> {s['line']}", "", f"*Delivery:* {s.get('delivery', '')}", ""] + ([f"*Show:* {s['show']}", ""] if s.get("show") else []) + ([f"*B-roll (TikTok GO adds it):* {s['broll']}, starting on \"{s['brollAt']}\"", ""] if s.get("broll") else []) + ["[pause]", ""]
     out += [f"**Last line:** \"{idea['scenes'][-1]['line']}\"", ""]
     if idea.get("hooksToTest"):   # Omar wants ONE hook per script (Dec 26 2026): no empty heading when there are none
         out += ["- **Hooks to test:**"] + [f"  - {h}" for h in idea["hooksToTest"][:3]]
     out += [f"- **Caption:** {idea['caption']}"]
+    if idea.get("promo"):
+        out += ["- **Before you post:** in More options, turn on the content disclosure and pick **Your brand**. TikTok can hide a promo that isn't marked."]
     return "\n".join(out)
 
 
@@ -196,10 +205,53 @@ def film_plan(ideas):
     return [f"{names.get(p, 'At the ' + p if p != 'other' else 'Somewhere else')}: {', '.join(t)}" for p, t in by.items()]
 
 
-def build_ideas(raw, state):
+def linkedai_notes():
+    try:
+        t = open(os.path.join(ROOT, "data", "research-dept", "linkedai", "latest.md"), encoding="utf-8").read()
+    except Exception:
+        return "(none)"
+    return "\n\n".join(s[:2500] for s in re.split(r"(?m)^## ", t)[1:] if s[:2] == "3.")[:2500] or "(none)"
+
+
+def check_promo(rows, strict=True):
+    """Exactly one LinkedAI promo with B-roll cues TikTok GO can really place. strict=False (last try) never blocks the other 6 scripts."""
+    clips = {c["id"] for c in (load(BROLL) or {}).get("clips", [])}
+    promos = [r for r in rows if r.get("promo")]
+    for r in promos[1:]:
+        r["promo"] = False
+    bad = [] if promos else ["no LinkedAI promo"]
+    for r in promos[:1]:
+        r["test"] = False
+        good = 0
+        for n, s in enumerate(r.get("scenes", [])):
+            line, at = str(s.get("line") or ""), str(s.get("brollAt") or "").strip()
+            if n == 0 or s.get("broll") not in clips:      # his face carries the hook
+                s["broll"] = s["brollAt"] = ""
+                continue
+            if not at or at.lower() not in line.lower():
+                s["brollAt"] = " ".join(line.split()[:4])
+            good += 1
+        text = " ".join(str(s.get("line") or "") for s in r.get("scenes", []))
+        if good < 3: bad.append(f"promo has {good} B-roll clips, needs 3+")
+        if "linkedai" not in text.lower(): bad.append("promo never says LinkedAI")
+        if not OWNER.search(text): bad.append("promo doesn't say he built it")
+        if PRIVATE.search(text + str(r.get("captionLine"))): raise ValueError("promo contains a private detail")
+    for r in rows:
+        if not r.get("promo"):
+            for s in r.get("scenes", []):
+                s.pop("broll", None); s.pop("brollAt", None)
+    if bad and strict:
+        raise ValueError("; ".join(bad))
+    return bad
+
+
+def build_ideas(raw, state, strict=True):
     used = {i["id"] for i in state["ideas"]}
     n = 1
     ideas = []
+    missing = check_promo(raw["ideas"][:N_SCRIPTS], strict)
+    if missing:
+        print("promo not perfect, kept going:", missing, flush=True)
     # Same place together, his room first, so the cards are already in filming order.
     rows = sorted(raw["ideas"][:N_SCRIPTS], key=lambda r: (place_of(r) != "room", place_of(r)))
     for k, r in enumerate(rows):
@@ -220,7 +272,7 @@ def build_ideas(raw, state):
                 "sources": [s for s in (r.get("sources") or []) if s.get("url")], "status": "pending",
                 "createdAt": ISO, "madeBy": "gemini", "pillar": r.get("pillar", ""), "hooksToTest": [],
                 "filmDay": str(TODAY), "test": bool(r.get("test")) and sum(1 for q in rows[:k] if q.get("test")) < 2, "testing": str(r.get("testing") or "")[:200],
-                "place": place_of(r), "compare": bool(r.get("compare")),
+                "place": place_of(r), "compare": bool(r.get("compare")), "promo": bool(r.get("promo")),
                 **{f: str(r.get(f) or "").strip()[:240] for f in ("where", "homeBackup", "wear")}}
         if idea["place"] == "room":
             idea["homeBackup"] = ""
@@ -230,6 +282,10 @@ def build_ideas(raw, state):
             idea["why"] = f"TEST - {idea['testing'] or 'something new'}. " + idea["why"]
         if r.get("filmFormat") == "react":
             idea["format"] = "React"
+        if idea["promo"]:
+            idea["title"] = idea["title"] if re.match(r"promo", idea["title"], re.I) else "PROMO: " + idea["title"]
+            idea["format"] = f"LinkedAI promo {idea['length']}s"
+            idea["brollLibrary"] = "linkedai"
         idea["formatted"] = formatted(LETTERS[k], idea)
         idea.pop("whyThisOne")
         ideas.append(idea)
@@ -319,10 +375,10 @@ def main():
         n_refs = len(state["refsForWriter"])
         rd = f"Used {n_refs} viral videos from this week's runs and the Sunday research report" if n_refs else "No verified viral videos this week: used the Sunday research report"
         last_err = None
-        for _ in range(3):
+        for attempt in range(3):
             try:
                 raw = write_step(state, fmt)
-                ideas = build_ideas(raw, state)
+                ideas = build_ideas(raw, state, strict=attempt < 2)
                 break
             except Exception as e:
                 last_err = e; print("retrying write:", e, flush=True)
