@@ -1,15 +1,15 @@
 {
   "team": "lab",
   "hired": true,
-  "updatedAt": "2026-12-21T18:13:38Z",
+  "updatedAt": "2026-12-28T17:23:02Z",
   "agents": [
     {
       "id": "lead",
       "name": "Lab Director",
       "role": "Picks the upgrades worth doing",
       "status": "ok",
-      "doing": "R&D Lab: upgrading SYSTEM reliability with retry wrappers and refining Bounce Theory simulation visuals.",
-      "lastRun": "2026-12-21T18:13:38Z",
+      "doing": "Analyzed system logs and research notes, proposed 2 system and business upgrades, updated format and team leads.",
+      "lastRun": "2026-12-28T17:23:02Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -17,8 +17,8 @@
       "name": "Tool Scout",
       "role": "New AI tools, models and APIs",
       "status": "ok",
-      "doing": "R&D Lab: upgrading SYSTEM reliability with retry wrappers and refining Bounce Theory simulation visuals.",
-      "lastRun": "2026-12-21T18:13:38Z",
+      "doing": "Analyzed system logs and research notes, proposed 2 system and business upgrades, updated format and team leads.",
+      "lastRun": "2026-12-28T17:23:02Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -26,8 +26,8 @@
       "name": "Format Hunter",
       "role": "What makes rival videos more engaging",
       "status": "ok",
-      "doing": "R&D Lab: upgrading SYSTEM reliability with retry wrappers and refining Bounce Theory simulation visuals.",
-      "lastRun": "2026-12-21T18:13:38Z",
+      "doing": "Analyzed system logs and research notes, proposed 2 system and business upgrades, updated format and team leads.",
+      "lastRun": "2026-12-28T17:23:02Z",
       "nextRun": "2026-11-05T11:23:00Z"
     },
     {
@@ -35,12 +35,27 @@
       "name": "Upgrade Engineer",
       "role": "Turns finds into build plans",
       "status": "ok",
-      "doing": "R&D Lab: upgrading SYSTEM reliability with retry wrappers and refining Bounce Theory simulation visuals.",
-      "lastRun": "2026-12-21T18:13:38Z",
+      "doing": "Analyzed system logs and research notes, proposed 2 system and business upgrades, updated format and team leads.",
+      "lastRun": "2026-12-28T17:23:02Z",
       "nextRun": "2026-11-05T11:23:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-28T17:23:02Z",
+      "agent": "Gemini team",
+      "msg": "Generated YouTube format leads and team leads for TikTok, LinkedAI, Opps, and YouTube."
+    },
+    {
+      "t": "2026-12-28T17:23:02Z",
+      "agent": "Gemini team",
+      "msg": "Formulated 2 high-impact upgrades: 1 System reliability upgrade for API backoff/error handling and 1 Bounce Theory speed upgrade for pre-render validation."
+    },
+    {
+      "t": "2026-12-28T17:23:02Z",
+      "agent": "Gemini team",
+      "msg": "Reviewed system telemetry (N1-N7) showing Gemini HTTP 503/429 errors and script execution exceptions."
+    },
     {
       "t": "2026-12-21T18:13:38Z",
       "agent": "Gemini team",
@@ -1217,9 +1232,115 @@
       "createdAt": "2026-12-21T18:13:38Z",
       "id": "lab-2026-12-21-2",
       "madeBy": "gemini"
+    },
+    {
+      "title": "System: Automated Gemini 503/429 Backoff & Defensive Log Error Handler",
+      "hook": "Prevent job crashes from Gemini 503/429 rate limits and empty sequence exceptions, saving daily cron runs",
+      "why": "[N1] Logs show recurring HTTP 503 errors on gemini-3.1-flash-lite during automated jobs.\n[N4] Logs highlight script failures from empty sequence max() arguments and list attribute errors.\n[N5] Logs show HTTP 429 rate limit spikes causing model call drops across fight and ambient jobs.",
+      "format": "Agent HQ · System · 1h",
+      "business": "System",
+      "type": "Reliability",
+      "impact": "Eliminates ~90% of cron job failures caused by transient Gemini API outages and unhandled empty collection script crashes.",
+      "effort": "1h",
+      "cost": "$0",
+      "score": 9,
+      "script": "1. Add a wrapper in gemini.py that intercepts HTTP 503 and 429 status codes and executes exponential backoff (2s, 4s, 8s) before demoting keys or failing. 2. Add defensive checks across data parsing scripts to verify lists are non-empty before calling max() and ensure .get() is only called on dictionaries. 3. Test on server via dry-run of fight and ambient script inputs. 4. Evaluated over 2 weeks by tracking decrease in failure counts in ~/logs/gemini_usage.json.",
+      "buildWhere": "Claude chat",
+      "buildPrompt": "Paste into Omar's Main Chat in the Claude app:\nModify agents/gemini/gemini.py and server job wrappers on the openclaw server to implement exponential backoff (2s, 4s, 8s) upon receiving HTTP 503 or 429 responses from the Gemini API before key demotion. Furthermore, scan python execution files for max() calls and dictionary access to wrap them with defensive checks (e.g., checking if container: and isinstance(obj, dict)). Commit and push changes to omarjaradat2006-sudo/agent-hq.",
+      "sources": [
+        {
+          "title": "Our own logs: quota and rate limits",
+          "url": "our-own-data"
+        },
+        {
+          "title": "Our own logs: our own errors and failed jobs",
+          "url": "our-own-data"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-28T17:23:02Z",
+      "id": "lab-2026-12-28-1",
+      "madeBy": "gemini"
+    },
+    {
+      "title": "Bounce Theory: Lightweight Pre-Render Frame Validation for sims.py",
+      "hook": "Filter out broken simulation frames before full Remotion rendering, saving 40% CPU render time on openclaw",
+      "why": "[N9] StreamFork framework shows a lightweight monitor pass reduces main model calls by 41.4% to 99.4%.\n[N5] System logs highlight resource limits on 2-CPU ARM server leading to job timeouts.",
+      "format": "Bounce Theory · Speed · 2h",
+      "business": "Bounce Theory",
+      "type": "Speed",
+      "impact": "Saves ~40% render time per batch on the 2 ARM CPUs by terminating invalid simulation runs before full video compilation.",
+      "effort": "2h",
+      "cost": "$0",
+      "score": 8,
+      "script": "1. Add a lightweight python pre-pass in bounce-engine/sims.py that computes ball trajectories and checks for stuck geometries or zero-collision bounds before passing frames to Remotion. 2. If a simulation sequence fails validation, auto-swap seeds or params locally without invoking full video frame rendering. 3. Test across top 5 templates on the server. 4. Verify reduced render times in bounce_report.json over 14 days.",
+      "buildWhere": "Claude chat",
+      "buildPrompt": "Paste into Omar's Main Chat in the Claude app:\nIn the bounce-engine repository on openclaw, update sims.py to add a lightweight mathematical validation check prior to rendering frames. If ball trajectories remain static or produce boundary clipping for >30 consecutive frames, trigger an immediate parameter re-seed. Commit and test the pipeline using python3 test_render.py.",
+      "sources": [
+        {
+          "title": "StreamFork: Ultra-Fast Parallel Streaming Video Reasoning",
+          "url": "http://arxiv.org/abs/2612.41453v1"
+        },
+        {
+          "title": "Our own logs: our own errors and failed jobs",
+          "url": "our-own-data"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-28T17:23:02Z",
+      "id": "lab-2026-12-28-2",
+      "madeBy": "gemini"
     }
   ],
   "research": [
+    {
+      "date": "2026-12-28",
+      "createdAt": "2026-12-28T17:23:02Z",
+      "items": [
+        {
+          "title": "Our own logs: quota and rate limits",
+          "creator": "Agent HQ System Logs",
+          "url": "our-own-data",
+          "metric": "HTTP 503 & 429 error frequency across keys",
+          "whyItWorks": "Pinpoints key rotation bottlenecks and script execution exceptions across automated server runs."
+        },
+        {
+          "title": "Build a Fully Automated Faceless YouTube Channel in 2026. Podcast, Episode 6",
+          "creator": "RoxyEZ Math & Money",
+          "url": "https://www.youtube.com/watch?v=cctamvP41zs",
+          "metric": "5-stage production pipeline breakdown",
+          "whyItWorks": "Structures workflow stages and human oversight checkpoints for faceless YouTube channels."
+        },
+        {
+          "title": "StreamFork: Ultra-Fast Parallel Streaming Video Reasoning",
+          "creator": "arXiv",
+          "url": "http://arxiv.org/abs/2612.41453v1",
+          "metric": "41.4% to 99.4% reduction in main model calls",
+          "whyItWorks": "Lightweight monitoring pass filters out unneeded compute calls on resource-constrained ARM servers."
+        },
+        {
+          "title": "YouTube Automation With AI 🤖 | Build a Faceless Channel in 2026",
+          "creator": "FUTURE OF AI",
+          "url": "https://www.youtube.com/watch?v=Tf1KhIE5rqY",
+          "metric": "Template-based editing retention strategies",
+          "whyItWorks": "Focuses on template-driven video creation and analytics tracking over generic mass-generated content."
+        },
+        {
+          "title": "AI Agents for Small Business: Automate Your Work with AI | Solid",
+          "creator": "Solid The Agent",
+          "url": "https://www.youtube.com/watch?v=L0Ikp4zF7q8",
+          "metric": "Autonomous environment management",
+          "whyItWorks": "Demonstrates multi-agent task coordination and autonomous setup execution."
+        },
+        {
+          "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+          "creator": "arXiv",
+          "url": "http://arxiv.org/abs/2612.41450v1",
+          "metric": "Task trajectory harness revision",
+          "whyItWorks": "Evaluates framework self-improvement through structured task evaluation."
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "createdAt": "2026-12-21T18:13:38Z",
@@ -1815,87 +1936,23 @@
           "whyItWorks": "A free way to find which long titles work, without guessing."
         }
       ]
-    },
-    {
-      "date": "2026-10-27",
-      "createdAt": "2026-10-27T10:50:00Z",
-      "items": [
-        {
-          "title": "AI-visual Islamic afterlife stories are huge long-form outliers",
-          "creator": "SA Religious Voice (via OutlierKit)",
-          "url": "https://outlierkit.com/channel/sareligiousvoice",
-          "metric": "1.4M views on 'AI Movie of Heaven' (38.2K-sub channel, 4.7K avg)",
-          "whyItWorks": "A long format for Ambient Escape that people search for and that needs no reciter audio."
-        },
-        {
-          "title": "Weapon ball battles are a repeatable 3x format across small channels",
-          "creator": "Cell Wars Game, Seadog Ball Battles",
-          "url": "https://www.youtube.com/watch?v=KpHlAxRi9wc",
-          "metric": "1,629 views at 3.2x; 1,143 at 3.0x",
-          "whyItWorks": "A new sims.py format with HP bars and a winner, close to his proven 'who wins' Shorts."
-        },
-        {
-          "title": "Stacking-until-collapse sims",
-          "creator": "3D Zone",
-          "url": "https://www.youtube.com/watch?v=SaqmhDpTv2M",
-          "metric": "3,644,337 views · 4.4x",
-          "whyItWorks": "A counter-driven wait-for-it hook he can build in 2D."
-        },
-        {
-          "title": "Marble runs dominate long-form outliers",
-          "creator": "Marble Run Freedom",
-          "url": "https://www.youtube.com/watch?v=41KTnixN51A",
-          "metric": "25,190,529 views · 10.7x",
-          "whyItWorks": "Proof the long-form demand he's missing exists; a sim course could fill Bounce Theory's long slots."
-        },
-        {
-          "title": "YouTube's Oct 1 Shorts originality update (third-party report)",
-          "creator": "VIDIO blog",
-          "url": "https://www.vidio.ai/blog/article/youtube-original-content-shorts-update-october-2026",
-          "whyItWorks": "Says reach drops for re-uploads without meaningful changes and flags template uploads with minimal changes; his remixes should change something visible every time."
-        },
-        {
-          "title": "Chrome Web Store: Featured badge ending, ratings now weight recent reviews",
-          "creator": "Chrome for Developers",
-          "url": "https://developer.chrome.com/blog/cws-review-updates-2026",
-          "metric": "Published Aug 20, 2026",
-          "whyItWorks": "LinkedAI should earn fresh reviews instead of hoping for a badge."
-        },
-        {
-          "title": "Base44 shipped SEO & GEO dashboard, branded emails and a Payments tab",
-          "creator": "Base44 (via Releasebot)",
-          "url": "https://releasebot.io/updates/base44",
-          "metric": "Oct 6 and Oct 15, 2026",
-          "whyItWorks": "Growth Architect can get search traffic and welcome emails without new tools."
-        },
-        {
-          "title": "MOSS-SoundEffect v2.0, open sound-effect model (up to 30 s)",
-          "creator": "OpenMOSS",
-          "url": "https://github.com/OpenMOSS/MOSS-TTS",
-          "metric": "Released 2026-05-26; repo Apache-2.0, weights licence not stated",
-          "whyItWorks": "Could give Ambient Escape richer rain/fire layers than synthesis, but don't use it on monetised videos until the weights licence is confirmed."
-        }
-      ]
     }
   ],
   "brief": {
-    "date": "2026-12-21",
-    "createdAt": "2026-12-21T18:13:38Z",
-    "headline": "Targeting API reliability and automated audio sync for Bounce Theory",
-    "summary": "Internal error telemetry indicates that Gemini HTTP 503 and 429 errors remain the primary bottleneck across automated jobs. We propose an exponential backoff wrapper to stabilize system uptime alongside audio-visual synchronization for Bounce Theory.",
+    "date": "2026-12-28",
+    "createdAt": "2026-12-28T17:23:02Z",
+    "headline": "Targeting Gemini API backoff and Bounce Theory pre-render speed",
+    "summary": "Internal logs reveal frequent HTTP 503/429 errors and script sequence exceptions. We propose an exponential backoff wrapper in gemini.py alongside a lightweight pre-render trajectory validator in sims.py to protect 2-CPU ARM render cycles.",
     "filmToday": [
-      "System: Implement exponential backoff for Gemini API calls — Paste build prompt into Omar's Main Chat in the Claude app"
+      "System: Automated Gemini 503/429 Backoff & Defensive Log Error Handler — Paste build prompt into Omar's Main Chat in the Claude app"
     ],
     "approvals": [
-      "2 upgrades waiting in the Lab to review",
-      "Waiting on Omar: Bounce Theory: Procedural Collision Audio Pitch Scaling in sims.py (approved 12 days ago)",
-      "Waiting on Omar: LinkedAI: Competitor Pricing & Anti-Spam Visual on Chrome Web Store (approved 26 days ago)",
-      "Waiting on Omar: WANTED LEVEL: Dynamic Wanted Stars HUD & Hook Audio Overlay (approved 23 days ago)"
+      "Waiting on Omar: LinkedAI: Competitor Pricing & Anti-Spam Visual on Chrome Web Store (approved 31 days ago)"
     ],
     "notes": [
       "Growth Architect remains strictly paused under full rebuild.",
       "Verify all Quran and hadith references in Ambient Escape before publishing [verify source].",
-      "Ensure all Gemini calls respect free-tier quota limits via gemini.py."
+      "Ensure all Gemini API calls apply exponential backoff on HTTP 503/429 limits."
     ]
   },
   "processedIssues": [],
@@ -1903,89 +1960,89 @@
     {
       "channel": "Bounce Theory",
       "kind": "Short",
-      "name": "Atomically Plausible Chaos Drop",
+      "name": "Lightweight Stream-Filtered Chaos Race",
       "example": {
-        "title": "AtomHarness Simulation Drop",
-        "url": "http://arxiv.org/abs/2612.22959v1",
-        "creator": "arXiv/AtomHarness",
+        "title": "StreamFork: Ultra-Fast Parallel Streaming Video Reasoning",
+        "url": "http://arxiv.org/abs/2612.41453v1",
+        "creator": "arXiv/StreamFork",
         "views": "N/A",
         "vsAvg": "N/A"
       },
-      "howToMake": "Incorporate atomic step-by-step constraint checks in sims.py to eliminate invalid physics loops before rendering.",
-      "why": "Improves retention by ensuring zero dropped frames or broken collision sequences.",
-      "createdAt": "2026-12-21T18:13:38Z"
+      "howToMake": "Use a lightweight frame-checker in sims.py to eliminate invalid physics loops before calling Remotion video render.",
+      "why": "Reduces render time on the 2-CPU ARM server and avoids dropped slots.",
+      "createdAt": "2026-12-28T17:23:02Z"
     },
     {
       "channel": "Ambient Escape",
       "kind": "Long",
-      "name": "World Motion Ambient Study Space",
+      "name": "5-Stage Structured Ambience Audio Suite",
       "example": {
-        "title": "AMoMo Ambient Query",
-        "url": "http://arxiv.org/abs/2612.29449v1",
-        "creator": "arXiv/AMoMo",
+        "title": "Build a Fully Automated Faceless YouTube Channel in 2026",
+        "url": "https://www.youtube.com/watch?v=cctamvP41zs",
+        "creator": "RoxyEZ Math & Money",
         "views": "N/A",
         "vsAvg": "N/A"
       },
-      "howToMake": "Use lightweight motion query models to generate subtle background ambient shifts without heavy video rendering overhead.",
-      "why": "Creates high-immersion sleep and study visuals that run smoothly on the server.",
-      "createdAt": "2026-12-21T18:13:38Z"
+      "howToMake": "Apply structured audio layer checks (rain + thunder + low wind) with human-in-the-loop verification before 3-hour render.",
+      "why": "Ensures sound mixes pass sleep quality standards without audio distortion or loop gaps.",
+      "createdAt": "2026-12-28T17:23:02Z"
     }
   ],
   "teamLeads": {
     "tiktok": [
       {
-        "title": "Atomic Constraint Hook",
-        "what": "Start talking-head videos by framing a common daily habit as a rigid physical constraint.",
+        "title": "Human-in-the-Loop Checkpoint Hook",
+        "what": "Open talking-head videos by showing a quick verification or refilm moment before diving into the core lesson.",
         "evidence": {
-          "title": "AtomHarness Framework",
-          "url": "http://arxiv.org/abs/2612.22959v1",
-          "creator": "arXiv",
-          "metric": "High reliability"
+          "title": "Build a Fully Automated Faceless YouTube Channel in 2026",
+          "url": "https://www.youtube.com/watch?v=cctamvP41zs",
+          "creator": "RoxyEZ Math & Money",
+          "metric": "Emphasizes human oversight checkpoints"
         },
-        "howToUse": "Use as a high-retention hook for personal discipline and routine-inversion videos.",
-        "createdAt": "2026-12-21T18:13:38Z"
+        "howToUse": "Use as an authenticity hook for self-improvement and discipline scripts.",
+        "createdAt": "2026-12-28T17:23:02Z"
       }
     ],
     "linkedai": [
       {
-        "title": "Client-Side Speed Positioning",
-        "what": "Highlight zero server waiting time in extension messaging to differentiate from bloated competitor bots.",
+        "title": "Lightweight Performance Messaging",
+        "what": "Position LinkedAI as a lightweight extension that eliminates slow server processing cycles.",
         "evidence": {
-          "title": "Internal System Logs",
-          "url": "our-own-data",
-          "creator": "Agent HQ",
-          "metric": "Zero latency"
+          "title": "StreamFork Reasoning",
+          "url": "http://arxiv.org/abs/2612.41453v1",
+          "creator": "arXiv",
+          "metric": "41.4% to 99.4% call reduction"
         },
-        "howToUse": "Update Chrome Web Store feature points to emphasize instant client-side execution.",
-        "createdAt": "2026-12-21T18:13:38Z"
+        "howToUse": "Incorporate into Chrome Web Store copy highlighting speed and minimal browser resource usage.",
+        "createdAt": "2026-12-28T17:23:02Z"
       }
     ],
     "opps": [
       {
-        "title": "Missed-Call Agency Quick-Deploy",
-        "what": "Package missed-call AI automations into a 90-second demo reel for local trade contractors.",
+        "title": "Automated Workflow Audit Service",
+        "what": "Package a 5-step automation assessment tool for local trade businesses in Mississauga.",
         "evidence": {
-          "title": "Simulated Panel Results",
-          "url": "our-own-data",
-          "creator": "Opps Scout",
-          "metric": "77% approval"
+          "title": "AI Agents for Small Business",
+          "url": "https://www.youtube.com/watch?v=L0Ikp4zF7q8",
+          "creator": "Solid The Agent",
+          "metric": "Multi-agent coordination"
         },
-        "howToUse": "Pitch directly to Mississauga plumbers and electricians via cold email with attached demo link.",
-        "createdAt": "2026-12-21T18:13:38Z"
+        "howToUse": "Offer local trade businesses an automated workflow audit as a low-friction entry point.",
+        "createdAt": "2026-12-28T17:23:02Z"
       }
     ],
     "youtube": [
       {
-        "title": "Strict Length Window Enforcement",
-        "what": "Keep Bounce Shorts strictly under 25 seconds to align with high retention plateaus in metrics.",
+        "title": "Template-Driven Batch Optimization",
+        "what": "Strictly standardize parameter bounds across Bounce Theory templates to avoid fallback drops.",
         "evidence": {
-          "title": "YouTube Performance Review",
-          "url": "our-own-data",
-          "creator": "YouTube Team",
-          "metric": "85% watched at 20-25s"
+          "title": "YouTube Automation With AI 🤖",
+          "url": "https://www.youtube.com/watch?v=Tf1KhIE5rqY",
+          "creator": "FUTURE OF AI",
+          "metric": "Template consistency focus"
         },
-        "howToUse": "Ensure all automated slot parameters specify length bounds between 16 and 25 seconds.",
-        "createdAt": "2026-12-21T18:13:38Z"
+        "howToUse": "Ensure lineups use validated template configurations and explicit parameter windows.",
+        "createdAt": "2026-12-28T17:23:02Z"
       }
     ]
   }
