@@ -1,25 +1,47 @@
 {
  "team": "trading",
  "plain": {
-  "line": "Down $8,811.51 since start · 71 trades · holding: SHOP, XOM, OXY",
+  "line": "Down $9,027.49 since start · 82 trades · holding: AAPL, CVX, META, CRWD, ANET, TMO, PANW, REGN, PLTR, HLAL, SPUS, SHOP, XOM, OXY",
   "rulesMode": "ultra",
-  "top": "Down $8,811.51 since start (-8.81%) · just holding SPY would be -1.68%",
+  "top": "Down $9,027.49 since start (-9.03%) · just holding SPY would be -2.30%",
   "up": false,
   "holding": [
-   "SHOP: 52 shares worth $9,321.00, down $127.92 (sells at $218.02 or stops at $167.15)",
-   "XOM: 16 shares worth $2,560.48, down $40.96 (sells at $195.08 or stops at $149.56)",
-   "OXY: 30 shares worth $1,578.60, down $51.30 (sells at $65.19 or stops at $49.98)"
+   "AAPL: buy order sent, waiting to fill",
+   "CVX: buy order sent, waiting to fill",
+   "META: buy order sent, waiting to fill",
+   "CRWD: buy order sent, waiting to fill",
+   "ANET: buy order sent, waiting to fill",
+   "TMO: buy order sent, waiting to fill",
+   "PANW: buy order sent, waiting to fill",
+   "REGN: buy order sent, waiting to fill",
+   "PLTR: buy order sent, waiting to fill",
+   "HLAL: buy order sent, waiting to fill",
+   "SPUS: buy order sent, waiting to fill",
+   "SHOP: 52 shares worth $9,075.04, down $373.88 (sells at $218.02 or stops at $167.15)",
+   "XOM: 16 shares worth $2,575.20, down $26.24 (sells at $195.08 or stops at $149.56)",
+   "OXY: 30 shares worth $1,592.70, down $37.20 (sells at $65.19 or stops at $49.98)"
   ],
   "today": [
-   "Scanned the news 79 times today: read 2939 headlines, found 160 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
-   "Passed on AEM, AMD, CVX, NEM, NOW: in a downtrend (under its 50-day average): no news buys.",
-   "Passed on BTC/USD: market in a downtrend (BTC under its 50-day average): no new buys."
+   "Bought AAPL after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 22.8%; -8% stop / +20% target.",
+   "Bought CVX after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 27.4%; -8% stop / +20% target.",
+   "Bought META after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 29.1%; -8% stop / +20% target.",
+   "Bought CRWD after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 37.5%; -8% stop / +20% target.",
+   "Bought ANET after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 42.7%; -8% stop / +20% target.",
+   "Bought TMO after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 43.7%; -8% stop / +20% target.",
+   "Bought PANW after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 49.2%; -8% stop / +20% target.",
+   "Bought REGN after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 66.5%; -8% stop / +20% target.",
+   "Bought PLTR after the news: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 76.7%; -8% stop / +20% target.",
+   "Bought HLAL after the news: Core holding: rides the whole (halal) market.",
+   "Bought SPUS after the news: Core holding: rides the whole (halal) market.",
+   "Scanned the news 38 times today: read 2656 headlines, found 119 that could move a stock or coin it's allowed to trade.",
+   "Passed on AEM, CVX, JNJ, NEM, OXY: in a downtrend (under its 50-day average): no news buys.",
+   "Passed on AVAV, COP, COST, PLTR: market in a short-term downtrend (SPY under its 50-day average): no new news buys."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2026-12-28T01:03:07Z"
+  "lastScan": "2026-12-28T14:39:47Z"
  },
  "hired": true,
- "updatedAt": "2026-12-28T01:03:13Z",
+ "updatedAt": "2026-12-28T14:40:09Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -27,8 +49,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 26 new headlines/posts, 1 market-moving stories",
-   "lastRun": "2026-12-28T01:03:12Z"
+   "doing": "Read 93 new headlines/posts, 3 market-moving stories",
+   "lastRun": "2026-12-28T14:39:58Z"
   },
   {
    "id": "analyst",
@@ -66,28 +88,353 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
-   "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2026-12-27T21:15:31Z"
+   "status": "working",
+   "doing": "Core holding: putting $20,467 into SPUS, HLAL (target $20,467 = 30% of the budget)",
+   "lastRun": "2026-12-28T14:40:00Z"
   },
   {
    "id": "coins",
    "name": "Coin Watcher",
    "role": "Meme coins: watch only, never trades",
    "status": "ok",
-   "doing": "Watch result PEPE: 10-day limit (-0.3%)",
-   "lastRun": "2026-12-27T18:11:36Z"
+   "doing": "Watching TRUMP (would have bought at $0.725349): President Trump announced a US military strike against Cuban military and naval facilities",
+   "lastRun": "2026-12-28T07:41:52Z"
   },
   {
    "id": "screener",
    "name": "Halal Screener",
    "role": "Weekly Shariah screen",
-   "status": "ok",
-   "doing": "Halal screen done: 73 stocks + 9 coins pass, 17 rejected",
-   "lastRun": "2026-12-26T23:53:56Z"
+   "status": "idle",
+   "doing": "",
+   "lastRun": null
   }
  ],
  "log": [
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY AAPL $3,109: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 22.8%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:05Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY CVX $3,376: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 27.4%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:04Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY META $2,899: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 29.1%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:04Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY CRWD $3,319: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 37.5%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:03Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY ANET $3,280: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 42.7%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:03Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY TMO $2,906: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 43.7%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:02Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY PANW $2,972: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 49.2%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:02Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY REGN $3,148: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 66.5%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:01Z",
+   "agent": "Market Study",
+   "msg": "Trend sleeve BUY PLTR $3,267: O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 76.7%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:00Z",
+   "agent": "Trader",
+   "msg": "Core holding: putting $20,467 into SPUS, HLAL (target $20,467 = 30% of the budget)"
+  },
+  {
+   "t": "2026-12-28T14:40:00Z",
+   "agent": "Market Study",
+   "msg": "Market study: 17 of 82 names in uptrends; picks PLTR, REGN, SHOP, PANW, TMO, ANET, CRWD, META, CVX, AAPL; Stock market is in an uptrend (SPY over its 200-day average); coins in a downtrend, no new coin buys"
+  },
+  {
+   "t": "2026-12-28T14:39:58Z",
+   "agent": "News Scout",
+   "msg": "Read 93 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T14:24:45Z",
+   "agent": "News Scout",
+   "msg": "Read 76 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T14:09:31Z",
+   "agent": "News Scout",
+   "msg": "Read 127 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T13:54:18Z",
+   "agent": "News Scout",
+   "msg": "Read 58 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T13:39:06Z",
+   "agent": "News Scout",
+   "msg": "Read 65 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T13:23:49Z",
+   "agent": "News Scout",
+   "msg": "Read 100 new headlines/posts, 6 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T13:08:22Z",
+   "agent": "News Scout",
+   "msg": "Read 110 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T12:49:57Z",
+   "agent": "News Scout",
+   "msg": "Read 80 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T12:31:46Z",
+   "agent": "News Scout",
+   "msg": "Read 75 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T12:16:25Z",
+   "agent": "News Scout",
+   "msg": "Read 87 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T12:01:06Z",
+   "agent": "News Scout",
+   "msg": "Read 87 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T11:45:47Z",
+   "agent": "News Scout",
+   "msg": "Read 68 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T11:30:09Z",
+   "agent": "News Scout",
+   "msg": "Read 61 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T11:15:00Z",
+   "agent": "News Scout",
+   "msg": "Read 85 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T10:59:46Z",
+   "agent": "News Scout",
+   "msg": "Read 68 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T10:44:38Z",
+   "agent": "News Scout",
+   "msg": "Read 65 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T10:29:27Z",
+   "agent": "News Scout",
+   "msg": "Read 53 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T10:14:18Z",
+   "agent": "News Scout",
+   "msg": "Read 76 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T09:59:06Z",
+   "agent": "News Scout",
+   "msg": "Read 93 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T09:43:52Z",
+   "agent": "News Scout",
+   "msg": "Read 72 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T09:28:40Z",
+   "agent": "News Scout",
+   "msg": "Read 75 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T09:13:28Z",
+   "agent": "News Scout",
+   "msg": "Read 75 new headlines/posts, 6 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T08:58:08Z",
+   "agent": "News Scout",
+   "msg": "Read 52 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T08:43:01Z",
+   "agent": "News Scout",
+   "msg": "Read 74 new headlines/posts, 5 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T08:27:48Z",
+   "agent": "News Scout",
+   "msg": "Read 44 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T08:12:38Z",
+   "agent": "News Scout",
+   "msg": "Read 84 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T07:57:25Z",
+   "agent": "News Scout",
+   "msg": "Read 78 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T07:41:52Z",
+   "agent": "Coin Watcher",
+   "msg": "Watching TRUMP (would have bought at $0.725349): President Trump announced a US military strike against Cuban military and naval facilities"
+  },
+  {
+   "t": "2026-12-28T07:41:52Z",
+   "agent": "News Scout",
+   "msg": "Read 70 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T07:26:41Z",
+   "agent": "News Scout",
+   "msg": "Read 63 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T07:11:33Z",
+   "agent": "News Scout",
+   "msg": "Read 51 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T06:56:22Z",
+   "agent": "News Scout",
+   "msg": "Read 49 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T06:41:10Z",
+   "agent": "News Scout",
+   "msg": "Read 44 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T06:25:56Z",
+   "agent": "News Scout",
+   "msg": "Read 46 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T06:10:45Z",
+   "agent": "News Scout",
+   "msg": "Read 58 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T05:55:27Z",
+   "agent": "News Scout",
+   "msg": "Read 46 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T05:40:14Z",
+   "agent": "News Scout",
+   "msg": "Read 52 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T05:24:56Z",
+   "agent": "News Scout",
+   "msg": "Read 45 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T05:09:09Z",
+   "agent": "News Scout",
+   "msg": "Read 51 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T04:53:58Z",
+   "agent": "News Scout",
+   "msg": "Read 34 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T04:38:49Z",
+   "agent": "News Scout",
+   "msg": "Read 49 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T04:23:39Z",
+   "agent": "News Scout",
+   "msg": "Read 33 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T04:08:29Z",
+   "agent": "News Scout",
+   "msg": "Read 48 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T03:53:17Z",
+   "agent": "News Scout",
+   "msg": "Read 33 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T03:38:08Z",
+   "agent": "News Scout",
+   "msg": "Read 43 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T03:22:57Z",
+   "agent": "News Scout",
+   "msg": "Read 29 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T03:07:46Z",
+   "agent": "News Scout",
+   "msg": "Read 54 new headlines/posts, 2 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T02:52:37Z",
+   "agent": "News Scout",
+   "msg": "Read 42 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T02:34:23Z",
+   "agent": "News Scout",
+   "msg": "Read 38 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T02:16:09Z",
+   "agent": "News Scout",
+   "msg": "Read 64 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T01:57:57Z",
+   "agent": "News Scout",
+   "msg": "Read 32 new headlines/posts, 1 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T01:39:43Z",
+   "agent": "News Scout",
+   "msg": "Read 36 new headlines/posts, 3 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T01:21:27Z",
+   "agent": "News Scout",
+   "msg": "Read 31 new headlines/posts, 0 market-moving stories"
+  },
+  {
+   "t": "2026-12-28T01:03:16Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2026-12-28T01:03:12Z",
    "agent": "News Scout",
@@ -512,353 +859,28 @@
    "t": "2026-12-27T05:43:31Z",
    "agent": "News Scout",
    "msg": "Read 22 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T05:28:22Z",
-   "agent": "News Scout",
-   "msg": "Read 23 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T05:13:13Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T04:58:04Z",
-   "agent": "News Scout",
-   "msg": "Read 23 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T04:42:55Z",
-   "agent": "News Scout",
-   "msg": "Read 18 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T04:27:48Z",
-   "agent": "News Scout",
-   "msg": "Read 34 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T04:12:40Z",
-   "agent": "News Scout",
-   "msg": "Read 32 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T03:57:32Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T03:42:24Z",
-   "agent": "News Scout",
-   "msg": "Read 18 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T03:27:10Z",
-   "agent": "News Scout",
-   "msg": "Read 24 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T03:12:02Z",
-   "agent": "News Scout",
-   "msg": "Read 28 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T02:56:50Z",
-   "agent": "News Scout",
-   "msg": "Read 24 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T02:41:41Z",
-   "agent": "News Scout",
-   "msg": "Read 17 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T02:26:32Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T02:10:35Z",
-   "agent": "News Scout",
-   "msg": "Read 40 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T01:55:21Z",
-   "agent": "News Scout",
-   "msg": "Read 18 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T01:40:14Z",
-   "agent": "News Scout",
-   "msg": "Read 14 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T01:25:07Z",
-   "agent": "News Scout",
-   "msg": "Read 23 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T01:09:58Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-12-27T01:09:54Z",
-   "agent": "News Scout",
-   "msg": "Read 21 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T00:54:46Z",
-   "agent": "News Scout",
-   "msg": "Read 22 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T00:39:38Z",
-   "agent": "News Scout",
-   "msg": "Read 22 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T00:24:23Z",
-   "agent": "News Scout",
-   "msg": "Read 30 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-27T00:09:15Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T23:54:06Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T23:53:56Z",
-   "agent": "Halal Screener",
-   "msg": "Halal screen done: 73 stocks + 9 coins pass, 17 rejected"
-  },
-  {
-   "t": "2026-12-26T23:53:05Z",
-   "agent": "Halal Screener",
-   "msg": "Re-running the weekly halal screen"
-  },
-  {
-   "t": "2026-12-26T23:38:04Z",
-   "agent": "News Scout",
-   "msg": "Read 20 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T23:22:55Z",
-   "agent": "News Scout",
-   "msg": "Read 27 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T23:07:44Z",
-   "agent": "News Scout",
-   "msg": "Read 25 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T22:52:32Z",
-   "agent": "News Scout",
-   "msg": "Read 16 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T22:37:24Z",
-   "agent": "News Scout",
-   "msg": "Read 15 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T22:22:12Z",
-   "agent": "News Scout",
-   "msg": "Read 16 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T22:07:03Z",
-   "agent": "News Scout",
-   "msg": "Read 31 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T21:51:54Z",
-   "agent": "News Scout",
-   "msg": "Read 21 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T21:36:45Z",
-   "agent": "News Scout",
-   "msg": "Read 22 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T21:21:38Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-12-26T21:21:36Z",
-   "agent": "News Scout",
-   "msg": "Read 48 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T21:06:24Z",
-   "agent": "News Scout",
-   "msg": "Read 44 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T20:51:14Z",
-   "agent": "News Scout",
-   "msg": "Read 31 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T20:35:57Z",
-   "agent": "News Scout",
-   "msg": "Read 44 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T20:20:44Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T20:05:36Z",
-   "agent": "News Scout",
-   "msg": "Read 37 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T19:50:28Z",
-   "agent": "News Scout",
-   "msg": "Read 41 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T19:35:19Z",
-   "agent": "News Scout",
-   "msg": "Read 36 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T19:20:06Z",
-   "agent": "News Scout",
-   "msg": "Read 28 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T19:04:59Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-12-26T19:04:56Z",
-   "agent": "News Scout",
-   "msg": "Read 35 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T18:49:46Z",
-   "agent": "News Scout",
-   "msg": "Read 29 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T18:34:27Z",
-   "agent": "News Scout",
-   "msg": "Read 31 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T18:19:19Z",
-   "agent": "News Scout",
-   "msg": "Read 50 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T18:04:07Z",
-   "agent": "News Scout",
-   "msg": "Read 41 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T17:48:58Z",
-   "agent": "News Scout",
-   "msg": "Read 40 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T17:33:45Z",
-   "agent": "News Scout",
-   "msg": "Read 45 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T17:18:32Z",
-   "agent": "News Scout",
-   "msg": "Read 45 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T17:03:23Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-12-26T17:03:19Z",
-   "agent": "News Scout",
-   "msg": "Read 67 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T16:48:07Z",
-   "agent": "News Scout",
-   "msg": "Read 41 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T16:29:53Z",
-   "agent": "News Scout",
-   "msg": "Read 44 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T16:14:42Z",
-   "agent": "News Scout",
-   "msg": "Read 47 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T15:59:33Z",
-   "agent": "News Scout",
-   "msg": "Read 34 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T15:44:21Z",
-   "agent": "News Scout",
-   "msg": "Read 49 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T15:29:07Z",
-   "agent": "News Scout",
-   "msg": "Read 45 new headlines/posts, 4 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T15:13:56Z",
-   "agent": "News Scout",
-   "msg": "Read 48 new headlines/posts, 1 market-moving stories"
-  },
-  {
-   "t": "2026-12-26T14:58:46Z",
-   "agent": "Trader",
-   "msg": "Saved results to the Agent HQ dashboard"
-  },
-  {
-   "t": "2026-12-26T14:58:43Z",
-   "agent": "News Scout",
-   "msg": "Read 37 new headlines/posts, 2 market-moving stories"
   }
  ],
  "brief": {
-  "date": "Sun Dec 27",
-  "createdAt": "2026-12-28T01:03:13Z",
-  "headline": "Paper account -$38 today (-0.04%), -8.81% total vs SPY -1.68% · 3 open",
+  "date": "Mon Dec 28",
+  "createdAt": "2026-12-28T14:40:09Z",
+  "headline": "Paper account -$254 today (-0.28%), -9.03% total vs SPY -2.30% · 14 open",
   "summary": "0 trade(s) closed today, 22/68 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
    "X/Reddit reader: r/wallstreetbets: HTTP 403 https://www.reddit.com/r/wallstreetbets/new.json: <body class=theme-bet"
   ]
  },
  "account": {
-  "equity": 91188.49,
+  "equity": 90972.51,
   "cash": 77728.41,
   "startEquity": 100000.0,
   "startedAt": "2026-11-10T01:51:53Z",
-  "dayPnl": -38.16,
-  "dayPct": -0.04,
-  "totalPnl": -8811.51,
-  "totalPct": -8.81,
-  "spyPct": -1.68,
-  "vsSpyPct": -7.13
+  "dayPnl": -254.14,
+  "dayPct": -0.28,
+  "totalPnl": -9027.49,
+  "totalPct": -9.03,
+  "spyPct": -2.3,
+  "vsSpyPct": -6.72
  },
  "status": {
   "killed": false,
@@ -866,7 +888,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2026-12-28T01:03:10Z",
+   "at": "2026-12-28T14:39:51Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -874,14 +896,14 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2026-12-28T01:03:10Z",
-    "tickers": 39,
+    "at": "2026-12-28T14:39:51Z",
+    "tickers": 23,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2026-12-28T01:03:11Z",
-    "tickers": 200,
+    "at": "2026-12-28T14:39:51Z",
+    "tickers": 190,
     "items": 0,
     "problems": []
    }
@@ -893,6 +915,312 @@
   "alert": null
  },
  "positions": [
+  {
+   "id": "ahq-trend-AAPL-20261228144005",
+   "symbol": "AAPL",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "b4a840fa-c0f1-41dc-9ced-c4fc9adb46da",
+   "qty": 9,
+   "cost": 3108.51,
+   "estPrice": 345.39,
+   "entryPrice": 345.39,
+   "stop": 317.76,
+   "target": 414.47,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:06Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 22.8%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 22.8%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-CVX-20261228144004",
+   "symbol": "CVX",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "baaca8ee-bd45-4cb8-8d6d-1ed2e2172ad9",
+   "qty": 16,
+   "cost": 3375.6,
+   "estPrice": 210.975,
+   "entryPrice": 210.975,
+   "stop": 194.1,
+   "target": 253.17,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:05Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 27.4%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 27.4%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-META-20261228144004",
+   "symbol": "META",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "dbfa16df-2096-4a49-9ada-85dc3a2e1f14",
+   "qty": 4,
+   "cost": 2899.24,
+   "estPrice": 724.81,
+   "entryPrice": 724.81,
+   "stop": 666.83,
+   "target": 869.77,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:04Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 29.1%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 29.1%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-CRWD-20261228144003",
+   "symbol": "CRWD",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "e9f4d0d6-2117-4071-8a2d-cc4aeea3c701",
+   "qty": 13,
+   "cost": 3319.16,
+   "estPrice": 255.32,
+   "entryPrice": 255.32,
+   "stop": 234.89,
+   "target": 306.38,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:04Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 37.5%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 37.5%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-ANET-20261228144003",
+   "symbol": "ANET",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "40b66e48-caa9-4c2d-b6b6-b7d32489945e",
+   "qty": 14,
+   "cost": 3279.57,
+   "estPrice": 234.255,
+   "entryPrice": 234.255,
+   "stop": 215.51,
+   "target": 281.11,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:03Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 42.7%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 42.7%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-TMO-20261228144002",
+   "symbol": "TMO",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "58c5e8fd-a294-4783-a927-3784a9b5c271",
+   "qty": 4,
+   "cost": 2905.8,
+   "estPrice": 726.45,
+   "entryPrice": 726.45,
+   "stop": 668.33,
+   "target": 871.74,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:03Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 43.7%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 43.7%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-PANW-20261228144002",
+   "symbol": "PANW",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "5fb6fd13-5ae1-4e02-a7f5-b61ed31af835",
+   "qty": 6,
+   "cost": 2972.19,
+   "estPrice": 495.365,
+   "entryPrice": 495.365,
+   "stop": 455.74,
+   "target": 594.44,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:02Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 49.2%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 49.2%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-REGN-20261228144001",
+   "symbol": "REGN",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "907ca83c-d9e7-4333-bde7-b0a0ab54ca31",
+   "qty": 3,
+   "cost": 3148.17,
+   "estPrice": 1049.39,
+   "entryPrice": 1049.39,
+   "stop": 965.44,
+   "target": 1259.27,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:02Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 66.5%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 66.5%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-PLTR-20261228144001",
+   "symbol": "PLTR",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "e8758f35-b79d-441d-bae1-838ebb6e0bfd",
+   "qty": 16,
+   "cost": 3267.04,
+   "estPrice": 204.19,
+   "entryPrice": 204.19,
+   "stop": 187.85,
+   "target": 245.03,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:01Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 76.7%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 76.7%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-core-HLAL-20261228144000",
+   "symbol": "HLAL",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "core",
+   "entryOrderId": "86ae2d06-9b40-407b-89a4-0f7f1e54fbc2",
+   "qty": 152,
+   "cost": 10167.28,
+   "estPrice": 66.89,
+   "entryPrice": 66.89,
+   "stop": 60.2,
+   "target": 100.34,
+   "openedAt": "2026-12-28T14:40:01Z",
+   "news": {
+    "summary": "Core holding: rides the whole (halal) market",
+    "category": "core",
+    "sources": []
+   },
+   "reason": {
+    "triage": "core holding",
+    "confidence": null,
+    "confirmation": "30% of the budget",
+    "publishers": [],
+    "tradingAgents": "not used (core)"
+   }
+  },
+  {
+   "id": "ahq-core-SPUS-20261228144000",
+   "symbol": "SPUS",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "core",
+   "entryOrderId": "1edb2aeb-4412-45b8-a075-b4c662342a5e",
+   "qty": 187,
+   "cost": 10213.94,
+   "estPrice": 54.62,
+   "entryPrice": 54.62,
+   "stop": 49.16,
+   "target": 81.93,
+   "openedAt": "2026-12-28T14:40:00Z",
+   "news": {
+    "summary": "Core holding: rides the whole (halal) market",
+    "category": "core",
+    "sources": []
+   },
+   "reason": {
+    "triage": "core holding",
+    "confidence": null,
+    "confirmation": "30% of the budget",
+    "publishers": [],
+    "tradingAgents": "not used (core)"
+   }
+  },
   {
    "id": "ahq-SHOP-20261224165942",
    "symbol": "SHOP",
@@ -930,8 +1258,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 179.25,
-   "unrealizedPct": -1.35
+   "lastPrice": 174.44,
+   "unrealizedPct": -4.0
   },
   {
    "id": "ahq-XOM-20261204180405",
@@ -970,8 +1298,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 160.03,
-   "unrealizedPct": -1.57
+   "lastPrice": 160.86,
+   "unrealizedPct": -1.06
   },
   {
    "id": "ahq-OXY-20261204180405",
@@ -1010,1163 +1338,291 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 52.62,
-   "unrealizedPct": -3.15
+   "lastPrice": 53.03,
+   "unrealizedPct": -2.39
   }
  ],
  "charts": {
   "account": {
    "1D": [
     [
-     "2026-12-24T09:00:00Z",
-     91275.44
+     "2026-12-28T09:00:00Z",
+     91127.63
     ],
     [
-     "2026-12-24T09:05:00Z",
-     91275.44
+     "2026-12-28T09:05:00Z",
+     91123.79
     ],
     [
-     "2026-12-24T09:10:00Z",
-     91275.44
+     "2026-12-28T09:10:00Z",
+     91127.56
     ],
     [
-     "2026-12-24T09:15:00Z",
-     91275.44
+     "2026-12-28T09:15:00Z",
+     91133.64
     ],
     [
-     "2026-12-24T09:20:00Z",
-     91275.44
+     "2026-12-28T09:20:00Z",
+     91128.44
     ],
     [
-     "2026-12-24T09:25:00Z",
-     91275.44
+     "2026-12-28T09:25:00Z",
+     91128.44
     ],
     [
-     "2026-12-24T09:30:00Z",
-     91280.08
+     "2026-12-28T09:30:00Z",
+     91128.44
     ],
     [
-     "2026-12-24T09:35:00Z",
-     91280.08
+     "2026-12-28T09:35:00Z",
+     91128.44
     ],
     [
-     "2026-12-24T09:40:00Z",
-     91280.08
+     "2026-12-28T09:40:00Z",
+     91132.17
     ],
     [
-     "2026-12-24T09:45:00Z",
-     91280.08
+     "2026-12-28T09:45:00Z",
+     91132.73
     ],
     [
-     "2026-12-24T09:50:00Z",
-     91280.08
+     "2026-12-28T09:50:00Z",
+     91132.73
     ],
     [
-     "2026-12-24T09:55:00Z",
-     91277.38
+     "2026-12-28T09:55:00Z",
+     91132.73
     ],
     [
-     "2026-12-24T10:00:00Z",
-     91277.38
+     "2026-12-28T10:00:00Z",
+     91132.73
     ],
     [
-     "2026-12-24T10:05:00Z",
-     91277.38
+     "2026-12-28T10:05:00Z",
+     91132.43
     ],
     [
-     "2026-12-24T10:10:00Z",
-     91277.38
+     "2026-12-28T10:10:00Z",
+     91129.85
     ],
     [
-     "2026-12-24T10:15:00Z",
-     91284.42
+     "2026-12-28T10:15:00Z",
+     91130.17
     ],
     [
-     "2026-12-24T10:20:00Z",
-     91284.42
+     "2026-12-28T10:20:00Z",
+     91130.17
     ],
     [
-     "2026-12-24T10:25:00Z",
-     91289.52
+     "2026-12-28T10:25:00Z",
+     91140.57
     ],
     [
-     "2026-12-24T10:30:00Z",
-     91287.72
+     "2026-12-28T10:30:00Z",
+     91125.49
     ],
     [
-     "2026-12-24T10:35:00Z",
-     91287.72
+     "2026-12-28T10:35:00Z",
+     91126.17
     ],
     [
-     "2026-12-24T10:40:00Z",
-     91287.72
+     "2026-12-28T10:40:00Z",
+     91141.77
     ],
     [
-     "2026-12-24T10:45:00Z",
-     91285.64
+     "2026-12-28T10:45:00Z",
+     91142.97
     ],
     [
-     "2026-12-24T10:50:00Z",
-     91285.64
+     "2026-12-28T10:50:00Z",
+     91142.97
     ],
     [
-     "2026-12-24T10:55:00Z",
-     91285.64
+     "2026-12-28T10:55:00Z",
+     91141.77
     ],
     [
-     "2026-12-24T11:00:00Z",
-     91285.64
+     "2026-12-28T11:00:00Z",
+     91141.13
     ],
     [
-     "2026-12-24T11:05:00Z",
-     91285.64
+     "2026-12-28T11:05:00Z",
+     91141.13
     ],
     [
-     "2026-12-24T11:10:00Z",
-     91287.14
+     "2026-12-28T11:10:00Z",
+     91144.33
     ],
     [
-     "2026-12-24T11:15:00Z",
-     91287.14
+     "2026-12-28T11:15:00Z",
+     91134.09
     ],
     [
-     "2026-12-24T11:20:00Z",
-     91287.14
+     "2026-12-28T11:20:00Z",
+     91139.39
     ],
     [
-     "2026-12-24T11:25:00Z",
-     91287.14
+     "2026-12-28T11:25:00Z",
+     91139.09
     ],
     [
-     "2026-12-24T11:30:00Z",
-     91287.14
+     "2026-12-28T11:30:00Z",
+     91139.09
     ],
     [
-     "2026-12-24T11:35:00Z",
-     91287.14
+     "2026-12-28T11:35:00Z",
+     91139.09
     ],
     [
-     "2026-12-24T11:40:00Z",
-     91287.14
+     "2026-12-28T11:40:00Z",
+     91139.09
     ],
     [
-     "2026-12-24T11:45:00Z",
-     91288.74
+     "2026-12-28T11:45:00Z",
+     91139.09
     ],
     [
-     "2026-12-24T11:50:00Z",
-     91288.74
+     "2026-12-28T11:50:00Z",
+     91139.09
     ],
     [
-     "2026-12-24T11:55:00Z",
-     91288.74
+     "2026-12-28T11:55:00Z",
+     91139.09
     ],
     [
-     "2026-12-24T12:00:00Z",
-     91288.74
+     "2026-12-28T12:00:00Z",
+     91136.09
     ],
     [
-     "2026-12-24T12:05:00Z",
-     91291.14
+     "2026-12-28T12:05:00Z",
+     91137.15
     ],
     [
-     "2026-12-24T12:10:00Z",
-     91287.84
+     "2026-12-28T12:10:00Z",
+     91122.26
     ],
     [
-     "2026-12-24T12:15:00Z",
-     91287.84
+     "2026-12-28T12:15:00Z",
+     91147.87
     ],
     [
-     "2026-12-24T12:20:00Z",
-     91287.84
+     "2026-12-28T12:20:00Z",
+     91143.07
     ],
     [
-     "2026-12-24T12:25:00Z",
-     91287.84
+     "2026-12-28T12:25:00Z",
+     91155.45
     ],
     [
-     "2026-12-24T12:30:00Z",
-     91287.54
+     "2026-12-28T12:30:00Z",
+     91152.75
     ],
     [
-     "2026-12-24T12:35:00Z",
-     91287.54
+     "2026-12-28T12:35:00Z",
+     91174.39
     ],
     [
-     "2026-12-24T12:40:00Z",
-     91290.84
+     "2026-12-28T12:40:00Z",
+     91172.21
     ],
     [
-     "2026-12-24T12:45:00Z",
-     91286.52
+     "2026-12-28T12:45:00Z",
+     91172.21
     ],
     [
-     "2026-12-24T12:50:00Z",
-     91286.52
+     "2026-12-28T12:50:00Z",
+     91172.21
     ],
     [
-     "2026-12-24T12:55:00Z",
-     91286.52
+     "2026-12-28T12:55:00Z",
+     91138.6
     ],
     [
-     "2026-12-24T13:00:00Z",
-     91286.52
+     "2026-12-28T13:00:00Z",
+     91136.84
     ],
     [
-     "2026-12-24T13:05:00Z",
-     91283.57
+     "2026-12-28T13:05:00Z",
+     91139.88
     ],
     [
-     "2026-12-24T13:10:00Z",
-     91283.57
+     "2026-12-28T13:10:00Z",
+     91135.01
     ],
     [
-     "2026-12-24T13:15:00Z",
-     91282.92
+     "2026-12-28T13:15:00Z",
+     91187.81
     ],
     [
-     "2026-12-24T13:20:00Z",
-     91282.92
+     "2026-12-28T13:20:00Z",
+     91178.61
     ],
     [
-     "2026-12-24T13:25:00Z",
-     91282.92
+     "2026-12-28T13:25:00Z",
+     91201.43
     ],
     [
-     "2026-12-24T13:30:00Z",
-     91282.92
+     "2026-12-28T13:30:00Z",
+     91183.39
     ],
     [
-     "2026-12-24T13:35:00Z",
-     91282.42
+     "2026-12-28T13:35:00Z",
+     91156.09
     ],
     [
-     "2026-12-24T13:40:00Z",
-     91283.63
+     "2026-12-28T13:40:00Z",
+     91193.4
     ],
     [
-     "2026-12-24T13:45:00Z",
-     91283.63
+     "2026-12-28T13:45:00Z",
+     91191.6
     ],
     [
-     "2026-12-24T13:50:00Z",
-     91272.43
+     "2026-12-28T13:50:00Z",
+     91192.89
     ],
     [
-     "2026-12-24T13:55:00Z",
-     91272.43
+     "2026-12-28T13:55:00Z",
+     91194.76
     ],
     [
-     "2026-12-24T14:00:00Z",
-     91294.0
+     "2026-12-28T14:00:00Z",
+     91194.76
     ],
     [
-     "2026-12-24T14:05:00Z",
-     91294.0
+     "2026-12-28T14:05:00Z",
+     91184.48
     ],
     [
-     "2026-12-24T14:10:00Z",
-     91294.0
+     "2026-12-28T14:10:00Z",
+     91192.28
     ],
     [
-     "2026-12-24T14:15:00Z",
-     91288.79
+     "2026-12-28T14:15:00Z",
+     91194.38
     ],
     [
-     "2026-12-24T14:20:00Z",
-     91288.79
+     "2026-12-28T14:20:00Z",
+     91178.13
     ],
     [
-     "2026-12-24T14:25:00Z",
-     91288.79
+     "2026-12-28T14:25:00Z",
+     91177.97
     ],
     [
-     "2026-12-24T14:30:00Z",
-     91286.39
+     "2026-12-28T14:30:00Z",
+     91205.07
     ],
     [
-     "2026-12-24T14:35:00Z",
-     91297.79
+     "2026-12-28T14:35:00Z",
+     91062.99
     ],
     [
-     "2026-12-24T14:40:00Z",
-     91300.35
-    ],
-    [
-     "2026-12-24T14:45:00Z",
-     91294.08
-    ],
-    [
-     "2026-12-24T14:50:00Z",
-     91288.34
-    ],
-    [
-     "2026-12-24T14:55:00Z",
-     91291.5
-    ],
-    [
-     "2026-12-24T15:00:00Z",
-     91294.34
-    ],
-    [
-     "2026-12-24T15:05:00Z",
-     91301.81
-    ],
-    [
-     "2026-12-24T15:10:00Z",
-     91309.54
-    ],
-    [
-     "2026-12-24T15:15:00Z",
-     91305.12
-    ],
-    [
-     "2026-12-24T15:20:00Z",
-     91306.84
-    ],
-    [
-     "2026-12-24T15:25:00Z",
-     91309.42
-    ],
-    [
-     "2026-12-24T15:30:00Z",
-     91313.27
-    ],
-    [
-     "2026-12-24T15:35:00Z",
-     91309.1
-    ],
-    [
-     "2026-12-24T15:40:00Z",
-     91307.44
-    ],
-    [
-     "2026-12-24T15:45:00Z",
-     91306.7
-    ],
-    [
-     "2026-12-24T15:50:00Z",
-     91311.42
-    ],
-    [
-     "2026-12-24T15:55:00Z",
-     91308.14
-    ],
-    [
-     "2026-12-24T16:00:00Z",
-     91309.47
-    ],
-    [
-     "2026-12-24T16:05:00Z",
-     91304.78
-    ],
-    [
-     "2026-12-24T16:10:00Z",
-     91305.95
-    ],
-    [
-     "2026-12-24T16:15:00Z",
-     91304.96
-    ],
-    [
-     "2026-12-24T16:20:00Z",
-     91306.02
-    ],
-    [
-     "2026-12-24T16:25:00Z",
-     91303.57
-    ],
-    [
-     "2026-12-24T16:30:00Z",
-     91304.85
-    ],
-    [
-     "2026-12-24T16:35:00Z",
-     91304.6
-    ],
-    [
-     "2026-12-24T16:40:00Z",
-     91303.49
-    ],
-    [
-     "2026-12-24T16:45:00Z",
-     91304.77
-    ],
-    [
-     "2026-12-24T16:50:00Z",
-     91302.69
-    ],
-    [
-     "2026-12-24T16:55:00Z",
-     91301.62
-    ],
-    [
-     "2026-12-24T17:00:00Z",
-     91304.73
-    ],
-    [
-     "2026-12-24T17:05:00Z",
-     91302.59
-    ],
-    [
-     "2026-12-24T17:10:00Z",
-     91310.49
-    ],
-    [
-     "2026-12-24T17:15:00Z",
-     91280.99
-    ],
-    [
-     "2026-12-24T17:20:00Z",
-     91278.33
-    ],
-    [
-     "2026-12-24T17:25:00Z",
-     91271.07
-    ],
-    [
-     "2026-12-24T17:30:00Z",
-     91268.81
-    ],
-    [
-     "2026-12-24T17:35:00Z",
-     91267.48
-    ],
-    [
-     "2026-12-24T17:40:00Z",
-     91242.36
-    ],
-    [
-     "2026-12-24T17:45:00Z",
-     91237.25
-    ],
-    [
-     "2026-12-24T17:50:00Z",
-     91248.66
-    ],
-    [
-     "2026-12-24T17:55:00Z",
-     91230.45
-    ],
-    [
-     "2026-12-24T18:00:00Z",
-     91227.84
-    ],
-    [
-     "2026-12-24T18:05:00Z",
-     91237.06
-    ],
-    [
-     "2026-12-24T18:10:00Z",
-     91215.92
-    ],
-    [
-     "2026-12-24T18:15:00Z",
-     91220.16
-    ],
-    [
-     "2026-12-24T18:20:00Z",
-     91174.25
-    ],
-    [
-     "2026-12-24T18:25:00Z",
-     91174.25
-    ],
-    [
-     "2026-12-24T18:30:00Z",
-     91174.25
-    ],
-    [
-     "2026-12-24T18:35:00Z",
-     91206.06
-    ],
-    [
-     "2026-12-24T18:40:00Z",
-     91206.08
-    ],
-    [
-     "2026-12-24T18:45:00Z",
-     91206.08
-    ],
-    [
-     "2026-12-24T18:50:00Z",
-     91224.57
-    ],
-    [
-     "2026-12-24T18:55:00Z",
-     91223.61
-    ],
-    [
-     "2026-12-24T19:00:00Z",
-     91221.69
-    ],
-    [
-     "2026-12-24T19:05:00Z",
-     91222.89
-    ],
-    [
-     "2026-12-24T19:10:00Z",
-     91222.89
-    ],
-    [
-     "2026-12-24T19:15:00Z",
-     91226.83
-    ],
-    [
-     "2026-12-24T19:20:00Z",
-     91195.66
-    ],
-    [
-     "2026-12-24T19:25:00Z",
-     91194.54
-    ],
-    [
-     "2026-12-24T19:30:00Z",
-     91194.54
-    ],
-    [
-     "2026-12-24T19:35:00Z",
-     91195.46
-    ],
-    [
-     "2026-12-24T19:40:00Z",
-     91187.06
-    ],
-    [
-     "2026-12-24T19:45:00Z",
-     91203.81
-    ],
-    [
-     "2026-12-24T19:50:00Z",
-     91208.73
-    ],
-    [
-     "2026-12-24T19:55:00Z",
-     91209.05
-    ],
-    [
-     "2026-12-24T20:00:00Z",
-     91208.53
-    ],
-    [
-     "2026-12-24T20:05:00Z",
-     91208.53
-    ],
-    [
-     "2026-12-24T20:10:00Z",
-     91208.53
-    ],
-    [
-     "2026-12-24T20:15:00Z",
-     91208.53
-    ],
-    [
-     "2026-12-24T20:20:00Z",
-     91208.53
-    ],
-    [
-     "2026-12-24T20:25:00Z",
-     91209.36
-    ],
-    [
-     "2026-12-24T20:30:00Z",
-     91209.36
-    ],
-    [
-     "2026-12-24T20:35:00Z",
-     91192.95
-    ],
-    [
-     "2026-12-24T20:40:00Z",
-     91210.04
-    ],
-    [
-     "2026-12-24T20:45:00Z",
-     91210.52
-    ],
-    [
-     "2026-12-24T20:50:00Z",
-     91209.39
-    ],
-    [
-     "2026-12-24T20:55:00Z",
-     91192.68
-    ],
-    [
-     "2026-12-24T21:00:00Z",
-     91190.49
-    ],
-    [
-     "2026-12-24T21:05:00Z",
-     91190.49
-    ],
-    [
-     "2026-12-24T21:10:00Z",
-     91190.49
-    ],
-    [
-     "2026-12-24T21:15:00Z",
-     91190.49
-    ],
-    [
-     "2026-12-24T21:20:00Z",
-     91189.54
-    ],
-    [
-     "2026-12-24T21:25:00Z",
-     91188.5
-    ],
-    [
-     "2026-12-24T21:30:00Z",
-     91190.58
-    ],
-    [
-     "2026-12-24T21:35:00Z",
-     91190.58
-    ],
-    [
-     "2026-12-24T21:40:00Z",
-     91190.58
-    ],
-    [
-     "2026-12-24T21:45:00Z",
-     91226.66
-    ],
-    [
-     "2026-12-24T21:50:00Z",
-     91226.66
-    ],
-    [
-     "2026-12-24T21:55:00Z",
-     91226.66
-    ],
-    [
-     "2026-12-24T22:00:00Z",
-     91226.66
+     "2026-12-28T14:40:00Z",
+     90965.25
     ]
    ],
    "1W": [
-    [
-     "2026-12-18T09:00:00Z",
-     91057.82
-    ],
-    [
-     "2026-12-18T09:15:00Z",
-     91044.0
-    ],
-    [
-     "2026-12-18T09:30:00Z",
-     91049.88
-    ],
-    [
-     "2026-12-18T09:45:00Z",
-     91054.22
-    ],
-    [
-     "2026-12-18T10:00:00Z",
-     91065.54
-    ],
-    [
-     "2026-12-18T10:15:00Z",
-     91068.74
-    ],
-    [
-     "2026-12-18T10:30:00Z",
-     91065.7
-    ],
-    [
-     "2026-12-18T10:45:00Z",
-     91062.7
-    ],
-    [
-     "2026-12-18T11:00:00Z",
-     91062.7
-    ],
-    [
-     "2026-12-18T11:15:00Z",
-     91062.7
-    ],
-    [
-     "2026-12-18T11:30:00Z",
-     91064.5
-    ],
-    [
-     "2026-12-18T11:45:00Z",
-     91072.34
-    ],
-    [
-     "2026-12-18T12:00:00Z",
-     91070.84
-    ],
-    [
-     "2026-12-18T12:15:00Z",
-     91069.34
-    ],
-    [
-     "2026-12-18T12:30:00Z",
-     91071.44
-    ],
-    [
-     "2026-12-18T12:45:00Z",
-     91071.44
-    ],
-    [
-     "2026-12-18T13:00:00Z",
-     91080.75
-    ],
-    [
-     "2026-12-18T13:15:00Z",
-     91080.75
-    ],
-    [
-     "2026-12-18T13:30:00Z",
-     91080.75
-    ],
-    [
-     "2026-12-18T13:45:00Z",
-     91091.1
-    ],
-    [
-     "2026-12-18T14:00:00Z",
-     91096.54
-    ],
-    [
-     "2026-12-18T14:15:00Z",
-     91091.91
-    ],
-    [
-     "2026-12-18T14:30:00Z",
-     91098.92
-    ],
-    [
-     "2026-12-18T14:45:00Z",
-     91102.44
-    ],
-    [
-     "2026-12-18T15:00:00Z",
-     91092.49
-    ],
-    [
-     "2026-12-18T15:15:00Z",
-     91106.12
-    ],
-    [
-     "2026-12-18T15:30:00Z",
-     91108.81
-    ],
-    [
-     "2026-12-18T15:45:00Z",
-     91120.91
-    ],
-    [
-     "2026-12-18T16:00:00Z",
-     91127.72
-    ],
-    [
-     "2026-12-18T16:15:00Z",
-     91132.72
-    ],
-    [
-     "2026-12-18T16:30:00Z",
-     91136.18
-    ],
-    [
-     "2026-12-18T16:45:00Z",
-     91141.38
-    ],
-    [
-     "2026-12-18T17:00:00Z",
-     91143.37
-    ],
-    [
-     "2026-12-18T17:15:00Z",
-     91143.21
-    ],
-    [
-     "2026-12-18T17:30:00Z",
-     91141.59
-    ],
-    [
-     "2026-12-18T17:45:00Z",
-     91134.62
-    ],
-    [
-     "2026-12-18T18:00:00Z",
-     91130.22
-    ],
-    [
-     "2026-12-18T18:15:00Z",
-     91127.94
-    ],
-    [
-     "2026-12-18T18:30:00Z",
-     91129.71
-    ],
-    [
-     "2026-12-18T18:45:00Z",
-     91129.26
-    ],
-    [
-     "2026-12-18T19:00:00Z",
-     91132.23
-    ],
-    [
-     "2026-12-18T19:15:00Z",
-     91127.33
-    ],
-    [
-     "2026-12-18T19:30:00Z",
-     91119.52
-    ],
-    [
-     "2026-12-18T19:45:00Z",
-     91129.2
-    ],
-    [
-     "2026-12-18T20:00:00Z",
-     91128.95
-    ],
-    [
-     "2026-12-18T20:15:00Z",
-     91130.43
-    ],
-    [
-     "2026-12-18T20:30:00Z",
-     91131.56
-    ],
-    [
-     "2026-12-18T20:45:00Z",
-     91132.98
-    ],
-    [
-     "2026-12-18T21:00:00Z",
-     91148.76
-    ],
-    [
-     "2026-12-18T21:15:00Z",
-     91145.7
-    ],
-    [
-     "2026-12-18T21:30:00Z",
-     91152.74
-    ],
-    [
-     "2026-12-18T21:45:00Z",
-     91149.85
-    ],
-    [
-     "2026-12-18T22:00:00Z",
-     91146.54
-    ],
-    [
-     "2026-12-18T22:15:00Z",
-     91150.15
-    ],
-    [
-     "2026-12-18T22:30:00Z",
-     91144.38
-    ],
-    [
-     "2026-12-18T22:45:00Z",
-     91145.66
-    ],
-    [
-     "2026-12-18T23:00:00Z",
-     91152.03
-    ],
-    [
-     "2026-12-18T23:15:00Z",
-     91146.8
-    ],
-    [
-     "2026-12-18T23:30:00Z",
-     91143.92
-    ],
-    [
-     "2026-12-18T23:45:00Z",
-     91143.44
-    ],
-    [
-     "2026-12-19T00:00:00Z",
-     91146.46
-    ],
-    [
-     "2026-12-19T00:15:00Z",
-     91147.06
-    ],
-    [
-     "2026-12-19T00:30:00Z",
-     91151.7
-    ],
-    [
-     "2026-12-19T00:45:00Z",
-     91150.2
-    ],
-    [
-     "2026-12-19T01:00:00Z",
-     91150.5
-    ],
-    [
-     "2026-12-21T09:00:00Z",
-     91136.14
-    ],
-    [
-     "2026-12-21T09:15:00Z",
-     91139.0
-    ],
-    [
-     "2026-12-21T09:30:00Z",
-     91140.32
-    ],
-    [
-     "2026-12-21T09:45:00Z",
-     91139.62
-    ],
-    [
-     "2026-12-21T10:00:00Z",
-     91148.82
-    ],
-    [
-     "2026-12-21T10:15:00Z",
-     91148.22
-    ],
-    [
-     "2026-12-21T10:30:00Z",
-     91148.52
-    ],
-    [
-     "2026-12-21T10:45:00Z",
-     91149.42
-    ],
-    [
-     "2026-12-21T11:00:00Z",
-     91152.72
-    ],
-    [
-     "2026-12-21T11:15:00Z",
-     91152.88
-    ],
-    [
-     "2026-12-21T11:30:00Z",
-     91157.08
-    ],
-    [
-     "2026-12-21T11:45:00Z",
-     91166.04
-    ],
-    [
-     "2026-12-21T12:00:00Z",
-     91163.34
-    ],
-    [
-     "2026-12-21T12:15:00Z",
-     91169.34
-    ],
-    [
-     "2026-12-21T12:30:00Z",
-     91179.36
-    ],
-    [
-     "2026-12-21T12:45:00Z",
-     91176.4
-    ],
-    [
-     "2026-12-21T13:00:00Z",
-     91181.84
-    ],
-    [
-     "2026-12-21T13:15:00Z",
-     91184.44
-    ],
-    [
-     "2026-12-21T13:30:00Z",
-     91187.16
-    ],
-    [
-     "2026-12-21T13:45:00Z",
-     91188.66
-    ],
-    [
-     "2026-12-21T14:00:00Z",
-     91193.7
-    ],
-    [
-     "2026-12-21T14:15:00Z",
-     91189.94
-    ],
-    [
-     "2026-12-21T14:30:00Z",
-     91171.64
-    ],
-    [
-     "2026-12-21T14:45:00Z",
-     91167.66
-    ],
-    [
-     "2026-12-21T15:00:00Z",
-     91172.91
-    ],
-    [
-     "2026-12-21T15:15:00Z",
-     91197.03
-    ],
-    [
-     "2026-12-21T15:30:00Z",
-     91194.84
-    ],
-    [
-     "2026-12-21T15:45:00Z",
-     91181.24
-    ],
-    [
-     "2026-12-21T16:00:00Z",
-     91183.48
-    ],
-    [
-     "2026-12-21T16:15:00Z",
-     91184.57
-    ],
-    [
-     "2026-12-21T16:30:00Z",
-     91191.85
-    ],
-    [
-     "2026-12-21T16:45:00Z",
-     91190.8
-    ],
-    [
-     "2026-12-21T17:00:00Z",
-     91196.64
-    ],
-    [
-     "2026-12-21T17:15:00Z",
-     91188.38
-    ],
-    [
-     "2026-12-21T17:30:00Z",
-     91188.48
-    ],
-    [
-     "2026-12-21T17:45:00Z",
-     91186.92
-    ],
-    [
-     "2026-12-21T18:00:00Z",
-     91194.55
-    ],
-    [
-     "2026-12-21T18:15:00Z",
-     91193.76
-    ],
-    [
-     "2026-12-21T18:30:00Z",
-     91200.97
-    ],
-    [
-     "2026-12-21T18:45:00Z",
-     91200.77
-    ],
-    [
-     "2026-12-21T19:00:00Z",
-     91203.66
-    ],
-    [
-     "2026-12-21T19:15:00Z",
-     91202.18
-    ],
-    [
-     "2026-12-21T19:30:00Z",
-     91203.46
-    ],
-    [
-     "2026-12-21T19:45:00Z",
-     91210.52
-    ],
-    [
-     "2026-12-21T20:00:00Z",
-     91210.49
-    ],
-    [
-     "2026-12-21T20:15:00Z",
-     91205.33
-    ],
-    [
-     "2026-12-21T20:30:00Z",
-     91204.87
-    ],
-    [
-     "2026-12-21T20:45:00Z",
-     91205.5
-    ],
-    [
-     "2026-12-21T21:00:00Z",
-     91200.7
-    ],
-    [
-     "2026-12-21T21:15:00Z",
-     91207.04
-    ],
-    [
-     "2026-12-21T21:30:00Z",
-     91210.93
-    ],
-    [
-     "2026-12-21T21:45:00Z",
-     91209.66
-    ],
-    [
-     "2026-12-21T22:00:00Z",
-     91202.86
-    ],
-    [
-     "2026-12-21T22:15:00Z",
-     91211.34
-    ],
-    [
-     "2026-12-21T22:30:00Z",
-     91203.5
-    ],
-    [
-     "2026-12-21T22:45:00Z",
-     91209.15
-    ],
-    [
-     "2026-12-21T23:00:00Z",
-     91211.34
-    ],
-    [
-     "2026-12-21T23:15:00Z",
-     91211.34
-    ],
-    [
-     "2026-12-21T23:30:00Z",
-     91217.64
-    ],
-    [
-     "2026-12-21T23:45:00Z",
-     91216.44
-    ],
-    [
-     "2026-12-22T00:00:00Z",
-     91215.54
-    ],
-    [
-     "2026-12-22T00:15:00Z",
-     91215.38
-    ],
-    [
-     "2026-12-22T00:30:00Z",
-     91213.73
-    ],
-    [
-     "2026-12-22T00:45:00Z",
-     91203.5
-    ],
-    [
-     "2026-12-22T01:00:00Z",
-     91206.5
-    ],
     [
      "2026-12-22T09:00:00Z",
      91234.92
@@ -2898,12 +2354,255 @@
     [
      "2026-12-24T22:00:00Z",
      91226.66
+    ],
+    [
+     "2026-12-28T09:00:00Z",
+     91126.73
+    ],
+    [
+     "2026-12-28T09:15:00Z",
+     91124.11
+    ],
+    [
+     "2026-12-28T09:30:00Z",
+     91127.49
+    ],
+    [
+     "2026-12-28T09:45:00Z",
+     91127.49
+    ],
+    [
+     "2026-12-28T10:00:00Z",
+     91127.57
+    ],
+    [
+     "2026-12-28T10:15:00Z",
+     91127.27
+    ],
+    [
+     "2026-12-28T10:30:00Z",
+     91125.49
+    ],
+    [
+     "2026-12-28T10:45:00Z",
+     91126.17
+    ],
+    [
+     "2026-12-28T11:00:00Z",
+     91148.17
+    ],
+    [
+     "2026-12-28T11:15:00Z",
+     91144.33
+    ],
+    [
+     "2026-12-28T11:30:00Z",
+     91139.39
+    ],
+    [
+     "2026-12-28T11:45:00Z",
+     91136.09
+    ],
+    [
+     "2026-12-28T12:00:00Z",
+     91121.78
+    ],
+    [
+     "2026-12-28T12:15:00Z",
+     91122.26
+    ],
+    [
+     "2026-12-28T12:30:00Z",
+     91155.45
+    ],
+    [
+     "2026-12-28T12:45:00Z",
+     91174.39
+    ],
+    [
+     "2026-12-28T13:00:00Z",
+     91168.37
+    ],
+    [
+     "2026-12-28T13:15:00Z",
+     91184.81
+    ],
+    [
+     "2026-12-28T13:30:00Z",
+     91186.75
+    ],
+    [
+     "2026-12-28T13:45:00Z",
+     91187.91
+    ],
+    [
+     "2026-12-28T14:00:00Z",
+     91196.86
+    ],
+    [
+     "2026-12-28T14:15:00Z",
+     91194.38
+    ],
+    [
+     "2026-12-28T14:30:00Z",
+     91205.07
     ]
    ]
   },
   "holdings": {
-   "SHOP": {
+   "AAPL": {
+    "bars": [
+     [
+      "2026-12-28T14:00:00Z",
+      347.61
+     ],
+     [
+      "2026-12-28T14:30:00Z",
+      345.39
+     ]
+    ],
+    "entry": 345.39,
+    "stop": 317.76,
+    "target": 414.47,
+    "openedAt": "2026-12-28T14:40:06Z",
+    "qty": 9
+   },
+   "CVX": {
+    "bars": [
+     [
+      "2026-12-28T14:15:00Z",
+      210.22
+     ],
+     [
+      "2026-12-28T14:30:00Z",
+      210.975
+     ]
+    ],
+    "entry": 210.975,
+    "stop": 194.1,
+    "target": 253.17,
+    "openedAt": "2026-12-28T14:40:05Z",
+    "qty": 16
+   },
+   "META": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      724.81
+     ]
+    ],
+    "entry": 724.81,
+    "stop": 666.83,
+    "target": 869.77,
+    "openedAt": "2026-12-28T14:40:04Z",
+    "qty": 4
+   },
+   "CRWD": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      255.32
+     ]
+    ],
+    "entry": 255.32,
+    "stop": 234.89,
+    "target": 306.38,
+    "openedAt": "2026-12-28T14:40:04Z",
+    "qty": 13
+   },
+   "ANET": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      234.255
+     ]
+    ],
+    "entry": 234.255,
+    "stop": 215.51,
+    "target": 281.11,
+    "openedAt": "2026-12-28T14:40:03Z",
+    "qty": 14
+   },
+   "TMO": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      726.45
+     ]
+    ],
+    "entry": 726.45,
+    "stop": 668.33,
+    "target": 871.74,
+    "openedAt": "2026-12-28T14:40:03Z",
+    "qty": 4
+   },
+   "PANW": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      495.365
+     ]
+    ],
+    "entry": 495.365,
+    "stop": 455.74,
+    "target": 594.44,
+    "openedAt": "2026-12-28T14:40:02Z",
+    "qty": 6
+   },
+   "REGN": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      1049.39
+     ]
+    ],
+    "entry": 1049.39,
+    "stop": 965.44,
+    "target": 1259.27,
+    "openedAt": "2026-12-28T14:40:02Z",
+    "qty": 3
+   },
+   "PLTR": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      204.19
+     ]
+    ],
+    "entry": 204.19,
+    "stop": 187.85,
+    "target": 245.03,
+    "openedAt": "2026-12-28T14:40:01Z",
+    "qty": 16
+   },
+   "HLAL": {
     "bars": [],
+    "entry": 66.89,
+    "stop": 60.2,
+    "target": 100.34,
+    "openedAt": "2026-12-28T14:40:01Z",
+    "qty": 152
+   },
+   "SPUS": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      54.62
+     ]
+    ],
+    "entry": 54.62,
+    "stop": 49.16,
+    "target": 81.93,
+    "openedAt": "2026-12-28T14:40:00Z",
+    "qty": 187
+   },
+   "SHOP": {
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      174.93
+     ]
+    ],
     "entry": 181.71,
     "stop": 167.15,
     "target": 218.02,
@@ -2911,7 +2610,12 @@
     "qty": 52.0
    },
    "XOM": {
-    "bars": [],
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      160.865
+     ]
+    ],
     "entry": 162.59,
     "stop": 149.56,
     "target": 195.08,
@@ -2919,7 +2623,12 @@
     "qty": 16.0
    },
    "OXY": {
-    "bars": [],
+    "bars": [
+     [
+      "2026-12-28T14:30:00Z",
+      52.955
+     ]
+    ],
     "entry": 54.33,
     "stop": 49.98,
     "target": 65.19,
@@ -2983,46 +2692,46 @@
   }
  },
  "study": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "regime": {
    "stocks": true,
    "coins": false,
-   "spy": 740.08,
-   "spy200": 732.83,
-   "btc": 49860.718,
-   "btc50": 55562.17,
+   "spy": 735.51,
+   "spy200": 733.22,
+   "btc": 48339.974,
+   "btc50": 55021.58,
    "cashMode": false,
    "spyBelowDays": 0,
    "spyAboveDays": 0,
-   "spy50": true
+   "spy50": false
   },
   "plain": {
    "regime": "Stock market is in an uptrend (SPY over its 200-day average); coins in a downtrend, no new coin buys",
    "picks": [
-    "PLTR: +84% in 6 months, 0% below its 1-year high",
+    "PLTR: +77% in 6 months, 2% below its 1-year high",
     "REGN: +66% in 6 months, 1% below its 1-year high",
-    "PANW: +65% in 6 months, 0% below its 1-year high",
-    "SHOP: +54% in 6 months, 0% below its 1-year high",
-    "ANET: +49% in 6 months, 0% below its 1-year high",
-    "CRWD: +48% in 6 months, 7% below its 1-year high",
-    "TMO: +42% in 6 months, 0% below its 1-year high",
-    "META: +34% in 6 months, 5% below its 1-year high",
-    "AAPL: +23% in 6 months, 4% below its 1-year high",
-    "PG: +20% in 6 months, 0% below its 1-year high"
+    "SHOP: +53% in 6 months, 3% below its 1-year high",
+    "PANW: +49% in 6 months, 1% below its 1-year high",
+    "TMO: +44% in 6 months, 0% below its 1-year high",
+    "ANET: +43% in 6 months, 0% below its 1-year high",
+    "CRWD: +38% in 6 months, 8% below its 1-year high",
+    "META: +29% in 6 months, 7% below its 1-year high",
+    "CVX: +27% in 6 months, 10% below its 1-year high",
+    "AAPL: +23% in 6 months, 4% below its 1-year high"
    ]
   },
   "picks": {
    "stocks": [
     "PLTR",
     "REGN",
-    "PANW",
     "SHOP",
+    "PANW",
+    "TMO",
     "ANET",
     "CRWD",
-    "TMO",
     "META",
-    "AAPL",
-    "PG"
+    "CVX",
+    "AAPL"
    ],
    "coins": []
   },
@@ -3031,259 +2740,259 @@
     "symbol": "PANW",
     "crypto": false,
     "theme": "tech_growth",
-    "price": 500.855,
-    "ma50": 389.7083,
-    "ma200": 313.7017,
-    "r3": 33.7,
-    "r6": 65.0,
-    "r12": 166.2,
-    "vol": 64.9,
+    "price": 495.235,
+    "ma50": 392.2083,
+    "ma200": 315.3371,
+    "r3": 26.3,
+    "r6": 49.2,
+    "r12": 164.5,
+    "vol": 64.5,
     "quality": 1.0,
     "uptrend": true,
-    "score": 1.632,
-    "fromHighPct": 0.0,
+    "score": 1.489,
+    "fromHighPct": -1.1,
     "oneil": true
    },
    {
     "symbol": "REGN",
     "crypto": false,
     "theme": "healthcare",
-    "price": 1049.62,
-    "ma50": 944.3556,
-    "ma200": 777.2529,
-    "r3": 33.4,
-    "r6": 66.1,
-    "r12": 34.4,
-    "vol": 39.8,
+    "price": 1050.38,
+    "ma50": 949.4526,
+    "ma200": 778.7859,
+    "r3": 39.8,
+    "r6": 66.5,
+    "r12": 34.6,
+    "vol": 38.5,
     "quality": 0.94,
     "uptrend": true,
-    "score": 1.319,
-    "fromHighPct": -0.9,
-    "oneil": true
-   },
-   {
-    "symbol": "PG",
-    "crypto": false,
-    "theme": "consumer",
-    "price": 176.37,
-    "ma50": 168.585,
-    "ma200": 150.4902,
-    "r3": 21.4,
-    "r6": 20.1,
-    "r12": 26.7,
-    "vol": 20.5,
-    "quality": 0.71,
-    "uptrend": true,
-    "score": 1.204,
-    "fromHighPct": -0.4,
+    "score": 1.434,
+    "fromHighPct": -0.8,
     "oneil": true
    },
    {
     "symbol": "COST",
     "crypto": false,
     "theme": "consumer",
-    "price": 1052.13,
-    "ma50": 1036.3213,
-    "ma200": 961.087,
-    "r3": 17.4,
-    "r6": 14.2,
-    "r12": 27.3,
+    "price": 1057.79,
+    "ma50": 1038.4831,
+    "ma200": 961.5181,
+    "r3": 18.0,
+    "r6": 15.3,
+    "r12": 25.5,
     "vol": 19.8,
     "quality": 0.96,
     "uptrend": true,
-    "score": 1.175,
-    "fromHighPct": -4.8,
+    "score": 1.173,
+    "fromHighPct": -4.3,
     "oneil": true
    },
    {
-    "symbol": "CRWD",
+    "symbol": "CVX",
     "crypto": false,
-    "theme": "tech_growth",
-    "price": 259.535,
-    "ma50": 238.9627,
-    "ma200": 192.2033,
-    "r3": 2.9,
-    "r6": 48.3,
-    "r12": 116.8,
-    "vol": 66.5,
+    "theme": "oil_gas",
+    "price": 211.015,
+    "ma50": 213.355,
+    "ma200": 196.4618,
+    "r3": 3.1,
+    "r6": 27.4,
+    "r12": 45.2,
+    "vol": 25.9,
     "quality": 0.99,
+    "uptrend": false,
+    "score": 1.167,
+    "fromHighPct": -9.7,
+    "oneil": true
+   },
+   {
+    "symbol": "PG",
+    "crypto": false,
+    "theme": "consumer",
+    "price": 176.12,
+    "ma50": 168.9864,
+    "ma200": 150.6343,
+    "r3": 18.9,
+    "r6": 20.4,
+    "r12": 25.3,
+    "vol": 20.3,
+    "quality": 0.71,
     "uptrend": true,
-    "score": 1.009,
-    "fromHighPct": -6.9,
+    "score": 1.154,
+    "fromHighPct": -0.6,
     "oneil": true
    },
    {
     "symbol": "ABBV",
     "crypto": false,
     "theme": "healthcare",
-    "price": 292.7,
-    "ma50": 289.0499,
-    "ma200": 247.5002,
-    "r3": 11.4,
-    "r6": 17.8,
-    "r12": 31.8,
-    "vol": 21.5,
+    "price": 293.76,
+    "ma50": 289.2583,
+    "ma200": 247.8662,
+    "r3": 11.0,
+    "r6": 17.1,
+    "r12": 31.5,
+    "vol": 21.4,
     "quality": 0.58,
     "uptrend": true,
-    "score": 0.977,
-    "fromHighPct": -2.5,
-    "oneil": true
-   },
-   {
-    "symbol": "AAPL",
-    "crypto": false,
-    "theme": "tech_growth",
-    "price": 345.83,
-    "ma50": 345.5994,
-    "ma200": 311.9225,
-    "r3": 1.5,
-    "r6": 23.1,
-    "r12": 27.5,
-    "vol": 22.2,
-    "quality": 0.95,
-    "uptrend": true,
-    "score": 0.925,
-    "fromHighPct": -3.6,
+    "score": 0.955,
+    "fromHighPct": -2.2,
     "oneil": true
    },
    {
     "symbol": "NUE",
     "crypto": false,
     "theme": "materials",
-    "price": 275.835,
-    "ma50": 259.1047,
-    "ma200": 238.1725,
-    "r3": 11.8,
-    "r6": 15.7,
-    "r12": 70.4,
-    "vol": 38.9,
+    "price": 275.525,
+    "ma50": 259.5216,
+    "ma200": 238.7286,
+    "r3": 12.9,
+    "r6": 21.2,
+    "r12": 68.4,
+    "vol": 38.8,
     "quality": 0.68,
     "uptrend": true,
-    "score": 0.901,
-    "fromHighPct": -0.6,
+    "score": 0.945,
+    "fromHighPct": -0.8,
+    "oneil": true
+   },
+   {
+    "symbol": "AAPL",
+    "crypto": false,
+    "theme": "tech_growth",
+    "price": 345.3,
+    "ma50": 345.6724,
+    "ma200": 312.3737,
+    "r3": 2.1,
+    "r6": 22.8,
+    "r12": 26.5,
+    "vol": 22.1,
+    "quality": 0.95,
+    "uptrend": false,
+    "score": 0.915,
+    "fromHighPct": -3.7,
+    "oneil": true
+   },
+   {
+    "symbol": "CRWD",
+    "crypto": false,
+    "theme": "tech_growth",
+    "price": 255.32,
+    "ma50": 239.1774,
+    "ma200": 192.9278,
+    "r3": -1.5,
+    "r6": 37.5,
+    "r12": 114.1,
+    "vol": 66.3,
+    "quality": 0.99,
+    "uptrend": true,
+    "score": 0.903,
+    "fromHighPct": -8.4,
     "oneil": true
    },
    {
     "symbol": "TMO",
     "crypto": false,
     "theme": "healthcare",
-    "price": 727.71,
-    "ma50": 694.8938,
-    "ma200": 578.4393,
-    "r3": 7.9,
-    "r6": 42.1,
+    "price": 726.17,
+    "ma50": 695.4968,
+    "ma200": 579.699,
+    "r3": 7.1,
+    "r6": 43.7,
     "r12": 25.9,
     "vol": 30.3,
     "quality": 0.53,
     "uptrend": true,
-    "score": 0.847,
-    "fromHighPct": 0.0,
+    "score": 0.855,
+    "fromHighPct": -0.2,
     "oneil": true
    },
    {
     "symbol": "ANET",
     "crypto": false,
     "theme": "tech_growth",
-    "price": 234.605,
-    "ma50": 189.318,
-    "ma200": 175.8209,
-    "r3": 13.6,
-    "r6": 48.8,
-    "r12": 78.6,
+    "price": 234.195,
+    "ma50": 190.2909,
+    "ma200": 176.3212,
+    "r3": 14.3,
+    "r6": 42.7,
+    "r12": 78.9,
     "vol": 70.2,
     "quality": 1.0,
     "uptrend": true,
-    "score": 0.803,
-    "fromHighPct": 0.0,
+    "score": 0.775,
+    "fromHighPct": -0.2,
     "oneil": true
    },
    {
     "symbol": "PLTR",
     "crypto": false,
     "theme": "defense_tech",
-    "price": 208.205,
-    "ma50": 180.5865,
-    "ma200": 158.9175,
-    "r3": 9.8,
-    "r6": 84.5,
-    "r12": 7.3,
-    "vol": 55.7,
+    "price": 204.36,
+    "ma50": 180.6639,
+    "ma200": 159.172,
+    "r3": 9.0,
+    "r6": 76.7,
+    "r12": 5.3,
+    "vol": 55.8,
     "quality": 1.0,
     "uptrend": true,
-    "score": 0.729,
-    "fromHighPct": -0.4,
+    "score": 0.652,
+    "fromHighPct": -2.2,
     "oneil": true
    },
    {
     "symbol": "LLY",
     "crypto": false,
     "theme": "healthcare",
-    "price": 1349.45,
-    "ma50": 1362.0419,
-    "ma200": 1155.9304,
-    "r3": 14.1,
-    "r6": 12.1,
-    "r12": 26.7,
+    "price": 1341.98,
+    "ma50": 1363.8773,
+    "ma200": 1157.7746,
+    "r3": 13.3,
+    "r6": 9.5,
+    "r12": 25.4,
     "vol": 29.8,
     "quality": 0.88,
     "uptrend": false,
-    "score": 0.685,
-    "fromHighPct": -6.6,
+    "score": 0.622,
+    "fromHighPct": -7.1,
     "oneil": true
    },
    {
     "symbol": "UNP",
     "crypto": false,
     "theme": "industrials",
-    "price": 290.035,
-    "ma50": 293.3002,
-    "ma200": 276.4341,
-    "r3": 6.5,
-    "r6": 9.1,
-    "r12": 26.3,
+    "price": 291.375,
+    "ma50": 293.3803,
+    "ma200": 276.6874,
+    "r3": 6.8,
+    "r6": 7.7,
+    "r12": 26.4,
     "vol": 21.9,
     "quality": 0.49,
     "uptrend": false,
-    "score": 0.636,
-    "fromHighPct": -5.8,
+    "score": 0.621,
+    "fromHighPct": -5.3,
     "oneil": true
    },
    {
-    "symbol": "SHOP",
+    "symbol": "LIN",
     "crypto": false,
-    "theme": "tech_growth",
-    "price": 180.13,
-    "ma50": 154.9481,
-    "ma200": 134.2088,
-    "r3": 26.6,
-    "r6": 54.4,
-    "r12": 6.3,
-    "vol": 56.9,
-    "quality": 1.0,
-    "uptrend": true,
-    "score": 0.614,
-    "fromHighPct": 0.0,
-    "oneil": true
-   },
-   {
-    "symbol": "SBUX",
-    "crypto": false,
-    "theme": "consumer",
-    "price": 106.66,
-    "ma50": 105.0047,
-    "ma200": 100.8324,
-    "r3": 13.1,
-    "r6": 3.2,
-    "r12": 30.3,
-    "vol": 28.5,
-    "quality": 0.67,
-    "uptrend": true,
-    "score": 0.581,
-    "fromHighPct": -3.1,
+    "theme": "materials",
+    "price": 510.73,
+    "ma50": 511.4874,
+    "ma200": 498.1445,
+    "r3": 8.5,
+    "r6": 0.6,
+    "r12": 21.8,
+    "vol": 17.9,
+    "quality": 0.62,
+    "uptrend": false,
+    "score": 0.601,
+    "fromHighPct": -6.0,
     "oneil": true
    }
   ],
-  "uptrends": 19,
+  "uptrends": 17,
   "counted": 82,
   "rules": "Trend: price over 50-day avg over 200-day avg (coins: over 50-day). Momentum: avg 3/6/12-month return / volatility. Quality: lower debt ranks higher. New stock buys only while SPY is over its 200-day avg; coins only while BTC is over its 50-day.",
   "trendPct": 50,
@@ -3291,38 +3000,28 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2026-12-28T01:01:17Z",
+  "updatedAt": "2026-12-28T14:18:18Z",
   "startedAt": "2026-12-25T20:19:48Z",
   "endsAt": "2027-01-03T13:30:00Z",
   "done": false,
   "week": 3,
   "focus": "beat-market",
   "counts": {
-   "videos": 155,
+   "videos": 190,
    "papers": 6,
    "written": 35,
-   "lessons": 453,
-   "rulesTested": 243,
-   "sourcesRead": 684,
+   "lessons": 541,
+   "rulesTested": 248,
+   "sourcesRead": 719,
    "waiting": 0,
-   "rules": 243,
+   "rules": 248,
    "passed": 11,
-   "promising": 119
+   "promising": 120
   },
   "consensus": [
    {
-    "theme": "market_regime_filter",
-    "people": 31,
-    "examples": [
-     "TJR: Align your intraday trades with higher timeframe market bias or daily trend direction.",
-     "TJR: If your chosen asset class or pair is not trending well, consider switching to another instrument or market where your strategy works better.",
-     "Meb Faber: Investing only when the price is above its 200-day moving average significantly reduces exposure to prolonged bear markets.",
-     "Paul Tudor Jones: Use the 200-day moving average as a primary macro filter to determine the bull or bear market regime."
-    ]
-   },
-   {
     "theme": "discipline_follow_rules",
-    "people": 27,
+    "people": 34,
     "examples": [
      "TJR (TJR Trades): Consistent daily study, reviewing lessons multiple times, and active chart practice are required to develop trading competence.",
      "TJR: Build discipline by consistently executing a positive habit outside your comfort zone every single day.",
@@ -3331,8 +3030,18 @@
     ]
    },
    {
+    "theme": "market_regime_filter",
+    "people": 34,
+    "examples": [
+     "TJR: Align your intraday trades with higher timeframe market bias or daily trend direction.",
+     "TJR: If your chosen asset class or pair is not trending well, consider switching to another instrument or market where your strategy works better.",
+     "Meb Faber: Investing only when the price is above its 200-day moving average significantly reduces exposure to prolonged bear markets.",
+     "Paul Tudor Jones: Use the 200-day moving average as a primary macro filter to determine the bull or bear market regime."
+    ]
+   },
+   {
     "theme": "patience_wait_for_setup",
-    "people": 24,
+    "people": 30,
     "examples": [
      "TJR (TJR Trades): Execution skill cannot be passively acquired from highlight reels; it requires repetitive personal practice in live market conditions.",
      "TJR: Always wait for a candle to close before forming a bias or taking action.",
@@ -3342,7 +3051,7 @@
    },
    {
     "theme": "backtest_and_edge",
-    "people": 21,
+    "people": 26,
     "examples": [
      "TJR (TJR Trades): Stripping away cluttered indicators and directly observing raw price action builds genuine market intuition and edge.",
      "TJR: Build confidence in trading strategies by tracking real market examples across multiple timeframes and asset classes.",
@@ -3351,18 +3060,8 @@
     ]
    },
    {
-    "theme": "concentration_vs_diversification",
-    "people": 19,
-    "examples": [
-     "Defensive Sector Investors (Consumer Staples & Healthcare): Maintain a diversified basket of low-beta defensive stocks to mitigate individual regulatory and clinical trial risks.",
-     "SPSK Halal Income ETF Management: Diversifying across multiple international and regional issuers mitigates individual credit default risk in a fixed-income portfolio.",
-     "Jim Simons: The Medallion Fund trades thousands of instruments simultaneously to smooth out volatility and exploit small probabilistic edges.",
-     "Institutional Index Fund Managers (S&P 500 Benchmarking): Active managers often over-diversify to manage career risk, which dilutes top stock ideas and guarantees tracking error relative to the benchmark."
-    ]
-   },
-   {
     "theme": "psychology_emotions",
-    "people": 18,
+    "people": 25,
     "examples": [
      "TJR (TJR Trades): Unrealistic get-rich-quick expectations must be discarded in favor of a realistic 1- to 2-year timeline to achieve profitability.",
      "TJR: Commit to personal self-improvement and maintain a positive mindset, as motivation eventually dwindles and leaves only discipline.",
@@ -3371,8 +3070,18 @@
     ]
    },
    {
+    "theme": "concentration_vs_diversification",
+    "people": 20,
+    "examples": [
+     "Defensive Sector Investors (Consumer Staples & Healthcare): Maintain a diversified basket of low-beta defensive stocks to mitigate individual regulatory and clinical trial risks.",
+     "SPSK Halal Income ETF Management: Diversifying across multiple international and regional issuers mitigates individual credit default risk in a fixed-income portfolio.",
+     "Jim Simons: The Medallion Fund trades thousands of instruments simultaneously to smooth out volatility and exploit small probabilistic edges.",
+     "Institutional Index Fund Managers (S&P 500 Benchmarking): Active managers often over-diversify to manage career risk, which dilutes top stock ideas and guarantees tracking error relative to the benchmark."
+    ]
+   },
+   {
     "theme": "long_term_holding",
-    "people": 16,
+    "people": 17,
     "examples": [
      "Meb Faber: Asset allocation is the primary driver of long-term returns, and simplicity in portfolio construction is superior to complex active management.",
      "Institutional Index Fund Managers (S&P 500 Benchmarking): Minimizing portfolio turnover prevents capital gains tax drag and avoids the frequent whipsaws associated with market timing.",
@@ -3391,13 +3100,33 @@
     ]
    },
    {
+    "theme": "journaling_review_mistakes",
+    "people": 13,
+    "examples": [
+     "TJR (TJR Trades): Traders must take complete accountability for losing trades instead of blaming market conditions or hopping between strategies.",
+     "TJR: Document your journey and daily progress on social media or in a video diary to build accountability and reprogram your subconscious.",
+     "TJR: Document how you feel during trading and review your emotional responses.",
+     "TJR: Conduct a daily review of both wins and losses to analyze execution rather than focusing on the monetary outcome."
+    ]
+   },
+   {
     "theme": "trade_with_the_trend",
-    "people": 12,
+    "people": 13,
     "examples": [
      "TJR: Align your bias with the overall market trend rather than fighting it using multi-candle patterns.",
      "TJR: Trade in the same direction as the market movers and large institutional participants by following market structure shifts.",
      "TJR: Order blocks form after a liquidity sweep and the start of a new trend, making them high-probability areas for retracements.",
      "TJR: Align daily and intraday trade entries with the broader weekly and 4-hour market structure trend."
+    ]
+   },
+   {
+    "theme": "risk_per_trade",
+    "people": 12,
+    "examples": [
+     "TJR: Risk a small, fixed percentage of your account size per trade to protect capital from emotional decision-making.",
+     "TJR: Use a set risk percentage or predefined risk range per trade based on market conditions.",
+     "Watch Traders: Risk per individual trade should be tightly capped as a small fixed percentage of total capital.",
+     "Forex Factory Community: Traders often claim that risking no more than one to two percent per trade is essential for survival, though many community members violate this rule in practice."
     ]
    },
    {
@@ -3411,18 +3140,8 @@
     ]
    },
    {
-    "theme": "risk_per_trade",
-    "people": 11,
-    "examples": [
-     "TJR: Risk a small, fixed percentage of your account size per trade to protect capital from emotional decision-making.",
-     "TJR: Use a set risk percentage or predefined risk range per trade based on market conditions.",
-     "Watch Traders: Risk per individual trade should be tightly capped as a small fixed percentage of total capital.",
-     "Forex Factory Community: Traders often claim that risking no more than one to two percent per trade is essential for survival, though many community members violate this rule in practice."
-    ]
-   },
-   {
     "theme": "position_sizing",
-    "people": 10,
+    "people": 11,
     "examples": [
      "Paul Tudor Jones: Reduce trading size drastically during periods of drawdown or when the overall macro environment becomes hostile.",
      "Ray Dalio: Allocate capital based on risk parity so that each asset class contributes an equal amount of volatility to the overall portfolio.",
@@ -3432,7 +3151,7 @@
    },
    {
     "theme": "earnings_and_fundamentals",
-    "people": 10,
+    "people": 11,
     "examples": [
      "Defensive Sector Investors (Consumer Staples & Healthcare): Focus on companies with steady cash flows, low debt-to-equity ratios, and pricing power to pass inflation to consumers.",
      "SPSK Halal Income ETF Management: Fixed income returns are generated through regular coupon payments from tangible asset-backed or asset-based sukuk structures approved by a Shariah board.",
@@ -3441,18 +3160,8 @@
     ]
    },
    {
-    "theme": "macro_liquidity",
-    "people": 9,
-    "examples": [
-     "TJR: Identify key liquidity draws, fair value gaps, and order blocks on higher timeframes to project price objectives.",
-     "Ray Dalio: Hold a mix of equities, long-term bonds, intermediate bonds, commodities, and gold to weather distinct economic quadrants of growth and inflation.",
-     "Gold Historical Analysts: Gold thrives during periods of negative real interest rates and aggressive fiat currency expansion.",
-     "SPSK Halal Income ETF Management: Sukuk prices fluctuate inversely with benchmark interest rates and are sensitive to broader global liquidity and macroeconomic conditions."
-    ]
-   },
-   {
     "theme": "cut_losses_fast",
-    "people": 9,
+    "people": 10,
     "examples": [
      "Watch Traders: Traders must immediately exit positions when support levels break to prevent catastrophic account drawdowns.",
      "Paul Tudor Jones: Never let a losing position get out of hand and exit immediately when the market proves the trade thesis wrong.",
@@ -5144,30 +4853,336 @@
    "note": "Daily prices after the buy day; the buy day's own path is unknown, so this is an estimate."
   },
   "log": [
-   "12-28 00:01 Replayed the bot's 68 trades",
-   "12-27 09:01 Video watching has no quota on the lab keys today: videos wait for tomorrow, reading the rest",
-   "12-27 09:01 Read video: Top 10 Investment Portfolios Better Than Yours, 0 lessons",
-   "12-27 09:00 Read video: How To Become A Market Wizard with Jack Schwager (and George Coyle), 0 lessons",
-   "12-27 08:59 Read video: Choosing an Asset Allocation (How Much in Stocks vs. Bonds?), 4 lessons",
-   "12-27 08:59 Read video: winning methods of the market winners  - FULL VHS jack schwager, 0 lessons",
-   "12-27 08:59 Read video: Strategic asset allocation: A key to consistent results, 0 lessons",
-   "12-27 08:58 Read video: Moving Averages of the Ivy Portfolio and S&P 500: March 2025, 2 lessons",
-   "12-27 08:58 Read video: 9 Most Popular Investment Portfolio Strategies, 0 lessons",
-   "12-27 08:58 Read video: Meb Faber Ivy Portfolio Review and ETFs To Use, 0 lessons",
-   "12-27 08:57 Read video: JEREMY SIEGEL DISCUSSES TODAY'S AI JITTERS IN THE MARKET, 2 lessons",
-   "12-27 08:57 Read video: Moving Averages of the Ivy Portfolio and S&P 500: January 2025, 2 lessons",
-   "12-27 08:57 Read video: Jeremy Siegel Makes The Bull Case For Stocks | Trading Nation | CNBC, 1 lessons",
-   "12-27 08:56 Read video: Moving Averages of the Ivy Portfolio and S&P 500: September 2025, 3 lessons",
-   "12-27 08:56 Read video: EP 12: Stock Market में ₹1 से ₹700 करोड़ कैसे बने? | Real Chart by Jer, 5 lessons",
-   "12-27 08:56 Read video: Explained: How To Make And Lose Money In Market Cycles?, 4 lessons",
-   "12-27 08:56 Read video: What’s Making Professor Jeremy Siegel So Cautious On The Market? | Tra, 3 lessons",
-   "12-27 08:55 Read video: WESLEY GRAY ► The benefits of applying factor investing in a systemati, 3 lessons",
-   "12-27 08:54 Read video: Top 75 Allen Iverson Card Sales Biggest AI Sales of the Week, 1 lessons",
-   "12-27 08:54 Read video: Optimizing Returns with Wes Gray | Ep 67, 0 lessons"
+   "12-28 08:48 Read video: Proving Every Strategy “Fails” + What DOES Work, 3 lessons",
+   "12-28 08:47 Read video: Over 5 MILLION Tests PROVE This Trading Strategy Works!, 4 lessons",
+   "12-28 08:47 Read video: Why Most Traders Stay Inconsistent (And How Professional Journaling Fi, 3 lessons",
+   "12-28 08:44 Read video: I Backtested 10,000 Strategies - Here is the Most Profitable (5 millio, 0 lessons",
+   "12-28 08:44 Read video: Trading Journal for Beginners | How to Track Trades and Learn From Mis, 5 lessons",
+   "12-28 08:43 Read video: Trading Psychology: Why You're Still Not Profitable, 0 lessons",
+   "12-28 08:43 Read video: How To REVIEW YOUR TRADING PERFORMANCE Properly, 0 lessons",
+   "12-28 08:43 Read video: How Millionaire Traders Build Unshakeable Trading Discipline, 5 lessons",
+   "12-28 08:42 Read video: how I journal my trades (MAKE MORE PROFITS), 0 lessons",
+   "12-28 08:42 Read video: One Strategy + Discipline = Life-Changing Profits (My Real Story) |Jes, 0 lessons",
+   "12-28 08:42 Read video: the power of patience in trading + waiting for the perfect setup, 0 lessons",
+   "12-28 08:41 Read video: Why is it so hard to follow your rules?, 3 lessons",
+   "12-28 08:41 Read video: Market Regimes 🔥 The Secret to Understanding (and Beating) Any Market!, 5 lessons",
+   "12-28 08:41 Read video: What are Street Smarts? (Easiest Explanation), 1 lessons",
+   "12-28 08:40 Read video: How often does a 5% pullback turn into a 10% pullback? — Cesar Alvarez, 3 lessons",
+   "12-28 08:40 Read video: Street Smarts by Linda Raschke and Laurence Connors, 0 lessons",
+   "12-28 08:39 Read video: 041 - Cesar Alvarez - A Novel Way to Combine Trend, Reversion, ETFs, V, 0 lessons",
+   "12-28 08:38 Read video: 15 Best Street Smarts Secrets, 0 lessons",
+   "12-28 08:38 Read video: 130: Building Mean Reversion Trading Strategies Part 2 with Cesar Alva, 0 lessons",
+   "12-28 08:38 Read video: The Original Finance Influencer: Ray Dalio & Bridgewater Associates, 4 lessons"
   ],
   "reportUrl": null
  },
  "trades": [
+  {
+   "id": "ahq-trend-AAPL-20261228144005",
+   "symbol": "AAPL",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "b4a840fa-c0f1-41dc-9ced-c4fc9adb46da",
+   "qty": 9,
+   "cost": 3108.51,
+   "estPrice": 345.39,
+   "entryPrice": 345.39,
+   "stop": 317.76,
+   "target": 414.47,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:06Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 22.8%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 22.8%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-CVX-20261228144004",
+   "symbol": "CVX",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "baaca8ee-bd45-4cb8-8d6d-1ed2e2172ad9",
+   "qty": 16,
+   "cost": 3375.6,
+   "estPrice": 210.975,
+   "entryPrice": 210.975,
+   "stop": 194.1,
+   "target": 253.17,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:05Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 27.4%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 27.4%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-META-20261228144004",
+   "symbol": "META",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "dbfa16df-2096-4a49-9ada-85dc3a2e1f14",
+   "qty": 4,
+   "cost": 2899.24,
+   "estPrice": 724.81,
+   "entryPrice": 724.81,
+   "stop": 666.83,
+   "target": 869.77,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:04Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 29.1%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 29.1%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-CRWD-20261228144003",
+   "symbol": "CRWD",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "e9f4d0d6-2117-4071-8a2d-cc4aeea3c701",
+   "qty": 13,
+   "cost": 3319.16,
+   "estPrice": 255.32,
+   "entryPrice": 255.32,
+   "stop": 234.89,
+   "target": 306.38,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:04Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 37.5%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 37.5%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-ANET-20261228144003",
+   "symbol": "ANET",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "40b66e48-caa9-4c2d-b6b6-b7d32489945e",
+   "qty": 14,
+   "cost": 3279.57,
+   "estPrice": 234.255,
+   "entryPrice": 234.255,
+   "stop": 215.51,
+   "target": 281.11,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:03Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 42.7%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 42.7%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-TMO-20261228144002",
+   "symbol": "TMO",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "58c5e8fd-a294-4783-a927-3784a9b5c271",
+   "qty": 4,
+   "cost": 2905.8,
+   "estPrice": 726.45,
+   "entryPrice": 726.45,
+   "stop": 668.33,
+   "target": 871.74,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:03Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 43.7%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 43.7%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-PANW-20261228144002",
+   "symbol": "PANW",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "5fb6fd13-5ae1-4e02-a7f5-b61ed31af835",
+   "qty": 6,
+   "cost": 2972.19,
+   "estPrice": 495.365,
+   "entryPrice": 495.365,
+   "stop": 455.74,
+   "target": 594.44,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:02Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 49.2%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 49.2%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-REGN-20261228144001",
+   "symbol": "REGN",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "907ca83c-d9e7-4333-bde7-b0a0ab54ca31",
+   "qty": 3,
+   "cost": 3148.17,
+   "estPrice": 1049.39,
+   "entryPrice": 1049.39,
+   "stop": 965.44,
+   "target": 1259.27,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:02Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 66.5%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 66.5%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-trend-PLTR-20261228144001",
+   "symbol": "PLTR",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "trend",
+   "entryOrderId": "e8758f35-b79d-441d-bae1-838ebb6e0bfd",
+   "qty": 16,
+   "cost": 3267.04,
+   "estPrice": 204.19,
+   "entryPrice": 204.19,
+   "stop": 187.85,
+   "target": 245.03,
+   "trail": null,
+   "openedAt": "2026-12-28T14:40:01Z",
+   "news": {
+    "summary": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 76.7%; -8% stop / +20% target",
+    "category": "trend",
+    "sources": []
+   },
+   "reason": {
+    "triage": "Research Lab playbook: O'Neil rule",
+    "confidence": null,
+    "confirmation": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 76.7%; -8% stop / +20% target",
+    "publishers": [],
+    "tradingAgents": "not used (trend)"
+   }
+  },
+  {
+   "id": "ahq-core-HLAL-20261228144000",
+   "symbol": "HLAL",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "core",
+   "entryOrderId": "86ae2d06-9b40-407b-89a4-0f7f1e54fbc2",
+   "qty": 152,
+   "cost": 10167.28,
+   "estPrice": 66.89,
+   "entryPrice": 66.89,
+   "stop": 60.2,
+   "target": 100.34,
+   "openedAt": "2026-12-28T14:40:01Z",
+   "news": {
+    "summary": "Core holding: rides the whole (halal) market",
+    "category": "core",
+    "sources": []
+   },
+   "reason": {
+    "triage": "core holding",
+    "confidence": null,
+    "confirmation": "30% of the budget",
+    "publishers": [],
+    "tradingAgents": "not used (core)"
+   }
+  },
+  {
+   "id": "ahq-core-SPUS-20261228144000",
+   "symbol": "SPUS",
+   "asset": "stock",
+   "status": "pending",
+   "strategy": "core",
+   "entryOrderId": "1edb2aeb-4412-45b8-a075-b4c662342a5e",
+   "qty": 187,
+   "cost": 10213.94,
+   "estPrice": 54.62,
+   "entryPrice": 54.62,
+   "stop": 49.16,
+   "target": 81.93,
+   "openedAt": "2026-12-28T14:40:00Z",
+   "news": {
+    "summary": "Core holding: rides the whole (halal) market",
+    "category": "core",
+    "sources": []
+   },
+   "reason": {
+    "triage": "core holding",
+    "confidence": null,
+    "confirmation": "30% of the budget",
+    "publishers": [],
+    "tradingAgents": "not used (core)"
+   }
+  },
   {
    "id": "ahq-SHOP-20261224165942",
    "symbol": "SHOP",
@@ -5205,8 +5220,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 179.25,
-   "unrealizedPct": -1.35
+   "lastPrice": 174.44,
+   "unrealizedPct": -4.0
   },
   {
    "id": "ahq-dip-UMMA-20261204180918",
@@ -5349,8 +5364,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 160.03,
-   "unrealizedPct": -1.57
+   "lastPrice": 160.86,
+   "unrealizedPct": -1.06
   },
   {
    "id": "ahq-OXY-20261204180405",
@@ -5389,8 +5404,8 @@
     "tradingAgents": "not used (ultra mode)",
     "taSummary": ""
    },
-   "lastPrice": 52.62,
-   "unrealizedPct": -3.15
+   "lastPrice": 53.03,
+   "unrealizedPct": -2.39
   },
   {
    "id": "ahq-MSFT-20261204151508",
@@ -8793,6 +8808,247 @@
  ],
  "decisions": [
   {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "AVAV",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "The US military strike on Cuba and the subsequent severance of diplomatic relations significantly escalate geopolitical tensions in the region."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "PLTR",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "The US military strike on Cuba and the subsequent severance of diplomatic relations significantly escalate geopolitical tensions in the region."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "AVAV",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "The US military launched precision airstrikes against Cuba, significantly escalating geopolitical tensions in the region."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "PLTR",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "Renewed heavy missile and drone strikes across Ukraine and Finland following the expiration of the Christmas ceasefire increase geopolitical risk."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "COP",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "Continued mine attacks in the Strait of Hormuz and Iran ruling out talks keep oil supply concerns elevated."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "PLTR",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "The death of a senior Hezbollah commander in an Israeli strike further escalates regional geopolitical tensions."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "COST",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "Costco is lowering prices following a significant tariff refund, which may boost consumer spending."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "PLTR",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "Renewed heavy missile and drone strikes across Ukraine following the expiration of the Christmas ceasefire increase geopolitical risk."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "AVAV",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "Renewed heavy missile and drone strikes across Ukraine following the expiration of the Christmas ceasefire increase geopolitical risk."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "PLTR",
+   "outcome": "skipped",
+   "why": "market in a short-term downtrend (SPY under its 50-day average): no new news buys",
+   "event": "The death of a senior Hezbollah commander in an Israeli strike further escalates regional geopolitical tensions."
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "symbol": "AAPL",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 22.8%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:05Z",
+   "symbol": "CVX",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 27.4%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:04Z",
+   "symbol": "META",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 29.1%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:04Z",
+   "symbol": "CRWD",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 37.5%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:03Z",
+   "symbol": "ANET",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 42.7%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:03Z",
+   "symbol": "TMO",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 43.7%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:02Z",
+   "symbol": "PANW",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 49.2%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:02Z",
+   "symbol": "REGN",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 66.5%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:01Z",
+   "symbol": "PLTR",
+   "outcome": "bought",
+   "why": "O'Neil rule: over its 200-day average, within 10% of its 1-year high, 6-month 76.7%; -8% stop / +20% target"
+  },
+  {
+   "t": "2026-12-28T14:40:01Z",
+   "symbol": "HLAL",
+   "outcome": "bought",
+   "why": "core holding: rides the market"
+  },
+  {
+   "t": "2026-12-28T14:40:00Z",
+   "symbol": "SPUS",
+   "outcome": "bought",
+   "why": "core holding: rides the market"
+  },
+  {
+   "t": "2026-12-28T14:24:45Z",
+   "symbol": "NEM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "The US military strike on Cuba continues to escalate geopolitical tensions, increasing market risk."
+  },
+  {
+   "t": "2026-12-28T14:24:45Z",
+   "symbol": "AEM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "The US military strike on Cuba continues to escalate geopolitical tensions, increasing market risk."
+  },
+  {
+   "t": "2026-12-28T13:23:49Z",
+   "symbol": "JNJ",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "Johnson & Johnson completed the acquisition of Ollin Biosciences to strengthen its ophthalmology pipeline."
+  },
+  {
+   "t": "2026-12-28T13:23:49Z",
+   "symbol": "OXY",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "The US military launched airstrikes against Cuba, significantly escalating geopolitical tensions in the region."
+  },
+  {
+   "t": "2026-12-28T13:23:49Z",
+   "symbol": "XOM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "The US military launched airstrikes against Cuba, significantly escalating geopolitical tensions in the region."
+  },
+  {
+   "t": "2026-12-28T12:31:46Z",
+   "symbol": "OXY",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "Oil prices remain firm amid ongoing geopolitical tensions in the Middle East and concerns over supply chain stability."
+  },
+  {
+   "t": "2026-12-28T12:31:46Z",
+   "symbol": "XOM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "Oil prices remain firm amid ongoing geopolitical tensions in the Middle East and concerns over supply chain stability."
+  },
+  {
+   "t": "2026-12-28T12:31:46Z",
+   "symbol": "CVX",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "Oil prices remain firm amid ongoing geopolitical tensions in the Middle East and concerns over supply chain stability."
+  },
+  {
+   "t": "2026-12-28T11:15:00Z",
+   "symbol": "XOM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "Ongoing reports of oil tankers hitting mines in the Strait of Hormuz continue to threaten global energy supply chains."
+  },
+  {
+   "t": "2026-12-28T11:15:00Z",
+   "symbol": "OXY",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "Ongoing reports of oil tankers hitting mines in the Strait of Hormuz continue to threaten global energy supply chains."
+  },
+  {
+   "t": "2026-12-28T08:12:38Z",
+   "symbol": "NEM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "The US has launched military strikes against Cuban military and naval facilities, escalating regional geopolitical tensions."
+  },
+  {
+   "t": "2026-12-28T08:12:38Z",
+   "symbol": "AEM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "The US has launched military strikes against Cuban military and naval facilities, escalating regional geopolitical tensions."
+  },
+  {
+   "t": "2026-12-28T07:57:25Z",
+   "symbol": "XOM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "The US has launched military strikes against Cuban military and naval facilities, escalating regional geopolitical tensions."
+  },
+  {
+   "t": "2026-12-28T01:39:43Z",
+   "symbol": "OXY",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "Ukraine conducted its first strike on Russian territory using ballistic missiles following renewed heavy missile and drone strikes across Ukraine."
+  },
+  {
+   "t": "2026-12-28T01:39:43Z",
+   "symbol": "XOM",
+   "outcome": "skipped",
+   "why": "in a downtrend (under its 50-day average): no news buys",
+   "event": "Ukraine conducted its first strike on Russian territory using ballistic missiles following renewed heavy missile and drone strikes across Ukraine."
+  },
+  {
    "t": "2026-12-27T23:17:11Z",
    "symbol": "CVX",
    "outcome": "skipped",
@@ -8959,391 +9215,9 @@
    "outcome": "skipped",
    "why": "in a downtrend (under its 50-day average): no news buys",
    "event": "Russia has resumed heavy missile and drone strikes across Ukraine following the expiration of the Christmas ceasefire."
-  },
-  {
-   "t": "2026-12-27T07:29:40Z",
-   "symbol": "NOW",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "ServiceNow expands its AI platform partnership with EY in a major global rollout."
-  },
-  {
-   "t": "2026-12-27T07:29:40Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Continued Houthi missile attacks on Saudi Arabia and regional infrastructure escalate Middle Eastern conflict and threaten oil supply stability."
-  },
-  {
-   "t": "2026-12-27T07:29:40Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Continued Houthi missile attacks on Saudi Arabia and regional infrastructure escalate Middle Eastern conflict and threaten oil supply stability."
-  },
-  {
-   "t": "2026-12-27T04:12:40Z",
-   "symbol": "NEM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Renewed Russian missile and drone strikes on Ukraine following the expiration of the Christmas ceasefire further escalate European security tensions."
-  },
-  {
-   "t": "2026-12-27T01:55:21Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Renewed Russian missile and drone strikes across Ukraine follow the expiration of the Christmas ceasefire."
-  },
-  {
-   "t": "2026-12-27T01:40:14Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "The reported killing of a Hezbollah military chief by Israel near Beirut marks an ongoing escalation in Middle Eastern conflicts."
-  },
-  {
-   "t": "2026-12-27T01:40:14Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "The reported killing of a Hezbollah military chief by Israel near Beirut marks an ongoing escalation in Middle Eastern conflicts."
-  },
-  {
-   "t": "2026-12-27T01:25:07Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Ongoing Houthi missile attacks and strikes impacting Riyadh continue to threaten regional stability and oil supply infrastructure."
-  },
-  {
-   "t": "2026-12-26T19:35:19Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Houthi missile attacks on Riyadh and ongoing regional conflict continue to threaten global oil supply stability."
-  },
-  {
-   "t": "2026-12-26T19:35:19Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Houthi missile attacks on Riyadh and ongoing regional conflict continue to threaten global oil supply stability."
-  },
-  {
-   "t": "2026-12-26T15:59:33Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "The Russia-Ukraine ceasefire has expired, leading to renewed heavy missile and drone strikes on Kyiv and Kharkiv."
-  },
-  {
-   "t": "2026-12-26T15:59:33Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "The Russia-Ukraine ceasefire has expired, leading to renewed heavy missile and drone strikes on Kyiv and Kharkiv."
-  },
-  {
-   "t": "2026-12-26T13:12:33Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Five oil tankers were reported ablaze after hitting mines in the Strait of Hormuz, further threatening global oil supply."
-  },
-  {
-   "t": "2026-12-26T13:12:33Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Five oil tankers were reported ablaze after hitting mines in the Strait of Hormuz, further threatening global oil supply."
-  },
-  {
-   "t": "2026-12-26T12:08:53Z",
-   "symbol": "BTC/USD",
-   "outcome": "skipped",
-   "why": "market in a downtrend (BTC under its 50-day average): no new buys",
-   "event": "US spot Bitcoin ETFs recorded substantial inflows, boosting positive price momentum."
-  },
-  {
-   "t": "2026-12-26T07:20:42Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Continued tanker strikes and naval mine explosions in the Strait of Hormuz and Middle East threaten global oil supplies."
-  },
-  {
-   "t": "2026-12-26T06:04:58Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "The Russia-Ukraine Christmas ceasefire has ended, with renewed missile strikes hitting Kyiv."
-  },
-  {
-   "t": "2026-12-26T05:04:22Z",
-   "symbol": "CVX",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Continued mine strikes and tanker fires in the Strait of Hormuz maintain acute disruption risks for global oil supplies."
-  },
-  {
-   "t": "2026-12-26T01:23:47Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Ongoing attacks and mine strikes on oil tankers in the Strait of Hormuz continue to threaten global energy supplies."
-  },
-  {
-   "t": "2026-12-26T01:23:47Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Ongoing attacks and mine strikes on oil tankers in the Strait of Hormuz continue to threaten global energy supplies."
-  },
-  {
-   "t": "2026-12-25T23:22:37Z",
-   "symbol": "BTC/USD",
-   "outcome": "skipped",
-   "why": "market in a downtrend (BTC under its 50-day average): no new buys",
-   "event": "US spot Bitcoin ETFs recorded substantial inflows, boosting positive price momentum."
-  },
-  {
-   "t": "2026-12-25T21:48:59Z",
-   "symbol": "NEM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "The Christmas ceasefire between Russia and Ukraine has officially expired and failed amid ongoing violations and renewed attacks."
-  },
-  {
-   "t": "2026-12-25T21:03:14Z",
-   "symbol": "AEM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Finland confirmed that its air force intercepted and shot down a suspected Russian cruise missile, escalating geopolitical tensions in Europe."
-  },
-  {
-   "t": "2026-12-25T19:31:25Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "A vessel was struck at Yemen's Ras Isa port, further escalating concerns over oil supply disruptions in the region."
-  },
-  {
-   "t": "2026-12-25T18:59:11Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Finland confirmed that its air force intercepted and shot down a suspected Russian cruise missile, further escalating geopolitical tensions in Europe."
-  },
-  {
-   "t": "2026-12-25T18:59:11Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Finland confirmed that its air force intercepted and shot down a suspected Russian cruise missile, further escalating geopolitical tensions in Europe."
-  },
-  {
-   "t": "2026-12-25T18:44:02Z",
-   "symbol": "NEM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Finland's air force intercepted and shot down a suspected Russian cruise missile, increasing geopolitical tensions in Europe."
-  },
-  {
-   "t": "2026-12-25T17:28:24Z",
-   "symbol": "BTC/USD",
-   "outcome": "skipped",
-   "why": "market in a downtrend (BTC under its 50-day average): no new buys",
-   "event": "US spot Bitcoin ETFs recorded substantial inflows, boosting positive price momentum."
-  },
-  {
-   "t": "2026-12-25T16:12:36Z",
-   "symbol": "NOW",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Mizuho Securities named Snowflake and ServiceNow as top software sector picks for 2027."
-  },
-  {
-   "t": "2026-12-25T14:56:51Z",
-   "symbol": "AEM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Finland confirmed that its air force shot down a Russian cruise missile, increasing regional geopolitical tensions."
-  },
-  {
-   "t": "2026-12-25T13:56:15Z",
-   "symbol": "NEM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Finland shot down a Russian cruise missile that violated its airspace, heightening regional geopolitical tensions."
-  },
-  {
-   "t": "2026-12-25T13:40:58Z",
-   "symbol": "CVX",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Escalating Middle East shipping and maritime risks continue to threaten global oil supplies and support crude prices."
-  },
-  {
-   "t": "2026-12-25T13:25:46Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Iran claims additional oil tankers hit naval mines near the Strait of Hormuz, heightening Middle East supply disruption fears."
-  },
-  {
-   "t": "2026-12-25T13:25:46Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Iran claims additional oil tankers hit naval mines near the Strait of Hormuz, heightening Middle East supply disruption fears."
-  },
-  {
-   "t": "2026-12-25T09:58:38Z",
-   "symbol": "ETH/USD",
-   "outcome": "skipped",
-   "why": "market in a downtrend (BTC under its 50-day average): no new buys",
-   "event": "Bitcoin has reclaimed the $50,000 level driven by institutional ETF inflows and options expiry recovery."
-  },
-  {
-   "t": "2026-12-25T09:58:38Z",
-   "symbol": "CVX",
-   "outcome": "skipped",
-   "why": "in a downtrend (under its 50-day average): no news buys",
-   "event": "Reports of oil tankers exploding after striking naval mines near Hormuz continue to heighten supply disruption fears."
   }
  ],
  "equity": [
-  {
-   "t": "2026-12-19T12:43:40Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T13:14:00Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T13:44:22Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T14:14:43Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T14:45:01Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T15:15:19Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T15:45:37Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T16:15:55Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T16:46:24Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T17:16:52Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T17:47:16Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T18:17:33Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T18:47:49Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T19:18:11Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T19:48:25Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T20:18:49Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T20:49:07Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T21:19:26Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T21:49:44Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T22:19:58Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T22:50:14Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T23:20:29Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-19T23:51:36Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-20T00:21:51Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-20T00:52:10Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
-  {
-   "t": "2026-12-20T01:22:29Z",
-   "equity": 91150.5,
-   "spy": 727.18
-  },
   {
    "t": "2026-12-20T01:52:43Z",
    "equity": 91150.5,
@@ -11213,6 +11087,136 @@
    "t": "2026-12-28T01:03:13Z",
    "equity": 91188.49,
    "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T01:39:43Z",
+   "equity": 91150.43,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T02:16:09Z",
+   "equity": 91153.68,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T02:52:37Z",
+   "equity": 91175.51,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T03:22:57Z",
+   "equity": 91152.63,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T03:53:17Z",
+   "equity": 91175.77,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T04:23:39Z",
+   "equity": 91175.77,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T04:53:58Z",
+   "equity": 91138.31,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T05:24:56Z",
+   "equity": 91119.75,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T05:55:27Z",
+   "equity": 91109.13,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T06:25:56Z",
+   "equity": 91122.53,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T06:56:22Z",
+   "equity": 91153.73,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T07:26:41Z",
+   "equity": 91091.19,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T07:57:25Z",
+   "equity": 91107.63,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T08:27:48Z",
+   "equity": 91104.92,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T08:58:08Z",
+   "equity": 91088.57,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T09:28:40Z",
+   "equity": 91124.11,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T09:59:06Z",
+   "equity": 91140.22,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T10:29:27Z",
+   "equity": 91125.17,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T10:59:47Z",
+   "equity": 91127.37,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T11:30:12Z",
+   "equity": 91139.23,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T12:01:07Z",
+   "equity": 91149.63,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T12:31:46Z",
+   "equity": 91155.45,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T13:08:22Z",
+   "equity": 91136.84,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T13:39:06Z",
+   "equity": 91190.39,
+   "spy": 740.08
+  },
+  {
+   "t": "2026-12-28T14:09:31Z",
+   "equity": 91184.65,
+   "spy": 736.84
+  },
+  {
+   "t": "2026-12-28T14:40:06Z",
+   "equity": 90963.95,
+   "spy": 735.38
   }
  ],
  "watch": [
@@ -11265,677 +11269,1093 @@
    "status": "open",
    "entry": 0.04931197,
    "high": 0.051221,
-   "low": 0.04784344,
-   "last": 0.04815184
+   "low": 0.04681116,
+   "last": 0.04700934
+  },
+  {
+   "coin": "TRUMP",
+   "name": "TRUMP",
+   "cgId": "official-trump",
+   "event": "President Trump announced a US military strike against Cuban military and naval facilities, escalating regional geopolitical tensions.",
+   "eventKey": "us-cuba-military-strike",
+   "why": "Speculative reaction to the President's direct military action.",
+   "openedAt": "2026-12-28T07:41:52Z",
+   "status": "open",
+   "entry": 0.725349,
+   "high": 0.732998,
+   "low": 0.72051,
+   "last": 0.728755
   }
  ],
  "watchSummary": {
-  "open": 1,
+  "open": 2,
   "closed": 2,
   "wins": 0,
   "avgPct": -0.19
  },
  "events": [
   {
-   "summary": "Ukraine conducted its first strike on Russian territory using its own ballistic missile capabilities, further escalating the conflict.",
+   "summary": "BlackRock accounts for a significant portion of Bitcoin ETF outflows, signaling cooling investor sentiment.",
+   "category": "crypto_negative",
+   "firstSeen": "2026-12-28T11:27:44Z",
+   "publishers": [
+    "Altcoin Buzz",
+    "BigGo Finance",
+    "Free Press Journal",
+    "News Karnataka",
+    "NewsBytes",
+    "Pluang",
+    "The Crypto Times",
+    "Traders Union",
+    "bloomingbit",
+    "bsinews.id",
+    "cwibc.co.id"
+   ],
+   "assets": {
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Negative sentiment, record realized losses, and risk-off behavior due to geopolitical conflict."
+    }
+   },
+   "sources": [
+    {
+     "id": "b4ede062240155af",
+     "publisher": "BigGo Finance",
+     "kind": "news",
+     "title": "Bitcoin Slips Below $48,000 as On-Chain Realized Losses Hit Record $292 Billion",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5xSnJBUzBHRWlYU2ZURnJRTnh4UktvTU44WjRQMHcwaU80RGZxbGtxbkNJdmRKYzVMNlRnTkk3Nlo1QzVLYldWQ25yVTdaYlo3ZzdiTEV2YmxZVHZaLS05RlAtMUFrSmdweDRxY2t3eDE4MnotOVE?oc=5",
+     "time": "2026-12-28T11:35:00Z"
+    },
+    {
+     "id": "84819042d6db89d9",
+     "publisher": "bloomingbit",
+     "kind": "news",
+     "title": "Bitcoin Bear Market's Cumulative Realized Losses Hit Record $292 Billion",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9Sc2ZGcGJUY0hJdlIzNTlaTUpuU042cnpNN2gwYjcwQXhTOUdOYy1OWTN6dm11SlNPNzVzd1FmZ1VFdWJ3WjRTMEQtam9DdmZ1OENFWg?oc=5",
+     "time": "2026-12-28T11:27:44Z"
+    },
+    {
+     "id": "54a8960a21e386f8",
+     "publisher": "Free Press Journal",
+     "kind": "news",
+     "title": "Bitcoin Falls 4% To $47,678 After Trump Announces US Airstrike On Cuba",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWnhBVVkwRFVfZWFUYXBEOFhEUHdlVWFleE9qRkJob3MwbVVFU0R5M2g3TW12ZzhWSDNfdm9fSjV2c3RpbzJYa212QVFfYW1ERGR1dnhUOVczRFJtdFBkYjg5LVVFMTBuaGhadHloSjJnbXFSZmJGdGVFUHRjaXhRTGF4ZzEzSHhKeXcxVUNkeFZTSVZVb0hYT3ptVHRQbkt4R0RueWJTOVk4alNE0gGyAUFVX3lxTE91TlpPR3hGR2dGcG9mb3Y1akg0UnFpRlE5YWZLV0JLQjFpWHV1QlhCSjBVMzlqZGthZ0lwV3VaaUNwREQyc2FMeUtpTl91T0dPVHcxZWliZnVyZkdYYVBPeWt2eDZmVzVhZ25jWXI1a0VXbGk5dkxDTnZRbjJPeHgzdXZ3el8wWVRfZlhWbWdMR0hTLVRQR09YeHFNNVdsaEU0ZlZ3Tkd1eXJkT0thS29VaWc?oc=5",
+     "time": "2026-12-28T11:28:00Z"
+    },
+    {
+     "id": "257831c3359297b5",
+     "publisher": "NewsBytes",
+     "kind": "news",
+     "title": "Bitcoin plunges to $47,678 after US military strike on Cuba",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQb1E4Slhpajc4dnRJMUZMbXlkcDFtR0gwd0ZUSnh0aGJBbVk0aENORmNWSjJRU3BIT1BTWUtYQ2JUUXJjdm9yeW1EQ1laRkoxX2YxWDJvcUlmWlR3VnRWaDF4TWdUMVlhNGtBcUdWVGlKRWQ1VkZKNUVGRm5BTkJHekl4dUYtY0M0T3d3bUk5ZWhJRTAyLTlkOFdLV1Q3bDBTWDE5dVU1RQ?oc=5",
+     "time": "2026-12-28T12:04:58Z"
+    },
+    {
+     "id": "178ae3ee9fe04e86",
+     "publisher": "Pluang",
+     "kind": "news",
+     "title": "Bitcoin fell 2.9% to $48,270 as markets assessed US strikes on Cuba; holiday-week ETF inflows remained weak.",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUWxJRkRPZzdSQ0d0ejlxZXhXTDV3ZXdUOTl4RVJpRHlqN3VycWZTUlV6S1c4MExrdEN4MzdPTFd1Zmt3MVNua2xlSkE1aDdqZnhvWDlQc2JPRXVQZ0lnSkFkZnYxLWg3RXozbkZYUXJLczBTa0tVMW5kbVlPS2NoNUJKcWZQeFl6bXBOd3E4U2t5eXZMaXJVQ1dYNXBEQQ?oc=5",
+     "time": "2026-12-28T12:24:45Z"
+    }
+   ]
+  },
+  {
+   "summary": "The US military strike on Cuba and the subsequent severance of diplomatic relations significantly escalate geopolitical tensions in the region.",
    "category": "war_escalation",
-   "firstSeen": "2026-12-27T23:35:08Z",
+   "firstSeen": "2026-12-28T12:56:49Z",
+   "publishers": [
+    "1470 & 100.3 WMBD",
+    "8AM Media",
+    "AFP.com",
+    "AP",
+    "Action News Jax",
+    "Al Jazeera",
+    "Anadolu Ajansı",
+    "Axios",
+    "AzerNews",
+    "Bianet",
+    "Bloomberg.com",
+    "Breaking Defense",
+    "Breakingthenews.net",
+    "CNBC",
+    "CTV News",
+    "China Daily",
+    "ClashReport",
+    "ColombiaOne.com",
+    "Common Dreams",
+    "Daily Mail",
+    "Dawn",
+    "Detroit Free Press",
+    "Dominican Today",
+    "EWTN News",
+    "El Constitucional",
+    "Euronews.com",
+    "FOX 10 Phoenix",
+    "Firstpost",
+    "Florida Politics",
+    "Florida’s Voice",
+    "ITVX",
+    "Independent Catholic News",
+    "International Business Times",
+    "Internazionale",
+    "KABB",
+    "KIRO 7 News Seattle",
+    "KUT",
+    "KVNU News Talk",
+    "KVOE",
+    "Kurdistan TV",
+    "Kyiv Post",
+    "Latest news from Azerbaijan",
+    "Le Monde.fr",
+    "MARCA",
+    "MS NOW",
+    "Marietta Times",
+    "Military.com",
+    "Modern Ghana",
+    "Mother Jones",
+    "NOTUS",
+    "New Jersey 101.5",
+    "New York Daily News",
+    "News From The States",
+    "NewsCord",
+    "NewsNation",
+    "Outlook India",
+    "Politico",
+    "RTE.ie",
+    "Reuters",
+    "Scripps News",
+    "Sofokleous10.gr",
+    "South China Morning Post",
+    "Telangana Today",
+    "Texas Public Radio | TPR",
+    "The Christian Index",
+    "The Daily Beast",
+    "The Guardian",
+    "The Korea Times",
+    "The National",
+    "The New Indian Express",
+    "The New York Times",
+    "The Times",
+    "The Verge",
+    "TradingView",
+    "Trentonian",
+    "UNITED24 Media",
+    "USA Today",
+    "Vatican News",
+    "Virginia Business",
+    "WBTV",
+    "WFLA",
+    "WPDE",
+    "WSTM",
+    "Washington Examiner",
+    "Xinhua",
+    "Yahoo",
+    "Yahoo Finance",
+    "auburnpub.com",
+    "bloomingbit",
+    "fiscal.ai",
+    "marketscreener.com",
+    "nny360.com",
+    "www.marketscreener.com",
+    "www.razonysaber.com"
+   ],
+   "assets": {
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Geopolitical conflict in the Western Hemisphere increases oil supply risk premiums."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Geopolitical conflict in the Western Hemisphere increases oil supply risk premiums."
+    },
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Defense tech stocks typically benefit from geopolitical conflict escalation."
+    },
+    "AVAV": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Defense tech stocks typically benefit from geopolitical conflict escalation."
+    },
+    "AEM": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical instability increases demand for safe-haven assets like gold."
+    },
+    "NEM": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical instability increases demand for safe-haven assets like gold."
+    }
+   },
+   "sources": [
+    {
+     "id": "b87f2869be746c8e",
+     "publisher": "Daily Mail",
+     "kind": "news",
+     "title": "Live updates: Trump hints at regime change after Cuba strikes",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPNW8xVjVlOUoyekg3QkF0VHlQMUk4d1I2RUNZb19ZQlhrbE9RR3Qtc2dNbF9HdXJUUTR0cTRjMkFYeDJHcXR6UWZVd0hHQUFSamVMdjJfdC0zRVRBOVZUTEFPNWxMRWpZMFk0N0t0WHJBcHlXTHVxU0s2ZDB1UU54OUhuNG5SWU40ZHc4TlJiZGpNdnZWRzVMb1VRTld1YmdST0VObzFUbw?oc=5",
+     "time": "2026-12-28T13:19:40Z"
+    },
+    {
+     "id": "efaf293267b94b45",
+     "publisher": "ClashReport",
+     "kind": "news",
+     "title": "Cuba Strike: Macron Says U.S. Attack Violated International Law",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT1BuX0hsRUh1UmcwWWhKUndYV0lvaFNLNDVmV0diYlZfa0YwOUsyLWZ3N2NrVXFkSzdVem5sQ0ZfT3Rnc2h0QjhjRnRWOERTV1FMREVXNmpSbThEbEppc2s2anZmZDh3TUMtX1pUci04TXd4dERSUm5LcG1kTHozeGtLWk8xLXB6Q1MxVF9BZzFvcloyVTNXZGlQYVVKd3hFdWRrY3o5NWdEUTBPXzY0bnRYRkxiRXQxRU1HT1NDdUtSeE5SeFg1WHNR?oc=5",
+     "time": "2026-12-28T13:19:00Z"
+    },
+    {
+     "id": "8c8684cc78a76cc8",
+     "publisher": "MS NOW",
+     "kind": "news",
+     "title": "Trump to address nation on Cuba strikes as Republicans split over the attack",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1jeXN2YXp5MTBwZ3BfZmpaeEFITGtOWDUyNncxQjlZNlZZX083VGFHcnNJemhqZHR6Q3BvSkN4SVF5djVjUWc0V3Z0azdBV2JRR1k5YVFkNHAtSV9WM0FLYy0wSUVmdDVPcW9ycEJUcHpESkk?oc=5",
+     "time": "2026-12-28T13:17:32Z"
+    },
+    {
+     "id": "5617b4f66f15097c",
+     "publisher": "USA Today",
+     "kind": "news",
+     "title": "US strikes Cuba: Maps show where F-35 jet fighters attacked Havana",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZXNFS2Mxa1hEay1waUNzdlo2UXNDOE1iZzAycWtlc3JDcVpWZmNFVWl4ZWJXZzZ5dVE2QmpUSTMxWFhnb3EwOUJiWGNEeWh1MjJUMElPa1RPTjFSVHZYU2xidXpkWGpTLVdCOEduNW1FelY3U0VmNjNxY01FZTFxQWRWS1JHanRzdFZmTWFKUzFwQQ?oc=5",
+     "time": "2026-12-28T13:17:00Z"
+    },
+    {
+     "id": "419df6adeb583154",
+     "publisher": "Texas Public Radio | TPR",
+     "kind": "news",
+     "title": "Trump says U.S. launched 'precision strike' against Cuba, Cuba calls the attack 'unjustified'",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTFU1WUtoQjhhTG9vcm0wR0pRM2ZrUnhJWUwtYVUwUjFMbEUySXR2a3dRR2ZlYWNOanZZRV92NlB3UmR5SXBGamw1SGFfenduZmNxNl96Ti15ZjFaMzc1cTdROFBSc0MwcWNZQm1IS0FtSm5ZRHhIX2dKUk1udHdfYUJuRnlfU2RCSk04bnY3d214UVBreXpKNDBnQUc4SVlKWkR3cHVwSjRUZno4VlRKOUFtVGFXOHk0Y1E?oc=5",
+     "time": "2026-12-28T13:15:53Z"
+    }
+   ]
+  },
+  {
+   "summary": "President Trump confirmed he will allow legislation restricting advanced AI chip exports to China to become law, increasing supply chain risk for semiconductor companies.",
+   "category": "tariffs",
+   "firstSeen": "2026-12-28T14:31:33Z",
+   "publishers": [
+    "fiscal.ai"
+   ],
+   "assets": {
+    "AVGO": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Export restrictions on advanced AI chips to China limit market access for major semiconductor firms."
+    }
+   },
+   "sources": [
+    {
+     "id": "d366f6f5e0e3eb85",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "President Trump Allows Legislation Restricting AI Chip Exports to China to Become Law",
+     "url": "https://www.barchart.com/story/news/9451252/u-s-futures-slip-as-looming-chip-curbs-cuba-strike-sour-sentiment",
+     "time": "2026-12-28T14:31:33Z"
+    }
+   ]
+  },
+  {
+   "summary": "President Trump will allow legislation restricting advanced AI chip exports to China to become law, increasing supply chain risk for semiconductor companies.",
+   "category": "tariffs",
+   "firstSeen": "2026-12-28T08:25:41Z",
+   "publishers": [
+    "Anadolu Ajansı",
+    "CNBC",
+    "CoinCodex",
+    "NDTV",
+    "Oninvest",
+    "Quartz",
+    "Reuters",
+    "Seeking Alpha",
+    "The Decoder",
+    "Yahoo Finance",
+    "Ynetnews",
+    "dev.ua",
+    "fiscal.ai",
+    "inkl"
+   ],
+   "assets": {
+    "NVDA": {
+     "direction": "down",
+     "confidence": 0.8,
+     "why": "Direct impact on revenue from restricted advanced AI chip exports to China."
+    },
+    "AMD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Export restrictions on advanced AI chips to China directly impact revenue for major chipmakers."
+    },
+    "QCOM": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Broader semiconductor sector sentiment hit by export restrictions."
+    },
+    "AMAT": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Semiconductor equipment suppliers face headwinds from reduced Chinese demand."
+    },
+    "MU": {
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "Negative impact from new chip export restrictions to China."
+    }
+   },
+   "sources": [
+    {
+     "id": "7601031623677a0d",
+     "publisher": "CNBC",
+     "kind": "news",
+     "title": "Stock futures fall at start of final trading week of 2026 as traders weigh Cuba strike: Live updates",
+     "url": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html",
+     "time": "2026-12-28T08:40:33Z"
+    },
+    {
+     "id": "7ab39efd805b48c9",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Stocks hit as US chip bill to become law, Trump announces Cuba strikes",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html?.tsrc=rss",
+     "time": "2026-12-28T08:25:41Z"
+    },
+    {
+     "id": "7f94b658a74cd96c",
+     "publisher": "Ynetnews",
+     "kind": "news",
+     "title": "Trump warns: The chip war with China could ignite World War III",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5CaE9HSG91dlhZeWxuNnhMMDBXWXBqc3NBY3BxZkdBNzEzT3poVUxoMFJRd0FSVlZ4WmpTYVF0WF81ajZkbE5TWS1yb3FablhNbFNRNlg2OHZqUmplN2NlUjlSWWUtX25DeUJNWg?oc=5",
+     "time": "2026-12-28T09:03:30Z"
+    },
+    {
+     "id": "4c38b93155b909be",
+     "publisher": "The Decoder",
+     "kind": "news",
+     "title": "Trump warns tighter US chip export controls could trigger World War III and a Taiwan attack",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNd1FEZlZUWmVoTVNfTENuQTNKM1liWUREOXZzZFhiSnhoYmotZGw5WndiNGhHeEMwSkhCbDhCVVNic3VvTDlFMGFKdW5VX0V2ZnVqNVYzMEJOdFlqb2g2LXNyUTNqMmE5YUNfazVIV2kxcy1vcnNiYmRGcmdKY1lTQkVERkRXMm1VTk5jQ1h2NTcwT2tvbzQ2MVM5YXRaZm1CbXIxVzNTNlFtQVNEM0IxV2JMZmU5NjQ?oc=5",
+     "time": "2026-12-28T09:00:37Z"
+    },
+    {
+     "id": "96ab7c65a26e2e1c",
+     "publisher": "NDTV",
+     "kind": "news",
+     "title": "Trump Says China Could Attack Taiwan Over US Semiconductor Curbs: Report",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMnE5T2ppZzdZQ3pWRUpyQ3ZfX3U5NnZFWGQ1NTlna1dORHBkT2d4elR0M0JHbjdtUEdXQS11Z2NzQmhJZHliU09DeFRFbzB1VU9WQVBxY0xmUWFlY3I0dllHcDVDTmdzRnR5MFhzd3BVUTdSa3lITWhBWVlzUzFLOWNZdHRXakdYRXl5RTh1clhLbG50ck1LTnk2OXFtYTh4RFozbTYxNHFVSU9fcm9rUTY4blhYS3JKY2h30gHDAUFVX3lxTFBrTW5zcE1XWkJaakJnVnRSckp1cWpIQnZCUzRYb2FCUjhYLTc2bWI3Yl9GWWcxc1Y2LWdaUFhTdThDc0t4ek8yY1hUM3ZxcEU0T0VtOTRHSDhseEo3d3VsUjY5ZHpIdTZ6bFByRDAyM015Y2h1bHlkSWV0bEJicUNpa0FQVl83NDVzX0hpa01oZUs4enBHRnJwRXp6SFdxZnl2TXp4VVVlaXNBbXQtdlpLUVUwVC1XZmFTdDZuNEM0UFo0TQ?oc=5",
+     "time": "2026-12-28T08:54:48Z"
+    }
+   ]
+  },
+  {
+   "summary": "Geopolitical tensions in the Middle East remain elevated following attacks on oil tankers in the Strait of Hormuz.",
+   "category": "oil_supply",
+   "firstSeen": "2026-12-28T12:06:50Z",
+   "publishers": [
+    "Energynews.pro",
+    "FXLeaders",
+    "Middle East Eye",
+    "NewsCord",
+    "Simply Wall St",
+    "Yahoo Finance",
+    "fiscal.ai",
+    "thenationalnews.com"
+   ],
+   "assets": {
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Geopolitical instability in the Middle East supports higher oil prices, benefiting major producers."
+    },
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Supply chain disruption in the Strait of Hormuz supports oil prices."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Supply chain disruption in the Strait of Hormuz supports oil prices."
+    }
+   },
+   "sources": [
+    {
+     "id": "feebae09727877c0",
+     "publisher": "Simply Wall St",
+     "kind": "news",
+     "title": "Oil Prices Stay Firm as Baker Hughes Stock and Peers Face a New Drilling Cycle",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQ2ktQ19LYl9BQnZVMFVxNFRfWnZ1RnN5MUdQNHNrZUpGdDZXeHFSSjNzRjNtaGdoRHZvRVZNREFuNkZyNng5d0NIT19wZ2V3NU1oVVNSVTAxTkRDNkdpOUVmWXljOXlLejM1dF9iRnB0Rl93Yk1vdHNYZE9kNENrLU5PZktjVFVTVVo0bEQyREpZWFR3akNFRzR0TzlWYk5PamNBTjY2M0pIZGtmUFctQUw5ZHRsYm9vaEdMRHNNakdaTVdkR3fSAcsBQVVfeXFMTnZSa05rUThSVXRMT04xbk93bGhsZEw0V1pMcjhfRV9zbFpUeUhUYk5yTlQyQWd3ZFIwazdyeF83UktrOVZ2TGVrenR3OUgteU1Kc0x1WXFGSml0TnlrNjZRdEVCb1JFOHRaS1lYUVJsVExxd3A0WU51NXlMU3JoRHBESEZyR204V2ZGN3k3QWFjTVBJOHUtXzBpWXhQUGI3cXhhMFFJSEVxM2JFSzdWUDJWZzNHUDl2RjcyUGs1aGVJSXBqb0MyS0dFckU?oc=5",
+     "time": "2026-12-28T12:08:37Z"
+    },
+    {
+     "id": "5212ae7a2df9fc60",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Chevron Stock And Other Oil Giants With More Ways To Profit From Crude",
+     "url": "https://finance.yahoo.com/energy/articles/chevron-stock-other-oil-giants-120650733.html?.tsrc=rss",
+     "time": "2026-12-28T12:06:50Z"
+    },
+    {
+     "id": "0fdc7d168047e303",
+     "publisher": "NewsCord",
+     "kind": "news",
+     "title": "Iranian Guard Reports Two Tankers Exploded Near Hormuz: how 19 outlets framed it",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPVURoWUl5VExGdnoyUXlQYmVsSjcwY243RVhVUC1ETlFjdzlQU2hZM1BtSWFGTzczM1lvNjdyS2VPQWY0UHB4TXlLamdXdGVMd2QzTVZ4UjQ4T2dDUVhVTURJOHJ0WHN1TmxIS1NYR1NUYnJvX0YyUmJFR1ZGN1NQRWFuR3JobGVxVDQtbTkzTjd4cjc4enkwcFJMcW16WGZsYkpVSWRoaFNVMklHaFRNbjFKcVZaT1B2c0xOV3Zoc2VZanZRLW5J?oc=5",
+     "time": "2026-12-28T12:21:46Z"
+    },
+    {
+     "id": "0b3b56b9cdf684fb",
+     "publisher": "Middle East Eye",
+     "kind": "news",
+     "title": "Two oil tankers explode near Oman on Strait of Hormuz: IRGC",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNlp2NF94NzFab2RCRVJ1b0NsdDQ4eVRoem9HbENjRXItdTZlcmFzUzAwODZOMXJNZDlYSFotLVhQclR1Ym0xOTY2S1l1RGF6N0ZMTkRYc2RJWU1pZk1haUQ3NUFiQVlFVVZnQjFndHlza2stZDQ2dGIzZktFN1R4Y0dlSkRqcWlOREVxUTl5anJ1NVV1TjVSdUhrbHoxV3FiX21LTXhTZE9DYUhvREE?oc=5",
+     "time": "2026-12-28T13:00:00Z"
+    },
+    {
+     "id": "5e2449ad8af8cae0",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "Houthi Forces Claim Attacks on Saudi Aramco Energy Facilities",
+     "url": "https://www.chinadailyasia.com/article/644897",
+     "time": "2026-12-28T13:31:24Z"
+    }
+   ]
+  },
+  {
+   "summary": "Johnson & Johnson completed the acquisition of Ollin Biosciences to strengthen its ophthalmology pipeline.",
+   "category": "contract",
+   "firstSeen": "2026-12-28T13:00:00Z",
+   "publishers": [
+    "Yahoo Finance"
+   ],
+   "assets": {
+    "JNJ": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Strategic acquisitions that strengthen core pipelines are generally positive for the stock."
+    }
+   },
+   "sources": [
+    {
+     "id": "d60982c1dc6a4844",
+     "publisher": "Yahoo Finance",
+     "kind": "news",
+     "title": "Johnson & Johnson Completes Acquisition of Ollin Biosciences Strengthening Ophthalmology Pipeline",
+     "url": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-completes-acquisition-ollin-130000312.html?.tsrc=rss",
+     "time": "2026-12-28T13:00:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Renewed Russian strikes on Ukraine infrastructure and a missile incident in Finland increase regional geopolitical risk.",
+   "category": "war_escalation",
+   "firstSeen": "2026-12-28T14:00:55Z",
+   "publishers": [
+    "Gwara Media",
+    "www.stripes.com"
+   ],
+   "assets": {},
+   "sources": [
+    {
+     "id": "29258ae07736ca71",
+     "publisher": "Gwara Media",
+     "kind": "news",
+     "title": "Missiles attack Smolensk Aviation Plant in Russia",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPejUtMm85NFBrV1labjJCdExfZ0dxd0xsLWdwUXhmNFhjdndUY1Nvams1Z3l5VTRabS1ZTDdXdEhfRmlsZmVRclk3dG1rdXR4aVN5Qk13ajdwSzJzRG4zbGVJV1VndDFFcWw1SGF2b1BRTm9SVl91NU5KeHhwOW9ZY3BQdkNlMWlPcWpTQTlYV3QxQ2dhUWRlNmdPZXZ3S1JxNFRKVTc4ZWo?oc=5",
+     "time": "2026-12-28T14:02:36Z"
+    },
+    {
+     "id": "b2013f3e1e1e9bb4",
+     "publisher": "www.stripes.com",
+     "kind": "news",
+     "title": "NATO to deploy surveillance aircraft to Nordic region after Finland missile incident",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZkdvRWY3WHFMMzZtdFhjLVZFX1d0bGQ5SXU2bWdDTVZLd0hTQUNwUXZfTkprX282RHZHSWtTemxGZzYzbk5jNzVFMHczNnhFZlNpVjRvU0lKU2pTYzRjYVVhUzJMenJLRUQyTU5HWGdTb29rX0tkUk1iWEE3aFRLeDJEQThVR2lOZ0t6dHNjOXJ0NmtWVS1MdEZQMkZKUWd4dVE?oc=5",
+     "time": "2026-12-28T14:00:55Z"
+    }
+   ]
+  },
+  {
+   "summary": "US Bitcoin ETFs recorded $141 million in daily net inflows, supporting positive momentum.",
+   "category": "crypto_positive",
+   "firstSeen": "2026-12-28T13:44:51Z",
+   "publishers": [
+    "TOKENPOST"
+   ],
+   "assets": {
+    "BTC/USD": {
+     "direction": "up",
+     "confidence": 0.5,
+     "why": "Increased institutional inflows via ETFs are a bullish signal for Bitcoin."
+    }
+   },
+   "sources": [
+    {
+     "id": "82610e684937fc8c",
+     "publisher": "TOKENPOST",
+     "kind": "news",
+     "title": "US Bitcoin ETFs Record $141 Million in Daily Net Inflows",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5aGhDdFFodW9CNXVrVVNPRERCQ1BmcndPN0JzajJ4V09OYXdzMFhDRFdMTktFaEpZRTB4TEZjWEttTTNza2o3Mko4a0ZET2FQVE43NXdzUTNjdw?oc=5",
+     "time": "2026-12-28T13:44:51Z"
+    }
+   ]
+  },
+  {
+   "summary": "The US military launched precision airstrikes against Cuba, significantly escalating geopolitical tensions in the region.",
+   "category": "war_escalation",
+   "firstSeen": "2026-12-28T07:16:43Z",
+   "publishers": [
+    "10TV",
+    "1News",
+    "5050 Markets",
+    "6abc Philadelphia",
+    "790 KABC",
+    "ABC News & Headlines – Australian Broadcasting Corporation",
+    "ABC News - Breaking News, Latest News and Videos",
+    "ABC10",
+    "ABC13 Houston",
+    "ABC7 Chicago",
+    "ABC7 New York",
+    "ABS-CBN",
+    "AFP.com",
+    "AM 740 KVOR",
+    "AMWatch",
+    "AP",
+    "ASHARQ AL-AWSAT English",
+    "Addis Standard",
+    "Al Jazeera",
+    "Anadolu Ajansı",
+    "Anchorage Daily News",
+    "Arab News",
+    "Armenpress",
+    "Around Prague",
+    "Asia Times",
+    "Atalayar",
+    "Aviation Week",
+    "Axios",
+    "AzerNews",
+    "BBC",
+    "BBN Times",
+    "Belga English",
+    "BigGo Finance",
+    "Bloomberg.com",
+    "Blue Virginia",
+    "Breakingthenews.net",
+    "Breitbart",
+    "Business Insider",
+    "Business Standard",
+    "CBC",
+    "CBS News",
+    "CNA",
+    "CNBC",
+    "CTV News",
+    "China Daily Global Edition",
+    "Chosunbiz",
+    "ClashReport",
+    "CoinCodex",
+    "CoinGape",
+    "ColombiaOne.com",
+    "Crude Oil Prices Today | OilPrice.com",
+    "Cryptonews.net",
+    "Daily Mail",
+    "Daily Star",
+    "Daily Voice Of Asia",
+    "Davis Vanguard",
+    "Deadline",
+    "Deccan Herald",
+    "Defence Industry Europe",
+    "Defence24.com",
+    "Demokratis.co.id",
+    "Demócrata",
+    "Diari ARA",
+    "Diario AS",
+    "EL PAÍS English",
+    "ERR",
+    "EUobserver",
+    "EWN",
+    "El Constitucional",
+    "Euronews.com",
+    "FOX 2",
+    "FOX 4 News Dallas-Fort Worth",
+    "FT",
+    "FXStreet",
+    "Facebook",
+    "FinanceFeeds",
+    "Firstpost",
+    "Forbes",
+    "Go Local Prov",
+    "GreekReporter.com",
+    "Gulf Business",
+    "Haaretz",
+    "Hindustan Times",
+    "Homeland Security Today",
+    "Horseed Media",
+    "HuffPost",
+    "ITVX",
+    "Il Sole 24 ORE",
+    "Inshorts",
+    "IntelliNews",
+    "Interesting Engineering",
+    "International Business Times",
+    "Investing.com Canada",
+    "Jefferson City News Tribune",
+    "KARN-FM",
+    "KITV",
+    "KLSE Screener",
+    "KRDO",
+    "KTVN",
+    "KWQC",
+    "Khaama Press",
+    "Knews, Kathimerini",
+    "Korea JoongAng Daily",
+    "Kurdistan24",
+    "Kyiv Post",
+    "Latin Times",
+    "Law Commentary",
+    "LiveNOW from FOX",
+    "Livemint",
+    "Los Angeles Times",
+    "Lynnwood Times",
+    "MARCA",
+    "MS NOW",
+    "Madhyamam",
+    "MaltaToday",
+    "Mathrubhumi English",
+    "Mehr News Agency",
+    "Miami Herald",
+    "Middle East Eye",
+    "Middle East Monitor",
+    "Military Watch Magazine",
+    "Modern Ghana",
+    "Moneycontrol.com",
+    "Morning Star | The People’s Daily | Morning Star",
+    "Muslim Network TV",
+    "NBC News",
+    "NCPR: North Country Public Radio",
+    "NDTV",
+    "NL Times",
+    "NPR",
+    "Nacionale",
+    "Naharnet",
+    "New York Post",
+    "News On AIR",
+    "News12 | Brooklyn",
+    "News18",
+    "News24",
+    "News9live",
+    "NewsBreak: Local News & Alerts",
+    "NewsBytes",
+    "NewsDrum",
+    "NewsNation",
+    "Newsday",
+    "Newsweek",
+    "NewzTodays",
+    "Nippon.com",
+    "Northwest Progressive Institute",
+    "Novara Media",
+    "Olive Press News Spain",
+    "Oninvest",
+    "OnlineKhabar English News",
+    "Open Magazine",
+    "Organiser",
+    "Ottumwa Courier",
+    "Outlook India",
+    "PM News Nigeria",
+    "POLITIS - To the point",
+    "Periskopi",
+    "Philenews",
+    "PinkNews",
+    "Politico",
+    "Post Register",
+    "ProtoThema English",
+    "Qatar Tribune",
+    "Quartz",
+    "RTE.ie",
+    "Raw Story",
+    "Responsible Statecraft",
+    "Reuters",
+    "Roya News English",
+    "SBS 뉴스",
+    "SIPTU",
+    "SMH.com.au",
+    "Salina Post",
+    "San Diego Union-Tribune",
+    "Seeking Alpha",
+    "South China Morning Post",
+    "Stocktwits",
+    "THV11",
+    "TRT World",
+    "Talking Points Memo",
+    "Tampa Bay Times",
+    "Tasnim",
+    "Telegraph India",
+    "Teneriffa News",
+    "The Age",
+    "The Australian",
+    "The Aviationist",
+    "The Boston Globe",
+    "The Bulrushes",
+    "The Business Times",
+    "The Canberra Times",
+    "The Chenab Times",
+    "The City University of New York",
+    "The Conversation",
+    "The Copenhagen Post",
+    "The Counteroffensive with Tim Mak",
+    "The Crypto Times",
+    "The Daily Beast",
+    "The Daily Chronicle",
+    "The Dark Side Of The Boom",
+    "The Defense Post",
+    "The Economic Times",
+    "The Farsight Nepal",
+    "The Federal",
+    "The Guardian",
+    "The Hill",
+    "The Impartial Reporter",
+    "The Independent",
+    "The Irish News",
+    "The Jerusalem Post",
+    "The Journal",
+    "The Korea Herald",
+    "The Kyiv Independent",
+    "The Lufkin Daily News",
+    "The Manila Times",
+    "The Nation (Pakistan )",
+    "The New Arab",
+    "The New Indian Express",
+    "The New Region",
+    "The Palm Beach Post",
+    "The Siasat Daily",
+    "The Standard (HK)",
+    "The Statesman",
+    "The Times",
+    "The Times of India",
+    "The Times of Israel",
+    "The Washington Post",
+    "Ticker News",
+    "TradingKey",
+    "UNITED24 Media",
+    "UkrMedia News",
+    "United News of Bangladesh",
+    "Vanguard News",
+    "WCNC",
+    "WDIO News",
+    "WESH",
+    "WFAA",
+    "WHEC.com",
+    "WISH-TV",
+    "WKRC",
+    "WKYC",
+    "WNEP",
+    "WPBF",
+    "WPDE",
+    "WRAL",
+    "WSJ",
+    "WSLS",
+    "WSTM",
+    "WSVN",
+    "WSYX",
+    "WTOP News",
+    "WUWM",
+    "WV News",
+    "Washingtonian",
+    "WhoWhatWhy",
+    "Yahoo",
+    "Yahoo Finance",
+    "Yahoo Finance Singapore",
+    "Yahoo News Australia",
+    "Yahoo News Singapore",
+    "Yen News",
+    "Ynetnews",
+    "bloomingbit",
+    "blue News",
+    "bsinews.id",
+    "cwibc.co.id",
+    "dukagjini.com",
+    "energynews.pro",
+    "fiscal.ai",
+    "fish4news.co.uk",
+    "fox23maine.com",
+    "grafa.com",
+    "kens5.com",
+    "la Repubblica",
+    "marketscreener.com",
+    "politicstoday.org",
+    "thekabultribune.com",
+    "thenational.co.za",
+    "upi",
+    "www.tmgm.com",
+    "Прямий",
+    "アラブニュース",
+    "아시아경제",
+    "재경일보",
+    "한겨레"
+   ],
+   "assets": {
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.8,
+     "why": "Defense tech benefits from military conflict escalation."
+    },
+    "AVAV": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Defense sector typically benefits from geopolitical conflict escalation."
+    },
+    "AEM": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Gold miners often act as a safe haven during geopolitical instability."
+    },
+    "NEM": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Gold miners often act as a safe haven during geopolitical instability."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Oil supply risks and geopolitical tension drive energy stocks up."
+    },
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.75,
+     "why": "Oil supply risks and geopolitical tension drive energy stocks up."
+    },
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.7,
+     "why": "Geopolitical instability and military conflict typically trigger risk-off sentiment, pressuring crypto assets."
+    }
+   },
+   "sources": [
+    {
+     "id": "1756aa5216360d89",
+     "publisher": "The Dark Side Of The Boom",
+     "kind": "news",
+     "title": "Breaking: Trump Strikes Cuba — The Cold War Gets Hot Again",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNRFM1NGNRUFZkYl92aXhhWlF0Z0N0N3VQVDR5TDFvdmdOM3JEejBsREtEMGFsSlNUNV8yMXBhazNIbEEyMlhrM1hZMWV6d3BrVEF5VHJhQ1BXX2hjVm9EV1gwNWlMV0hsRnZiYUJ1SkhqVHFtMW9wMS1jZWNIR0xvbEJ5SHJTN0k?oc=5",
+     "time": "2026-12-28T07:39:41Z"
+    },
+    {
+     "id": "96b306af6703699c",
+     "publisher": "Gulf Business",
+     "kind": "news",
+     "title": "Trump announces US military strike on Cuba, claims drone and missile facilities destroyed",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeVVSNzNLNGNablhCLXB5RUF3WTJUa1M1Zm1Iemt6dVhWcEhjT0ZwTDdDNmZqb2xueEgyWDUyMG5XQkZ4Mk0xaXdoek5NNFZiUU5NOGk4UWtPeERRYjZFTHNmMUhETVJ6TVZWU3hjMlVpd3RSSnQ4eFRxbWZLNjVEUUdvQUZmRFBReW4wS3VlanNyWUIwcUU3ZnVhT3ZOdVZfV0NEdmJ5dXpUd0V6aEdxSmVNaEtfRDVldlZHRzZmeXdLM0lvZGc?oc=5",
+     "time": "2026-12-28T07:39:21Z"
+    },
+    {
+     "id": "ad561bfd2a288b92",
+     "publisher": "The New Region",
+     "kind": "news",
+     "title": "US launches ‘precision’ strike against Cuba: Trump",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8zWTU4R1diZHlzSHNRZE1yazBOam91eWpWZkN6cFF0MjVPYnRJakF5LWhmMDhTNE1Rd2luZC1lakJIV2pXbGttNXhCVQ?oc=5",
+     "time": "2026-12-28T07:38:48Z"
+    },
+    {
+     "id": "fe6ad056d5647549",
+     "publisher": "Open Magazine",
+     "kind": "news",
+     "title": "Trump Says US Carries Out Military Strike on Cuba, Claims Havana Naval Shipyard Destroyed",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVk9pNmFHYmxfMG1kTEp2WnlVZnpOcG90OWtjZnA1QThyeTBLX21wbjFvUlJNWTkyQ2xZbGNLbTlQaW9vZDhMNndpQ2VHR2xLbXBIYXhmZy1Ua0FBWXo0NHkteFZ5UlFZYkJzYmU0NGRweWFGN3Vwd0VOcjNIdnFlRE5iRXRuUEk2cmRUMGFuc0R5WnVXZV9Dbmt6Q3BwS2s5Y3B5YnpqX2hCRXZhZGw4LXJrUzkxQ0EyOTR6NG96RQ?oc=5",
+     "time": "2026-12-28T07:37:03Z"
+    },
+    {
+     "id": "bdf4fa5df676e178",
+     "publisher": "Прямий",
+     "kind": "news",
+     "title": "U.S. strikes Cuba: Trump threatens a larger attack",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4wOGdnQ05VS3puTXA1dlM2cUJObVF6Y3o1Q2FZRWNtTmYtZ2ZKdnBKcUNjWFZGdnhCdVlReUlfR211WW1ObVVnUzkyaTZRVzV4V0RITXZncWV4LWQ3MVlqRXN6MW9INmFoZnl4Y242ZTJHdExlYVE?oc=5",
+     "time": "2026-12-28T07:33:04Z"
+    }
+   ]
+  },
+  {
+   "summary": "Renewed Russian strikes on Ukraine infrastructure increase regional geopolitical risk.",
+   "category": "war_escalation",
+   "firstSeen": "2026-12-28T06:22:19Z",
    "publishers": [
     "Big News Network.com",
-    "Indiana Gazette Online",
-    "Newstalk ZB",
-    "The Kyiv Independent",
-    "Ynetnews",
-    "cbs19.tv",
-    "kcentv.com"
+    "Cyprus Inform",
+    "MLQ.ai",
+    "RBC-Ukraine",
+    "TRT World",
+    "TVP World",
+    "The Jerusalem Post",
+    "UA.NEWS",
+    "Yakima Herald-Republic",
+    "la Repubblica",
+    "news.sbs.co.kr",
+    "Українські Національні Новини (УНН)",
+    "Цензор.НЕТ",
+    "毎日新聞",
+    "매일경제"
    ],
    "assets": {
     "PLTR": {
      "direction": "up",
      "confidence": 0.6,
-     "why": "Defense tech demand increases with conflict escalation."
+     "why": "Escalation in the Ukraine conflict typically benefits defense-related technology stocks."
     }
    },
    "sources": [
     {
-     "id": "7529a5673fc4cc09",
-     "publisher": "Indiana Gazette Online",
+     "id": "f77200274e3831a7",
+     "publisher": "UA.NEWS",
+     "kind": "news",
+     "title": "Lavrov stated that Russia will not agree to a permanent cease-fire with Ukraine",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObk40aGxTMG5sYzVfUnh2MUVuSEh3b010aFFUWlFfb3paQ3FXeVdUZVltdnluRDAtcEJUWnNqTXJCUmE3RHZEa19LREJnQXlwMFVJczJodllxcVdOZDdRS09sb1VVR1VVN2h6Yy1ydlMwM0pEd3M1T2V2WmV4bXpkbzdVRExRYmQ2LUNMOFlGMlZIVVlQalNIT3dCcFAtNzVxaGJYV3JXcWp3SGV6cklmeXJGZWE?oc=5",
+     "time": "2026-12-28T06:36:13Z"
+    },
+    {
+     "id": "ae59a6481a32cf8a",
+     "publisher": "Big News Network.com",
+     "kind": "news",
+     "title": "\"Solid peace would be fatal\" for Zelenskyy, Lavrov says as Moscow rejects permanent ceasefire",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPLUk4bEx4OXR2S3AyR2pCbUFmMlV1TmJmN0FIcTZvRS1fS1VBc2NUUzRsc2pLRy1qamc3QWlRYmEyTU5NcTNNMk5udFg4WDJYQkdQUnN2UjQxbjJKdWJQVzZTOEpZMmRadVRMb2FGSS1vRVVDbjJTdlcyVm9pYjFIX3lDSXBRVmtFTEVqaWFuQXc3UUZySmpKNk9KeWFrdE52VVlBeDRjZlFoVDJmWlFqRWNKMDlZVlZJeXMxVndYdEp6UWNKZ093WmZqQkF4RUs2WVE?oc=5",
+     "time": "2026-12-28T06:35:00Z"
+    },
+    {
+     "id": "8476a61cff6d9553",
+     "publisher": "Українські Національні Новини (УНН)",
+     "kind": "news",
+     "title": "Three-quarters of the drones launched by Russia overnight were jet-powered: how many did air defenses shoot down",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOUlNFenZEU0o0RlQ0eGxDT1VEUlcxOFZrWDI2R3ppOGVLa1ZnaVdwMU41YzVJUnZQaGpzaGxZemRlamlZUXpHZEV5aHdfYjhRWHJ6OW5jREgxeDl2dkhkUlJwX3Z5alhWQ2JoZC1WTFJCam1fMU5Oc3lvbENoRlFDOXNDOV9PdVpqTUZma0QtYzA0bW83UUs3T3NNbmRfajJfRWRJaElOdDlzbnU4eTZVQWFLWVljam1MdU5YYkhqY0VDcW5OekNxZHFrWEVqWnfSAc4BQVVfeXFMTy1GTU95VFZRbG5fdmZMYlludXRpbENOVlpES0dLdXBVV1loMU00MkFwUVNrU2pyQzVCZW9wT0tZakNMTWdxaWNMb0Nsd1RGak5QZElkTlFBSXBNNHdqMldoMG1zVHB1ZFFkblg5d2VRSjJjUUtJNklQOWJBMFVGS1VIMTFlSFVkMVFiSm04ZFhrdW5ESndHM1JVdGMxN3JhazduYjVaU2J2NzhJUEpkZmN1RWxaYWtGbUZtRnNBY0lCbUE1UEFac2lPWUNHVVE?oc=5",
+     "time": "2026-12-28T06:33:48Z"
+    },
+    {
+     "id": "eb9b5e1588ff5973",
+     "publisher": "毎日新聞",
      "kind": "news",
      "title": "Russian attacks kill 12 in Ukraine as European nations report drone crashes and incursions",
-     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQVjh3bnh4anpSaldQZlBYU3VtYUo1NFVRTG1wcXpabkJDVmlNVnZBX2FHN04xM2FvMmFaTFkwazllZUZTcllwZHEwbzNpY3l2U0VuSndLMWJtSkxQTjRDNFVJMDFYSk1XZ2ZTYVJPTGRPOWtsY2NKbFEtRTNHVDV0bDBUczVGQ2o1bFYyRXlRTHRwZm9pR1dEU1ViWFhSTGZxMXV5akZsZ3JsUndLYmJsQ202R2JFc1UzbE9LSmVQTldpOEptUUM3eUVIdFQzc3kwdnphbjBzTDdfcEp1TUF1NUd5Z2l1WnJBQTgxQXp4MWtKNnJaRzRBQ1hoNTVDcjh3U2o0OUkxWQ?oc=5",
-     "time": "2026-12-27T23:35:08Z"
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5MeTV4RkVxT2NnektlWnVxNXE2NGhyQTJlWlRaVGFvd2ticmd0ZFBIalc4dU9OYVhsbWx6cGtvYnRwbU9xcFA0X1RJWFFWcEtQWkNuRmkzTDJqcHZHVXAwSU9VdTR3MWJEcE1iejhjQzZ5dw?oc=5",
+     "time": "2026-12-28T06:31:57Z"
     },
     {
-     "id": "12d6d0af3e06a640",
-     "publisher": "cbs19.tv",
+     "id": "39183cbac86d331c",
+     "publisher": "RBC-Ukraine",
      "kind": "news",
-     "title": "Russian airstrikes resume in Ukraine after Christmas ceasefire expires",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWTV0VnZKLTFTWDd5X3Zjb0k2MkZQdTBRSnZKbl9JMW50SDhsTDVMWUNQa1RGTFlZZGtXaTZmdlN2dnZUbTN2MXVwNjg1X05PLVE2V3ZOVzZrbW5TTjF4emE3MC1ZTG9hdHlEY21JQjgxVW5XRVJsTmVfWXZMeDdQWWw2UWZmVmV0ck9vM1FwS211Sm5PT0ZHdVlTLWZoVUMtMHd0SXB3UFNpb3JxcnN3UkJsVDdWeFdRUnJmSkhQY1FCT0RnQ2RGQ0xWam9DS1F1YTNUYS02LUZDM3d4VjNKQS05Yw?oc=5",
-     "time": "2026-12-27T23:58:32Z"
-    },
-    {
-     "id": "71380264642f9f5e",
-     "publisher": "Ynetnews",
-     "kind": "news",
-     "title": "Russia resumes deadly strikes on Ukraine as Christmas ceasefire ends",
-     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9kZUJxWjBFTUt3Q2VIdkd5TGtHMU5lX2VZVjdhanJBZGtxajY0ai1tYks4SzJOMEVrZ3JmV0JnSjBSaWpENlRZRS1WalE3N2VEVGJ2TFBiQQ?oc=5",
-     "time": "2026-12-27T23:46:53Z"
-    },
-    {
-     "id": "6787a6236e57a0f8",
-     "publisher": "kcentv.com",
-     "kind": "news",
-     "title": "Ukraine-Russia Christmas ceasefire ends",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOM1RSYzVMdlh2SEJYWVpLVlFCNS15Z2kzY3RLdFktV0VFcjFkV1ZtblN1b3BuVTVNbkpFRUJkZzlKTUpkS2pfVWRZa1pmVUZyaWZYNklVQzR0SW1tejZUcXVrM1dIOFVoMmtyS1dNZzJYWTVtQnh4alMtQUpqUm83dktmeE8wZ2lzVm1DQ0hUTUU3bWxieVF2WHRyQm1raWU0VFF3VWJHbzJVcGI5ek42ZVl4OVpiN3kyYzQxT3ZrVUI?oc=5",
-     "time": "2026-12-28T00:02:59Z"
-    },
-    {
-     "id": "99ba9de6431ff9a1",
-     "publisher": "The Kyiv Independent",
-     "kind": "news",
-     "title": "Ukrainian missiles reportedly strike Russian aerospace plant in Smolensk",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSkpCUFR1ZUFzTnRtc05WbTN1VkNPb2NLcHFJWGkyU0FkYXRjcWFCZmlodDlNM0xnaUpISzlRU213ckV2MGptaHRSY3FkLUphNkdlQm5GMllKWHlWdGRKYlNjc05WRVBRSWtENnpXaVhYMlRDNkkxcHNwTFNOa0phNmV2Z21wRGUtVUVTek1pQzIwbHdMZHd2Q0lnR0Z4cTdGLXVr?oc=5",
-     "time": "2026-12-28T00:00:23Z"
+     "title": "Russian attack partially destroys building in Kyiv, sets apartment block on fire - RBC-Ukraine",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSkEtQnV0c3VjZW5TS1VPQkFHZTBTRUZxeG5TMlRoUXBwb1Q3OUhvTW5ZLW1WR0Q3TWNnZXpQR3VHZWl5UXlJSGtLUW9kdFV5OUF0dXdDbVVkNEt1ZWJWV21YdGFoMTNteUowUW82LVI5MFkyYXpVNk5RYlpaWkVfUmlvUFI2a0VTaENrVkkyQnN0UzFI?oc=5",
+     "time": "2026-12-28T06:29:09Z"
     }
    ]
   },
   {
-   "summary": "President Trump confirmed support for legislation restricting advanced AI chip exports to China.",
-   "category": "tariffs",
-   "firstSeen": "2026-12-27T18:42:00Z",
-   "publishers": [
-    "AI Weekly",
-    "AP",
-    "BeritaJejaring.co.id",
-    "BigGo Finance",
-    "Breakingthenews.net",
-    "CNBC",
-    "Demokratis.co.id",
-    "FourWeekMBA",
-    "Haberler.com",
-    "Hindustan Times",
-    "LiveNOW from FOX",
-    "Reuters",
-    "Seeking Alpha",
-    "The Australian",
-    "Yahoo Finance",
-    "bloomingbit",
-    "cwibc.co.id",
-    "联合早报",
-    "아시아경제"
-   ],
-   "assets": {
-    "NVDA": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Restrictions on AI chip exports to China negatively impact revenue growth for major semiconductor firms."
-    },
-    "AMD": {
-     "direction": "down",
-     "confidence": 0.7,
-     "why": "Restrictions on AI chip exports to China negatively impact revenue growth for major semiconductor firms."
-    },
-    "QCOM": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Broad semiconductor export restrictions disrupt supply chains and market access."
-    }
-   },
-   "sources": [
-    {
-     "id": "a759a563782db3d5",
-     "publisher": "Breakingthenews.net",
-     "kind": "news",
-     "title": "WH said to warn chip bill may trigger Chinese attack on Taiwan",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUG95UlVyb3RqSXNJTkg1WmYxV2N0TmxKSjlVLVRvZDJONnhwY1NiY1VYdkdvOWdvNnFjbUdGUjhMNTBNTmxITXBCR3lsMDNEYVBPVlEwbHBYTGtDdXlpNGtyNXF1QVJQVk1ENGpWTlpvS3Y5ZnJSVjhrbU53WTRfOGdfT0Mwd1hUdkhTUnk4S2dKZ19RWXdZdl9GcjFzTDRoV1pJbFdPVVJWQ2M?oc=5",
-     "time": "2026-12-27T18:42:00Z"
-    },
-    {
-     "id": "98ff40f5909362ae",
-     "publisher": "아시아경제",
-     "kind": "news",
-     "title": "Trump Pushes Back Against China Semiconductor Export Control Bill, Claims 'Chinese Attack on Taiwan Is Inevitable'",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9PTGpmWXQxSVBCZ0RieGh4ckxrNXZ0LUQyRE1aeEJQWWZwLWp0SUhxM3JSNkx6ZUFjbDNpcUswbHJMZXhPUkNKb2hrbF82cS1wQ1k5LXp3emR5UWkyaDY1RE9Qajk?oc=5",
-     "time": "2026-12-27T21:14:09Z"
-    },
-    {
-     "id": "73859d2fc1f5be5f",
-     "publisher": "Hindustan Times",
-     "kind": "news",
-     "title": "Trump still lobbying against bill restricting China chip exports, says Taiwan attack now 'inevitable': Report | Hindustan Times",
-     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQcm15SjNjNWhBWGJpRXdKWFE2Z0NVTi1fRlk0Rld4cUNPbFJOcGhPcVBHdEZPX0tzdVFhd3FLR2JnSm1CZFE1REZYZ1gwRTNybWY3dk02SE9IOTdFSGVGMTNqbk1UdTZxM043UlE5ckhZcWYyM3Bic3ZYd1VtanRJM3ZSODJDanpJS2hpS19NUDJQT0FsRl80Z3RiV2hZbVgwU013eU93em1qQmp4OEpYRDlBRlptWmV3VWp0N0cwRDVPQXlnVFlUQmJ3cU9zZ1hxRlpsdFB4TWsyUzBtaC1sZTViYkRmMEpTUTNsS0p6MEtsaHhFVWl5Q09US2xBM0xWbjJTb2hIZ9IBjAJBVV95cUxQLXFCUHFjczRQZWJ2ekZwM1l5TkpVSzhwTlR3M09mWUhYQ09YYVhhenJBbGV6UDktMTdsNEZvQXhFRE5PeFFyT0RTWHJWNDN3RGpkY3ZQWE9IendBWVFJTmFkeFVxQ01kMFdkNm5yOHZwREJtemdkSzMxNjFZbkdMZGc4Z0RlTG9mVWJPcmk0SWtHd2kxcGxsM2FiOXdZZTgyTlc1Q3VGdTZLMG5rRmVGY01JQXEzSHdaeGVkYm50RTFOdUFfQ2s2WkFwQXNvTW9sZ1hEREdNMzhNWmxzazBCMFoxX3RzYWFHX0FncDljUEw4aTc4d1J6cjJ4b2JkcE1pcEhPUHJLRnFlN09v?oc=5",
-     "time": "2026-12-27T21:12:52Z"
-    },
-    {
-     "id": "43475b089bfb0dcd",
-     "publisher": "Reuters",
-     "kind": "news",
-     "title": "Trump says he will let export-control bill become law without his signature",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMlI1em1EMVhDMS1PYVhCSktsS0hUQUNaSHdIeUw5dTQyUTlHOF8tRlc3ZG1JRnFHNnBGallLSERvYnJNT1VHeWJNajBsUFhSaExGeXBYdGx0UnlIZE5fQVRRX0d1anBkbkVGdTZSbjhCejdIM2NUUjBlV3dhaDlPbGFydFRqUDd6cC1oWTl5RUQwSDd6eHNRZm9uVzNLM2VYOC1nTjlOV1lUaUpLMmh2RlJBa0tQUnZ2WXVEag?oc=5",
-     "time": "2026-12-27T21:40:00Z"
-    },
-    {
-     "id": "d8efa486169f3a7f",
-     "publisher": "AI Weekly",
-     "kind": "news",
-     "title": "Trump Text to GOP Lawmakers Warns Chip Export Bill Makes Chinese Attack on Taiwan 'Inevitable'",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZ0ZIRDJEcDFkU3F3bWpaTzF5NWxENk5ZTTlUSEo5Nll4N244V3RiazBQVVpFWG1PVElFXzF3cngtbHNvRUI2OExZb0R1azBjeF85WVd0eGdUdUw0RUhodjVvelpCQVhUeVpxSTJza25aQ0JsTDJpLWQzdDBvSUxFOGI2YU1WNzgzZVY4MkNpdEhsUzNyN1MxcjVPdThKaXFLTmw0?oc=5",
-     "time": "2026-12-27T21:29:28Z"
-    }
-   ]
-  },
-  {
-   "summary": "Geopolitical tensions in the Middle East remain high following ongoing mine attacks on oil tankers in the Strait of Hormuz.",
-   "category": "oil_supply",
-   "firstSeen": "2026-12-27T19:25:02Z",
-   "publishers": [
-    "ABS-CBN",
-    "Arab News",
-    "BeritaJejaring.co.id",
-    "Business Recorder",
-    "Channels Television",
-    "Crypto Briefing",
-    "Daily Voice Of Asia",
-    "Egyptian Gazette",
-    "Modern Ghana",
-    "NDTV Profit",
-    "NewsBytes",
-    "Palestine Chronicle",
-    "Peradaban.id",
-    "Reuters",
-    "SRN News",
-    "StreetInsider",
-    "The Economic Times",
-    "WSAU",
-    "cwibc.co.id",
-    "سبق"
-   ],
-   "assets": {
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Geopolitical escalation in the Middle East threatens oil supply, supporting oil stocks."
-    },
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Geopolitical escalation in the Middle East threatens oil supply, supporting oil stocks."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.8,
-     "why": "Supply disruption in the Strait of Hormuz increases oil prices."
-    }
-   },
-   "sources": [
-    {
-     "id": "df3b4abba3f7b248",
-     "publisher": "StreetInsider",
-     "kind": "news",
-     "title": "Houthis claim responsibility for attack on Saudi power station",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZjZSSjFfcWJjRUl3RDdsMkQtV1gtUWxuRGExdFctVzJxeUVzbGhmUE5CWldHbHNudVRPbXpIRXk4NmJqOWJBaWpaX0xiMXd3NTV1M0h0R1kwMEMtVlRsOWZKQkZMZmVGdFAtcEViSEpjNFU3Y0F1ZEdza0xQTUxscFBVemZtcXVpYXZ6V3lfbk1VcFJSLVRidXJyVkhLRWt1RVQtcE1Lam03ZU9qTktLX1ZKZnA?oc=5",
-     "time": "2026-12-27T19:25:44Z"
-    },
-    {
-     "id": "65e002f2178814b5",
-     "publisher": "WSAU",
-     "kind": "news",
-     "title": "Houthis claim responsibility for attack on Saudi power station",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdUo1VGhJLVR0SWpvMmhNYWViNklOcXhHV0hJWVpzRHc5TzJWTVBsVFJ0dVlzYWhaaldzUF9vMmd2R0NUZmZGSmRraEk3MU9XTWsxRTNXN1FhVl9aTzVTS1pLMjBJYS1Ra180UVBnV1ROOXVleXRHZW9jN1NEcjBVZDBjMS04cDJ1U2ZkMHJCa2JRTUxnUHc?oc=5",
-     "time": "2026-12-27T19:41:51Z"
-    },
-    {
-     "id": "2c0c3bd81ce48371",
-     "publisher": "Reuters",
-     "kind": "news",
-     "title": "Houthis claim responsibility for attack on Saudi power station",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONDFmWEpMREw4bnNHSUxFZndSaml6MkUtd2tmYTQ0cHBVMHk4Ymt2azZhbUNVUkJqNE5ONkZBQVhzTTcwRDZkVzdaa2s4ZXlqNmFDNUZnenU2a0lxT0Jkc2JlSFFBaHBzUldWZVNHTW5DZURxSXRGaVN1OGVLNUkyU1Y2bC1rR0Q4QzlIWV9Hbmx4MjBkSzBpMXFXOXo5YlVxaFU0SjhGNEtDbTUxRkE?oc=5",
-     "time": "2026-12-27T19:25:02Z"
-    },
-    {
-     "id": "c8bef9278202c14a",
-     "publisher": "Egyptian Gazette",
-     "kind": "news",
-     "title": "Houthis claim responsibility for attack on Saudi power station",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQV0N4dDNaa3owYnJRMDhDUWVmRGFYcUJBd3pURmNWMlFEcjFKa3FBUFV6N3FhZ1NTeWpGaWEyNzU4NURYOWNCQTZmdkt1cmxFOXlQVDlmaWVUSkc2a3ZqZHBvSXdSZEF4VG5EUTNCdXplaWluXzNFWWt5Ukx0MERyUHUyaV9McXE0d2JCMFk0VV81dHctWE9ZOXhfczd6RDg?oc=5",
-     "time": "2026-12-27T19:48:10Z"
-    },
-    {
-     "id": "e4f8e58ceae0ad41",
-     "publisher": "Daily Voice Of Asia",
-     "kind": "news",
-     "title": "Bangladeshis among 24 injured as missile debris hits Riyadh",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWkNjWmoxRkhoZTlwNnY4UUZjRG55QlMwMkRQb3FfdzlHaFZ0bWZ0ZHlraXN4NmtaRW9sSkNPaFVnWGp4QkVZN1Z3alcxbFdrMi1LZEppNDNJV2dUTzFrckhLUXBtUzNyZzNraXFhTW5MaUFMc25iajhJS0FDZU4zSGlUSUVuUGxOTDFDUXJQTWhEWXRmN2c?oc=5",
-     "time": "2026-12-27T19:47:47Z"
-    }
-   ]
-  },
-  {
-   "summary": "Persistent expectations for Federal Reserve rate hikes continue to pressure gold and growth assets.",
+   "summary": "Persistent market expectations for Federal Reserve rate hikes continue to pressure gold and growth assets.",
    "category": "central_bank_hawkish",
-   "firstSeen": "2026-12-27T21:55:00Z",
+   "firstSeen": "2026-12-28T10:06:26Z",
    "publishers": [
-    "BigGo Finance",
-    "Finimize",
+    "ASHARQ AL-AWSAT English",
+    "Investing.com",
+    "Khaleej Times",
     "Livemint",
-    "marketscreener.com"
+    "Nacionale",
+    "Rediff MoneyWiz",
+    "StreetInsider",
+    "The Economic Times"
    ],
    "assets": {
     "SHOP": {
      "direction": "down",
      "confidence": 0.6,
-     "why": "Higher interest rates increase the discount rate for growth stocks."
+     "why": "Higher interest rate expectations pressure growth-oriented tech stocks."
     },
     "AEM": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Higher interest rate expectations dampen the appeal of non-yielding assets like gold."
-    },
-    "NEM": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Higher interest rate expectations dampen the appeal of non-yielding assets like gold."
-    }
-   },
-   "sources": [
-    {
-     "id": "4d9c1176aa8d941e",
-     "publisher": "BigGo Finance",
-     "kind": "news",
-     "title": "US Fed Shifts to Rate Hikes for First Time in Two Years; Falling Oil Prices and Housing Slowdown Key to Easing in 2027",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4xenJWRmgtTnZTNmlWMWdLY1Z4ZEtRTWN5X3E4eFZZUFhEdDZrMjliQnlfZ2dTM1Fyakt1Mk9JMnJTY1FOeHFHWlJDZmhtd1dSbTNOZXRycGNiY0htQWllcU9QX29Rd1UybEV3NXlnempwX0JSNmc?oc=5",
-     "time": "2026-12-27T21:55:00Z"
-    },
-    {
-     "id": "1893fe4b1dc870b2",
-     "publisher": "Finimize",
-     "kind": "news",
-     "title": "Gold Slips As US Rate Hike Expectations Persist",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOVUd1b1NZWTRSNjA1VnhMbFh6RktZeWRoQmZIeFR4bjROanlUeFBMZlFMQkcxUnFHbWxLUUVVLURlYnZTMVhiV2pCSVN2TFVPNHE3YU1EbDVhMDh2TXZuU2U5RUJXT25wYnprdURTeTdSM21INmtWbmU3Qm5tMGhxTTNR?oc=5",
-     "time": "2026-12-28T00:42:17Z"
-    },
-    {
-     "id": "6016f7025840aa0b",
-     "publisher": "Livemint",
-     "kind": "news",
-     "title": "Gold slips as Fed rate-hike bets dampen appeal",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRXB4eGR5Q19zMkxONzlSd0ZQd21KcC0wWVc3cEM1LUMzdHRCLUZncWZhMTlmbUdNMGVmNk1KWUJKYkdSNFlQVmVsN2RBVExJMzN3RkpfR1hZd3VxZ1ZQcmNJZ2dSRHU1WllnTldCcU5KZDVVTzhBdE1YQ3FDanBWSnAtY0tJUnI1M0RkR3NJOFZVVVRFWHAxekhlX3JNVEHSAaQBQVVfeXFMTVBSUFhNM0lwUkdJM2NBbkF5Nzh5UlFmck5pNEYwUzZUem5xejlsNlVjRjQ2NHRITmEyZmpQOEszajMtUFJJYTNiTzJnWUVEank3dXlzZEttaEJ1ZW53UHhRUGEzbzdhWTJkQVcyYVVOZmdKTmwwcFphUjVYcWVKWHYxbDVwUF9XSUtJSUU3QVRzcmt2VHVPTGU5cjQzSFNDYTB4R1c?oc=5",
-     "time": "2026-12-28T00:39:47Z"
-    },
-    {
-     "id": "ae7dfa59812fa965",
-     "publisher": "marketscreener.com",
-     "kind": "news",
-     "title": "Gold slips as Fed rate-hike bets dampen appeal",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOFcwSE9zbTc1RC1IZGpGbEI4Vy1tMkpNNG5XaFZ6TnlNd2dvNjJvc2g5Q0NfX3hfMUNqTWhqX0FzQWdSRXhybUpVelRGQjk1RG9tSlIwMzYtd2JkVDZyT0VPOXd0bm9TeG9HMnFPdkVXdWlsSWl0REU2UDUzOGpwa3Z1QW0yc0MtOE1CWm1IVWdRdnZhRDh5amt0bVNqNk1q?oc=5",
-     "time": "2026-12-28T00:38:16Z"
-    }
-   ]
-  },
-  {
-   "summary": "The Trump administration issued a memorandum targeting Microsoft and other federal contractors over white-collar job offshoring.",
-   "category": "company_bad_news",
-   "firstSeen": "2026-12-28T00:17:36Z",
-   "publishers": [
-    "Yahoo Finance"
-   ],
-   "assets": {
-    "MSFT": {
      "direction": "down",
      "confidence": 0.5,
-     "why": "Regulatory scrutiny and potential operational costs related to offshoring restrictions."
-    }
-   },
-   "sources": [
-    {
-     "id": "0efa5bed71b619fb",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "What Could Trump’s Offshoring Memo Mean For Microsoft (MSFT) Stock?",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/could-trump-offshoring-memo-mean-001736951.html?.tsrc=rss",
-     "time": "2026-12-28T00:17:36Z"
-    }
-   ]
-  },
-  {
-   "summary": "Nvidia agreed to acquire open-source AI platform Hugging Face for $12.93 billion, drawing immediate antitrust scrutiny.",
-   "category": "contract",
-   "firstSeen": "2026-12-28T00:17:27Z",
-   "publishers": [
-    "Yahoo Finance"
-   ],
-   "assets": {
-    "NVDA": {
-     "direction": "down",
-     "confidence": 0.4,
-     "why": "Antitrust concerns and regulatory hurdles often weigh on acquirer stock price."
-    }
-   },
-   "sources": [
-    {
-     "id": "6b07c1b622c94659",
-     "publisher": "Yahoo Finance",
-     "kind": "news",
-     "title": "Is Nvidia (NVDA) $12.93 Billion AI Deal About To Redraw Open Source AI?",
-     "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-nvda-12-93-billion-001727836.html?.tsrc=rss",
-     "time": "2026-12-28T00:17:27Z"
-    }
-   ]
-  },
-  {
-   "summary": "Renewed heavy missile and drone strikes across Ukraine following the expiration of the Christmas ceasefire increase geopolitical risk.",
-   "category": "war_escalation",
-   "firstSeen": "2026-12-27T17:18:26Z",
-   "publishers": [
-    "ABC News - Breaking News, Latest News and Videos",
-    "Arctic Today",
-    "Around Prague",
-    "CBC",
-    "DW.com",
-    "Defense Express",
-    "EU Perspectives",
-    "Euromaidan Press",
-    "France 24",
-    "Haberler.com",
-    "Howl.link",
-    "Inquirer.com",
-    "KTVZ",
-    "Limapagi",
-    "NDTV",
-    "NZ Herald",
-    "New National Star",
-    "NewsCord",
-    "Newsweek",
-    "RBC-Ukraine",
-    "Reuters",
-    "SBS",
-    "The Daily News of Newburyport",
-    "The Kyiv Independent",
-    "The Lufkin Daily News",
-    "The New Voice of Ukraine",
-    "Times Now",
-    "Türkiye Today",
-    "Ukranews",
-    "WSVN"
-   ],
-   "assets": {
-    "PLTR": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Defense sector benefits from increased geopolitical instability."
-    },
-    "AEM": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Geopolitical instability increases demand for safe-haven assets like gold."
+     "why": "Rising rate hike expectations pressure gold prices."
     },
     "NEM": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Geopolitical instability increases demand for safe-haven assets like gold."
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Rising rate hike expectations pressure gold prices."
     }
    },
    "sources": [
     {
-     "id": "7b8f4517893e34ae",
-     "publisher": "ABC News - Breaking News, Latest News and Videos",
+     "id": "417a19fde1a4cdad",
+     "publisher": "StreetInsider",
      "kind": "news",
-     "title": "Russian attacks kill 10 in Ukraine as European nations report drone crashes and incursions - ABC News",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPLW1VYmVTc0RSVGk1TEx1UVB1UlJpWFFnZ2t6Y0lISnZXblI4b0RCc3Z6a19HOWp5WDN2d01xclB0Tld6OHFPT0pKUkIwU2xRM3o1dHpoNE1XbW1nTGp4LU9kOGRjd0UweVA5VzktUDZzTGF0bHR5VVI1My1NTzMyODVfa2RaeVYtaThuaGZQdXAzVnF0Y2ZsYzJJRXJiNGsxdFpsRThVdXE2RUxBZjllNNIBtgFBVV95cUxPRnVteFlXeU5ZS2cwbmZWRXdwaVFRbFlXTXMwQWlrMGc2REh4YkstUTBrRjZxT1VIVFludndFQVFXMElSN09KekEtNHlMeS1mM2Z0SzBXUDFfM21MZFkxQzZEaE5fWEp2VkZwR2ItcHY4Q2xyZDF4QjJJdHJlSTVzaVloQVg5aEpUTVF6TktNa3NFeE1BUUx0RlF2RlFOVW8wRkpRaTRDUWpjdkdLNWYwMk9RTjkzUQ?oc=5",
-     "time": "2026-12-27T17:18:26Z"
+     "title": "Goldman Sachs sees 2% US GDP growth in 2027, one more rate hike",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQVQtOUZzOEV3SzYzRHk3bzVnNjNsM3AxUEFldHdSelRiY1NtS0FXTnF5ZF9CbzQtZHByTXdRSlNCX0pSQzhldTI4c1YtM0hBOEhURVA0cEJCeVhwVzg5M0Q5VExoZWxmemg3WjlrQXhpclp2eDlFY1lXQ2tjVmRxRlBKNmJUa3V1cXlaV20yZlJVR0cxMkpQZXBsUTNaZkZUV1Q1eUZ5QTRNamw5QVNIdkFmN0tsbTIxaXRVeTliRUFDQQ?oc=5",
+     "time": "2026-12-28T10:07:56Z"
     },
     {
-     "id": "f278c4584909ecce",
-     "publisher": "The Kyiv Independent",
+     "id": "40432baac2d994e2",
+     "publisher": "Khaleej Times",
      "kind": "news",
-     "title": "Russian daytime drone strikes on Kyiv kill 1, injure 4, including child, as city braces for mass attack",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQWkZoT25nTzlMUGcxNUpmbjZwV0VjOHJkWC1zNXJWUVBhNjMtT1VOUkpXZWN5d0tGUTJjbWkwN2VBTEZ1cHd6aElHYXRBM3B6cGtESEdiQ25qWEhaemxWVW4xTk1uc1VoS2VQbTM0UURKZmZIcUNzNTN3WUhIQkhFX0dBSmdrM2lVTVNWNjZ2NWlrem9Gc0hKNzY5dkNWMXEzT2NpMjRqUVc4WEJ5b290QzFzLUhUYTZId1RQQ1VFT2ZaSUlDcVUtZQ?oc=5",
-     "time": "2026-12-27T17:51:16Z"
+     "title": "Trump calls Fed the 'biggest' US enemy over China or Russia",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQLW0tb3lHZDdUcWFfLXdtTlVtUUxTQUV5VDlNdElOZmRxajJUVElsRkl4VkJGUGZzUFFnMHJKYnBwTF9WMWVtMHFtUm1uRktsTUZRb0RIb3dmbk51N1BDeExzRWJkdUxPMUh4REpZbFdtVzZ2SUhnb2kwTWJ6MWdxRFBnUFNveDhPZXE5UjJvT0FUbjBCTGZCb0ZVNWNOd9IBpgFBVV95cUxPQXRDMm9yMHp4NzYwbUlXS2daZHBTQ3VUa1dmaDRmcWNkZnVZWkJnS2JYWlVnMXd1UlQ0Qk1peG8wNzhUVGhyWEh0Y3ZfSmczdFBjU3V1bUZTejc2QlBnRGY1a25ualVhOC1nNzRTYjU2MTNWMFB3bW16QVJob2lUa3VndUxmNWlyYWc1MDFOYkpKZDV6SkVtZC1tbWFMR2tJSTdWb3JR?oc=5",
+     "time": "2026-12-28T10:06:26Z"
     },
     {
-     "id": "27336b2b3a2fd3e9",
-     "publisher": "WSVN",
+     "id": "88ea0263fa5bb07b",
+     "publisher": "Investing.com",
      "kind": "news",
-     "title": "Ukraine strikes inside Russia using its own ballistic missile for first time, Zelensky says",
-     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1GZHJlRzhQeEFVTEMzX2pCMjF3WURYaS0wX0N5enQzQk40d3B3bE9ubmFOUlFFNnlYSElhb0F6Q19nTVpvSUlwTHhacldBSWgwTVpDdEktLWJkQTFsQUdMSE1fSXRLaXdvd3B0SU9sV1hIRUk5NUNYWDhhajI?oc=5",
-     "time": "2026-12-27T17:48:09Z"
+     "title": "Goldman Sachs sees 2% US GDP growth in 2027, one more rate hike",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWG56VEdyclBkUDBzdEdLZS1DRFZEcXZzaWFIR3Zkd2FkSXlNbjd5YUlhZFJ1OE9udE1VVmxoaS1kQzkzaGJ1ejJTQW85R3NPQ3FOYlBGM2NVdmpBcXhTUzZjMnJ6c0ZWZXpKaGVJcmR3YU90UWV3aGV3bG03Z29FejFkbG1XRlZBVmlqMEF0bHlXdS1meFNqYUlrb19FWjJnZ0xoc0czckJheW1WQWpaWUVrY1ppbUpHOVVXQzh3VlM?oc=5",
+     "time": "2026-12-28T10:07:28Z"
     },
     {
-     "id": "8c7455ce9132e499",
-     "publisher": "Times Now",
+     "id": "f97742e1643ab1ad",
+     "publisher": "ASHARQ AL-AWSAT English",
      "kind": "news",
-     "title": "12 Killed In Russian Strikes Across Ukraine As Moscow's Drone War Rattles Europe",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMnJhTktzbFBURGRWS0V5MC1rT1ljRkNZNzRpdjdSUFlFeXRlUjhYV0pfcGxNX25rNDZRREZidjNWQkh0d01wakItYnNBWFZUcnhYcC1icWVHVUU2eHN3NEY3NFV4MmRFV01MNnMyWXptR0NFVWY5b256VVRCUlZDTGdudnB4YWdlM0R6U29MWFotaHNEZHRfQVY1dVZyUlZfRU9BT2s3MFZVSHY2ajNhVXk4dGVHRDNEUnRqbWtzclktNmZQ0gHKAUFVX3lxTFBXMXhBVFQtdWZvVl92Q3RzVTlnYWpCMmZ5dC1YSTFUbWc3SnctekRuZHBFUkRmWVNqLU1UVVFqWUlVWk1vcXNBOFVwRTNEOXlTMDhOZ3JQaF83YlByTXRtTkNGVERPWGh1SlozYm1nTXRXUXVBR0RIZ0JzdEhNZDM2OWRINGx1UkhDM1FGYlRibFNzYW1uLS1ZRFRlNHZJdDlwTkJrU2tGanZZTjE5V09rYjR4YzFiOURlSXJ5NUNKXzVyckI3WDJMTWc?oc=5",
-     "time": "2026-12-27T17:44:17Z"
+     "title": "Gold Drops 1% as Fed Rate-hike Bets, Firm Dollar Weigh - ASHARQ AL-AWSAT English",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVFBXeFhYaEJhV290clEwSEl0Y3dLeGZJSU5DN0taVEdaRkpzX08zSlU4alV4SkNDRm9LMXBSSC1fc1BlLUx2X2UxLUNPb0NPYWZ6R0RWaFhGMzF5RWRwZ0ZJRkwtenpzanBCdzQxN196OE9QQzMyVVZOOHVfSjBoSTI3ajhtRDFITXNvWVAzS3UxNW5Wd1pMdw?oc=5",
+     "time": "2026-12-28T11:25:42Z"
     },
     {
-     "id": "55eb03d509615360",
-     "publisher": "DW.com",
+     "id": "7d06e7c53cc431c4",
+     "publisher": "Nacionale",
      "kind": "news",
-     "title": "Ukraine strikes Russia with domestic ballistic missiles for first time",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSXdnanIwMjdKenFmLVllTU96R2gxeHE3X0Z6dk1OY09qcHVtcjlkTkRGSVBRTldIQ0U0aENib3A3OXVSYlN3UzZJSmpVS1FPYzEwZU9LODFEVXFFQUx1R2JlZ2ZneTJyOU9pUkUwbE1LTHI4aVJ3enZ5SUFzM255V1VJTG1YaFR50gGIAUFVX3lxTFBtVjl0VGVoSWpzT3Y3a05wdXZUQkFqUUpyeFJwaFlieWJnVUt4c3MyZFJyLVBFdmZpbzJNMjk5ZFFZbVEwdHc4U29iYTBZRFI0NVgyWTZmVDBTY1dxZE5LUnM0aWRkQmdQWEI0bHhBck9qV0s2NTB0clN3Vm9iQmhHTFN6bTZ0MGo?oc=5",
-     "time": "2026-12-27T17:40:24Z"
+     "title": "Why did Trump call the Fed America's biggest enemy? He is furious about the December rate hike",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb3prSVJjYTNYQTNuWGtZVVFWVTdjRDVQMWVJLXl6d2k0SmdJRU5BSXdFUjJKRXJnRktqaG9ZWG1jeUFaUVdJV0R5dFNXSVZKVDc1T0R5V3RiVkRIN0J4VW0zWFA3anh1SzRaTEJjbVJhOHdwcjVNdlM5SVJqRXhrVDYwd2R5VnlNZHVJZUJqZkdLVHVwZ1h0M2NWdzBSMElZX0VxUWt2TFZGOFE?oc=5",
+     "time": "2026-12-28T12:36:23Z"
     }
    ]
   },
   {
-   "summary": "The death of a senior Hezbollah commander in an Israeli strike further escalates regional geopolitical tensions.",
-   "category": "war_escalation",
-   "firstSeen": "2026-12-27T18:42:37Z",
+   "summary": "Oil prices are declining as the US pursues direct talks with Iran to de-escalate Middle East tensions.",
+   "category": "oil_supply",
+   "firstSeen": "2026-12-28T12:00:00Z",
    "publishers": [
-    "Livemint",
-    "The Jerusalem Post",
-    "The Washington Post",
-    "albania daily news"
+    "ASHARQ AL-AWSAT English",
+    "The Guardian"
    ],
    "assets": {
     "OXY": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "Middle East conflict escalation threatens oil supply stability."
+     "direction": "down",
+     "confidence": 0.6,
+     "why": "De-escalation in the Middle East reduces the risk premium on oil."
     },
     "XOM": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "Middle East conflict escalation threatens oil supply stability."
-    },
-    "PLTR": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Defense tech stocks often benefit from regional conflict escalation."
-    }
-   },
-   "sources": [
-    {
-     "id": "a85644bdbf38a4a3",
-     "publisher": "The Jerusalem Post",
-     "kind": "news",
-     "title": "Israel risks new Hezbollah war after Abu Issa assassination",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uekYwT0pSdFNycGZ0OVNXWnNBTkxsaUk3VlkyYXNEaFJQdk9ZUVZOYmN6NGhHWWxOTXBpUWJFYm1wRGhHYjNvNEhTdkxQZ3lER0FoZUxrMlBueDA1dlA3dkpCSE5vSFlRRWFrMmh3?oc=5",
-     "time": "2026-12-27T18:52:04Z"
-    },
-    {
-     "id": "f66c327b1cb49ab3",
-     "publisher": "albania daily news",
-     "kind": "news",
-     "title": "Funeral Held for Hezbollah Commander Killed in Israeli Strike",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPOWthUTlHUFplZ2EzeWNuS0VHZER0aTNfcUZqd2JiZ3FRZHplejMwWHFaY1IyMnp2M0RySnp1N25iWXV0VGx1ZkU1bDdVQkQwZVVyUGVjYnN1RURtV1daVV95QUlNVnhUMmpvOEZ4cWtQUHhJQlI5Y2xIdWRidXFVSnZVWFdXNlVYYjdwOHdoS2xkTFhFd3FWM2M0MHc?oc=5",
-     "time": "2026-12-27T18:42:37Z"
-    },
-    {
-     "id": "47177be66c7d1ed3",
-     "publisher": "The Washington Post",
-     "kind": "news",
-     "title": "Fears of renewed fighting as Hezbollah military commander killed in Israeli strike",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlEwQkZmWlRsYl9hYWVKSWZHbGdsbDNOOHNsbHZzeU9DUmlDLXZpb0NnZkJzMWNoVnZiQmhScHBjUUlTdWFkSUd0MU8xMF9yRHVwckZwMW9SbUh6TTJva3FCckc3MmdsMVV4YjYzRzNYTWpNWkJ3STNPOWdDV0dyRk9UWXF4UmZpcG9FQkpCbGlpcGlaN1dFZW5BMnRReXpYZlhFSGFZcEhMVURQd25xcEtIYllvQQ?oc=5",
-     "time": "2026-12-27T18:56:15Z"
-    },
-    {
-     "id": "c865a89aa75ec497",
-     "publisher": "Livemint",
-     "kind": "news",
-     "title": "Israel Kills Hezbollah Military Chief as Mideast Tensions Flare",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWDFocml2MURHNmNKT2RpTmQtbWNwTEViWlpMZUI2R2dGTTRnOF9Qd3poQmpxc0F2S0FfUnpFRXJrOVFfdlZoQnJIbFJrRm0tQ2tUOUZEZUNoN0YtNUlySE9neGItX0szSG5fVkNHRVRxb05fZXIwTmltZERzV01MOVIzV094WWcwMmt5TlRxdEM1eFhiMUVfWUQyWlRadEt2MHNoM2V3Um1ZeGlrbGZhQnRIOTNxOXhsOWdB0gHAAUFVX3lxTFBZT2JyenJqUFFfY05Da1lwUFNueWdqUXc1LU1aU2NQU09jb1JGTnk4MVVQT196dHFGVXg0TTBBVEN6LUVSUVBsNTBDMElMRVVnNWFXaHUtMjFnLXRpRzFwcTBVOW9FSkxvSkdQY25vc2h3bXQ0Sm1JazdBN0RScHBHaEZ6RW5UVXZpcWtHWDRIQnpLLTZJY182WWVSMmFaNGtNWHd3ZmRlaUhsS2NQcHpkYlNhcHotWS1ieHN0YlRrMA?oc=5",
-     "time": "2026-12-27T23:15:28Z"
-    }
-   ]
-  },
-  {
-   "summary": "Crypto theft losses have reached record highs, exacerbating security concerns in the sector.",
-   "category": "crypto_negative",
-   "firstSeen": "2026-12-27T19:10:00Z",
-   "publishers": [
-    "Benzinga",
-    "Koin Bülteni",
-    "bloomingbit"
-   ],
-   "assets": {
-    "BTC/USD": {
      "direction": "down",
      "confidence": 0.6,
-     "why": "Negative sentiment from impending annual net outflows in spot ETFs."
-    },
-    "ETH/USD": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "Significant drop in chain fees indicates reduced network activity and demand."
+     "why": "De-escalation in the Middle East reduces the risk premium on oil."
     }
    },
    "sources": [
     {
-     "id": "67ebcc0097ef5e8d",
-     "publisher": "Koin Bülteni",
+     "id": "bff3c7304c5d8958",
+     "publisher": "The Guardian",
      "kind": "news",
-     "title": "U.S. Bitcoin ETFs Near First Annual Net Outflows, With Four Trading Days Left",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbnVoNURGTi1pNXZJN2ZWQTBGTE04OWJkMGs4ejdYVU9sWFVKTk84T25td3BxbVBfSlpRX3owVENCUjBwVHk1Y2x2RzNRZlB0NU56SVYxNFhTTktqcXliZ0dPZnpMTHlHY29GV1Awc0FBVjJfS3djdy1PcUJCODNtM0loRUtSd3VQZlhIOUFabDR6c1JhUzhhUkZQblRXRS1SdFlQQkgwQlMtSTJDNjhhNy1XTWE?oc=5",
-     "time": "2026-12-27T19:10:00Z"
+     "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZlc4a0pERC11dUlsei1zd1l3VDZSRFZmVlBMYXk2RDdLR05JVXFBQUVqM0xmT0QyWTFvOC12aWVvR3IwY1ZuXzU0aWhoUF85Wmp4TzZKaGxhd1pKcGJSUUxLdzlkcEpNT3QzY2txN2l5bGphNm11M0xEOFZUUmJKSDRNTUpnX3JsRVNtRGVTZDI2dw?oc=5",
+     "time": "2026-12-28T12:08:00Z"
     },
     {
-     "id": "1306d82b8acc4ee2",
-     "publisher": "Benzinga",
+     "id": "4b4318fe803a720f",
+     "publisher": "ASHARQ AL-AWSAT English",
      "kind": "news",
-     "title": "Ethereum Price at Risk as Annual Chain Fees Plunge 66% After Fusaka Upgrade",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbjU1TFhUNG5kcjdHc1lkVVM3NWJQMHlJV3FQZTFCV0lET1RVZkVOUHZsNlUxaUJGNmloVnJqOW9YbmRQTzJqSmVHNDF4R1ZVN2t2bkpva1QtblotT3ZXMHpnRDZKMXlETldMOEF4Z2l1UFNqRXkwNmxXVkFacmhCV0hXNFVWaGR2TEFKN0Z0cldySThfc1JaTXlxT09sUEZoMWo2WUFpMVRTb2I1N3drY1ptUGhpY0xWQnBpbmdB?oc=5",
-     "time": "2026-12-27T20:30:05Z"
-    },
-    {
-     "id": "5683a269ed1d6bc9",
-     "publisher": "bloomingbit",
-     "kind": "news",
-     "title": "Crypto Theft Losses Top $10 Billion This Year as AI Heightens Security Threats",
-     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBjc0lxTHR6SnNKZ1NpTVhaSDloNF95cTJoMkp1MngtZ0poWFFDdk1VZW5oX1pGTjNDLUR3Q3NZV2FFYnNfNVhpLWQ1N1RVajlEeHViTA?oc=5",
-     "time": "2026-12-27T21:25:18Z"
-    }
-   ]
-  },
-  {
-   "summary": "Costco is lowering prices following a significant tariff refund, which may boost consumer spending.",
-   "category": "tariffs",
-   "firstSeen": "2026-12-27T17:20:00Z",
-   "publishers": [
-    "Barchart.com",
-    "Gulf Coast News and Weather"
-   ],
-   "assets": {
-    "COST": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Tariff refunds and lower prices are positive catalysts for retail performance."
-    }
-   },
-   "sources": [
-    {
-     "id": "2cc674631dfe299c",
-     "publisher": "Gulf Coast News and Weather",
-     "kind": "news",
-     "title": "Costco lowering prices after nearly $500M tariff refund",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQeTZLcTRvMkZvNmlIdWk2X29aUGNsUEtsVWVCZE1xUm8yUFRJcm9reERHdUFhMEs1bUhGUVBkZy1HSTVFalZ3ZHdfaGhkM01jZzAzOVhOVDNsSmZtQnV2RWN1NVVSakNRdDFHU3V1VlFtNlAtb3BfLTVkWFVTdTRqVkhqUEo2bXkxdG1OcWF4dUxCQ1BCSGJoeVZiaw?oc=5",
-     "time": "2026-12-27T17:20:00Z"
-    },
-    {
-     "id": "4b5c833548f83c63",
-     "publisher": "Barchart.com",
-     "kind": "news",
-     "title": "COST Stock Investors — And Costco Shoppers — Get a Surprise From Tariff Refunds",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNN1BKR3hXckRsWDRFR3BFMTMwR1JvZU9yRVQybmFNRFNpWmdfNTdLLXRnNnBfUUMyNkVwMXdVcVBBemRObTlRTWxjbEV5dG54YUZTeHBaWWpCZlE3YS05QVVPWGhYYUppcG1VbmR1eTZlSHFwai1FWWlQaDhsejJ0VERlYnFlY3UzUzJacTBwM0VaMVhjdlZfRE5CbGVuSWYxWFZRVWpid25KX0UyMXB3LVJfR0VoeTc0N0FF?oc=5",
-     "time": "2026-12-27T21:07:11Z"
-    }
-   ]
-  },
-  {
-   "summary": "Intel shares are facing a record quarterly decline due to a weakened outlook.",
-   "category": "earnings_miss",
-   "firstSeen": "2026-12-27T19:09:00Z",
-   "publishers": [
-    "Limapagi",
-    "Peradaban.id",
-    "cwibc.co.id"
-   ],
-   "assets": {
-    "INTC": {
-     "direction": "down",
-     "confidence": 0.9,
-     "why": "Significant earnings and guidance miss."
-    }
-   },
-   "sources": [
-    {
-     "id": "b432e3f943986f27",
-     "publisher": "cwibc.co.id",
-     "kind": "news",
-     "title": "Intel Shares Face Worst Quarter Since 1980 After Forecast Miss",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9TRHlmZm9FZHhMMnZqR0liWUlQTjNESU1RSlFFeVZDZ1lkTmxoNVhpMUNhS2ZxOFVVV2RBaVVXRjFjOWMtREx0NmJTcVpSREtFWGpJMnVpS2VVUVpiVTBfUW5ZRXVhdTQ?oc=5",
-     "time": "2026-12-27T19:23:00Z"
-    },
-    {
-     "id": "16f74220d0eb7cd1",
-     "publisher": "Limapagi",
-     "kind": "news",
-     "title": "Intel Shares Fall 52.5 Percent in Worst Quarter Since 1980",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5taHdJNTh5dzlKOUd2MjJ3dG93SHV1OS1obWFSWlN3ZkthQnpyRmplQktzeF95enJXS0IzQ2JfN0FfSkVvUDd5LU40VkhiRkY0b2ZuazR6cDB2MHJ6eU1JbXZvOVI4M2xI?oc=5",
-     "time": "2026-12-27T19:09:00Z"
-    },
-    {
-     "id": "6a239d23e7978a43",
-     "publisher": "Peradaban.id",
-     "kind": "news",
-     "title": "Intel Shares Face Record Quarterly Decline as Outlook Weakens",
-     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Db2VHWDNWS3VOR3d1bW1Cby00cFE5WVlhcnNnUFVYMVJpMnlOYzhmUkRKNUtZUXY5Tm1rVnBBMTdKb3JnajJoMERMVnJzRU15OXRPcm9ISVBBb01pdy1Vd0xyWnBUOGVaOEZnTQ?oc=5",
-     "time": "2026-12-27T20:14:00Z"
-    }
-   ]
-  },
-  {
-   "summary": "Bitcoin shows signs of recovery as market sentiment improves.",
-   "category": "crypto_positive",
-   "firstSeen": "2026-12-27T20:12:02Z",
-   "publishers": [
-    "Bitcoin Sistemi",
-    "MEXC"
-   ],
-   "assets": {
-    "BTC/USD": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Emerging recovery signals in Bitcoin market."
-    }
-   },
-   "sources": [
-    {
-     "id": "9c0d6c5c2a7ad702",
-     "publisher": "MEXC",
-     "kind": "news",
-     "title": "Bitcoin Jumps Nearly 10% Toward $50,000 as Quantum Fears Ease: BTC Price Prediction for 2027 | Weekly Market Report",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOblhsbWVveWUyWWExZ1NmSmpSTDVNNVI3S2daUHh0SjBIR3JOSTdJNmNIN3JpZUd5WDNVdDlRWjBQU3pGb25FUU5kMXN6M3Y0WEN3VktLTlg0MTBJQl9uQWNZSVU0ZS1qUlp4bmlKanM0bWFYb0dKMnh4dUp5SVNxUS1oZ2lwVHdMWlVlMlJST1pMbldBR1JSNWRIaW55LTNfMmEzSHo3VWxNc21UZzg0M2JRcUQyN2E4T0RWaEFOTTFWNmhERzBmRW5OeFN1QS1Pb0E?oc=5",
-     "time": "2026-12-27T20:12:02Z"
-    },
-    {
-     "id": "03928d43033b66a5",
-     "publisher": "Bitcoin Sistemi",
-     "kind": "news",
-     "title": "10x Research: Signals of Recovery Emerge in Bitcoin",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWmE1c0pRenpZSlZOQWhSYlpYWDB3MFluNkF0a2FHVG5tZXBlbEFtVDZEeVRXTXNRbXB6UVVHcmJNdGx0bjJPWUtnaEc2cktZcnJOUW9TUmVvOEhEcXhNWDhfZDdxT0FnelFBdi1HZ3hDRkMtUlBYQnV2Ri04RVo1X3VEejdJanZW?oc=5",
-     "time": "2026-12-27T20:20:11Z"
+     "title": "Oil Falls as US Push for Direct Talks with Iran Reduces Middle East Tensions - ASHARQ AL-AWSAT English",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObVdXRkphRDFrdUg4QVBYUGpTelhvTDRmb3N4czAweUl3Q0Z3c2RCRXJnYzc1V2plUTc2eTZXQWdmMDlmZXpCWlBKZy11MWJPU01fYW83QzNHeGg3bzBSUTA2T1Y5emRJdjIwb1F2VHpvcFE3ZVctODRKZ1NLeTcxeFJUZlE2NnptTVhmWnhsQXozZ0ZsLWVkS29wSFpNMnlVdjB3a09NaW9XejJZ?oc=5",
+     "time": "2026-12-28T12:00:00Z"
     }
    ]
   }
