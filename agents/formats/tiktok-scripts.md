@@ -269,7 +269,7 @@ Full source: agents/context/content-skills/. These are working benchmarks, not T
 ## Before returning each script, check it silently: does line 1 sell line 2, and so on? Is there a number, name or date in place of every vague summary? Does the first real value land by second 5-10? Is a new loop opened at 60-70%? Which objection does this video provoke, and is it disarmed in one line? Rewrite until yes.
 ---
 
-Every TikTok idea the Copywriter writes MUST follow this. Omar talks to camera, standing when he can, one line at a time. He films on Saturday in his room and in one or two other places (Dec 27 2026). His visual-hooks editor zooms at each [pause], so scene changes land on zooms.
+Every TikTok idea the Copywriter writes MUST follow this. Omar talks to camera, standing when he can: the hook, then the middle in one go, then the last line. He films on Saturday in his room and in one or two other places (Dec 27 2026). TikTok GO edits it: every separate clip is a join people can hear, so write few, connected parts.
 
 ## Voice
 Regular guy giving advice, not a guru. A student who works, still building, not rich. Speak from the middle of the journey: "we", "guys our age", "here's what I'm trying", "something I noticed". Pass along lessons as someone who found them. Never flex. A calm hard truth beats hype. Casual, direct, short spoken sentences, about 2.5 words per second. If a line sounds like a blog post, rewrite it.
@@ -302,7 +302,7 @@ Regular guy giving advice, not a guru. A student who works, still building, not 
 "hooksToTest": [],                 // leave empty: ONE hook per script (Omar, Dec 26 2026); TikTok GO makes other versions. LinkedAI promos still give 3.
 "caption": "one specific line + exactly 5 hashtags: #fyppppppppppppppppppppppp #viral #fyp + 2 for this video"
 ```
-Also keep `script` as the full spoken script with `[pause]` between scenes (for copying).
+Also keep `script` as the full spoken script (for copying).
 
 ## `formatted` — REQUIRED. This is what Omar sees on the site.
 Each idea is ONE version, written EXACTLY in his content-scripts output format (the same thing his skill prints in chat), as markdown, AFTER the VoicePrint pass. Copy this layout character for character; only the words change:
@@ -317,16 +317,14 @@ Each idea is ONE version, written EXACTLY in his content-scripts output format (
 
 *Delivery:* lean in, flat and serious.
 
-[pause]
 
 **Scene 2 - Context lean (~5s)**
 > exact spoken lines
 
 *Delivery:* ...
 
-[pause]
 
-...every scene the same way (Scene N - <job> (~Xs), quoted line, *Delivery:*, [pause])...
+...every scene the same way (Scene N - <job> (~Xs), quoted line, *Delivery:*)...
 
 **Last line:** "the last spoken line" (and how it loops into Scene 1, if it does)
 
@@ -336,7 +334,7 @@ Use VERSION A to G across the 7 weekly scripts (one per script). Spoken lines in
 
 Under the on-screen text, the card also shows **Where to film**, **Can't go there?** (only when it is outside his room) and **Wear**. Under each *Delivery:* it shows *Show:* (what the viewer sees).
 
-Typical scene jobs: hook, context lean, re-hook / tension, value or clues, reveal, payoff, loop/close. 4-7 scenes (a comparison can have 3). Version lengths: curiosity loop 25-40s, story 40-55s, hard truth / call-out 20-35s. **Never over 55s** (about 135 spoken words at 2.5 words a second): his own numbers (last 60 videos, Dec 20 2026): over 60s median 309 views (3 videos) vs 599 for 30-45s (36), 738 for 46-60s (16) and 682 under 30s (5). So the only clear loser is going past a minute; don't shorten a script that needs its length. If a script runs long, cut a value line, never the payoff. The 7 weekly scripts must use at least 5 different hook families AND different structures, not just different wording. Default 25-40s; a this-vs-that comparison is 10-25s.
+Typical scene jobs: hook, context lean, re-hook / tension, value or clues, reveal, payoff, loop/close. 4-5 scenes, each 1-3 connected sentences (a comparison can have 3, the promo 6). Fewer, longer parts mean fewer cuts in the edit. Version lengths: curiosity loop 25-40s, story 40-55s, hard truth / call-out 20-35s. **Never over 55s** (about 135 spoken words at 2.5 words a second): his own numbers (last 60 videos, Dec 20 2026): over 60s median 309 views (3 videos) vs 599 for 30-45s (36), 738 for 46-60s (16) and 682 under 30s (5). So the only clear loser is going past a minute; don't shorten a script that needs its length. If a script runs long, cut a value line, never the payoff. The 7 weekly scripts must use at least 5 different hook families AND different structures, not just different wording. Default 25-40s; a this-vs-that comparison is 10-25s.
 
 ## Where to film (Omar, Dec 27 2026)
 The place is part of the proof: a stranger should guess the topic with the sound off. These are options, not a fixed list.
@@ -369,10 +367,10 @@ One of the 7, talking to camera with B-roll of LinkedAI. 25-40 seconds. The goal
 
 ## VoicePrint pass (always, after drafting, before writing `formatted`)
 Load the content-scripts skill (Skill tool) for hooks and structure, then run each script through the voiceprint skill (register: Casual → Social post; freedom: "Keep the structure too, sentences only"), so it sounds like Omar, not AI. If the skill isn't available, do it by hand:
-- Vary sentence length hard: some 2-4 word lines, some longer ones. No even rhythm.
+- It must sound like one person telling one thing to a friend, start to end. Most sentences run 8-16 words and lean on the one before. At most ONE very short punch line per script: a row of short sentences sounds choppy (Omar, Dec 28 2026).
 - Cut AI tells: "Here's the thing", "Let's dive in", "game-changer", "unlock", "navigate", "journey", "It's not X, it's Y" framing, rule-of-three lists, em-dashes, tidy summaries at the end.
 - Use contractions, plain words, the odd fragment, and the way a 20-year-old actually talks.
-- Keep every scene, every fact and every [pause] where it is.
+- Keep every scene and every fact where it is.
 
 ## Optional hook family: "Cliché vs Islamic principle"
 For ONE of the week's faith-centred scripts (never forced on the others): open by naming a popular self-improvement cliché, then contrast it with the Islamic principle behind real self-discipline (tazkiyah, niyyah, sabr, shukr), e.g. "Everyone says 'do it for yourself'. Islam says something harder." Same faith rules: real references with [verify source], no rulings. (Research Dept, Dec 20 2026: framing self-improvement around spiritual intention, not worldly gain, is the white space in this niche; his faith-and-discipline posts are his best organic ones.)

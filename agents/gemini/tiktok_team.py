@@ -3,7 +3,7 @@
 Writes out/tiktok_patch.json; apply_patch.py merges it into data/tiktok/state.json on the latest commit,
 so Omar's button presses (idea statuses) are never overwritten.
 """
-import json, os, re, sys, datetime
+import copy, json, os, re, sys, datetime
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(__file__))
 import gemini as G
@@ -133,7 +133,7 @@ def write_step(state, fmt):
 
 PILLARS: every script must clearly belong to one of his 4 pillars (Deen, Money, Body, Urgency). The mix is free and there are no fixed slots or fixed topics: choose what fits this week's research, the viral videos and what has worked for him, but touch all 4 pillars across the week when you can, and make the 7 feel different from each other. One or two may try something new. Put the pillar in "pillar". Rotate away from the themes in recent ideas.
 Use at least 5 DIFFERENT hook families. Format per script: "script" (he says the lines) or "react" (a situation hook, then his honest take in his own words).
-VALUE IN THE HOOK (Omar, Dec 26): he isn't famous yet, so nobody watches for him. The first line must promise the VIEWER something useful or a payoff they want; Omar's story is only the proof. KEEP IT SHORT AND PERSONAL: ONE hook (no alternatives; TikTok GO handles extra versions later), then only 3-5 short body lines he can say naturally (one setup line, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds (10-25 for a this-vs-that comparison). Every script must pass: "After watching, they feel ___ and want to ___."
+VALUE IN THE HOOK (Omar, Dec 26): he isn't famous yet, so nobody watches for him. The first line must promise the VIEWER something useful or a payoff they want; Omar's story is only the proof. KEEP IT SHORT AND PERSONAL: ONE hook (no alternatives; TikTok GO handles extra versions later), then only 2-4 body parts, each 1-3 connected sentences he can say in one breath (one setup part, a re-hook around the middle like "but that's not the real lesson", a payoff that answers the hook), then one takeaway / send-this-to line. 25-40 seconds (10-25 for a this-vs-that comparison). Every script must pass: "After watching, they feel ___ and want to ___."
 STORYTELLING (Omar's biggest complaint, Dec 26: "everything doesn't really add up to the next"): the lines are ONE story, not a list of points. Between every two lines you must be able to say "because", "but" or "so"; if only "and then" fits, rewrite it. Order: hook, why it matters to the viewer (the tension), what happened, the turn, the answer to the hook, the takeaway. Never repeat the hook in other words. The takeaway must finish the thought. Read it once as a stranger: if any line makes you ask "why are you telling me this?", fix that line.
 
 WHERE TO FILM (Omar, Dec 27: film in more than one place, and use different clothes and corners in his room): pick the place that PROVES the script, following "Where to film" in the format rules. Fill "place", "where", "homeBackup" and "wear" for every script, and "show" for every scene. About 2-3 of the 7 may be outside his room, using at most 2 outside places so it is one trip. The rest are in his room with a different corner, light or shirt each. Scripts filmed outside have shorter lines (under 10 words each) because he can't read or retake as easily there.
@@ -162,7 +162,7 @@ Return JSON only: {{"strategy":"one line on why these 3 angles","ideas":[
  {{"title":"","why":"1-2 sentences tied to the review or research","hookFamily":"","length":30,"onScreen":"",
    "pillar":"Deen|Money|Body|Urgency","filmFormat":"script|react","compare":false,"promo":false,
    "place":"room|gym|masjid|street|car|other","where":"exact spot and what is behind him","homeBackup":"how to film it in his room if he can't go (empty when place is room)","wear":"what to wear",
-   "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":"","show":"what the viewer sees: his face, or a clip he can film himself","broll":"promo only: clip id or empty","brollAt":"promo only: exact words where the clip starts"}}, ...4-7 scenes (3-7 for a comparison), last one = takeaway],
+   "scenes":[{{"label":"Hook","time":"0-3s","line":"","delivery":"","show":"what the viewer sees: his face, or a clip he can film himself","broll":"promo only: clip id or empty","brollAt":"promo only: exact words where the clip starts"}}, ...4-5 scenes (3-5 for a comparison; the promo may have 6), last one = takeaway],
    "captionLine":"one specific line, no hashtags","tags":["#tag1","#tag2"],
    "whyThisOne":"one sentence on the mechanism","score":7,"test":false,"testing":"only when test is true: what this video tests",
    "sources":[{{"title":"","url":""}}]}} x7 ]}}"""
@@ -174,6 +174,7 @@ def formatted(letter, idea):
     out = [f"**VERSION {letter} - {idea['hookFamily']} (~{idea['length']}s)**",
            f"- **Why this one:** {idea.get('whyThisOne','')}",
            f"- **On-screen text (first 3-5s):** {idea['onScreen']}"]
+    out.append("- **How to film it:** hook, then the middle in one go, then the last line. Need to stop? Say the last sentence again before you carry on, so your voice matches.")
     if idea.get("where"):
         out.append(f"- **Where to film:** {idea['where']}")
     if idea.get("homeBackup"):
@@ -182,7 +183,7 @@ def formatted(letter, idea):
         out.append(f"- **Wear:** {idea['wear']}")
     out.append("")
     for n, s in enumerate(idea["scenes"], 1):
-        out += [f"**Scene {n} - {s['label']} ({s['time']})**", f"> {s['line']}", "", f"*Delivery:* {s.get('delivery', '')}", ""] + ([f"*Show:* {s['show']}", ""] if s.get("show") else []) + ([f"*B-roll (TikTok GO adds it):* {s['broll']}, starting on \"{s['brollAt']}\"", ""] if s.get("broll") else []) + ["[pause]", ""]
+        out += [f"**Scene {n} - {s['label']} ({s['time']})**", f"> {s['line']}", "", f"*Delivery:* {s.get('delivery', '')}", ""] + ([f"*Show:* {s['show']}", ""] if s.get("show") else []) + ([f"*B-roll (TikTok GO adds it):* {s['broll']}, starting on \"{s['brollAt']}\"", ""] if s.get("broll") else []) + [""]
     out += [f"**Last line:** \"{idea['scenes'][-1]['line']}\"", ""]
     if idea.get("hooksToTest"):   # Omar wants ONE hook per script (Dec 26 2026): no empty heading when there are none
         out += ["- **Hooks to test:**"] + [f"  - {h}" for h in idea["hooksToTest"][:3]]
@@ -245,6 +246,40 @@ def check_promo(rows, strict=True):
     return bad
 
 
+def smooth_step(raw):
+    """One extra free call: read each script out loud and join the lines (Omar, Dec 28: "still a bit choppy"). Any problem = keep the original."""
+    rows = raw.get("ideas") or []
+    send = [{"n": n, "lines": [s.get("line", "") for s in r.get("scenes", [])], "keepWords": [s.get("brollAt") for s in r.get("scenes", []) if s.get("brollAt")]} for n, r in enumerate(rows)]
+    prompt = f"""These are TikTok scripts a 20-year-old says to the camera. Read each one OUT LOUD as one person talking to one friend. Fix only the flow, so it sounds like one thought from start to end instead of a list of separate lines:
+- Join short sentences that belong together. No more than one very short sentence (under 5 words) per script.
+- Each line must pick up something from the line before it (the same word, a "because", "but" or "so", or the answer to what was just raised). Don't start two lines in a row the same way.
+- Cut any line that repeats the hook or could be removed without anyone noticing.
+- Keep his meaning, every fact, name, number, [bracket] and [verify source]. Add no facts. Keep plain words and contractions. Never make a script longer.
+- Keep the same number of lines in the same order. The first line stays the hook. Copy every phrase in "keepWords" word for word.
+Scripts: {json.dumps(send, ensure_ascii=False)}
+Return JSON only: {{"scripts":[{{"n":0,"lines":["..."]}}]}}"""
+    try:
+        t, _ = G.generate(prompt, SYSTEM, json_out=True, temperature=0.4)
+        out = {int(x["n"]): x["lines"] for x in G.parse_json(t)["scripts"]}
+    except Exception as e:
+        print("smooth pass skipped:", str(e)[:150], flush=True)
+        return raw
+    done = 0
+    for n, r in enumerate(rows):
+        sc, new = r.get("scenes", []), out.get(n) or []
+        old_txt = " ".join(str(s.get("line", "")) for s in sc)
+        new_txt = " ".join(str(x) for x in new)
+        facts = lambda t: set(re.findall(r"\d+(?:[.,]\d+)*|\[[^\]]+\]", t))
+        if len(new) != len(sc) or not all(isinstance(x, str) and x.strip() for x in new) or facts(new_txt) != facts(old_txt) \
+                or len(new_txt.split()) > 1.1 * len(old_txt.split()) + 3 or any(s.get("brollAt") and s["brollAt"].lower() not in x.lower() for s, x in zip(sc, new)):
+            continue
+        for s, x in zip(sc, new):
+            s["line"] = x.strip()
+        done += 1
+    print(f"smooth pass: {done} of {len(rows)} scripts", flush=True)
+    return raw
+
+
 def build_ideas(raw, state, strict=True):
     used = {i["id"] for i in state["ideas"]}
     n = 1
@@ -267,7 +302,7 @@ def build_ideas(raw, state, strict=True):
                 "length": int(r.get("length", 30)), "onScreen": r.get("onScreen", ""), "scenes": scenes,
                 "hooksToTest": (r.get("hooksToTest") or [])[:3],
                 "caption": f"{re.sub(r'#\\S+', '', r.get('captionLine','')).strip()} {TAGS} {' '.join(tags)}".strip(),
-                "script": "\n[pause]\n".join(s["line"] for s in scenes),
+                "script": "\n\n".join(s["line"] for s in scenes),
                 "whyThisOne": r.get("whyThisOne", ""), "score": int(r.get("score", 6)),
                 "sources": [s for s in (r.get("sources") or []) if s.get("url")], "status": "pending",
                 "createdAt": ISO, "madeBy": "gemini", "pillar": r.get("pillar", ""), "hooksToTest": [],
@@ -378,7 +413,8 @@ def main():
         for attempt in range(3):
             try:
                 raw = write_step(state, fmt)
-                ideas = build_ideas(raw, state, strict=attempt < 2)
+                build_ideas(copy.deepcopy(raw), state, strict=attempt < 2)      # rules first, then one flow pass on scripts that already pass
+                ideas = build_ideas(smooth_step(raw), state, strict=attempt < 2)
                 break
             except Exception as e:
                 last_err = e; print("retrying write:", e, flush=True)
