@@ -1,28 +1,28 @@
-# Meta Ad Study: daily status 2026-12-28
+# Meta Ad Study: daily status 2026-12-29
 
 _Data limit: Meta's Ad Library API only returns commercial ads that reached the EU/UK, so every search here uses ad_reached_countries FR, DE, NL, IE, ES, IT, SE. Ads shown only in North America are not visible. Meta gives no spend or sales for commercial ads: run length (and the same creative reused) is the only winner signal._
 
-Token days left: 45 (expires 2027-02-11).
+Token days left: 44 (expires 2027-02-11).
 
-- Run: finished 2026-12-28 04:34
+- Run: finished 2026-12-29 04:40
 - Keywords searched today: 118 of 118
-- Ads pulled today: 11800 (5035 new), Graph API requests: 118
-- Dropped as off-topic today: 3664
+- Ads pulled today: 11800 (4962 new), Graph API requests: 118
+- Dropped as off-topic today: 3658
 - New winners broken down today: 8
 - Gemini calls used today: 20 / 20 (GEMINI_API_KEY (shared))
-- All ads stored: 80949. By score: LIKELY LOSER 666, MIDDLE 709, OFF-TOPIC 52163, TOO NEW 1639, UNCHECKED 21856, WINNER 3916
-- Winners by category: apparel 1000, beauty 537, food 57, home 253, jewelry 213, pets 148, sports gear 735, supplements 627, tech 346
+- All ads stored: 85911. By score: LIKELY LOSER 669, MIDDLE 1076, OFF-TOPIC 55821, TOO NEW 1335, UNCHECKED 22739, WINNER 4271
+- Winners by category: apparel 1000, beauty 537, food 57, home 608, jewelry 213, pets 148, sports gear 735, supplements 627, tech 346
 
 ## New winners today
 
-- [Moreno Parrucchieri Vicenza](https://www.facebook.com/ads/library/?id=2397650971046630) | beauty / hair care products | still running after 30 days | hook: Quest’anno a Natale regala (e regalati) capelli sani e luminosi ✨
-- [Alibaba.com](https://www.facebook.com/ads/library/?id=2060052604667217) | apparel / women's fitness leggings | same creative used in 6 ads by this brand | hook: Custom Breathable Four-Way Stretch Elastic Women's 2-Piece Crisscross Straps V-neck High Waist Fitness Clothing Gym Yoga
-- [The MonoGrip](https://www.facebook.com/ads/library/?id=1166679172804273) | sports gear / golf gloves | same creative used in 26 ads by this brand | hook: They've got enough logo balls.
-- [The MonoGrip](https://www.facebook.com/ads/library/?id=1563188915618395) | sports gear / golf gloves | same creative used in 26 ads by this brand | hook: They've got enough logo balls.
-- [INA KESS](https://www.facebook.com/ads/library/?id=1503216131568276) | apparel / shirt | same creative used in 10 ads by this brand | hook: Everything you need to know about the ORLOV Shirt.
-- [Middo.de](https://www.facebook.com/ads/library/?id=1412052677474989) | sports gear / pilates ring set | same creative used in 16 ads by this brand | hook: Zeit für ein paar Wiederholungen?
-- [Middo](https://www.facebook.com/ads/library/?id=1453581850146055) | sports gear / pilates ring set | same creative used in 20 ads by this brand | hook: Quelques minutes pour bouger entre deux rendez-vous ?
-- [Middo.de](https://www.facebook.com/ads/library/?id=1489259046485572) | sports gear / pilates ring set | same creative used in 16 ads by this brand | hook: Zeit für ein paar Wiederholungen?
+- [Middo.de](https://www.facebook.com/ads/library/?id=1498488555567390) | sports gear / pilates ring set | same creative used in 16 ads by this brand | hook: Zeit für ein paar Wiederholungen?
+- [Middo](https://www.facebook.com/ads/library/?id=1565698345459204) | sports gear / pilates ring set | same creative used in 18 ads by this brand | hook: Even tijd voor een paar herhalingen?
+- [Middo](https://www.facebook.com/ads/library/?id=1688700182788022) | sports gear / pilates ring set | same creative used in 18 ads by this brand | hook: Even tijd voor een paar herhalingen?
+- [Middo](https://www.facebook.com/ads/library/?id=1696398411866837) | sports gear / pilates ring set | same creative used in 20 ads by this brand | hook: Quelques minutes pour bouger entre deux rendez-vous ?
+- [Middo](https://www.facebook.com/ads/library/?id=1731959621970163) | sports gear / pilates ring set | same creative used in 20 ads by this brand | hook: Quelques minutes pour bouger entre deux rendez-vous ?
+- [Middo](https://www.facebook.com/ads/library/?id=1736333497872596) | sports gear / pilates ring set | same creative used in 20 ads by this brand | hook: Quelques minutes pour bouger entre deux rendez-vous ?
+- [Middo.de](https://www.facebook.com/ads/library/?id=1799794991101476) | sports gear / pilates ring set | same creative used in 16 ads by this brand | hook: Zeit für ein paar Wiederholungen?
+- [Middo](https://www.facebook.com/ads/library/?id=1828587688438376) | sports gear / pilates ring set | same creative used in 20 ads by this brand | hook: Quelques minutes pour bouger entre deux rendez-vous ?
 
 ## Errors
 
