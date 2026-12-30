@@ -76,6 +76,16 @@
   ],
   "log": [
     {
+      "t": "2026-12-30T07:07:59-05:00",
+      "agent": "Producer",
+      "msg": "Marked 1 board idea(s) done: uploaded and confirmed on Bounce Theory"
+    },
+    {
+      "t": "2026-12-30T07:07:59-05:00",
+      "agent": "Producer",
+      "msg": "Made and scheduled 2 Bounce Theory videos on the server from today's lineup (templates, no Claude)"
+    },
+    {
       "t": "2026-12-30T11:13:02Z",
       "agent": "Gemini team",
       "msg": "Generated complete 52-video daily schedule ensuring strict parameter conformance and no duplicate titles."
@@ -569,11 +579,6 @@
       "t": "2026-12-17T11:13:01Z",
       "agent": "Gemini team",
       "msg": "Generated 24 Bounce Theory Shorts with strict knob settings from bounce_templates.json plus 2 long compilations."
-    },
-    {
-      "t": "2026-12-17T11:13:01Z",
-      "agent": "Gemini team",
-      "msg": "Mapped approved board ideas (cosmic_press, aura_climb, bite_force, egg_pause, mosaic_guess, journey_pov, family disputes) to today's lineup."
     }
   ],
   "ideas": [
@@ -2897,11 +2902,15 @@
       "format": "Bounce Theory · floor_race",
       "hook": "LAST 3 MARBLES ARE OUT",
       "notes": "16 marbles race through a 10-tier collapsing floor course; fast elimination pacing resolved within 22 seconds.",
-      "status": "approved",
+      "status": "done",
       "evidence": "Outlier '16 Marble Race Tournament: Pick Your Winner!' (https://www.youtube.com/watch?v=U_jKoK8ZBIw) demonstrates high viewer retention on multi-tier bracket races.",
       "id": "youtube-2026-12-29-1",
       "createdAt": "2026-12-29T11:13:01Z",
-      "madeBy": "gemini"
+      "madeBy": "gemini",
+      "doneAt": "2026-12-30T07:07:59-05:00",
+      "video": "https://youtu.be/I8PAKdYXEyE",
+      "doneBy": "server",
+      "doneNote": "Uploaded to Bounce Theory 2026-12-30 (lineup 2026-12-30 S01)"
     },
     {
       "channel": "Ambient Escape",
@@ -3329,7 +3338,13 @@
               24
             ]
           },
-          "kind": "Short"
+          "kind": "Short",
+          "made": true,
+          "madeWith": {
+            "template": "floor_race",
+            "seed": 1230037,
+            "videoId": "I8PAKdYXEyE"
+          }
         },
         {
           "slot": "S02",
@@ -3349,7 +3364,13 @@
               23
             ]
           },
-          "kind": "Short"
+          "kind": "Short",
+          "made": true,
+          "madeWith": {
+            "template": "pendulum_wave",
+            "seed": 1230074,
+            "videoId": "IQCw6R-33Qw"
+          }
         },
         {
           "slot": "S03",
