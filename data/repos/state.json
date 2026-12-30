@@ -1,34 +1,49 @@
 {
   "team": "repos",
   "hired": true,
-  "updatedAt": "2026-12-28T20:37:01Z",
+  "updatedAt": "2026-12-30T20:37:01Z",
   "agents": [
     {
       "id": "lead",
       "name": "Scout Lead",
       "status": "ok",
-      "doing": "GitHub Scout run complete: answered request and updated research",
-      "lastRun": "2026-12-28T20:37:01Z",
+      "doing": "Answered general request for AI video automation and MCP servers with autoclip.",
+      "lastRun": "2026-12-30T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "scout",
       "name": "Repo Scout",
       "status": "ok",
-      "doing": "GitHub Scout run complete: answered request and updated research",
-      "lastRun": "2026-12-28T20:37:01Z",
+      "doing": "Answered general request for AI video automation and MCP servers with autoclip.",
+      "lastRun": "2026-12-30T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "tester",
       "name": "Fit Checker",
       "status": "ok",
-      "doing": "GitHub Scout run complete: answered request and updated research",
-      "lastRun": "2026-12-28T20:37:01Z",
+      "doing": "Answered general request for AI video automation and MCP servers with autoclip.",
+      "lastRun": "2026-12-30T20:37:01Z",
       "nextRun": "2026-11-08T20:37:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-30T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Selected zhouxiaoka/autoclip as the best solution for local CPU video clipping and MCP agent integration."
+    },
+    {
+      "t": "2026-12-30T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Compared candidate repositories: autoclip, openshorts, fastmcp, xerj, Open-Dispatch, AI-Youtube-Shorts-Generator, and contentskills."
+    },
+    {
+      "t": "2026-12-30T20:37:01Z",
+      "agent": "Gemini team",
+      "msg": "Scouted GitHub for AI video automation, CPU TTS, and MCP server repositories."
+    },
     {
       "t": "2026-12-28T20:37:01Z",
       "agent": "Gemini team",
@@ -513,21 +528,6 @@
       "t": "2026-11-02T21:30:45Z",
       "agent": "Omar",
       "msg": "Omar approved ‘SmartSub: local captions with highlighted keywords’"
-    },
-    {
-      "t": "2026-11-01T20:44:53Z",
-      "agent": "Fit Checker",
-      "msg": "Picked 1 repo: SmartSub: local captions with highlighted keywords"
-    },
-    {
-      "t": "2026-11-01T20:44:34Z",
-      "agent": "Repo Scout",
-      "msg": "Searched ~25 queries on GitHub; 7 candidates checked, best find: buxuku/SmartSub (local captions with highlighted keywords)"
-    },
-    {
-      "t": "2026-11-01T20:38:15Z",
-      "agent": "Repo Scout",
-      "msg": "Started this week's hunt"
     }
   ],
   "ideas": [
@@ -821,6 +821,61 @@
     }
   ],
   "research": [
+    {
+      "date": "2026-12-30",
+      "createdAt": "2026-12-30T20:37:01Z",
+      "items": [
+        {
+          "title": "autoclip",
+          "creator": "zhouxiaoka/autoclip",
+          "url": "https://github.com/zhouxiaoka/autoclip",
+          "metric": "25719 stars, updated Dec 2026",
+          "whyItWorks": "Local-first open-source OpusClip alternative with built-in MCP server, supporting offline Whisper/Ollama execution on CPU."
+        },
+        {
+          "title": "openshorts",
+          "creator": "mutonby/openshorts",
+          "url": "https://github.com/mutonby/openshorts",
+          "metric": "11003 stars, updated Dec 2026",
+          "whyItWorks": "Open source AI clip generator with MCP server and Docker support, though relies partly on hosted cloud options."
+        },
+        {
+          "title": "fastmcp",
+          "creator": "PrefectHQ/fastmcp",
+          "url": "https://github.com/PrefectHQ/fastmcp",
+          "metric": "29106 stars, updated Dec 2026",
+          "whyItWorks": "High-performance Python framework to rapidly construct custom MCP tools and servers for agent workflows."
+        },
+        {
+          "title": "xerj",
+          "creator": "xerj-org/xerj",
+          "url": "https://github.com/xerj-org/xerj",
+          "metric": "28007 stars, updated Dec 2026",
+          "whyItWorks": "Single Rust binary AI search engine and MCP server designed to run offline on CPU without GPU."
+        },
+        {
+          "title": "Open-Dispatch",
+          "creator": "Matthew-Selvam/Open-Dispatch",
+          "url": "https://github.com/Matthew-Selvam/Open-Dispatch",
+          "metric": "24 stars, updated Dec 2026",
+          "whyItWorks": "Unified API to dispatch generated Shorts and TikTok content across 10 platforms with zero vendor lock-in."
+        },
+        {
+          "title": "AI-Youtube-Shorts-Generator",
+          "creator": "Anil-matcha/AI-Youtube-Shorts-Generator",
+          "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator",
+          "metric": "6912 stars, updated Dec 2026",
+          "whyItWorks": "Automated 9:16 Shorts clipping using Whisper transcription and LLM highlight detection."
+        },
+        {
+          "title": "contentskills",
+          "creator": "blotato/contentskills",
+          "url": "https://github.com/blotato/contentskills",
+          "metric": "1382 stars, updated Dec 2026",
+          "whyItWorks": "Collection of video editing and social posting skills tailored for AI agents."
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "createdAt": "2026-12-28T20:37:01Z",
@@ -1325,63 +1380,21 @@
           "whyItWorks": "Agent-agnostic chatbot bridge, but less suited for terminal-based context persistence."
         }
       ]
-    },
-    {
-      "date": "2026-11-27",
-      "createdAt": "2026-11-27T20:37:02Z",
-      "items": [
-        {
-          "title": "AutoClip",
-          "creator": "artbyjazi/autoclip",
-          "url": "https://github.com/artbyjazi/autoclip",
-          "metric": "588 stars, updated Aug 2026",
-          "whyItWorks": "Best local-first Python tool for automated video clipping and speaker-tracked vertical exports."
-        },
-        {
-          "title": "YT Short Clipper",
-          "creator": "jipraks/yt-short-clipper",
-          "url": "https://github.com/jipraks/yt-short-clipper",
-          "metric": "1118 stars, updated Nov 2026",
-          "whyItWorks": "Strong TypeScript desktop app, but less flexible for automated headless server-side processing compared to Python alternatives."
-        },
-        {
-          "title": "OpenSource Clipping",
-          "creator": "NaufalRizqullah/opensource-clipping",
-          "url": "https://github.com/NaufalRizqullah/opensource-clipping",
-          "metric": "551 stars, updated Nov 2026",
-          "whyItWorks": "Feature-rich, but relies heavily on external cloud APIs and heavy model setups."
-        },
-        {
-          "title": "Chopify",
-          "creator": "mehbul/chopify",
-          "url": "https://github.com/mehbul/chopify",
-          "metric": "135 stars, updated Nov 2026",
-          "whyItWorks": "Good browser dashboard and CLI alternative, but artbyjazi/autoclip has a cleaner offline architecture for local clipping."
-        },
-        {
-          "title": "AI-Clipper",
-          "creator": "CrystalDustt-V2/AI-Clipper",
-          "url": "https://github.com/CrystalDustt-V2/AI-Clipper",
-          "metric": "33 stars, updated Nov 2026",
-          "whyItWorks": "Interesting Python CLI, but lacks the community validation and polish of AutoClip."
-        }
-      ]
     }
   ],
   "brief": {
-    "date": "2026-12-28",
-    "createdAt": "2026-12-28T20:37:01Z",
-    "headline": "Answered video automation request with youtube-automation-agent",
-    "summary": "Compared top AI video automation repositories and selected darkzOGx/youtube-automation-agent as the best fit for generating narrated videos and Shorts locally with MCP support.",
+    "date": "2026-12-30",
+    "createdAt": "2026-12-30T20:37:01Z",
+    "headline": "Answered video automation and MCP request with autoclip",
+    "summary": "Evaluated top open-source video automation, CPU text-to-speech, and MCP server repositories for your general request. Selected zhouxiaoka/autoclip for its zero-cost local CPU operation and agent-ready MCP server interface.",
     "filmToday": [
-      "youtube-automation-agent — first step: clone repository and install dependencies"
+      "zhouxiaoka/autoclip — first step: clone repo and install Python requirements"
     ],
     "approvals": [
-      "1 repository idea to review",
       "Waiting on Omar: NadirClaw: self-hosted LLM cost optimizer"
     ],
     "notes": [
-      "Ensure local Node.js and Python environments are active before installation."
+      "zhouxiaoka/autoclip runs completely offline on laptop CPU with local Whisper models and Ollama, avoiding external API fees."
     ]
   },
   "requests": [
