@@ -1,28 +1,20 @@
-# Meta Ad Study: daily status 2026-12-30
+# Meta Ad Study: daily status 2026-12-31
 
 _Data limit: Meta's Ad Library API only returns commercial ads that reached the EU/UK, so every search here uses ad_reached_countries FR, DE, NL, IE, ES, IT, SE. Ads shown only in North America are not visible. Meta gives no spend or sales for commercial ads: run length (and the same creative reused) is the only winner signal._
 
-Token days left: 43 (expires 2027-02-11).
+Token days left: 42 (expires 2027-02-11).
 
-- Run: finished 2026-12-30 04:39
+- Run: finished 2026-12-31 04:31
 - Keywords searched today: 118 of 118
-- Ads pulled today: 11800 (5319 new), Graph API requests: 118
-- Dropped as off-topic today: 3650
-- New winners broken down today: 4
-- Gemini calls used today: 20 / 20 (GEMINI_API_KEY (shared))
-- All ads stored: 91230. By score: LIKELY LOSER 687, MIDDLE 1497, OFF-TOPIC 59471, TOO NEW 1020, UNCHECKED 23934, WINNER 4621
-- Winners by category: apparel 1000, beauty 536, food 57, home 608, jewelry 213, pets 148, sports gear 735, supplements 627, tech 697
-
-## New winners today
-
-- [Middo.de](https://www.facebook.com/ads/library/?id=1890108895316219) | sports gear / pilates ring set | same creative used in 16 ads by this brand | hook: Zeit für ein paar Wiederholungen?
-- [Middo.de](https://www.facebook.com/ads/library/?id=1904695380682160) | sports gear / pilates ring set | same creative used in 16 ads by this brand | hook: Zeit für ein paar Wiederholungen?
-- [Middo](https://www.facebook.com/ads/library/?id=1968107884358838) | sports gear / pilates ring set | same creative used in 18 ads by this brand | hook: Even tijd voor een paar herhalingen?
-- [Middo](https://www.facebook.com/ads/library/?id=3156548491403467) | sports gear / pilates ring set | same creative used in 20 ads by this brand | hook: Quelques minutes pour bouger entre deux rendez-vous ?
+- Ads pulled today: 11800 (5541 new), Graph API requests: 118
+- Dropped as off-topic today: 4233
+- New winners broken down today: 0
+- Gemini calls used today: 19 / 20 (GEMINI_API_KEY (shared))
+- All ads stored: 96771. By score: LIKELY LOSER 700, MIDDLE 1903, OFF-TOPIC 63704, TOO NEW 694, UNCHECKED 25037, WINNER 4733
+- Winners by category: apparel 1000, beauty 536, food 57, home 608, jewelry 213, pets 260, sports gear 735, supplements 627, tech 697
 
 ## Errors
 
-- 12-17 04:31 relevance batch failed (home): Expecting property name enclosed in double quotes: line 289 column 8 (char 5195)
 - 12-17 04:32 breakdown step failed: 'list' object has no attribute 'get'
 - 12-18 04:30 breakdown step failed: 'list' object has no attribute 'get'
 - 12-19 04:33 breakdown step failed: 'list' object has no attribute 'get'
@@ -41,3 +33,4 @@ Token days left: 43 (expires 2027-02-11).
 - 12-24 04:37 breakdown step failed: 'list' object has no attribute 'get'
 - 12-25 04:32 breakdown step failed: 'list' object has no attribute 'get'
 - 12-30 04:39 breakdown batch failed: Expecting property name enclosed in double quotes: line 1 column 1129 (char 1128)
+- 12-31 04:31 breakdown step failed: 'list' object has no attribute 'get'
