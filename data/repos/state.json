@@ -1,34 +1,49 @@
 {
   "team": "repos",
   "hired": true,
-  "updatedAt": "2026-12-30T20:37:01Z",
+  "updatedAt": "2026-12-31T20:37:02Z",
   "agents": [
     {
       "id": "lead",
       "name": "Scout Lead",
       "status": "ok",
-      "doing": "Answered general request for AI video automation and MCP servers with autoclip.",
-      "lastRun": "2026-12-30T20:37:01Z",
+      "doing": "Completed GitHub Scout review for 2026-12-31 request and research delivery.",
+      "lastRun": "2026-12-31T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "scout",
       "name": "Repo Scout",
       "status": "ok",
-      "doing": "Answered general request for AI video automation and MCP servers with autoclip.",
-      "lastRun": "2026-12-30T20:37:01Z",
+      "doing": "Completed GitHub Scout review for 2026-12-31 request and research delivery.",
+      "lastRun": "2026-12-31T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     },
     {
       "id": "tester",
       "name": "Fit Checker",
       "status": "ok",
-      "doing": "Answered general request for AI video automation and MCP servers with autoclip.",
-      "lastRun": "2026-12-30T20:37:01Z",
+      "doing": "Completed GitHub Scout review for 2026-12-31 request and research delivery.",
+      "lastRun": "2026-12-31T20:37:02Z",
       "nextRun": "2026-11-08T20:37:00Z"
     }
   ],
   "log": [
+    {
+      "t": "2026-12-31T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Updated brief, request answers, and research history."
+    },
+    {
+      "t": "2026-12-31T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Pitched xerj (offline Rust MCP search engine) and Open-Dispatch (multi-platform video publisher) from research notes."
+    },
+    {
+      "t": "2026-12-31T20:37:02Z",
+      "agent": "Gemini team",
+      "msg": "Evaluated live GitHub search results for video automation request and answered with darkzOGx/youtube-automation-agent."
+    },
     {
       "t": "2026-12-30T20:37:01Z",
       "agent": "Gemini team",
@@ -513,21 +528,6 @@
       "t": "2026-11-09T21:44:35Z",
       "agent": "Gemini team",
       "msg": "Evaluated 7 open-source repositories to answer Omar's request for ElevenLabs and Higgsfield alternatives."
-    },
-    {
-      "t": "2026-11-03T20:40:54Z",
-      "agent": "Omar",
-      "msg": "Omar skipped ‘SmartSub: local captions with highlighted keywords’"
-    },
-    {
-      "t": "2026-11-02T21:32:19Z",
-      "agent": "Omar",
-      "msg": "Asked for: I am looking for a free version of higgsfeild and E;evenlabs so maybe I can recite my quran using AI and have better yotube vids"
-    },
-    {
-      "t": "2026-11-02T21:30:45Z",
-      "agent": "Omar",
-      "msg": "Omar approved ‘SmartSub: local captions with highlighted keywords’"
     }
   ],
   "ideas": [
@@ -818,9 +818,100 @@
       "createdAt": "2026-12-24T20:37:01Z",
       "id": "repo-2026-12-24-1",
       "madeBy": "gemini"
+    },
+    {
+      "title": "xerj: offline search engine and MCP server in one Rust binary",
+      "hook": "Fast, zero-API-cost local memory and RAG search for AI agents running on 4 CPU cores",
+      "why": "Replaces reliance on web-search API calls and heavy vector stores by providing a single Rust binary that indexes code, docs, and JSONL on local CPU.",
+      "format": "Agent HQ · Runs on: Laptop CPU · 10 min setup",
+      "business": "Agent HQ",
+      "repo": "https://github.com/xerj-org/xerj",
+      "stars": 28007,
+      "lastCommit": "2026-12-26",
+      "license": "Apache-2.0",
+      "score": 9,
+      "script": "Download the prebuilt xerj Rust binary and run it locally. It acts as an MCP server and search indexer for docs and logs, consuming minimal CPU without requiring GPU embeddings.",
+      "buildPrompt": "Paste into Omar's Main Chat in the Claude app:\n\nClone https://github.com/xerj-org/xerj into a standalone directory on your machine. Build or download the xerj binary, then configure it as a local MCP server in your Claude Code / agent settings to enable zero-token local search and persistent RAG context across project files.",
+      "evidence": "[N3] Xerj provides a single Rust binary AI search engine and MCP server (28,007 stars, Apache-2.0 license, last push 2026-12-26) running offline on 4 CPU cores without GPU or embedding generation costs.",
+      "sources": [
+        {
+          "title": "xerj-org/xerj",
+          "url": "https://github.com/xerj-org/xerj"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-31T20:37:02Z",
+      "id": "repo-2026-12-31-1",
+      "madeBy": "gemini"
+    },
+    {
+      "title": "Open-Dispatch: single API for multi-platform short video distribution",
+      "hook": "Post generated Shorts and TikToks across 10 social networks with one self-hosted API call",
+      "why": "Simplifies video posting pipeline for ToolDrop and faceless channels by unifying multi-platform uploads behind a self-hosted, zero-subscription REST endpoint.",
+      "format": "YouTube · Runs on: Laptop / Server CPU · 15 min setup",
+      "business": "YouTube",
+      "repo": "https://github.com/Matthew-Selvam/Open-Dispatch",
+      "stars": 24,
+      "lastCommit": "2026-12-22",
+      "license": "MIT",
+      "score": 8,
+      "script": "Deploy Open-Dispatch locally or on Oracle Cloud via Python/Docker. Configure platform API tokens once, then trigger automated video dispatches via simple HTTP calls from cron scripts.",
+      "buildPrompt": "Paste into Omar's Main Chat in the Claude app:\n\nClone https://github.com/Matthew-Selvam/Open-Dispatch, install Python requirements, and launch the API server. Connect your YouTube Shorts and TikTok publishing scripts to dispatch videos via a single unified endpoint.",
+      "evidence": "[N6] Open-Dispatch (24 stars, MIT license, last push 2026-12-22) offers a self-hosted Python API to dispatch content across 10 platforms including YouTube Shorts and TikTok from cron jobs or AI agents.",
+      "sources": [
+        {
+          "title": "Matthew-Selvam/Open-Dispatch",
+          "url": "https://github.com/Matthew-Selvam/Open-Dispatch"
+        }
+      ],
+      "status": "pending",
+      "createdAt": "2026-12-31T20:37:02Z",
+      "id": "repo-2026-12-31-2",
+      "madeBy": "gemini"
     }
   ],
   "research": [
+    {
+      "date": "2026-12-31",
+      "createdAt": "2026-12-31T20:37:02Z",
+      "items": [
+        {
+          "title": "youtube-automation-agent",
+          "creator": "darkzOGx/youtube-automation-agent",
+          "url": "https://github.com/darkzOGx/youtube-automation-agent",
+          "metric": "5938 stars, updated Dec 2026",
+          "whyItWorks": "Self-hosted AI video generator with dashboard, CLI, and MCP server that integrates with Ollama on CPU."
+        },
+        {
+          "title": "xerj",
+          "creator": "xerj-org/xerj",
+          "url": "https://github.com/xerj-org/xerj",
+          "metric": "28007 stars, updated Dec 2026",
+          "whyItWorks": "Single Rust binary AI search engine and MCP server running offline on 4 CPU cores without GPU dependencies."
+        },
+        {
+          "title": "Open-Dispatch",
+          "creator": "Matthew-Selvam/Open-Dispatch",
+          "url": "https://github.com/Matthew-Selvam/Open-Dispatch",
+          "metric": "24 stars, updated Dec 2026",
+          "whyItWorks": "Self-hosted unified Python API to dispatch Shorts and TikToks to 10 social platforms."
+        },
+        {
+          "title": "ViralContent-Factory",
+          "creator": "indiser/ViralContent-Factory",
+          "url": "https://github.com/indiser/ViralContent-Factory",
+          "metric": "25 stars, updated Dec 2026",
+          "whyItWorks": "Autonomous pipeline using CPU-friendly Edge-TTS and MoviePy to render videos from text sources."
+        },
+        {
+          "title": "Kokoro-FastAPI",
+          "creator": "remsky/Kokoro-FastAPI",
+          "url": "https://github.com/remsky/Kokoro-FastAPI",
+          "metric": "5846 stars, updated Dec 2026",
+          "whyItWorks": "Dockerized OpenAI-compatible API wrapper for local Kokoro text-to-speech running on CPU."
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "createdAt": "2026-12-30T20:37:01Z",
@@ -1346,55 +1437,22 @@
           "whyItWorks": "Powerful Python CapCut draft generator, but acts as a low-level library rather than an out-of-the-box video editing application."
         }
       ]
-    },
-    {
-      "date": "2026-11-30",
-      "createdAt": "2026-11-30T20:37:02Z",
-      "items": [
-        {
-          "title": "claude-mem",
-          "creator": "thedotmack/claude-mem",
-          "url": "https://github.com/thedotmack/claude-mem",
-          "metric": "120867 stars, updated Nov 2026",
-          "whyItWorks": "Captures session actions, compresses with AI, and injects context back into future runs across Claude Code and other tools."
-        },
-        {
-          "title": "ECC",
-          "creator": "affaan-m/ECC",
-          "url": "https://github.com/affaan-m/ECC",
-          "metric": "313562 stars, updated Nov 2026",
-          "whyItWorks": "Powerful agent harness and optimization system, but heavier than needed for simple persistent context."
-        },
-        {
-          "title": "caveman",
-          "creator": "JuliusBrussee/caveman",
-          "url": "https://github.com/JuliusBrussee/caveman",
-          "metric": "123949 stars, updated Nov 2026",
-          "whyItWorks": "Reduces token consumption via local proxy, but focuses on prompt compaction rather than persistent memory."
-        },
-        {
-          "title": "Codync",
-          "creator": "leepokai/Codync",
-          "url": "https://github.com/leepokai/Codync",
-          "metric": "2566 stars, updated Nov 2026",
-          "whyItWorks": "Agent-agnostic chatbot bridge, but less suited for terminal-based context persistence."
-        }
-      ]
     }
   ],
   "brief": {
-    "date": "2026-12-30",
-    "createdAt": "2026-12-30T20:37:01Z",
-    "headline": "Answered video automation and MCP request with autoclip",
-    "summary": "Evaluated top open-source video automation, CPU text-to-speech, and MCP server repositories for your general request. Selected zhouxiaoka/autoclip for its zero-cost local CPU operation and agent-ready MCP server interface.",
+    "date": "2026-12-31",
+    "createdAt": "2026-12-31T20:37:02Z",
+    "headline": "Evaluated AI video automation tools and selected top open-source repos",
+    "summary": "Evaluated live search candidates for automated video production and agent context management. Selected darkzOGx/youtube-automation-agent for overall channel automation and pitched Xerj and Open-Dispatch from research notes.",
     "filmToday": [
-      "zhouxiaoka/autoclip — first step: clone repo and install Python requirements"
+      "darkzOGx/youtube-automation-agent — first step: clone repo and run npm install"
     ],
     "approvals": [
+      "2 repos to review",
       "Waiting on Omar: NadirClaw: self-hosted LLM cost optimizer"
     ],
     "notes": [
-      "zhouxiaoka/autoclip runs completely offline on laptop CPU with local Whisper models and Ollama, avoiding external API fees."
+      "darkzOGx/youtube-automation-agent and Xerj run fully offline on CPU without requiring GPU resources."
     ]
   },
   "requests": [
