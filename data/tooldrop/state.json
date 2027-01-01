@@ -1,6 +1,6 @@
 {
   "hired": true,
-  "updatedAt": "2027-01-01T20:00:04Z",
+  "updatedAt": "2027-01-01T20:00:58Z",
   "agents": [
     {
       "id": "maker",
@@ -10,9 +10,9 @@
     },
     {
       "id": "poster",
-      "status": "working",
-      "doing": "Posting Which one is real? You have 3 seconds",
-      "lastRun": "2027-01-01T20:00:04Z"
+      "status": "error",
+      "doing": "Failed tp01011451",
+      "lastRun": "2027-01-01T20:00:58Z"
     },
     {
       "id": "campaigns",
@@ -32,10 +32,19 @@
       "paid": true,
       "campaign": "TwinClips AI",
       "submitUrl": "https://contentrewards.com/c/campaigns/f8a2c413-1420-4504-a398-95c651ba10be",
-      "status": "posting",
+      "status": "failed",
       "madeAt": "2027-01-01T19:57:26Z",
-      "preview": "data/tooldrop/previews/tp01011451.mp4",
-      "slot": "2027-01-01T15:00-05:00"
+      "slot": "2027-01-01T15:00-05:00",
+      "postedAt": "2027-01-01T20:00:58Z",
+      "postedAtLocal": "2027-01-01T15:00-05:00",
+      "links": {
+        "tiktok": "failed: "
+      },
+      "captions": {
+        "tiktok": "",
+        "instagram": ""
+      },
+      "note": "IndexError('list index out of range')"
     },
     {
       "id": "tm01011405",
@@ -1437,6 +1446,11 @@
   ],
   "log": [
     {
+      "t": "2027-01-01T20:00:58Z",
+      "agent": "Poster",
+      "msg": "Post failed: tp01011451"
+    },
+    {
       "t": "2027-01-01T19:57:26Z",
       "agent": "Video Maker",
       "msg": "Ready to approve: You've got three seconds. Which guy is real?"
@@ -1930,11 +1944,6 @@
       "t": "2026-12-22T19:50:57Z",
       "agent": "Poster",
       "msg": "Posted tv12221405"
-    },
-    {
-      "t": "2026-12-22T19:18:36Z",
-      "agent": "Video Maker",
-      "msg": "Ready to approve: Most job seekers fail because their LinkedIn profile reads like a boring diary."
     }
   ]
 }
