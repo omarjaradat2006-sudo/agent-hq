@@ -1,21 +1,20 @@
-# Meta Ad Study: daily status 2026-12-31
+# Meta Ad Study: daily status 2027-01-01
 
 _Data limit: Meta's Ad Library API only returns commercial ads that reached the EU/UK, so every search here uses ad_reached_countries FR, DE, NL, IE, ES, IT, SE. Ads shown only in North America are not visible. Meta gives no spend or sales for commercial ads: run length (and the same creative reused) is the only winner signal._
 
-Token days left: 42 (expires 2027-02-11).
+Token days left: 41 (expires 2027-02-11).
 
-- Run: finished 2026-12-31 04:31
+- Run: finished 2027-01-01 04:32
 - Keywords searched today: 118 of 118
-- Ads pulled today: 11800 (5541 new), Graph API requests: 118
-- Dropped as off-topic today: 4233
+- Ads pulled today: 11800 (5686 new), Graph API requests: 118
+- Dropped as off-topic today: 4347
 - New winners broken down today: 0
 - Gemini calls used today: 19 / 20 (GEMINI_API_KEY (shared))
-- All ads stored: 96771. By score: LIKELY LOSER 700, MIDDLE 1903, OFF-TOPIC 63704, TOO NEW 694, UNCHECKED 25037, WINNER 4733
-- Winners by category: apparel 1000, beauty 536, food 57, home 608, jewelry 213, pets 260, sports gear 735, supplements 627, tech 697
+- All ads stored: 102457. By score: LIKELY LOSER 720, MIDDLE 2269, OFF-TOPIC 68051, TOO NEW 412, UNCHECKED 26113, WINNER 4892
+- Winners by category: apparel 1000, beauty 536, food 57, home 608, jewelry 213, pets 260, sports gear 894, supplements 627, tech 697
 
 ## Errors
 
-- 12-17 04:32 breakdown step failed: 'list' object has no attribute 'get'
 - 12-18 04:30 breakdown step failed: 'list' object has no attribute 'get'
 - 12-19 04:33 breakdown step failed: 'list' object has no attribute 'get'
 - 12-21 04:23 search 'gym gloves' failed: HTTP 500 code 1: Please reduce the amount of data you're asking for, then retry your request
@@ -34,3 +33,4 @@ Token days left: 42 (expires 2027-02-11).
 - 12-25 04:32 breakdown step failed: 'list' object has no attribute 'get'
 - 12-30 04:39 breakdown batch failed: Expecting property name enclosed in double quotes: line 1 column 1129 (char 1128)
 - 12-31 04:31 breakdown step failed: 'list' object has no attribute 'get'
+- 01-01 04:32 breakdown step failed: 'list' object has no attribute 'get'
