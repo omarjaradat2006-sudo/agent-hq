@@ -24,14 +24,14 @@
    "OXY: 30 shares worth $1,593.90, down $36.00 (sells at $65.19 or stops at $49.98)"
   ],
   "today": [
-   "Scanned the news 65 times today: read 2821 headlines, found 130 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
+   "Scanned the news 66 times today: read 2856 headlines, found 134 that could move a stock or coin it's allowed to trade. None passed every check, so no trade (that's normal).",
    "Passed on ABBV, AVAV, COP, CVX, FCX: market in a downtrend (SPY under its 200-day average): no new buys."
   ],
   "watchlist": "Allowed to trade: 68 halal stocks, 5 Shariah ETFs, 9 coins.",
-  "lastScan": "2027-01-01T21:18:42Z"
+  "lastScan": "2027-01-01T21:33:55Z"
  },
  "hired": true,
- "updatedAt": "2027-01-01T21:18:51Z",
+ "updatedAt": "2027-01-01T21:34:07Z",
  "mode": "PAPER",
  "agents": [
   {
@@ -39,8 +39,8 @@
    "name": "News Scout",
    "role": "Reads X, Reddit and news feeds",
    "status": "working",
-   "doing": "Read 42 new headlines/posts, 2 market-moving stories",
-   "lastRun": "2027-01-01T21:18:49Z"
+   "doing": "Read 35 new headlines/posts, 4 market-moving stories",
+   "lastRun": "2027-01-01T21:34:05Z"
   },
   {
    "id": "analyst",
@@ -78,9 +78,9 @@
    "id": "trader",
    "name": "Trader",
    "role": "Places paper orders on Alpaca",
-   "status": "ok",
+   "status": "working",
    "doing": "Saved results to the Agent HQ dashboard",
-   "lastRun": "2027-01-01T19:02:13Z"
+   "lastRun": "2027-01-01T21:18:53Z"
   },
   {
    "id": "coins",
@@ -100,6 +100,21 @@
   }
  ],
  "log": [
+  {
+   "t": "2027-01-01T21:34:05Z",
+   "agent": "Coach",
+   "msg": "Coach review failed: '<' not supported between instances of 'NoneType' and 'float'"
+  },
+  {
+   "t": "2027-01-01T21:34:05Z",
+   "agent": "News Scout",
+   "msg": "Read 35 new headlines/posts, 4 market-moving stories"
+  },
+  {
+   "t": "2027-01-01T21:18:53Z",
+   "agent": "Trader",
+   "msg": "Saved results to the Agent HQ dashboard"
+  },
   {
    "t": "2027-01-01T21:18:49Z",
    "agent": "Coin Watcher",
@@ -834,26 +849,11 @@
    "t": "2026-12-31T16:58:05Z",
    "agent": "News Scout",
    "msg": "Read 34 new headlines/posts, 2 market-moving stories"
-  },
-  {
-   "t": "2026-12-31T16:47:46Z",
-   "agent": "News Scout",
-   "msg": "Read 5 new headlines/posts, 0 market-moving stories"
-  },
-  {
-   "t": "2026-12-31T16:42:37Z",
-   "agent": "News Scout",
-   "msg": "Read 44 new headlines/posts, 3 market-moving stories"
-  },
-  {
-   "t": "2026-12-31T16:37:25Z",
-   "agent": "News Scout",
-   "msg": "Read 9 new headlines/posts, 0 market-moving stories"
   }
  ],
  "brief": {
   "date": "Fri Jan 1",
-  "createdAt": "2027-01-01T21:18:51Z",
+  "createdAt": "2027-01-01T21:34:07Z",
   "headline": "Paper account +$0 today (+0.00%), -9.38% total vs SPY -4.04% · 16 open",
   "summary": "0 trade(s) closed today, 22/68 winners overall. TradingAgents checks used today: 0/5.",
   "notes": [
@@ -878,7 +878,7 @@
   "deepUsed": 0,
   "deepMax": 5,
   "social": {
-   "at": "2027-01-01T21:18:46Z",
+   "at": "2027-01-01T21:33:59Z",
    "items": 0,
    "source": "Reddit via Tradestie + ApeWisdom (direct Reddit blocks servers; X needs Agent Reach)",
    "problems": [
@@ -886,14 +886,14 @@
     "r/stocks: HTTP 403 https://www.reddit.com/r/stocks/new.json: <body class=theme-beta><div><"
    ],
    "wsb": {
-    "at": "2027-01-01T21:18:46Z",
+    "at": "2027-01-01T21:33:59Z",
     "tickers": 44,
     "items": 0,
     "key": false
    },
    "ape": {
-    "at": "2027-01-01T21:18:47Z",
-    "tickers": 186,
+    "at": "2027-01-01T21:34:02Z",
+    "tickers": 187,
     "items": 0,
     "problems": []
    }
@@ -6979,7 +6979,7 @@
   "backtest": null
  },
  "lab": {
-  "updatedAt": "2027-01-01T20:49:14Z",
+  "updatedAt": "2027-01-01T21:19:14Z",
   "startedAt": "2026-12-25T20:19:48Z",
   "endsAt": "2027-01-03T13:30:00Z",
   "done": false,
@@ -12885,6 +12885,48 @@
  ],
  "decisions": [
   {
+   "t": "2027-01-01T21:34:05Z",
+   "symbol": "XOM",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "Ongoing Middle East tensions and reports of potential U.S. strikes on Iran continue to threaten regional stability and oil supply."
+  },
+  {
+   "t": "2027-01-01T21:34:05Z",
+   "symbol": "OXY",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "Ongoing Middle East tensions and reports of potential U.S. strikes on Iran continue to threaten regional stability and oil supply."
+  },
+  {
+   "t": "2027-01-01T21:34:05Z",
+   "symbol": "CVX",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "Ongoing Middle East tensions and reports of potential U.S. strikes on Iran continue to threaten regional stability and oil supply."
+  },
+  {
+   "t": "2027-01-01T21:34:05Z",
+   "symbol": "COP",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "Ongoing Middle East tensions and reports of potential U.S. strikes on Iran continue to threaten regional stability and oil supply."
+  },
+  {
+   "t": "2027-01-01T21:34:05Z",
+   "symbol": "PLTR",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "The New Year's ceasefire between Russia and Ukraine has expired, with reports of renewed missile attacks."
+  },
+  {
+   "t": "2027-01-01T21:34:05Z",
+   "symbol": "SCCO",
+   "outcome": "skipped",
+   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
+   "event": "The U.S. has implemented a 15% tariff on refined copper imports, set to rise to 30% within a year."
+  },
+  {
    "t": "2027-01-01T21:03:39Z",
    "symbol": "PLTR",
    "outcome": "skipped",
@@ -13261,56 +13303,9 @@
    "outcome": "skipped",
    "why": "market in a downtrend (SPY under its 200-day average): no new buys",
    "event": "President Trump officially imposes a 15% tariff on refined copper imports effective January 1, boosting domestic metal assets."
-  },
-  {
-   "t": "2026-12-31T17:13:38Z",
-   "symbol": "OXY",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "Oil prices surged over 6% as geopolitical tensions escalate with President Trump considering fresh strikes on Iran and reported naval mine incidents in the Strait of Hormuz."
-  },
-  {
-   "t": "2026-12-31T17:13:38Z",
-   "symbol": "COP",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "Oil prices surged over 6% as geopolitical tensions escalate with President Trump considering fresh strikes on Iran and reported naval mine incidents in the Strait of Hormuz."
-  },
-  {
-   "t": "2026-12-31T17:13:38Z",
-   "symbol": "CVX",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "Oil prices surged over 6% as geopolitical tensions escalate with President Trump considering fresh strikes on Iran and reported naval mine incidents in the Strait of Hormuz."
-  },
-  {
-   "t": "2026-12-31T17:13:38Z",
-   "symbol": "XOM",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "Oil prices surged over 6% as geopolitical tensions escalate with President Trump considering fresh strikes on Iran and reported naval mine incidents in the Strait of Hormuz."
-  },
-  {
-   "t": "2026-12-31T16:32:18Z",
-   "symbol": "FCX",
-   "outcome": "skipped",
-   "why": "market in a downtrend (SPY under its 200-day average): no new buys",
-   "event": "President Trump's 15% tariff on refined copper takes effect, boosting domestic metal and mining assets."
-  },
-  {
-   "t": "2026-12-31T15:56:07Z",
-   "symbol": "ETH/USD",
-   "outcome": "skipped",
-   "why": "market in a downtrend (BTC under its 50-day average): no new buys",
-   "event": "Bitcoin gains 3% as ETF inflows return and developers advance quantum security plans."
   }
  ],
  "equity": [
-  {
-   "t": "2026-12-24T07:24:21Z",
-   "equity": 91282.18,
-   "spy": 734.48
-  },
   {
    "t": "2026-12-24T07:54:41Z",
    "equity": 91283.68,
@@ -15305,6 +15300,11 @@
    "t": "2027-01-01T21:03:39Z",
    "equity": 90618.47,
    "spy": 722.28
+  },
+  {
+   "t": "2027-01-01T21:34:05Z",
+   "equity": 90618.47,
+   "spy": 722.28
   }
  ],
  "watch": [
@@ -15377,7 +15377,7 @@
    "entry": 0.725349,
    "high": 0.782496,
    "low": 0.711269,
-   "last": 0.720042
+   "last": 0.716965
   }
  ],
  "watchSummary": {
@@ -15387,6 +15387,185 @@
   "avgPct": -2.79
  },
  "events": [
+  {
+   "summary": "The U.S. has implemented a 15% tariff on refined copper imports, set to rise to 30% within a year.",
+   "category": "tariffs",
+   "firstSeen": "2027-01-01T21:16:31Z",
+   "publishers": [
+    "CEO Magazyn",
+    "fiscal.ai"
+   ],
+   "assets": {
+    "SCCO": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Domestic copper producers benefit from reduced competition due to new import tariffs."
+    }
+   },
+   "sources": [
+    {
+     "id": "d12229052293e264",
+     "publisher": "fiscal.ai",
+     "kind": "news",
+     "title": "US Imposes 15% Tariff on Refined Copper Imports",
+     "url": "https://goachronicle.com/us-imposes-15-tariff-on-refined-copper-imports/",
+     "time": "2027-01-01T21:31:38Z"
+    },
+    {
+     "id": "ade2930e131e3b75",
+     "publisher": "CEO Magazyn",
+     "kind": "news",
+     "title": "US imposes 15% copper tariff, risking a split in the global market",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE85MzU2RkcxTG1oVk1lUi1obXRxSUd5MGZGcEJXSlVqSEJ4QnAyOEUtaVA3S01qeFpEdkJadlNCNFhCVGJ4RjcwZEw0RlJST1NQTmd6Z3o2X2NSZU55Qmc0YjNKX1F3SFl5WFdsZW5Od04?oc=5",
+     "time": "2027-01-01T21:16:31Z"
+    }
+   ]
+  },
+  {
+   "summary": "The New Year's ceasefire between Russia and Ukraine has expired, with reports of renewed missile attacks.",
+   "category": "war_escalation",
+   "firstSeen": "2027-01-01T21:15:13Z",
+   "publishers": [
+    "Anadolu Ajansı",
+    "NBC News",
+    "RNZ",
+    "The Washington Post",
+    "Yahoo",
+    "Українські Національні Новини (УНН)"
+   ],
+   "assets": {
+    "PLTR": {
+     "direction": "up",
+     "confidence": 0.6,
+     "why": "Escalating conflict increases demand for defense technology and intelligence services."
+    }
+   },
+   "sources": [
+    {
+     "id": "54c2b2a3bff98c7b",
+     "publisher": "Anadolu Ajansı",
+     "kind": "news",
+     "title": "New Year's ceasefire between Russia, Ukraine expires",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOSzU0V1dMcjd1dHQ4SW8tZlNCd2lYYm8yZlJ4Y2NWWU5XTEZuMzByZ0hmMUNlQUprTVpJaUw1NjdPdjJJRXNQOHg1UDFKSXpuazF6RUlnXzk4Y1FZSGFsN2JNV01hSWVZZHNPWVZiTmRZOGlHSXk4d2UzMUEzZ3NxTDJnZHo4aE5zeTc5bEdBZ3Q0R3laQmc?oc=5",
+     "time": "2027-01-01T21:28:00Z"
+    },
+    {
+     "id": "ebb995959534c33c",
+     "publisher": "NBC News",
+     "kind": "news",
+     "title": "Missile alerts across Ukraine minutes after U.S.-brokered New Year ceasefire ends",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaGhxaTRwakZOMHQ2ZTViVGRfY1NDc1RuSUVWVHNfb0N1SDZaLXBRNG5SUFVFMjFnYXBZX1pJZVY0alluM295RnNmVWNYRjRhaFY4OFI1c1hDWThySEpMWGRpdmpmQUctUWIzTDdYQlVrTlFxeVBSVWtPY3RXc2VGYXB6V2U0bGZOVUV3OTI3eUVYOGxWZFE?oc=5",
+     "time": "2027-01-01T21:27:00Z"
+    },
+    {
+     "id": "207ad97bf17296f0",
+     "publisher": "RNZ",
+     "kind": "news",
+     "title": "Russia, Ukraine accuse each other of thousands of truce violations",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZzkyLUxvMGRWdG1BZXVhN21nRHpvdzVWNWQ3MDdZekZTRGJfbjU1RXU1bHdicUZyUU84Vk40bnl4eFJUc2xTelgzeWxROUNacGR0Zy1tSlZlYlJMQXpNRlE5Vy1ZYk1OZnFKQjZoQWlkSHdqU2J1LVFvZ1Fjb2pxZnBsdmJVUHYzWkxZZGZKd0xwalk1QWRtRWFRVnkwX3FmY05UMG5NQnFKZw?oc=5",
+     "time": "2027-01-01T21:25:04Z"
+    },
+    {
+     "id": "b04fccf019c0ef0d",
+     "publisher": "The Washington Post",
+     "kind": "news",
+     "title": "Ukraine says Russian attacks killed 6 as both sides trade accusations of ceasefire violations",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPRE90OERaeDBBQWhMMTROSzAtcVpYR1M5Rnd1ZVpZcVJBRGp1MVFnWU0zNHdJRUEzVU56R2FBc2FWeDl4ZmxoOHlMS1ZOUm9Id3hLcEhwWGN1M2pCZ3VjTVVDbW12Wk5jdXBabHNiWHd4WmxIR2NTZUJoek9fbld0dEhnWHI1VUFrM2d4bnpEQjAxQmRLYjk1NDNDTzlIVlg3cFNwb3JwbVhESXZXUGdqdUQ0eGF0Q0dDTTU0dC1NMU5Sc1pXS2NabHg5T0FROUg2RUxIYg?oc=5",
+     "time": "2027-01-01T21:21:40Z"
+    },
+    {
+     "id": "17b23e7f6e05023b",
+     "publisher": "Yahoo",
+     "kind": "news",
+     "title": "New Year's ceasefire between Russia and Ukraine expires",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTzl1anpKckhpblNBb1lvc0JpbzBXOVZQaGhGa191R2VsNUJtZWRlOENaalV5NTJkdXQ2UUhaR3lDdVRHNHNpSDA2c21wNXA2UWY0eXdBQXB0QmlKc1BVa2cwZTlIMUFEbDY0eFR1bFRBLThGNW5pZ2tzUm1WRDBwMkpxN0RSRVMyemt6X0xjUUx0NFN0dXZpdEIzSQ?oc=5",
+     "time": "2027-01-01T21:18:23Z"
+    }
+   ]
+  },
+  {
+   "summary": "Ongoing Middle East tensions and reports of potential U.S. strikes on Iran continue to threaten regional stability and oil supply.",
+   "category": "war_escalation",
+   "firstSeen": "2027-01-01T21:20:00Z",
+   "publishers": [
+    "ClashReport",
+    "Crypto Briefing",
+    "The American Conservative"
+   ],
+   "assets": {
+    "COP": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Geopolitical instability in oil-producing regions drives crude prices higher."
+    },
+    "CVX": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Geopolitical instability in oil-producing regions drives crude prices higher."
+    },
+    "OXY": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Geopolitical instability in oil-producing regions drives crude prices higher."
+    },
+    "XOM": {
+     "direction": "up",
+     "confidence": 0.7,
+     "why": "Geopolitical instability in oil-producing regions drives crude prices higher."
+    }
+   },
+   "sources": [
+    {
+     "id": "ba60b51b67c28019",
+     "publisher": "Crypto Briefing",
+     "kind": "news",
+     "title": "Bitcoin falls below $48,000 after reports Trump may launch major strikes on Iran",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBKMzZHV3BRblZmN21RcW1hWWxSQjgwbXhQaVByWW5mRTdXSzJncHhDZjdmU2otSkIzczBZWnBIZUMyTk4yRm5lbHF3ejNVSnBTME1nZ0k3bmYyTUl6MmdFU1EwUURkSEZUVmFuVUVYZlRYTTFoeWN1V3EwMGo?oc=5",
+     "time": "2027-01-01T21:27:22Z"
+    },
+    {
+     "id": "5b6039d29253f17c",
+     "publisher": "The American Conservative",
+     "kind": "news",
+     "title": "Iran War Day 308: Trump Says No ‘Imminent’ Action Against Iran, but UK Yanks Regional Diplomats",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOXFvUmEtazNST3YxbUR1MTlNSTMzTTF2cTJ2RDdJdnhudnR2UzRXdGRzb3NKdXBLY0k3VnZuc29lLXlBVnQtOXVaSnhhN1N1cUROWE52MHEycG44dVZTd0R4cjJnOVZXUVAyaW5mLW1SU2VXSXhFdm1kNXZ1UkxGcXo0Zmk0QmxDZlR5QmhwSDJxYmxBRXFpNVo4MHJ4cE9IaHBmVFhOemRNMk5hRDBEMU10VjlnTDQzYkhDdWVPVTMwV1pFcVhVX2FubHM?oc=5",
+     "time": "2027-01-01T21:22:00Z"
+    },
+    {
+     "id": "135fb98aaf1ea72a",
+     "publisher": "ClashReport",
+     "kind": "news",
+     "title": "U.S. Iran War Aircraft Losses Reach 81 as Trump Weighs New Strikes",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQX2dPYVYyZnVRQ3dydUZyaktPM182Ynl4am42NkJDTFJ6YWltd2hVVGU0R3RTRmpNamg3U0lTUEpCRUNEVnhTVVpORkwzcXRfcmhSRGs2XzdxcV82d0VUMEU2Q3hKWWJ0Ym5USEpKMElEdi1IUWh4dzRvazR6Y0paRThBelRJMWlsS0JrY3gycm5uOVVqUWxHS19ZS19xNF8zLTg4X3pTMkdlWThUYm9yTmpTLVpKSmd2VXYydURna0liX2V4aUE?oc=5",
+     "time": "2027-01-01T21:20:00Z"
+    }
+   ]
+  },
+  {
+   "summary": "Bitcoin prices are under pressure amid geopolitical uncertainty and reports of potential U.S. military action.",
+   "category": "crypto_negative",
+   "firstSeen": "2027-01-01T21:27:22Z",
+   "publishers": [
+    "Crypto Briefing"
+   ],
+   "assets": {
+    "BTC/USD": {
+     "direction": "down",
+     "confidence": 0.5,
+     "why": "Risk-off sentiment driven by war threats typically weighs on crypto assets."
+    }
+   },
+   "sources": [
+    {
+     "id": "ba60b51b67c28019",
+     "publisher": "Crypto Briefing",
+     "kind": "news",
+     "title": "Bitcoin falls below $48,000 after reports Trump may launch major strikes on Iran",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBKMzZHV3BRblZmN21RcW1hWWxSQjgwbXhQaVByWW5mRTdXSzJncHhDZjdmU2otSkIzczBZWnBIZUMyTk4yRm5lbHF3ejNVSnBTME1nZ0k3bmYyTUl6MmdFU1EwUURkSEZUVmFuVUVYZlRYTTFoeWN1V3EwMGo?oc=5",
+     "time": "2027-01-01T21:27:22Z"
+    }
+   ]
+  },
   {
    "summary": "Escalating Middle East tensions and threats of renewed US strikes on Iran continue to threaten oil supply and regional stability.",
    "category": "war_escalation",
@@ -15809,382 +15988,6 @@
      "title": "Is Alphabet (GOOGL) Facing A Turning Point After Its $1 Billion AI Settlement?",
      "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-googl-facing-turning-point-180727637.html?.tsrc=rss",
      "time": "2027-01-01T18:07:27Z"
-    }
-   ]
-  },
-  {
-   "summary": "Cryptocurrency assets face persistent headwinds following heavy annual outflows and closing below key resistance levels.",
-   "category": "crypto_negative",
-   "firstSeen": "2027-01-01T12:07:09Z",
-   "publishers": [
-    "24/7 Wall St.",
-    "Binance",
-    "Bitbo",
-    "Coindoo",
-    "Coinpaper",
-    "Crypto Briefing",
-    "Crypto News",
-    "CryptoPotato",
-    "Cryptonews.net",
-    "Longbridge",
-    "MEXC",
-    "Pluang",
-    "TOKENPOST",
-    "The Cryptonomist",
-    "Traders Union",
-    "TradingView",
-    "WEEX",
-    "bloomingbit",
-    "www.tokenpost.com"
-   ],
-   "assets": {
-    "ETH/USD": {
-     "direction": "down",
-     "confidence": 0.6,
-     "why": "ETF closures indicate cooling institutional demand and market consolidation."
-    },
-    "BTC/USD": {
-     "direction": "down",
-     "confidence": 0.85,
-     "why": "Massive net outflows from U.S. spot Bitcoin ETFs create heavy selling pressure."
-    },
-    "SOL/USD": {
-     "direction": "down",
-     "confidence": 0.65,
-     "why": "Closure of major funds/ETFs reduces access and tests Solana's resilience negatively."
-    }
-   },
-   "sources": [
-    {
-     "id": "254a328d7d04eedc",
-     "publisher": "www.tokenpost.com",
-     "kind": "news",
-     "title": "U.S. Spot Ether ETFs Record $19.4 Million in Net Outflows",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWYUVoMm1nWjU3cXhFVVM5RVo2XzBndkpaWnpudHkzcUp1aERiTUhULVJMWUdvN19XUVZpNExaWm9DZlNsRkRxOWpMNmx1LTFBZWMzWF9mMGozdw?oc=5",
-     "time": "2027-01-01T12:07:09Z"
-    },
-    {
-     "id": "4525bdc6bf000e76",
-     "publisher": "Coinpaper",
-     "kind": "news",
-     "title": "21Shares Is Closing 9 of Its 15 US Crypto ETFs: What Went Wrong?",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOa2laWkowX2Eyc0UwX3YtNDluOV9pNEp2VENLdmxONURMOHcwcXBKZ3F5YTBleDJEWHgyX2tZMzNXb1dnYmJJVk1OXzhBM3g5Q2otaU1FUnVEbjFTdXhheVRWc0lMRHhDNV84ODV4UzFPMlN2UU5aa1c2VTNQOS1wZkFkUjZfQ3JlSDIxbnBDVFFjci04ZzRZ?oc=5",
-     "time": "2027-01-01T12:37:51Z"
-    },
-    {
-     "id": "1125d9f46cd22921",
-     "publisher": "WEEX",
-     "kind": "news",
-     "title": "Planet Daily Brief: U.S. Spot ETFs for ZEC, NEAR and Others See Daily Net Outflows; Relay Protocol Confirms Attack",
-     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOOHJRUGkyWmhZUFhqUjEyVEZWaFU0cklGN2s1Rko1NXljMDlnblpCamhLTlRaalJZR1NIcjB5ZmtuaFpXN3ZMOVpLOE9ZdjlmNDZSUUhnWUlTSUNFV1FiVVVqOXlDSi1fcGZOUHJHYS1lVVIyZk90Z0N2cEFMMGJtOEhYNDB5MUxCSmw2bVRnbUs4UkgzQTJFUmRRRUVYb2Fkb2JoLVF5Ujc1LVFfbmdLMGUtWnZ6MlVsTGlqWXVKalBkQ1lvTUZueFU1WVVkRWVtX3hMb2ZHVTBhNGZlbXVCMGJkZUxQWUNvODdqcExfWkFrMjNoSGd5RFlqOA?oc=5",
-     "time": "2027-01-01T12:42:00Z"
-    },
-    {
-     "id": "d31f8543c29aec76",
-     "publisher": "TOKENPOST",
-     "kind": "news",
-     "title": "US Spot Bitcoin ETFs Post $32.4 Million in Daily Net Outflows",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00ZHNSMmZYY3ZpcVNnM3lpNkNVbDNpSGZ3YTFOQzZ2aXZGTDFVMFE2UkhfVzk3SHpVR1g1dDNySTZfZGpBWXJsRUVMbWItNGRYRmxsYVZuV0IzQQ?oc=5",
-     "time": "2027-01-01T13:00:38Z"
-    },
-    {
-     "id": "bd86187f16499c55",
-     "publisher": "Binance",
-     "kind": "news",
-     "title": "#dogefundtdogexpectedtostoptradingjan28 Community Insights & Market Sentiment | Binance Square",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWXk3SGRRUjNHLWo1aTJmYnhyWHFfMDROaEJqWGN0T090dldoMUlmcTd5TmlrOEFlS2NxbnU5aTJ6Y19SU1daSkljVzdJaXY1bXZmUUUtWG9hbjlMR2xreFNjTXNJRnVHTm1kQWFOSG9CRmd6aG01a1JsVERHLThaTUFmZk1MY0VKM1Nz?oc=5",
-     "time": "2027-01-01T13:16:35Z"
-    }
-   ]
-  },
-  {
-   "summary": "President Trump's 35% tariff on Canadian auto imports and broader trade tensions continue to impact international markets and supply chains.",
-   "category": "tariffs",
-   "firstSeen": "2027-01-01T15:45:32Z",
-   "publishers": [
-    "Anchorage Daily News",
-    "CBC",
-    "CTV News",
-    "Facebook",
-    "Global News",
-    "International Business Times",
-    "International Business Times Australia",
-    "International Business Times UK",
-    "MKFM",
-    "Modern Ghana",
-    "NewsNation",
-    "RBC-Ukraine",
-    "Taipei Times",
-    "The Cryptonomist",
-    "TheTrucker.com"
-   ],
-   "assets": {
-    "NKE": {
-     "direction": "down",
-     "confidence": 0.65,
-     "why": "Broad consumer import pressure and trade rifts weigh negatively on consumer goods."
-    }
-   },
-   "sources": [
-    {
-     "id": "5cb360765a19526d",
-     "publisher": "NewsNation",
-     "kind": "news",
-     "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQVpibGQxVWdfd1pRa2xBZ2VNZmpuYWsxaGw0dDZoTjM0dWQ3NThTeVFsUXVqRXl4MFc0c25YXzB5ZGxpWkhuVEFUSk43N05UUUxneHI0Rk5NWHJBR0lST0hndTBBV05saVFzRmQyVHo1Y3h4V05xeGdCeklwVVRsNVl0MFhMNUd1VkdWc2M4NzR0ZEJwMVhlU0ZHUjhPdHZvT3cyWGJYS1FuMVdxNmw0T3JfRWJTR0xRTk5MTWR4UnZuc1U0cWVxTFA5ZUQySkVwSVdqZNIB2gFBVV95cUxPS3BwRHZZUlh3NHBWT29nc1BuVEFnMGdpcTRVRExGY3VhYWI2RGZlU1RtRV9EbXZDc1JRQmd5WmV6LUMyV1U2Y2xDTTJDUVZldDk2MVFvSnJSajBqZ29YTXNTN0xFTzR6RU85d0JXTWlfT0l4b3ozdGVqVUNTSi1feEpuZjF4Q2c1TzN6SDdkdVF3WEFRRlJCamR6RnhmSXBVcm9adC1fejEwcVRxR1pBNW84enhibEZucWhaSkg0YlpCMnp3WHhtNzhKNE5OSDE1cm91LTBOS2tqQQ?oc=5",
-     "time": "2027-01-01T15:54:38Z"
-    },
-    {
-     "id": "dcee300f0d46eab7",
-     "publisher": "The Cryptonomist",
-     "kind": "news",
-     "title": "Trump Raises Canada’s Auto Tariff on Vehicles From 25% to 35%",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2OFlFOGZnY2JGTktrd1ZURWZuR2UwLVkxUkdpY2p6cU10bTNzSGY5bHFhbHBGNU95UXFDa1pEUnIyTTN0YTVIUS0xQXpCVnpCaldVd0N1eEJWTXZSVHRuREpueEVqT256OUE?oc=5",
-     "time": "2027-01-01T15:53:13Z"
-    },
-    {
-     "id": "fbd4ae116cc12000",
-     "publisher": "CTV News",
-     "kind": "news",
-     "title": "How Trump’s tariff increase to 35 per cent is a ‘tactic’ in the trade war: Lisa Raitt",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVGRYVUZ4MW1BaFNGaTVlcVlZMDJ3WkVtMGFqTVpSSjVNelRuSW1Ud0JpMjk5ald4ZlFWMXZWWWFVaG5fNndaYmNJbkVJcXhvMlFXM1pjOXFGcWtaOFlCNDRmVjhhYzNReGoxTXRZSlpsenZ0Vll5WEpWWi04aWVIQ25sWU1QQjFIZ1ltdDMwN3JiMFRvYlNEaEl4XzRSbTV6UWU4YXlTNDBXZnpOdWZYV3A3Vi15dlZsNFFZTFpFUQ?oc=5",
-     "time": "2027-01-01T15:45:32Z"
-    },
-    {
-     "id": "7f8a9bef8b90daa8",
-     "publisher": "TheTrucker.com",
-     "kind": "news",
-     "title": "Trump hits copper with a 15% tariff, potentially adding to inflationary pressure in housing and tech",
-     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNNnIwQ0lDcHA2d2dGRVFKanlGc2dIVHFhUHdTdmszQ3VFSFBmaEJZYWtyejF3U1NqZngxWUh4blpJVUFOVE4wN3JFRVlmZHZZWjRjZTBxcEVRTkxBZjcydi1PZkItMlNoLWZzWTg4cS1BSU1CSzFrNjBFTTFISTVWRmc3VENmS0FPZFZNM1Z5SHIyckNxZVBvWmRmNkFmenlPUXh0ZmM3VWVwZzBfQWh1Q3hCaDJOUUNTeHlRN3Y1bGF5aVJOOXBybmdBT05rdC1YakRDVTRyaDJnckNLaVUxTlRR?oc=5",
-     "time": "2027-01-01T16:08:14Z"
-    },
-    {
-     "id": "b7c87c08097e55ab",
-     "publisher": "MKFM",
-     "kind": "news",
-     "title": "Donald Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNUFrVnNXczI4cnZHdnY0akZ6ZGJydDdUcDc4VXdLU1FwNFJGN1Y4TXQ5eDZKWHpkUlNsZEY5VkNOQ0lZQUZUUHlCX0xCdHV3dnc5ZGd2aDBjNTFINVdWajZucGYtdlkyS3lFSHJQdmVFNTVnN0hYSFVCYmdrbUdKZHk2SVV4blhfSXJhYkpqejRRdUE0ckxnTDJhOENESUIwUGlaMi01NGpqNm1qRktGVWhyaW5YZEFVUnFB?oc=5",
-     "time": "2027-01-01T16:05:37Z"
-    }
-   ]
-  },
-  {
-   "summary": "President Trump's increased tariffs on Canadian auto imports to 35% deepen trade rifts and reshape supply dynamics.",
-   "category": "tariffs",
-   "firstSeen": "2027-01-01T12:18:39Z",
-   "publishers": [
-    "ABC7 New York",
-    "Ahram Online",
-    "Al Jazeera",
-    "Awani International",
-    "BeritaJejaring.co.id",
-    "Business Model Analyst",
-    "Business Post",
-    "CBS News",
-    "CKNX News Today",
-    "CP24",
-    "Daily Voice Of Asia",
-    "Firstpost",
-    "Garowe Online",
-    "Gephardt Daily",
-    "Goa Chronicle",
-    "Gulf Today",
-    "IDNFinancials",
-    "Los Angeles Times",
-    "Manila Standard",
-    "Sarnia News Today",
-    "The Korea Daily",
-    "WTOP News",
-    "Windsor News Today",
-    "inkl",
-    "the deep dive",
-    "www.dukagjini.com"
-   ],
-   "assets": {
-    "FCX": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "New tariffs on refined copper protect domestic producers and support prices."
-    },
-    "NUE": {
-     "direction": "up",
-     "confidence": 0.7,
-     "why": "New tariffs on imported metals provide protection and pricing power to domestic producers."
-    }
-   },
-   "sources": [
-    {
-     "id": "1fccdd2ab1246782",
-     "publisher": "Awani International",
-     "kind": "news",
-     "title": "U.S. raises tariff on Canadian autos, intensifying trade war",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOb1VMdm1QV01GbUozaTRrRUtDOVZ6S0M0VUlTVjhENnRIcUZLQkNZS01VM0tEZjNQTUhjbWVibDZvQnA4NFY4X2tKNVk3bndJbml6enBrUjZWRFptVFc4VDl1WnQtT1REMlpOaGlxVlVRQkk3RHdpbVp4QXVFTl9PWlhGX01SNlI3eHNSamVaMS1TTlpheGZTcENsVW1yWGhhbFh3UkVB?oc=5",
-     "time": "2027-01-01T12:22:45Z"
-    },
-    {
-     "id": "ddcecca25de5d4e6",
-     "publisher": "WTOP News",
-     "kind": "news",
-     "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQllyWm9kOXRQdXFCbG1iWmNzX1liOGlPWWlaWEdnSU4tcDJ0dDBlTkFHU3dscFpFckplTlVmckcxV3lwVUx6Ri1EbUlKRFFic3BSZWZUVjhLd1Q0YVBBOGp6OFRIcjgwbnJJZGZmMlVvdjBLRjNkVmsxWDBTYldpaTZ4b3dkb2p0SjdVT1huVUd3b2ZNQ1Jydm0xM2thZDg5X284LVpLLUk1dTlSZHVFX01yMTRNWkZsUUVTb0R4TlZTWjBHY0E?oc=5",
-     "time": "2027-01-01T12:18:39Z"
-    },
-    {
-     "id": "6c95d6fc6ec51520",
-     "publisher": "ABC7 New York",
-     "kind": "news",
-     "title": "Trump raises tariffs on Canadian cars and auto parts to 35%",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQYTVBR0ZzMFdqdzJ6RjZ4VXZfQVhmaWtpbFB3c0JrS0tmUDhtM2JWbnhzd3lvNDR4S01TbEZwdkx2bGE3LW9MY1F0cFF4U2lJTFR3TXg1cFFpSkxOeEJ2UUtuMDJqM2M5aGg2OVY0eHNqNVhJU1ZxQjR6VEFiNmFwY3NKdTBXc3Q2cTdZ?oc=5",
-     "time": "2027-01-01T12:31:33Z"
-    },
-    {
-     "id": "bbd812c92f06546e",
-     "publisher": "Sarnia News Today",
-     "kind": "news",
-     "title": "Carney calls out latest tariff hike by U.S.",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOekcyMnNfUUZaYUFVVkJLb2VyRzVpa3JRYUhMZ3ZhTVRJa0d6d0FFc196dmZNZ1UwbWlXR2NhemVUa1U5cy1RWTRyOXN2bmh0ZzJfZ0puU0d5VlhyZXFnZzdSQTNpUTAzNjd4WnlsbWlQVUxDbEhDT1BNc0lsUVBpN0k1WFp4c2VzOEtHYnpYcEtpUW40Ymc?oc=5",
-     "time": "2027-01-01T12:50:58Z"
-    },
-    {
-     "id": "dbf35b448c2f53c6",
-     "publisher": "Firstpost",
-     "kind": "news",
-     "title": "Why has the US raised tariffs on Canadian cars? Inside the escalating trade war",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWlZfMXl4d0JyR0dvelRIMklFVFRCYVNuYU4wdXBsWUJGSXRGUFhjYi1MYzZxd0ZmYzdXcjRCQWN0YnFhZk1uQjBRYzlGNGJtNVdpMlpfaEYxekFlT2YxdUp2X21DalA4eG1QTUxwaVkyQmx2VGtHemtxaDZGMjhkTk0zNW5TZUp1cy02TzgyYzBVYWFsU2FFT0xzRUF0WEd4TGJZMC1SUUgyaWdYUmxKMFR5cE9GVWhuWUFHZW1oSG5KUGtENlHSAcsBQVVfeXFMTm1vQ1pxY0c4S0pIVmhpR2htVjF6X1lqWjMzVGJvMndnanFMdkFjWlkwNTNtT0lGWDFYYm9GZ3NLUHJ6UGIycUVwR2xSQk1EZ2hvZUxfaEVSVDdtUXRuRi0wMWF2ZnhiclNxa25zejJvdjVLTGRJdUdFdElhajcwNW51eVF6RC1xSXY5YlpWYTdTdERxcjJ3NS0yV3FiVWtIa3B2THFGb3h0UlNTTExoY0Fybk04aWJlNjE3R1RBU0JNNDBrX1hKdkFEZG8?oc=5",
-     "time": "2027-01-01T12:49:09Z"
-    }
-   ]
-  },
-  {
-   "summary": "Escalating Middle East tensions and threats of renewed US strikes on Iran continue to push oil prices higher.",
-   "category": "war_escalation",
-   "firstSeen": "2027-01-01T10:47:32Z",
-   "publishers": [
-    "21st CENTURY CHRONICLE",
-    "ABC News - Breaking News, Latest News and Videos",
-    "AzerNews",
-    "Azərtac",
-    "Baku.ws",
-    "BeritaJejaring.co.id",
-    "BreakingNews.ie",
-    "CEO Economy",
-    "Daijiworld",
-    "Daily Excelsior",
-    "Daily Voice Of Asia",
-    "Deccan Herald",
-    "Euronews.com",
-    "GBC Ghana Online",
-    "Goa Chronicle",
-    "Haaretz",
-    "India Weekly",
-    "Inquisitr",
-    "International Business Times",
-    "International Business Times UK",
-    "Laodong.vn",
-    "Limapagi",
-    "Livemint",
-    "Madhyamam",
-    "Middle East Eye",
-    "Modern Ghana",
-    "Moneycontrol.com",
-    "National Security Journal",
-    "NewsBytes",
-    "NewsCord",
-    "Ommcom News",
-    "Pakistan Today",
-    "Peoples Gazette Nigeria",
-    "Peradaban.id",
-    "RBC-Ukraine",
-    "Saudi Gazette",
-    "Tampa Free Press",
-    "The Daily Inqilab",
-    "The Eastern Herald",
-    "The Guardian",
-    "The Hawk",
-    "The Indian Panorama",
-    "The Jewish Chronicle",
-    "The National",
-    "The New Voice of Ukraine",
-    "The Peninsula Qatar",
-    "The Star",
-    "The Week",
-    "UrduPoint",
-    "Yahoo Finance",
-    "cwibc.co.id",
-    "samaa tv",
-    "thenationalnews.com",
-    "www.thenationalnews.com",
-    "جريدة القدس",
-    "صحيفة مال",
-    "وكالة سبأ"
-   ],
-   "assets": {
-    "COP": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Rising geopolitical tensions in the Middle East support higher crude prices."
-    },
-    "CVX": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Strait of Hormuz tanker attacks and war threats against Iran boost oil supply disruption fears, lifting oil majors."
-    },
-    "OXY": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Escalating conflict in the Middle East drives up oil prices and benefits energy producers."
-    },
-    "XOM": {
-     "direction": "up",
-     "confidence": 0.85,
-     "why": "Strait of Hormuz tanker attacks and war threats against Iran boost oil supply disruption fears, lifting oil majors."
-    },
-    "PLTR": {
-     "direction": "up",
-     "confidence": 0.6,
-     "why": "Defense tech demand increases during geopolitical instability."
-    }
-   },
-   "sources": [
-    {
-     "id": "8de981f1ece8e8f1",
-     "publisher": "Daily Excelsior",
-     "kind": "news",
-     "title": "Iranian military locked and loaded and geared for war, warns Iranian FM Abbas Araghchi to US",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOb0g3NURmQ3Y4ME5IRDd1c1JlYmptZ1RJWjZxcmxNTFltNWlWcV9rRGJGcldfWkJJWVpLV3Y1X09NTndYcTJwOU5TYVZxc0E5VGtYZmQ0QzBHMEc5NVMzOTBuODBQOEFJNWpSbFRzSTlSVFV2a0FXUU5MU2JjTXU3bm9iVVo5SjNieGZlU0twSEFmLVhwNlBySUhDY2Z1ZFlzYkF2d0xhT19LVE5SeGNnZmIzUnl2aFp2OHhtdTVWNWvSAcQBQVVfeXFMUFU5X3c3QXJPQXkxTWI4YjY2alhUaUxCQlVUUnllMkswcWFwNFh4dm1RVmVtSGhQSHF4eDhNeG5mR04yOERBVzRONlFBekNXbDJmVS14cENEUFNneU95dGdlWmw4YXc4bXFaQkgtVW9vcEhBbU9vRXhleGE1UVRMSXZkZ2JZXzlCVXpNZ0RrRDlIT0lvdkhTbThESzc4U0pfdmt4dkFIQTlHLXNURGIzOXZxdzZCSGktT0hqOWNpaGxxdTNUcg?oc=5",
-     "time": "2027-01-01T10:47:32Z"
-    },
-    {
-     "id": "e3efb633a27286d7",
-     "publisher": "www.thenationalnews.com",
-     "kind": "news",
-     "title": "Indian consulate in Dubai focuses on safety of sailors after tanker attack in Strait of Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPQzVWQWdoaG1ldmlYcFBqTDJRN05nbngwNmVmaGR3RFdJZk5Qd1VndnlBQXJuVVI5VHI0QXZ1T3N6ZXRXZ0NNa0tjS3JneDJSVC1MN3cxMS05NzRJMlJFbS1VNl9OX01pV2trMjE3eURQYjVrSkF0MzFxeXl5MjZmTko0aE9qVG40ZXJtVWp0YlBXa1U4X0JVcjBOWEtYV2c4Uy00XzBBMmxJY281VThzZnVzbVlvVWI3emdoYTVRTTJTcXhuWC1od1ZjcmFQTWRfQXJNQVI4Y2FmWDhNWm1adg?oc=5",
-     "time": "2027-01-01T11:23:32Z"
-    },
-    {
-     "id": "8ceb0d776f1d1623",
-     "publisher": "The Eastern Herald",
-     "kind": "news",
-     "title": "Oil Prices Today, January 1, 2027: Brent Holds at $90.33 as Trump Says Iran Strike 'Nothing Imminent'",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTlRWMVFOOGhVZllKZkhCanYydTNPVzh4S3BPQkIxODdqQ1dJX1lTeWtOeHc4cE9QVlJQbThZeUFjbkdyVnlvMXdoN2JTdnZOQWk4SE1CZHd2NW82NU5GV1gzYVRzUWRpdmEzQmdFdF9md0g0LWdxbERXMlB0MzU3d3B0VU5TODF6UC1ya1lmWnhjMnA0NzZ3Ni1jbl9Ubm1WNURnXw?oc=5",
-     "time": "2027-01-01T11:23:13Z"
-    },
-    {
-     "id": "02a0be15dbf57171",
-     "publisher": "Middle East Eye",
-     "kind": "news",
-     "title": "Iranian press review: Tehran seeks to break US oil siege as hardliners demand retaliation",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQakxwZ2pTXzNyVjZFLUt5V0x5MzhzLWZoLTRUcXV0eGE3cmRNbUktanJlemdzOEpZVndwVUxhYVA0S3VIeXhJNW9wT0RPZ1haRm5SSzNXUWdYYzg0U2tqdW40bFo1czl3ZUJVa2h6MVVJVkFlOE1pNUZabzVSSk81WlZrS0VQNW1tenNmdjdqeEZGYzg?oc=5",
-     "time": "2027-01-01T11:21:00Z"
-    },
-    {
-     "id": "6468a08d3e229609",
-     "publisher": "Madhyamam",
-     "kind": "news",
-     "title": "Iran warns of readiness for war as Trump weighs fresh military action",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSEE3Uk5DQzJEbV9UVWRiWmFUazlpRkVVX3NEM2FJNHZQY0hrckg3cHBpSGdFb2w4Zm5TSElVOXdjRHc0RzlkdHpYMUV2dzEtTy0xdklOa21WNjgwdXdlWGZmd08wMS1ka3VPQVVNbnM0bGp2ZGs5ei1KUm5vWkxKUkkwWXpDUzNuN2w5S1JMNWY1dDNLb3I0VHdHTy15OGIxMlhLc3ZGdW5kbVpiWEVqOHp0ZERIUGJq0gG-AUFVX3lxTE1wR1dMNHVDWWRlOVV2LXlmNnVKX0Q0bWJCSlo2V09SeGVRVURrTy1BeTV4Z1B4MFR3czBQQUNIa1pJaEwzZm1ZNzhBaWl6ZklKLUhWRTNiZE1OcGt5SDF4UWVkelJNcThFemRTaWY1OW1QUHFaSGpXanlIN0pxeURUOVFhN3N4eW9LbEZFbnUzZjJSSWdiMlczNHNpTDByd28yY2F5UzZvaWhyQmpMaUdJSXY0Z0thdjBQNF9GS0E?oc=5",
-     "time": "2027-01-01T11:20:17Z"
     }
    ]
   }
