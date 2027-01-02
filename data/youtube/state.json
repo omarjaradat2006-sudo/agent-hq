@@ -76,6 +76,16 @@
   ],
   "log": [
     {
+      "t": "2027-01-02T07:51:23-05:00",
+      "agent": "Producer",
+      "msg": "Marked 1 board idea(s) done: uploaded and confirmed on Ambient Escape"
+    },
+    {
+      "t": "2027-01-02T07:51:22-05:00",
+      "agent": "Producer",
+      "msg": "Made and scheduled 2 Ambient Escape videos on the server from today's lineup (Gemini specs, no Claude)"
+    },
+    {
       "t": "2027-01-02T07:07:29-05:00",
       "agent": "Producer",
       "msg": "Made and scheduled 2 Bounce Theory videos on the server from today's lineup (templates, no Claude)"
@@ -569,11 +579,6 @@
       "t": "2026-12-20T11:13:02Z",
       "agent": "Gemini team",
       "msg": "Generated 52 full video slots (24 Bounce Shorts + 2 longs, 24 Ambient Shorts [12 explainers] + 2 longs) with fresh settings and titles."
-    },
-    {
-      "t": "2026-12-20T11:13:02Z",
-      "agent": "Gemini team",
-      "msg": "Mapped approved board ideas (cosmic_press, mosaic_guess, floor_race, Sirat journey_pov, free time explainer_list) to lineup slots with ideaIds."
     }
   ],
   "ideas": [
@@ -2995,10 +3000,14 @@
       "format": "Ambient Escape · long",
       "hook": "Fall asleep fast to steady cabin rainfall",
       "notes": "Concept backed by proven demand for long uninterrupted rain loops without background music (https://www.youtube.com/watch?v=l84zRbys2aM). Dark screen format tailored for passive overnight retention.",
-      "status": "approved",
+      "status": "done",
       "id": "youtube-2027-01-01-2",
       "createdAt": "2027-01-01T11:13:02Z",
-      "madeBy": "gemini"
+      "madeBy": "gemini",
+      "doneAt": "2027-01-02T07:51:23-05:00",
+      "video": "https://youtu.be/3MlGsARIj_E",
+      "doneBy": "server",
+      "doneNote": "Uploaded to Ambient Escape 2027-01-02 (lineup 2027-01-02 L1)"
     },
     {
       "channel": "Bounce Theory",
@@ -4031,7 +4040,16 @@
           "format": "explainer_pov",
           "basis": "Winning format: sub-20s POV Hadith reveal · high retention winner",
           "note": "POV hook: \"POV: someone cuts rudely in front of you at the green light\" | beats: \"Frustration flares and you want to honk angrily\" ; \"You remember patience brings honor\" | reveal: Wa ma yazidu Allahu abdan bi afwin illa izza=And Allah increases a servant in honor only through forgiveness | source: Sahih Muslim 2588 [verify source] | end: \"True power is restraint\" / \"for Allah's sake\" | cta: \"Send this to someone who needs calm on the road\"",
-          "kind": "Short"
+          "kind": "Short",
+          "made": true,
+          "madeWith": {
+            "as": "explainer",
+            "clip": null,
+            "refs": [
+              "Sahih Muslim 2588"
+            ],
+            "videoId": "ovmqenFf8Jw"
+          }
         },
         {
           "slot": "S02",
@@ -4224,7 +4242,14 @@
           "basis": "Approved board idea: Steady Rain Against Cabin Window for Sleep (3 Hours) – Dark Screen Ambience",
           "note": "3 hours of continuous dark screen cabin window rainfall for deep sleep and focus.",
           "ideaId": "youtube-2027-01-01-2",
-          "kind": "Long"
+          "kind": "Long",
+          "made": true,
+          "madeWith": {
+            "as": "long",
+            "clip": "AE-rain-window-02.mp4",
+            "refs": [],
+            "videoId": "3MlGsARIj_E"
+          }
         },
         {
           "slot": "L2",
